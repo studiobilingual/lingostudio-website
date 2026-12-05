@@ -573,7 +573,8 @@ margin: 0 10px;
             phone: form.phone.value.trim() || 'Nicht angegeben',
             subject: form.subject.value,
             message: form.message.value.trim() || 'Keine Nachricht',
-            timestamp: new Date().toLocaleString('de-CH')
+            timestamp: new Date().toLocaleString('de-CH'),
+            lang: 'en'
         };
         
         if (!formData.name || !formData.email || !formData.subject) {
