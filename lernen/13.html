@@ -882,7 +882,7 @@ const LESSON_DATA = {
     he: 'תָּמִיד',
     translit: 'ta-MID',
     en: 'Always',
-    example: 'תָּמָר תָּמִיד עוֹזֶרֶת לְדָּן.',
+    example: 'תָּמָר תָּמִיד עוֹזֶרֶת לְדָן.',
     exampleEn: 'Tamar always helps Dan.',
     pos: 'adv',
     gender: null,
@@ -937,7 +937,7 @@ const LESSON_DATA = {
     he: 'יָצְאָה',
     translit: 'yatz-A',
     en: 'Went out / Left (f)',
-    example: 'תָּמָר יָצְאָה מֵהַמִּסְעָדָה מְאֻשֶּׁרֶת.',
+    example: 'תָּמָר יָצְאָה מֵהַמִּסְעָדָה מְאוּשֶּׁרֶת.',
     exampleEn: 'Tamar left the restaurant happy.',
     pos: 'verb',
     gender: 'F',
@@ -992,7 +992,7 @@ const LESSON_DATA = {
     he: 'הַרְבֵּה',
     translit: 'har-BE',
     en: 'A lot / Many',
-    example: 'בַּקִּיבּוּץ יֵשׁ הַרְבֵּה עֲצִים וְפְרָחִים.',
+    example: 'בַּקִּיבּוּץ יֵשׁ הַרְבֵּה עֲצִים וּפְרָחִים.',
     exampleEn: 'In the kibbutz there are many trees and flowers.',
     pos: 'adv',
     gender: null,
@@ -1003,7 +1003,7 @@ const LESSON_DATA = {
     he: 'פְּגִישָׁה',
     translit: 'pe-gi-SHA',
     en: 'Meeting',
-    example: 'יֵשׁ לְדָּן פְּגִישָׁה חֲשׁוּבָה הַיּוֹם.',
+    example: 'יֵשׁ לְדָן פְּגִישָׁה חֲשׁוּבָה הַיּוֹם.',
     exampleEn: 'Dan has an important meeting today.',
     pos: 'noun',
     gender: 'F',
@@ -1094,7 +1094,7 @@ const LESSON_DATA = {
     translit: 'pe-gi-SHA',
     correct: 'Meeting',
     options: ['Meeting', 'Visit', 'Conversation', 'Party'],
-    example: 'יֵשׁ לְדָּן פְּגִישָׁה בְּתֵל אָבִיב.',
+    example: 'יֵשׁ לְדָן פְּגִישָׁה בְּתֵל אָבִיב.',
     hint: 'From the root פגש = to meet'
   }
 ]
@@ -1119,13 +1119,13 @@ const LESSON_DATA = {
   {
     en: 'Tamar <em>went out</em> happy.',
     pre: 'תָּמָר',
-    post: 'מְאֻשֶּׁרֶת.',
+    post: 'מְאוּשֶּׁרֶת.',
     options: ['יָצָא', 'יָצְאָה', 'יוֹצֵאת'],
     correct: 1,
     hint: 'Tamar = female, past → <strong>יָצְאָה</strong>',
     feedback: {
-      rule: 'תָּמָר <strong>יָצְאָה</strong> מְאֻשֶּׁרֶת = Tamar left happy.<br>♀ past tense: יָצְאָה<br>Pattern: male form + ָה suffix → female past',
-      sentence: 'תָּמָר יָצְאָה מְאֻשֶּׁרֶת.'
+      rule: 'תָּמָר <strong>יָצְאָה</strong> מְאוּשֶּׁרֶת = Tamar left happy.<br>♀ past tense: יָצְאָה<br>Pattern: male form + ָה suffix → female past',
+      sentence: 'תָּמָר יָצְאָה מְאוּשֶּׁרֶת.'
     }
   },
   {
@@ -1227,6 +1227,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1594,7 +1595,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

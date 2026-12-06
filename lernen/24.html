@@ -860,7 +860,7 @@ const LESSON_DATA = {
     he: 'אָקוּם',
     translit: 'a-KUM',
     en: 'I will get up',
-    example: 'מָחָר אָקוּם מוּקְדָם לַמְּסִיבָּה.',
+    example: 'מָחָר אָקוּם מוּקְדָּם לַמְּסִיבָּה.',
     exampleEn: 'Tomorrow I will get up early for the party.',
     pos: 'verb',
     gender: null,
@@ -923,25 +923,25 @@ const LESSON_DATA = {
     isReview: false
   },
   {
-    he: 'מְפֻרְסָם',
+    he: 'מְפוּרְסָם',
     translit: 'me-fur-SAM',
     en: 'Famous (m)',
-    example: 'דָּן נַעֲשָׂה מְפֻרְסָם בְּיִשְׂרָאֵל!',
+    example: 'דָּן נַעֲשָׂה מְפוּרְסָם בְּיִשְׂרָאֵל!',
     exampleEn: 'Dan became famous in Israel!',
     pos: 'adj',
     gender: 'M',
-    tip: 'M: מְפֻרְסָם / F: מְפֻרְסֶמֶת\nFrom פִּרְסוּם = publicity\nאָדָם מְפֻרְסָם = famous person',
+    tip: 'M: מְפוּרְסָם / F: מְפוּרְסֶמֶת\nFrom פִּרְסוּם = publicity\nאָדָם מְפוּרְסָם = famous person',
     isReview: false
   },
   {
     he: 'רוֹפֵא',
     translit: 'ro-FE',
     en: 'Doctor (m)',
-    example: 'תָּמָר הִיא רוֹפְאָה מְפֻרְסֶמֶת.',
+    example: 'תָּמָר הִיא רוֹפְאָה מְפוּרְסֶמֶת.',
     exampleEn: 'Tamar is a famous doctor.',
     pos: 'noun',
     gender: 'M',
-    tip: 'M: רוֹפֵא / F: רוֹפְאָה\nרוֹפֵא שִׁינַּיִם = dentist\nרוֹפֵא עֵינַיִם = eye doctor\nKּרֹא לָרוֹפֵא = to call the doctor',
+    tip: 'M: רוֹפֵא / F: רוֹפְאָה\nרוֹפֵא שִׁינַּיִם = dentist\nרוֹפֵא עֵינַיִם = eye doctor\nלִקְרֹא לָרוֹפֵא = to call the doctor',
     isReview: false
   },
   {
@@ -1115,7 +1115,7 @@ const LESSON_DATA = {
     correct: 2,
     hint: 'immediately = <strong>מִיָּד</strong>',
     feedback: {
-      rule: 'אָבוֹא לַמְּסִיבָּה <strong>מִיָּד</strong>!<br>מִיָּד = immediately / right now<br>Opposite: מְאֻחָר = late / לְאַט = slowly',
+      rule: 'אָבוֹא לַמְּסִיבָּה <strong>מִיָּד</strong>!<br>מִיָּד = immediately / right now<br>Opposite: מְאוּחָר = late / לְאַט = slowly',
       sentence: 'אָבוֹא לַמְּסִיבָּה מִיָּד!'
     }
   },
@@ -1158,13 +1158,13 @@ const LESSON_DATA = {
   {
     en: 'Dan <em>will get up</em> early tomorrow.',
     pre: 'דָּן',
-    post: 'מוּקְדָם מָחָר.',
+    post: 'מוּקְדָּם מָחָר.',
     options: ['קָם', 'קָמְתִּי', 'יָקוּם'],
     correct: 2,
     hint: 'He (Dan) + future + irregular קום = <strong>יָקוּם</strong>',
     feedback: {
-      rule: 'דָּן <strong>יָקוּם</strong> מוּקְדָם = Dan will get up early.<br>He future irregular: יָקוּם (from קום)<br>I future: אָקוּם / Past: קָמְתִּי',
-      sentence: 'דָּן יָקוּם מוּקְדָם מָחָר.'
+      rule: 'דָּן <strong>יָקוּם</strong> מוּקְדָּם = Dan will get up early.<br>He future irregular: יָקוּם (from קום)<br>I future: אָקוּם / Past: קָמְתִּי',
+      sentence: 'דָּן יָקוּם מוּקְדָּם מָחָר.'
     }
   },
   {
@@ -1194,6 +1194,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1561,7 +1562,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

@@ -871,7 +871,7 @@ const LESSON_DATA = {
     he: 'נָתַן',
     translit: 'na-TAN',
     en: 'Gave (m)',
-    example: 'תָּמָר נָתְנָה לְדָּן מַפְתֵּחַ.',
+    example: 'תָּמָר נָתְנָה לְדָן מַפְתֵּחַ.',
     exampleEn: 'Tamar gave Dan a key.',
     pos: 'verb',
     gender: 'M',
@@ -937,7 +937,7 @@ const LESSON_DATA = {
     he: 'חָזַרְתִּי',
     translit: 'kha-ZAR-ti',
     en: 'I returned',
-    example: 'חָזַרְתִּי הַבַּיְתָה עַיֵף מְאוֹד.',
+    example: 'חָזַרְתִּי הַבַּיְתָה עָיֵף מְאוֹד.',
     exampleEn: 'I returned home very tired.',
     pos: 'verb',
     gender: null,
@@ -948,7 +948,7 @@ const LESSON_DATA = {
     he: 'כָּתְבָה',
     translit: 'khat-VA',
     en: 'She wrote',
-    example: 'תָּמָר כָּתְבָה לְדָּן הוֹדָעָה בְּעִבְרִית.',
+    example: 'תָּמָר כָּתְבָה לְדָן הוֹדָעָה בְּעִבְרִית.',
     exampleEn: 'Tamar wrote Dan a message in Hebrew.',
     pos: 'verb',
     gender: 'F',
@@ -970,7 +970,7 @@ const LESSON_DATA = {
     he: 'דֶּרֶךְ',
     translit: 'DE-rekh',
     en: 'Way / Road / Path',
-    example: 'הַדֶּרֶךְ שֶׁל דָּן לְיִשְׂרָאֵל הָיְתָה אֲרֻכָּה.',
+    example: 'הַדֶּרֶךְ שֶׁל דָּן לְיִשְׂרָאֵל הָיְתָה אֲרוּכָּה.',
     exampleEn: 'Dan\'s road to Israel was long.',
     pos: 'noun',
     gender: 'F',
@@ -1083,7 +1083,7 @@ const LESSON_DATA = {
     translit: 'na-TAN',
     correct: 'Gave (m)',
     options: ['Gave (m)', 'Took (m)', 'Sent (m)', 'Gave (f)'],
-    example: 'תָּמָר נָתְנָה לְדָּן עֵצָה.',
+    example: 'תָּמָר נָתְנָה לְדָן עֵצָה.',
     hint: 'Past of נוֹתֵן (gives) from lesson 10!'
   }
 ]
@@ -1156,13 +1156,13 @@ const LESSON_DATA = {
   {
     en: 'Tamar <em>gave</em> Dan a key.',
     pre: 'תָּמָר',
-    post: 'לְדָּן מַפְתֵּחַ.',
+    post: 'לְדָן מַפְתֵּחַ.',
     options: ['נָתַן', 'נָתְנָה', 'נָתַתִּי'],
     correct: 1,
     hint: 'Tamar = she (F) past = <strong>נָתְנָה</strong>',
     feedback: {
-      rule: 'תָּמָר <strong>נָתְנָה</strong> לְדָּן מַפְתֵּחַ.<br>נָתַן (M) → נָתְנָה (F)<br>Present נוֹתֵן was in lesson 10 - now you know the past!',
-      sentence: 'תָּמָר נָתְנָה לְדָּן מַפְתֵּחַ.'
+      rule: 'תָּמָר <strong>נָתְנָה</strong> לְדָן מַפְתֵּחַ.<br>נָתַן (M) → נָתְנָה (F)<br>Present נוֹתֵן was in lesson 10 - now you know the past!',
+      sentence: 'תָּמָר נָתְנָה לְדָן מַפְתֵּחַ.'
     }
   },
   {
@@ -1216,6 +1216,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1583,7 +1584,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;
@@ -1716,7 +1717,7 @@ function ex3Success(){
       <div class="result-btns">
         ${isLast
           ?``
-          :`<button class="btn-go-next" onclick="goto('${E3.data.next}')">המשך לשיעור ${nextLesson} · Next Lesson →</button>`}
+          :`<button class="btn-go-next" onclick="goto('${E3.data.next}')">המשך למבחן · Next: Test →</button>`}
         
       </div>
     </div>`;

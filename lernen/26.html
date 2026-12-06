@@ -879,10 +879,10 @@ const LESSON_DATA = {
     isReview: false
   },
   {
-    he: 'יְהִיה מַה שֶׁיְּהִיה',
-    translit: 'ye-hi ma she-ye-HI',
+    he: 'יִהְיֶה מַה שֶׁיִּהְיֶה',
+    translit: 'yih-YE ma she-yih-YE',
     en: 'Whatever will be, will be',
-    example: 'דָּן: יְהִיה מַה שֶׁיְּהִיה - אֲנִי אֲדַבֵּר עִבְרִית!',
+    example: 'דָּן: יִהְיֶה מַה שֶׁיִּהְיֶה - אֲנִי אֲדַבֵּר עִבְרִית!',
     exampleEn: 'Dan: Whatever will be, will be - I will speak Hebrew!',
     pos: 'expression',
     gender: null,
@@ -1033,13 +1033,13 @@ const LESSON_DATA = {
     he: 'מַה נִּשְׁמָע?',
     translit: 'ma nish-MA',
     correct: 'What\'s up?',
-    options: ['What\'s up?', 'How are you?', 'What do you hear?', 'What\'s new?'],
+    options: ['What\'s up?', 'Where are you?', 'Who is there?', 'What happened?'],
     example: 'מַה נִּשְׁמָע? - הַכֹּל בְּסֵדֶר!',
     hint: 'Lit. "what is heard?" - very Israeli'
   },
   {
     he: 'שָׂפָה',
-    translit: 'sha-FA',
+    translit: 'sa-FA',
     correct: 'Language',
     options: ['Language', 'Word', 'Letter', 'Speech'],
     example: 'עִבְרִית הִיא שָׂפָה יָפָה.',
@@ -1087,13 +1087,13 @@ const LESSON_DATA = {
   {
     en: 'Tomorrow Dan <em>will write</em> to Tamar. (future)',
     pre: 'מָחָר דָּן',
-    post: 'לְתָּמָר.',
+    post: 'לְתָמָר.',
     options: ['כָּתַב', 'כּוֹתֵב', 'יִכְתֹּב'],
     correct: 2,
     hint: 'tomorrow = future tense = <strong>יִכְתֹּב</strong>',
     feedback: {
-      rule: 'מָחָר דָּן <strong>יִכְתֹּב</strong> לְתָּמָר.<br>מָחָר = tomorrow → future tense<br>יִ- prefix = Pa\'al future (he)',
-      sentence: 'מָחָר דָּן יִכְתֹּב לְתָּמָר.'
+      rule: 'מָחָר דָּן <strong>יִכְתֹּב</strong> לְתָמָר.<br>מָחָר = tomorrow → future tense<br>יִ- prefix = Pa\'al future (he)',
+      sentence: 'מָחָר דָּן יִכְתֹּב לְתָמָר.'
     }
   },
   {
@@ -1134,14 +1134,14 @@ const LESSON_DATA = {
   },
   {
     en: 'We all <em>studied</em> Hebrew together! (past, we)',
-    pre: 'כֻּלָּנוּ',
+    pre: 'כּוּלָּנוּ',
     post: 'עִבְרִית יַחַד!',
     options: ['לָמַדְתִּי', 'לָמְדוּ', 'לָמַדְנוּ'],
     correct: 2,
     hint: 'We = נוּ suffix = <strong>לָמַדְנוּ</strong>',
     feedback: {
-      rule: 'כֻּלָּנוּ <strong>לָמַדְנוּ</strong> עִבְרִית יַחַד!<br>We (first person plural past): נוּ suffix<br>תִּי=I / תָּ=you(m) / לָמַד=he / לָמְדָה=she / <strong>לָמַדְנוּ</strong>=we',
-      sentence: 'כֻּלָּנוּ לָמַדְנוּ עִבְרִית יַחַד!'
+      rule: 'כּוּלָּנוּ <strong>לָמַדְנוּ</strong> עִבְרִית יַחַד!<br>We (first person plural past): נוּ suffix<br>תִּי=I / תָּ=you(m) / לָמַד=he / לָמְדָה=she / <strong>לָמַדְנוּ</strong>=we',
+      sentence: 'כּוּלָּנוּ לָמַדְנוּ עִבְרִית יַחַד!'
     }
   },
   {
@@ -1188,6 +1188,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1555,7 +1556,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

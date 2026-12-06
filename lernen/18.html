@@ -1026,7 +1026,7 @@ const LESSON_DATA = {
     he: 'חַם',
     translit: 'kham',
     correct: 'Hot (m)',
-    options: ['Hot (m)', 'Cold (m)', 'Warm (m)', 'Cool (m)'],
+    options: ['Hot (m)', 'Cold (m)', 'Wet (m)', 'Cool (m)'],
     example: 'הַקָּפֶה חַם.',
     hint: 'Opposite: קַר / F: חַמָּה'
   },
@@ -1216,6 +1216,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1583,7 +1584,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

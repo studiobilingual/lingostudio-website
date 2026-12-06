@@ -864,7 +864,7 @@ const LESSON_DATA = {
   },
   {
     he: 'סָבָא', translit: 'SA-ba', en: 'Grandfather',
-    example: 'הַסָּבָא מְדַבֵּר רוּסִּית.', exampleEn: 'Grandpa speaks Russian.',
+    example: 'הַסָּבָא מְדַבֵּר רוּסִית.', exampleEn: 'Grandpa speaks Russian.',
     pos: 'noun', gender: 'M',
     tip: '♂ <span class="tip-he">סָבָא</span> = Grandpa · ♀ <span class="tip-he">סָבְתָּא</span> = Grandma\nVery common in everyday Israeli Hebrew.',
     isReview: false
@@ -944,9 +944,9 @@ const LESSON_DATA = {
   // ── LANGUAGE ────────────────────────────────────────────────────────
   {
     he: 'שָׂפָה', translit: 'sa-FA', en: 'Language',
-    example: 'אֵיזֶה שָׂפָה אַתָּה מְדַבֵּר?', exampleEn: 'Which language do you speak?',
+    example: 'אֵיזוֹ שָׂפָה אַתָּה מְדַבֵּר?', exampleEn: 'Which language do you speak?',
     pos: 'noun', gender: 'F',
-    tip: 'שפות נפוצות:\n<span class="tip-he">עִבְרִית · אַנְגְּלִית · גֶּרְמָנִית</span>\n<span class="tip-he">צָרְפָתִית · רוּסִּית · עַרְבִית</span>',
+    tip: 'שפות נפוצות:\n<span class="tip-he">עִבְרִית · אַנְגְּלִית · גֶּרְמָנִית</span>\n<span class="tip-he">צָרְפָתִית · רוּסִית · עַרְבִית</span>',
     isReview: false
   },
 
@@ -985,7 +985,7 @@ const LESSON_DATA = {
     he: 'סָבְתָּא', translit: 'SAV-ta',
     correct: 'Grandmother',
     options: ['Grandmother', 'Mother', 'Teacher (f)', 'Woman'],
-    example: 'הַסָּבְתָּא מְדַבֶּרֶת רוּסִּית.',
+    example: 'הַסָּבְתָּא מְדַבֶּרֶת רוּסִית.',
     hint: '♂ סָבָא (grandpa) · ♀ סָבְתָּא (grandma)'
   },
   {
@@ -1101,9 +1101,9 @@ const LESSON_DATA = {
     post:    '.',
     options: ['גָּדוֹל', 'גְּדוֹלִים', 'גְּדוֹלָה'],
     correct: 2,
-    hint: '<span class="hint-he">מִּשְׁפָּחָה</span> = family · ♀ feminine noun → adjective must be feminine too',
+    hint: '<span class="hint-he">מִשְׁפָּחָה</span> = family · ♀ feminine noun → adjective must be feminine too',
     feedback: {
-      rule: 'מִּשְׁפָּחָה is feminine → adjective must agree: גְּדוֹלָה.<br>♂ גָּדוֹל · ♀ גְּדוֹלָ<strong>ה</strong>',
+      rule: 'מִשְׁפָּחָה is feminine → adjective must agree: גְּדוֹלָה.<br>♂ גָּדוֹל · ♀ גְּדוֹלָ<strong>ה</strong>',
       sentence: 'הַמִּשְׁפָּחָה גְּדוֹלָה.'
     }
   },
@@ -1129,7 +1129,7 @@ const LESSON_DATA = {
     post:    '.',
     options: ['קָטָן', 'קְטַנָּה', 'קְטַנִּים'],
     correct: 1,
-    hint: '<span class="hint-he">יַּלְדָּה</span> = girl · ♀ feminine → adjective must be feminine',
+    hint: '<span class="hint-he">יַלְדָּה</span> = girl · ♀ feminine → adjective must be feminine',
     feedback: {
       rule: 'יַלְדָּה is feminine → adjective must agree: קְטַנָּה.<br>Watch the dagesh: ♀ קְטַנָּ<strong>ה</strong> — the נּ doubles!',
       sentence: 'הַיַּלְדָּה קְטַנָּה.'
@@ -1157,7 +1157,7 @@ const LESSON_DATA = {
     post:    '.',
     options: ['זְקֵנָה', 'זְקֵנִים', 'זָקֵן'],
     correct: 2,
-    hint: '<span class="hint-he">סָּבָא</span> = grandfather · ♂ masculine → adjective must be masculine',
+    hint: '<span class="hint-he">סָבָא</span> = grandfather · ♂ masculine → adjective must be masculine',
     feedback: {
       rule: 'סָבָא is masculine → adjective must agree: זָקֵן.<br>♂ זָקֵן · ♀ זְקֵנָ<strong>ה</strong>',
       sentence: 'הַסָּבָא זָקֵן.'
@@ -1548,7 +1548,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;
@@ -1680,7 +1680,7 @@ function ex3Success(){
       <div class="result-btns">
         ${isLast
           ?``
-          :`<button class="btn-go-next" onclick="goto('${E3.data.next}')">המשך לשיעור ${nextLesson} · Next Lesson →</button>`}
+          :`<button class="btn-go-next" onclick="goto('${E3.data.next}')">המשך למבחן · Next: Test →</button>`}
         
       </div>
     </div>`;

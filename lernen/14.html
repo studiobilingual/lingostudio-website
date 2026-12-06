@@ -853,7 +853,7 @@ const LESSON_DATA = {
     exampleEn: 'The air in Israel is dry in summer.',
     pos: 'noun',
     gender: 'M',
-    tip: 'אֲוִויר = air (still)\nרוּחַ = wind (moving)\nמִזְגָּן = air conditioner',
+    tip: 'אֲוִויר = air (still)\nרוּחַ = wind (moving)\nמַזְגָּן = air conditioner',
     isReview: false
   },
   {
@@ -871,7 +871,7 @@ const LESSON_DATA = {
     he: 'אוֹר',
     translit: 'or',
     en: 'Light',
-    example: 'תָּמָר אָמְרָה לְדָּן: תַּדְלִיק אֶת הָאוֹר!',
+    example: 'תָּמָר אָמְרָה לְדָן: תַּדְלִיק אֶת הָאוֹר!',
     exampleEn: 'Tamar told Dan: Turn on the light!',
     pos: 'noun',
     gender: 'M',
@@ -904,7 +904,7 @@ const LESSON_DATA = {
     he: 'מָקוֹם',
     translit: 'ma-KOM',
     en: 'Place',
-    example: 'זֶה מָקוֹם יָפֶה לַגּוּר בּוֹ.',
+    example: 'זֶה מָקוֹם יָפֶה לָגוּר בּוֹ.',
     exampleEn: 'This is a beautiful place to live.',
     pos: 'noun',
     gender: 'M',
@@ -1227,6 +1227,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1594,7 +1595,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

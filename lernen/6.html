@@ -889,7 +889,7 @@ const LESSON_DATA = {
     he: 'עוֹבֵד', translit: 'o-VED', en: 'Works (m)',
     example: 'הוּא עוֹבֵד בְּבֵית מָלוֹן.', exampleEn: 'He works at a hotel.',
     pos: 'verb', gender: 'M',
-    tip: '8 צותמר הפועל עוֹבֵד:\n<span class="tip-he">עוֹבֵד · עוֹבֶדֶת · עוֹבְדִים · עוֹבְדוֹת</span>\nאֲנִי/אַתָּה/הוּא → עוֹבֵד\nאַתְּ/הִיא → עוֹבֶדֶת',
+    tip: 'Forms of the verb עוֹבֵד:\n<span class="tip-he">עוֹבֵד · עוֹבֶדֶת · עוֹבְדִים · עוֹבְדוֹת</span>\nאֲנִי/אַתָּה/הוּא → עוֹבֵד\nאַתְּ/הִיא → עוֹבֶדֶת',
     isReview: false
   },
   {
@@ -911,7 +911,7 @@ const LESSON_DATA = {
   },
   {
     he: 'גּוֹמֵר', translit: 'go-MER', en: 'Finishes (m)',
-    example: 'הוּא גּוֹמֵר עֲבוֹדָה בַּחֲמִשָּׁה.', exampleEn: 'He finishes work at five.',
+    example: 'הוּא גּוֹמֵר עֲבוֹדָה בְּחָמֵשׁ.', exampleEn: 'He finishes work at five.',
     pos: 'verb', gender: 'M',
     tip: '♂ <span class="tip-he">גּוֹמֵר</span> · ♀ <span class="tip-he">גּוֹמֶרֶת</span>\nשם הפועל: לִגְמוֹר',
     isReview: false
@@ -994,14 +994,14 @@ const LESSON_DATA = {
     he: 'גּוֹמֵר', translit: 'go-MER',
     correct: 'Finishes (m)',
     options: ['Finishes (m)', 'Starts (m)', 'Works (m)', 'Goes (m)'],
-    example: 'הוּא גּוֹמֵר עֲבוֹדָה בַּחֲמִשָּׁה.',
+    example: 'הוּא גּוֹמֵר עֲבוֹדָה בְּחָמֵשׁ.',
     hint: '♂ גּוֹמֵר · ♀ גּוֹמֶרֶת · שם הפועל: לִגְמוֹר'
   },
   {
     he: 'עוֹבְדִים', translit: 'ov-DIM',
     correct: 'Work (m/mixed pl)',
     options: ['Work (m/mixed pl)', 'Works (m)', 'Work (f pl)', 'Go (m pl)'],
-    example: 'הֵם עוֹבְדִים מֵתֵּשַׁע עַד חָמֵשׁ.',
+    example: 'הֵם עוֹבְדִים מִתֵּשַׁע עַד חָמֵשׁ.',
     hint: '🆕 all 8 forms: עוֹבֵד · עוֹבֶדֶת · עוֹבְדִים · עוֹבְדוֹת'
   },
   {
@@ -1174,6 +1174,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1541,7 +1542,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

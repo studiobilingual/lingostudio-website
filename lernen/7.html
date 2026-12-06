@@ -833,7 +833,7 @@ const LESSON_DATA = {
   },
   {
     he: 'יוֹם רְבִיעִי', translit: 'yom rvi-I', en: 'Wednesday (Day 4)',
-    example: 'בְּיוֹם רְבִיעִי הִיא גּוֹמֶרֶת מֻקְדָּם.', exampleEn: 'On Wednesday she finishes early.',
+    example: 'בְּיוֹם רְבִיעִי הִיא גּוֹמֶרֶת מוּקְדָּם.', exampleEn: 'On Wednesday she finishes early.',
     pos: 'noun', gender: 'M', tip: null, isReview: false
   },
   {
@@ -843,7 +843,7 @@ const LESSON_DATA = {
   },
   {
     he: 'יוֹם שִׁישִּׁי', translit: 'yom shi-SHI', en: 'Friday (Day 6)',
-    example: 'בְּיוֹם שִׁישִּׁי הָעֲבוֹדָה נִגְמֶרֶת מֻקְדָּם.', exampleEn: 'On Friday work ends early.',
+    example: 'בְּיוֹם שִׁישִּׁי הָעֲבוֹדָה נִגְמֶרֶת מוּקְדָּם.', exampleEn: 'On Friday work ends early.',
     pos: 'noun', gender: 'M',
     tip: '⚠️ יוֹם שִׁישִּׁי = Friday (Day 6) — work ends early!\nשַׁבָּת begins Friday at sunset.',
     isReview: false
@@ -910,7 +910,7 @@ const LESSON_DATA = {
     he: 'עֶשְׂרִים', translit: 'es-RIM', en: 'Twenty (20)',
     example: 'הַשָּׁעָה שֶׁבַע וְעֶשְׂרִים דַּקּוֹת.', exampleEn: 'It is seven twenty.',
     pos: 'num', gender: null,
-    tip: 'עשתמר בעברית:\n<span class="tip-he">20 עֶשְׂרִים · 30 שְׁלוֹשִׁים · 40 אַרְבָּעִים</span>\n<span class="tip-he">50 חֲמִשִּׁים · 60 שִׁשִּׁים · 100 מֵאָה</span>',
+    tip: 'Round numbers in Hebrew:\n<span class="tip-he">20 עֶשְׂרִים · 30 שְׁלוֹשִׁים · 40 אַרְבָּעִים</span>\n<span class="tip-he">50 חֲמִשִּׁים · 60 שִׁשִּׁים · 100 מֵאָה</span>',
     isReview: false
   },
   {
@@ -979,7 +979,7 @@ const LESSON_DATA = {
     he: 'יוֹם חֲמִישִׁי', translit: 'yom kha-mi-SHI',
     correct: 'Thursday',
     options: ['Thursday', 'Wednesday', 'Tuesday', 'Friday'],
-    example: 'בְּיוֹם חֲמִישִׁי אֲנִי גּוֹמֵר מֻקְדָּם.',
+    example: 'בְּיוֹם חֲמִישִׁי אֲנִי גּוֹמֵר מוּקְדָּם.',
     hint: 'חֲמִישִׁי = fifth · Day 5 of the Israeli week'
   },
   {
@@ -1000,7 +1000,7 @@ const LESSON_DATA = {
     he: 'יוֹם שִׁישִּׁי', translit: 'yom shi-SHI',
     correct: 'Friday',
     options: ['Friday', 'Thursday', 'Saturday', 'Sunday'],
-    example: 'בְּיוֹם שִׁישִּׁי הָעֲבוֹדָה נִגְמֶרֶת מֻקְדָּם.',
+    example: 'בְּיוֹם שִׁישִּׁי הָעֲבוֹדָה נִגְמֶרֶת מוּקְדָּם.',
     hint: 'שִׁישִּׁי = sixth · Last workday before Shabbat'
   },
 ]
@@ -1152,6 +1152,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1519,7 +1520,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

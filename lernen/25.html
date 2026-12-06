@@ -948,7 +948,7 @@ const LESSON_DATA = {
     he: 'צֵא!',
     translit: 'tse',
     en: 'Go out! (m)',
-    example: 'צֵא מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצֻיָּן!',
+    example: 'צֵא מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצוּיָּן!',
     exampleEn: 'Come out of the barbershop - you look excellent!',
     pos: 'verb',
     gender: 'M',
@@ -1169,13 +1169,13 @@ const LESSON_DATA = {
   {
     en: '<em>Go out</em> of the barbershop - you look great! (to a male)',
     pre: '',
-    post: 'מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצֻיָּן!',
+    post: 'מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצוּיָּן!',
     options: ['לֵךְ', 'צְאִי', 'צֵא'],
     correct: 2,
     hint: 'To a male = M imperative = <strong>צֵא</strong>',
     feedback: {
       rule: '<strong>צֵא</strong> מֵהַמִּסְפָּרָה! = Go out of the barbershop!<br>M: צֵא / F: צְאִי (irregular from יצא)<br>לֵךְ = go (to walk away), צֵא = go out (from a place)',
-      sentence: 'צֵא מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצֻיָּן!'
+      sentence: 'צֵא מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצוּיָּן!'
     }
   },
   {
@@ -1205,6 +1205,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1572,7 +1573,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

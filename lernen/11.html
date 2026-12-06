@@ -849,7 +849,7 @@ const LESSON_DATA = {
     he: 'עוֹדֶף',
     translit: 'O-def',
     en: 'Change (money back)',
-    example: 'יֵשׁ לְךָ עוֹדֶף? כֵּן, הֵנֵּה עֶשֶׂר שֶׁקֶל.',
+    example: 'יֵשׁ לְךָ עוֹדֶף? כֵּן, הִנֵּה עֶשֶׂר שֶׁקֶל.',
     exampleEn: 'Do you have change? Yes, here are ten shekels.',
     pos: 'noun',
     gender: 'M',
@@ -1094,7 +1094,7 @@ const LESSON_DATA = {
     translit: 'mo-KHER',
     correct: 'Seller / Salesperson (m)',
     options: ['Seller / Salesperson (m)', 'Buyer (m)', 'Customer (m)', 'Cashier (m)'],
-    example: 'הַמּוֹכֵר עוֹזֵר לְדָּן.',
+    example: 'הַמּוֹכֵר עוֹזֵר לְדָן.',
     hint: '♂ מוֹכֵר · ♀ מוֹכֶרֶת · also = sells (verb)'
   }
 ]
@@ -1227,6 +1227,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1594,7 +1595,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

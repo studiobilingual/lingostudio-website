@@ -908,14 +908,14 @@ const LESSON_DATA = {
     exampleEn: 'Dan can see the sea from the mountain.',
     pos: 'verb',
     gender: 'M',
-    tip: 'M: יָכוֹל / F: יְכוֹלָה / pl: יְכוֹלִים\nyָכוֹל + infinitive = can + verb\nדָּן יָכוֹל לָבוֹא = Dan can come\nאֶפְשָׁר is the impersonal: it is possible',
+    tip: 'M: יָכוֹל / F: יְכוֹלָה / pl: יְכוֹלִים\nיָכוֹל + infinitive = can + verb\nדָּן יָכוֹל לָבוֹא = Dan can come\nאֶפְשָׁר is the impersonal: it is possible',
     isReview: false
   },
   {
     he: 'יְכוֹלָה',
     translit: 'ye-kho-LA',
     en: 'Can / Is able to (f)',
-    example: 'תָּמָר יְכוֹלָה לְדַבֵּר עִבְרִית מְצֻיָּן.',
+    example: 'תָּמָר יְכוֹלָה לְדַבֵּר עִבְרִית מְצוּיָּן.',
     exampleEn: 'Tamar can speak Hebrew excellently.',
     pos: 'verb',
     gender: 'F',
@@ -948,11 +948,11 @@ const LESSON_DATA = {
     he: 'בְּלִי',
     translit: 'be-LI',
     en: 'Without',
-    example: 'דָּן שׁוֹתֶה קָפֶה בְּלִי סֻכָּר.',
+    example: 'דָּן שׁוֹתֶה קָפֶה בְּלִי סוּכָּר.',
     exampleEn: 'Dan drinks coffee without sugar.',
     pos: 'prep',
     gender: null,
-    tip: 'בְּלִי + noun = without + noun\nבְּלִי סֻכָּר = without sugar\nבְּלִי בְּעָיָה = without a problem\nOpposite: עִם = with',
+    tip: 'בְּלִי + noun = without + noun\nבְּלִי סוּכָּר = without sugar\nבְּלִי בְּעָיָה = without a problem\nOpposite: עִם = with',
     isReview: false
   },
   {
@@ -1038,7 +1038,7 @@ const LESSON_DATA = {
     translit: 'be-LI',
     correct: 'Without',
     options: ['Without', 'With', 'Instead of', 'Because of'],
-    example: 'קָפֶה בְּלִי סֻכָּר.',
+    example: 'קָפֶה בְּלִי סוּכָּר.',
     hint: 'Opposite: עִם = with'
   },
   {
@@ -1119,13 +1119,13 @@ const LESSON_DATA = {
   {
     en: 'Tamar <em>can</em> help Dan.',
     pre: 'תָּמָר',
-    post: 'לַעֲזוֹר לְדָּן.',
+    post: 'לַעֲזוֹר לְדָן.',
     options: ['יָכוֹל', 'יְכוֹלָה', 'יְכוֹלִים'],
     correct: 1,
     hint: 'Tamar = female / can = <strong>יְכוֹלָה</strong>',
     feedback: {
-      rule: 'תָּמָר <strong>יְכוֹלָה</strong> לַעֲזוֹר לְדָּן.<br>F: יְכוֹלָה / M: יָכוֹל',
-      sentence: 'תָּמָר יְכוֹלָה לַעֲזוֹר לְדָּן.'
+      rule: 'תָּמָר <strong>יְכוֹלָה</strong> לַעֲזוֹר לְדָן.<br>F: יְכוֹלָה / M: יָכוֹל',
+      sentence: 'תָּמָר יְכוֹלָה לַעֲזוֹר לְדָן.'
     }
   },
   {
@@ -1155,13 +1155,13 @@ const LESSON_DATA = {
   {
     en: 'Dan drinks coffee <em>without</em> sugar.',
     pre: 'דָּן שׁוֹתֶה קָפֶה',
-    post: 'סֻכָּר.',
+    post: 'סוּכָּר.',
     options: ['עִם', 'בִּגְלַל', 'בְּלִי'],
     correct: 2,
     hint: 'without = <strong>בְּלִי</strong>',
     feedback: {
-      rule: 'דָּן שׁוֹתֶה קָפֶה <strong>בְּלִי</strong> סֻכָּר.<br>בְּלִי = without / עִם = with',
-      sentence: 'דָּן שׁוֹתֶה קָפֶה בְּלִי סֻכָּר.'
+      rule: 'דָּן שׁוֹתֶה קָפֶה <strong>בְּלִי</strong> סוּכָּר.<br>בְּלִי = without / עִם = with',
+      sentence: 'דָּן שׁוֹתֶה קָפֶה בְּלִי סוּכָּר.'
     }
   },
   {
@@ -1227,6 +1227,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1594,7 +1595,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

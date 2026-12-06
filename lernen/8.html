@@ -844,10 +844,10 @@ const LESSON_DATA = {
     pos: 'noun', gender: 'F', tip: null, isReview: false
   },
   {
-    he: 'חֵשְׁבּוֹן', translit: 'khesh-BON', en: 'Bill (restaurant)',
-    example: 'הַחֵשְׁבּוֹן, בְּבַקָּשָׁה!', exampleEn: 'The bill, please!',
+    he: 'חֶשְׁבּוֹן', translit: 'khesh-BON', en: 'Bill (restaurant)',
+    example: 'הַחֶשְׁבּוֹן, בְּבַקָּשָׁה!', exampleEn: 'The bill, please!',
     pos: 'noun', gender: 'M',
-    tip: 'חֵשְׁבּוֹן = bill in a restaurant\nAlso: bank account, calculation\nהַחֵשְׁבּוֹן בְּבַקָּשָׁה = Can we have the bill?',
+    tip: 'חֶשְׁבּוֹן = bill in a restaurant\nAlso: bank account, calculation\nהַחֶשְׁבּוֹן בְּבַקָּשָׁה = Can we have the bill?',
     isReview: false
   },
 
@@ -863,7 +863,7 @@ const LESSON_DATA = {
     he: 'אֵין', translit: 'ein', en: 'There is no / There are no',
     example: 'אֵין לֶחֶם הַיּוֹם.', exampleEn: 'There is no bread today.',
     pos: 'particle', gender: null,
-    tip: '⚠️ אֵין — לא משתנה לעולם!\n<span class="tip-he">אֵין דָּג</span> ✓ (m singular)\n<span class="tip-he">אֵין עוּגָה</span> ✓ (f singular)\n<span class="tip-he">אֵין פֵּרוֹת</span> ✓ (plural)\nNever: ~~אֵינָה~~ or ~~אֵינִים~~',
+    tip: '⚠️ אֵין — לא משתנה לעולם!\n<span class="tip-he">אֵין דָּג</span> ✓ (m singular)\n<span class="tip-he">אֵין עוּגָה</span> ✓ (f singular)\n<span class="tip-he">אֵין פֵּרוֹת</span> ✓ (plural)\nNever: ✗ אֵינָה or ✗ אֵינִים',
     isReview: false
   },
 
@@ -994,11 +994,11 @@ const LESSON_DATA = {
     hint: '⚠️ same as יֵשׁ — never changes form, regardless of gender or number'
   },
   {
-    he: 'חֵשְׁבּוֹן', translit: 'khesh-BON',
+    he: 'חֶשְׁבּוֹן', translit: 'khesh-BON',
     correct: 'Bill (restaurant)',
     options: ['Bill (restaurant)', 'Meal', 'Portion', 'Account number'],
-    example: 'הַחֵשְׁבּוֹן, בְּבַקָּשָׁה!',
-    hint: 'הַחֵשְׁבּוֹן בְּבַקָּשָׁה = Can we have the bill, please?'
+    example: 'הַחֶשְׁבּוֹן, בְּבַקָּשָׁה!',
+    hint: 'הַחֶשְׁבּוֹן בְּבַקָּשָׁה = Can we have the bill, please?'
   },
   {
     he: 'טָעִים', translit: 'ta-IM',
@@ -1059,7 +1059,7 @@ const LESSON_DATA = {
     correct: 2,
     hint: '<strong>אֵין</strong> = there is no · never changes — same for all genders',
     feedback: {
-      rule: '<strong>אֵין</strong> עוּגָה = There is no cake.<br>⚠️ Never say ~~אֵינָה~~ or ~~לֹא יֵשׁ~~<br>אֵין is the only correct form regardless of gender or number.',
+      rule: '<strong>אֵין</strong> עוּגָה = There is no cake.<br>⚠️ Never say ✗ אֵינָה or ✗ לֹא יֵשׁ<br>אֵין is the only correct form regardless of gender or number.',
       sentence: 'אֵין עוּגָה הַיּוֹם.'
     }
   },
@@ -1115,7 +1115,7 @@ const LESSON_DATA = {
     correct: 2,
     hint: 'Plural noun but <strong>אֵין</strong> still does not change!',
     feedback: {
-      rule: '<strong>אֵין</strong> פֵּרוֹת = There are no fruits.<br>⚠️ Even with plural noun — still אֵין, not ~~אֵינָם~~<br>יֵשׁ/אֵין are invariable particles, not verbs.',
+      rule: '<strong>אֵין</strong> פֵּרוֹת = There are no fruits.<br>⚠️ Even with plural noun — still אֵין, not ✗ אֵינָם<br>יֵשׁ/אֵין are invariable particles, not verbs.',
       sentence: 'אֵין פֵּרוֹת הַיּוֹם.'
     }
   },
@@ -1151,14 +1151,14 @@ const LESSON_DATA = {
   // 9 — full restaurant dialogue sentence
   {
     en:      'The bill, <em>please</em>!',
-    pre:     'הַחֵשְׁבּוֹן,',
+    pre:     'הַחֶשְׁבּוֹן,',
     post:    '!',
     options: ['תּוֹדָה רַבָּה', 'סְלִיחָה', 'בְּבַקָּשָׁה'],
     correct: 2,
     hint: 'You are asking for something → <strong>בְּבַקָּשָׁה</strong> = please',
     feedback: {
-      rule: 'הַחֵשְׁבּוֹן, <strong>בְּבַקָּשָׁה</strong>! = The bill, please!<br>בְּבַקָּשָׁה has 2 uses:<br>1. When asking: הַחֵשְׁבּוֹן, בְּבַקָּשָׁה = please give me the bill<br>2. When giving: here you go / you\'re welcome',
-      sentence: 'הַחֵשְׁבּוֹן, בְּבַקָּשָׁה!'
+      rule: 'הַחֶשְׁבּוֹן, <strong>בְּבַקָּשָׁה</strong>! = The bill, please!<br>בְּבַקָּשָׁה has 2 uses:<br>1. When asking: הַחֶשְׁבּוֹן, בְּבַקָּשָׁה = please give me the bill<br>2. When giving: here you go / you\'re welcome',
+      sentence: 'הַחֶשְׁבּוֹן, בְּבַקָּשָׁה!'
     }
   },
 
@@ -1177,6 +1177,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1544,7 +1545,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

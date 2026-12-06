@@ -860,7 +860,7 @@ const LESSON_DATA = {
     he: 'קוּם!',
     translit: 'kum',
     en: 'Get up! (m)',
-    example: 'תָּמָר אוֹמֶרֶת לְדָּן: קוּם! כְּבָר שֶׁבַע!',
+    example: 'תָּמָר אוֹמֶרֶת לְדָן: קוּם! כְּבָר שֶׁבַע!',
     exampleEn: 'Tamar tells Dan: Get up! It is already seven!',
     pos: 'verb',
     gender: 'M',
@@ -882,7 +882,7 @@ const LESSON_DATA = {
     he: 'לֵךְ!',
     translit: 'lekh',
     en: 'Go! (m)',
-    example: 'לֵךְ לִישׁוֹן! כְּבָר מְאֻחָר.',
+    example: 'לֵךְ לִישׁוֹן! כְּבָר מְאוּחָר.',
     exampleEn: 'Go to sleep! It is already late.',
     pos: 'verb',
     gender: 'M',
@@ -1085,13 +1085,13 @@ const LESSON_DATA = {
   },
   {
     en: 'Dan says to Tamar (f): "<em>Come!</em>"',
-    pre: 'דָּן אוֹמֵר לְתָּמָר:',
+    pre: 'דָּן אוֹמֵר לְתָמָר:',
     post: '!',
     options: ['בּוֹא', 'לְכִי', 'בּוֹאִי'],
     correct: 2,
     hint: 'Addressing a female = F imperative = <strong>בּוֹאִי</strong>',
     feedback: {
-      rule: 'דָּן אוֹמֵר לְתָּמָר: <strong>בּוֹאִי</strong>! = Come! (to a female)<br>M: בּוֹא / F: בּוֹאִי<br>F imperatives add יִ',
+      rule: 'דָּן אוֹמֵר לְתָמָר: <strong>בּוֹאִי</strong>! = Come! (to a female)<br>M: בּוֹא / F: בּוֹאִי<br>F imperatives add יִ',
       sentence: 'בּוֹאִי, תָּמָר!'
     }
   },
@@ -1121,7 +1121,7 @@ const LESSON_DATA = {
   },
   {
     en: 'Dan wakes up and <em>showers</em> every morning.',
-    pre: 'דָּן מִתְעוֹרֵר וְ',
+    pre: 'דָּן מִתְעוֹרֵר וּ',
     post: 'כָּל בֹּקֶר.',
     options: ['מִתְרַחֶצֶת', 'מִתְרַחֵץ', 'הִתְרַחֵץ'],
     correct: 1,
@@ -1194,6 +1194,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1561,7 +1562,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

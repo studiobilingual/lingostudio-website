@@ -827,7 +827,7 @@ const LESSON_DATA = {
     he: 'יִכְתֹּב',
     translit: 'yikh-TOV',
     en: 'He will write',
-    example: 'דָּן יִכְתֹּב לְתָּמָר כָּל שָׁבוּעַ.',
+    example: 'דָּן יִכְתֹּב לְתָמָר כָּל שָׁבוּעַ.',
     exampleEn: 'Dan will write to Tamar every week.',
     pos: 'verb',
     gender: 'M',
@@ -838,7 +838,7 @@ const LESSON_DATA = {
     he: 'תִּכְתֹּב',
     translit: 'tikh-TOV',
     en: 'She / You (m) will write',
-    example: 'תָּמָר תִּכְתֹּב לְדָּן מִכְתָּב ארֹוךְ.',
+    example: 'תָּמָר תִּכְתֹּב לְדָן מִכְתָּב אָרוֹךְ.',
     exampleEn: 'Tamar will write Dan a long letter.',
     pos: 'verb',
     gender: 'F',
@@ -930,18 +930,18 @@ const LESSON_DATA = {
     exampleEn: 'Smoking is not allowed here!',
     pos: 'particle',
     gender: null,
-    tip: 'אָסוּר = forbidden (impersonal)\nמֻתָּר = allowed (opposite)\nאָסוּר לַעֲשֵׁן = smoking forbidden\nPair: אָסוּר / מֻתָּר = forbidden / allowed',
+    tip: 'אָסוּר = forbidden (impersonal)\nמוּתָּר = allowed (opposite)\nאָסוּר לַעֲשֵׁן = smoking forbidden\nPair: אָסוּר / מוּתָּר = forbidden / allowed',
     isReview: false
   },
   {
-    he: 'מֻתָּר',
+    he: 'מוּתָּר',
     translit: 'mu-TAR',
     en: 'Allowed / Permitted',
-    example: 'מֻתָּר לְצַלֵּם כָּאן?',
+    example: 'מוּתָּר לְצַלֵּם כָּאן?',
     exampleEn: 'Is it allowed to take photos here?',
     pos: 'particle',
     gender: null,
-    tip: 'מֻתָּר = allowed (impersonal)\nOpposite: אָסוּר = forbidden\nCompare: אֶפְשָׁר = possible (neutral)\nמֻתָּר = permitted (by rules/authority)',
+    tip: 'מוּתָּר = allowed (impersonal)\nOpposite: אָסוּר = forbidden\nCompare: אֶפְשָׁר = possible (neutral)\nמוּתָּר = permitted (by rules/authority)',
     isReview: false
   },
   {
@@ -1036,14 +1036,14 @@ const LESSON_DATA = {
     correct: 'Forbidden',
     options: ['Forbidden', 'Allowed', 'Possible', 'Necessary'],
     example: 'אָסוּר לַעֲשֵׁן פֹּה.',
-    hint: 'Pair: אָסוּר/מֻתָּר = forbidden/allowed'
+    hint: 'Pair: אָסוּר/מוּתָּר = forbidden/allowed'
   },
   {
-    he: 'מֻתָּר',
+    he: 'מוּתָּר',
     translit: 'mu-TAR',
     correct: 'Allowed',
     options: ['Allowed', 'Forbidden', 'Possible', 'Required'],
-    example: 'מֻתָּר לְצַלֵּם?',
+    example: 'מוּתָּר לְצַלֵּם?',
     hint: 'Opposite: אָסוּר / compare: אֶפְשָׁר'
   },
   {
@@ -1067,7 +1067,7 @@ const LESSON_DATA = {
     translit: 'sha-NA to-VA',
     correct: 'Happy New Year',
     options: ['Happy New Year', 'Happy birthday', 'Good month', 'Happy holiday'],
-    example: 'שָׁנָה טוֹבָה לְכֻלָּם!',
+    example: 'שָׁנָה טוֹבָה לְכוּלָּם!',
     hint: 'שָׁנָה = year / The classic Rosh Hashana greeting'
   },
   {
@@ -1108,25 +1108,25 @@ const LESSON_DATA = {
   {
     en: 'Dan <em>will write</em> to Tamar every week.',
     pre: 'דָּן',
-    post: 'לְתָּמָר כָּל שָׁבוּעַ.',
+    post: 'לְתָמָר כָּל שָׁבוּעַ.',
     options: ['אֶכְתֹּב', 'כָּתַב', 'יִכְתֹּב'],
     correct: 2,
     hint: 'He (Dan) + future = <strong>יִכְתֹּב</strong> (יִ- prefix)',
     feedback: {
-      rule: 'דָּן <strong>יִכְתֹּב</strong> לְתָּמָר = Dan will write to Tamar.<br>Future he (Pa\'al): יִ + root = יִכְתֹּב<br>I = אֶכְתֹּב / He = יִכְתֹּב',
-      sentence: 'דָּן יִכְתֹּב לְתָּמָר כָּל שָׁבוּעַ.'
+      rule: 'דָּן <strong>יִכְתֹּב</strong> לְתָמָר = Dan will write to Tamar.<br>Future he (Pa\'al): יִ + root = יִכְתֹּב<br>I = אֶכְתֹּב / He = יִכְתֹּב',
+      sentence: 'דָּן יִכְתֹּב לְתָמָר כָּל שָׁבוּעַ.'
     }
   },
   {
     en: 'Tamar <em>will write</em> Dan a long letter.',
     pre: 'תָּמָר',
-    post: 'לְדָּן מִכְתָּב אָרוֹךְ.',
+    post: 'לְדָן מִכְתָּב אָרוֹךְ.',
     options: ['יִכְתֹּב', 'כָּתְבָה', 'תִּכְתֹּב'],
     correct: 2,
     hint: 'She (Tamar) + future = <strong>תִּכְתֹּב</strong> (תִּ- prefix)',
     feedback: {
       rule: 'תָּמָר <strong>תִּכְתֹּב</strong> מִכְתָּב = Tamar will write a letter.<br>Future she (Pa\'al): תִּ + root = תִּכְתֹּב<br>Also: אַתָּה תִּכְתֹּב = you (m) will write - same form!',
-      sentence: 'תָּמָר תִּכְתֹּב לְדָּן מִכְתָּב אָרוֹךְ.'
+      sentence: 'תָּמָר תִּכְתֹּב לְדָן מִכְתָּב אָרוֹךְ.'
     }
   },
   {
@@ -1145,24 +1145,24 @@ const LESSON_DATA = {
     en: 'Smoking is <em>not allowed</em> here.',
     pre: '',
     post: 'לַעֲשֵׁן כָּאן.',
-    options: ['אֶפְשָׁר', 'מֻתָּר', 'אָסוּר'],
+    options: ['אֶפְשָׁר', 'מוּתָּר', 'אָסוּר'],
     correct: 2,
     hint: 'forbidden = <strong>אָסוּר</strong>',
     feedback: {
-      rule: '<strong>אָסוּר</strong> לַעֲשֵׁן = Smoking is forbidden.<br>אָסוּר = forbidden / מֻתָּר = allowed / אֶפְשָׁר = possible<br>אָסוּר + לְ + infinitive = it is forbidden to...',
+      rule: '<strong>אָסוּר</strong> לַעֲשֵׁן = Smoking is forbidden.<br>אָסוּר = forbidden / מוּתָּר = allowed / אֶפְשָׁר = possible<br>אָסוּר + לְ + infinitive = it is forbidden to...',
       sentence: 'אָסוּר לַעֲשֵׁן כָּאן.'
     }
   },
   {
-    en: 'Is it <em>allowed</em> to take photos here?',
+    en: 'Is it <em>permitted by the rules</em> to take photos here?',
     pre: '',
     post: 'לְצַלֵּם כָּאן?',
-    options: ['אָסוּר', 'אֶפְשָׁר', 'מֻתָּר'],
+    options: ['אָסוּר', 'אֶפְשָׁר', 'מוּתָּר'],
     correct: 2,
-    hint: 'permitted by rules = <strong>מֻתָּר</strong>',
+    hint: 'permitted by rules = <strong>מוּתָּר</strong>',
     feedback: {
-      rule: '<strong>מֻתָּר</strong> לְצַלֵּם כָּאן? = Is it allowed to take photos?<br>מֻתָּר = permitted (by authority/rules)<br>Opposite: אָסוּר = forbidden',
-      sentence: 'מֻתָּר לְצַלֵּם כָּאן?'
+      rule: '<strong>מוּתָּר</strong> לְצַלֵּם כָּאן? = Is it allowed to take photos?<br>מוּתָּר = permitted (by authority/rules)<br>Opposite: אָסוּר = forbidden',
+      sentence: 'מוּתָּר לְצַלֵּם כָּאן?'
     }
   },
   {
@@ -1216,6 +1216,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1583,7 +1584,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;

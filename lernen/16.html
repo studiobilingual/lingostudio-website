@@ -820,7 +820,7 @@ const LESSON_DATA = {
     exampleEn: 'Dan was born in Germany.',
     pos: 'verb',
     gender: 'M',
-    tip: 'M: נוֹלַד / F: נוֹלְדָה\nNif\'al binyan - passive\nאֵיפֹה נוֹלַדְתָּ? = Where were you born?\nיוֹם הֻלֶּדֶת = birthday',
+    tip: 'M: נוֹלַד / F: נוֹלְדָה\nNif\'al binyan - passive\nאֵיפֹה נוֹלַדְתָּ? = Where were you born?\nיוֹם הוּלֶּדֶת = birthday',
     isReview: false
   },
   {
@@ -853,7 +853,7 @@ const LESSON_DATA = {
     exampleEn: 'Dan got married ten years ago.',
     pos: 'verb',
     gender: 'M',
-    tip: 'M: הִתְחַתֵּן / F: הִתְחַתְּנָה\nHitpa\'el binyan - reflexive\nחֲתֻנָּה = wedding\nחָתָן = groom / כַּלָּה = bride',
+    tip: 'M: הִתְחַתֵּן / F: הִתְחַתְּנָה\nHitpa\'el binyan - reflexive\nחֲתוּנָּה = wedding\nחָתָן = groom / כַּלָּה = bride',
     isReview: false
   },
   {
@@ -1019,7 +1019,7 @@ const LESSON_DATA = {
     correct: 'Got married (m)',
     options: ['Got married (m)', 'Divorced (m)', 'Met (m)', 'Got married (f)'],
     example: 'דָּן הִתְחַתֵּן לִפְנֵי עֶשֶׂר שָׁנִים.',
-    hint: 'Hitpa\'el reflexive / חֲתֻנָּה = wedding'
+    hint: 'Hitpa\'el reflexive / חֲתוּנָּה = wedding'
   },
   {
     he: 'עָזַב',
@@ -1122,7 +1122,7 @@ const LESSON_DATA = {
   },
   {
     en: 'Dan and Tamar: "<em>We studied</em> together."',
-    pre: 'דָּן וְתָּמָר: אֲנַחְנוּ',
+    pre: 'דָּן וְתָמָר: אֲנַחְנוּ',
     post: 'יַחַד.',
     options: ['לָמְדוּ', 'לָמַדְנוּ', 'לְמַדְתֶּם'],
     correct: 1,
@@ -1158,7 +1158,7 @@ const LESSON_DATA = {
   },
   {
     en: 'Dan tells Tamar: I worked, then I went home, and I celebrated!',
-    pre: 'דָּן סִפֵּר לְתָּמָר: אֲנִי',
+    pre: 'דָּן סִפֵּר לְתָמָר: אֲנִי',
     post: ', אַחַר כָּךְ חָזַרְתִּי הַבַּיְתָה, וְחָגַגְתִּי!',
     options: ['עוֹבֵד', 'עָבַד', 'עָבַדְתִּי'],
     correct: 2,
@@ -1183,6 +1183,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1550,7 +1551,7 @@ function renderEx3Q(){
   let sentenceHtml='';
   if(usePrePost){
     const preText  = q.pre  ? `<span class="q-pre">${q.pre}</span> ` : '';
-    const postText = q.post ? ` <span class="q-post">${q.post}</span>` : '';
+    const postText = q.post ? (/^[.,!?:;]/.test(q.post)?'':' ') + `<span class="q-post">${q.post}</span>` : '';
     sentenceHtml = `<div class="q-sentence" dir="rtl">${preText}<span class="blank-slot">_______</span>${postText}</div>`;
   } else if(isTypeA){
     sentenceHtml = `<div class="q-sentence" dir="rtl">${q.blank.replace('_______','<span class="blank-slot">_______</span>')}</div>`;
