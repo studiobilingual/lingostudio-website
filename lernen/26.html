@@ -908,7 +908,7 @@ const LESSON_DATA = {
     exampleEn: 'Hebrew is a beautiful language.',
     pos: 'noun',
     gender: 'F',
-    tip: 'שָׂפָה = language (F)\nגַּם = lip (same word!)\nשָׂפָה עִבְרִית = Hebrew language\nשָׂפַת אֵם = mother tongue',
+    tip: 'שָׂפָה = language (F)\nשָׂפָה = lip (same word!)\nשָׂפָה עִבְרִית = Hebrew language\nשָׂפַת אֵם = mother tongue',
     isReview: false
   },
   {
@@ -1370,7 +1370,7 @@ function ex1Finish(){
 document.addEventListener('keydown',e=>{
   if(currentPage&&currentPage.includes('ex1')){
     if(e.key==='ArrowRight'||e.key==='ArrowLeft') ex1Next();
-    if(e.key===' '||e.key==='Enter'&&e.target.tagName!=='BUTTON'){
+    if((e.key===' '||e.key==='Enter'&&e.target.tagName!=='BUTTON')&&!(e.target&&e.target.id==='flipScene')){
       const card=document.getElementById('flipCard');
       const s=E1.data;
       if(card&&s) ex1Flip(card,s.cards[E1.idx]);

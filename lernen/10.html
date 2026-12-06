@@ -1341,7 +1341,7 @@ function ex1Finish(){
 document.addEventListener('keydown',e=>{
   if(currentPage&&currentPage.includes('ex1')){
     if(e.key==='ArrowRight'||e.key==='ArrowLeft') ex1Next();
-    if(e.key===' '||e.key==='Enter'&&e.target.tagName!=='BUTTON'){
+    if((e.key===' '||e.key==='Enter'&&e.target.tagName!=='BUTTON')&&!(e.target&&e.target.id==='flipScene')){
       const card=document.getElementById('flipCard');
       const s=E1.data;
       if(card&&s) ex1Flip(card,s.cards[E1.idx]);
