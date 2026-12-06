@@ -1192,8 +1192,8 @@ function navTo(url){
 function goto(id){
   if(!id) return;
   if(id==='index'||id==='home'){ navTo('https://lingostudio.ch/lernen/'); return; }
-  if(id==='next_lesson'){ navTo('https://lingostudio.ch/lernen/6/'); return; }
-  if(id.includes('.html')){ navTo('https://lingostudio.ch/lernen/6/'); return; }
+  if(id==='next_lesson'){ navTo('https://lingostudio.ch/lernen/test-1/'); return; }
+  if(id.includes('.html')){ navTo('https://lingostudio.ch/lernen/test-1/'); return; }
   showPage(id);
 }
 function showPage(id){
@@ -1680,7 +1680,7 @@ function ex3Success(){
       <div class="result-btns">
         ${isLast
           ?``
-          :`<button class="btn-go-next" onclick="goto('${E3.data.next}')">המשך לשיעור 6 · Next: Lesson 6 →</button>`}
+          :`<button class="btn-go-next" onclick="goto('${E3.data.next}')">המשך למבחן · Next: Test →</button>`}
         
       </div>
     </div>`;

@@ -918,13 +918,13 @@ const ALL_QUESTIONS = [
   {
     "en": "Choose the ONLY grammatically correct sentence:",
     "options": [
-      "הֵן יִכְתְּבוּ מִכְתָּב מָחָר",
+      "הֵם יִכְתְּבוּ מִכְתָּב מָחָר",
       "הוּא תִּכְתֹּב מִכְתָּב מָחָר",
       "אֲנִי יִכְתֹּב מִכְתָּב מָחָר",
       "הֵם תִּכְתֹּב מִכְתָּב מָחָר"
     ],
-    "correct": "הֵן יִכְתְּבוּ מִכְתָּב מָחָר",
-    "rule": "הֵן יִכְתְּבוּ ✅ — they (f) will write — but wait! הֵן takes תִּכְתֹּבְנָה in formal Hebrew<br>However יִכְתְּבוּ is used colloquially for both הֵם and הֵן<br>הוּא תִּכְתֹּב ❌ (תִּ = she/you) / אֲנִי יִכְתֹּב ❌ (needs אֶכְתֹּב)"
+    "correct": "הֵם יִכְתְּבוּ מִכְתָּב מָחָר",
+    "rule": "הֵם יִכְתְּבוּ ✅ — they (m) will write<br>הוּא תִּכְתֹּב ❌ (תִּ = she / you (m) — for he: יִכְתֹּב)<br>אֲנִי יִכְתֹּב ❌ (for I: אֶכְתֹּב)<br>הֵם תִּכְתֹּב ❌ (for they: יִכְתְּבוּ)"
   },
   {
     "en": "Read the full story and answer:<br>דָּן נוֹלַד בְּגֶרְמַנְיָה. הוּא עָלָה לְיִשְׂרָאֵל לִפְנֵי עֶשֶׂר שָׁנִים. עַכְשָׁיו הוּא גָּר בְּתֵל אָבִיב וְעוֹבֵד בְּחֶבְרָה גְּדוֹלָה. מָחָר הוּא יִסַּע לִירוּשָׁלַיִם לִפְגֹּשׁ חֲבֵרִים.<br>How many tenses appear?",
@@ -958,6 +958,17 @@ const ALL_QUESTIONS = [
     ],
     "correct": "אֲנִי יוֹדֵעַ לִקְרֹא, לִכְתֹּב, וּלְדַבֵּר בְּעִבְרִית בָּסִיסִית",
     "rule": "🎉 מַזָּל טוֹב! You finished 500 words!<br><strong>לִקְרֹא</strong> = to read / <strong>לִכְתֹּב</strong> = to write / <strong>לְדַבֵּר</strong> = to speak<br>יוֹדֵעַ לְ + infinitive = knows how to..."
+  },
+  {
+    "en": "What is the שֹׁרֶשׁ (root) of כָּתַב / כּוֹתֵב / יִכְתֹּב / מִכְתָּב?",
+    "options": [
+      "כ-ת-ב",
+      "ל-מ-ד",
+      "ה-ל-ך",
+      "ש-ל-ח"
+    ],
+    "correct": "כ-ת-ב",
+    "rule": "<strong>שֹׁרֶשׁ</strong> = root — Hebrew roots have 3 (sometimes 4) letters<br>כָּתַב / כּוֹתֵב / יִכְתֹּב / מִכְתָּב all share the root כ-ת-ב = the write family<br>ל-מ-ד = learn (לָמַד) / ה-ל-ך = go (הָלַךְ) / ש-ל-ח = send (אֶשְׁלַח)"
   }
 ];
 let T = {qs:[], idx:0, hearts:3, xp:0, correct:0, answered:false};

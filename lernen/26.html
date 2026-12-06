@@ -1688,7 +1688,7 @@ function ex3Success(){
       </div>
       <div class="result-btns">
         ${isLast
-          ?``
+          ?`<button class="btn-go-next" onclick="goto('${E3.data.next}')">המשך למבחן · Next: Test →</button>`
           :`<button class="btn-go-next" onclick="goto('${E3.data.next}')">המשך לשיעור ${nextLesson} · Next Lesson →</button>`}
         
       </div>
