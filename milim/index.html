@@ -618,6 +618,12 @@ footer{
 .ix-footer{text-align:center;padding:24px 0;font-size:12px;color:var(--muted);border-top:1px solid rgba(74,95,213,.1);margin-top:8px}
 
 /* ── TEACHER PANEL ───────────────────────────────── */
+.ix-sync{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:14px 16px;margin:14px 0;text-align:center}
+.ix-sync-t{font-size:13px;font-weight:700;color:#1a1060;margin-bottom:8px}
+.ix-sync-code{font-size:26px;font-weight:900;letter-spacing:3px;color:#7B4FA8;margin:6px 0 8px;font-family:monospace}
+.ix-sync-n{font-size:12px;color:#4b5563;line-height:1.6}
+.ix-sync-n span{font-size:11px;color:#6B7280}
+.ix-sync-b{background:#4A5FD5;color:#fff;border:none;border-radius:50px;padding:10px 22px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:8px}
 .teacher-page{min-height:100vh;background:#f8fafc;font-family:"Outfit",sans-serif}
 .teacher-header{
   background:linear-gradient(135deg,#1a1060,#4A5FD5);color:#fff;
@@ -724,23 +730,33 @@ footer{
         <div style="font-size:60px;margin-bottom:14px">🦉</div>
         <div style="font-size:24px;font-weight:900;color:#1a1060;margin-bottom:8px">lingoStudio</div>
         <p style="font-size:13px;color:#6B7280;margin-bottom:28px">עברית בּ-500 מילים · Hebrew in 500 words</p>
-        <input id="name-input" type="text" placeholder="שם · Your name"
+        <input id="name-input" type="text" maxlength="30" placeholder="שם (לא חובה) · Name (optional)"
           style="width:100%;padding:14px 18px;border:2px solid #e2e8f0;border-radius:14px;font-size:18px;font-weight:600;color:#1A1A2E;text-align:center;outline:none;margin-bottom:14px;direction:rtl;box-sizing:border-box"/>
         <button id="name-btn"
           style="width:100%;padding:15px;background:linear-gradient(135deg,#4A5FD5,#7B4FA8,#C56B9E);color:#fff;border:none;border-radius:50px;font-size:17px;font-weight:800;cursor:pointer;margin-bottom:10px">
           ▶ &nbsp;כניסה · Enter
         </button>
-        <p style="font-size:11px;color:#6B7280">השם שומר את ההתקדמות שלך</p>
+        <p style="font-size:12px;color:#6B7280;line-height:1.6">אפשר להיכנס גם בלי שם. השם נשאר רק במכשיר הזה.<br>
+          <em style="font-size:11px">You can enter without a name. A name stays on this device only.</em></p>
         <p style="margin-top:14px;font-size:12px;color:#6B7280">
-          חזרת? הכנס את אותו שם — ההתקדמות תשוחזר אוטומטית ☁️<br>
-          <em style="font-size:11px">Returning? Use the same name to restore your progress</em>
+          <a href="#" id="code-link" style="color:#4A5FD5;font-weight:700;text-decoration:underline">יש לי קוד · I have a code</a>
         </p>
+        <div id="code-box" style="display:none;margin-top:8px">
+          <input id="code-input" type="text" maxlength="12" placeholder="XXXX-XXXX" autocapitalize="characters" autocomplete="off"
+            style="width:100%;padding:12px 16px;border:2px solid #e2e8f0;border-radius:14px;font-size:18px;font-weight:700;letter-spacing:2px;color:#1A1A2E;text-align:center;outline:none;margin-bottom:10px;box-sizing:border-box"/>
+          <button id="code-btn"
+            style="width:100%;padding:12px;background:#fff;color:#4A5FD5;border:2px solid #4A5FD5;border-radius:50px;font-size:15px;font-weight:800;cursor:pointer">
+            ☁️ שחזר התקדמות · Restore progress
+          </button>
+          <p id="code-msg" style="font-size:12px;color:#b91c1c;margin-top:8px;min-height:16px"></p>
+        </div>
       </div>
       <div id="step2" style="display:none">
         <div style="font-size:60px;margin-bottom:12px">🎉</div>
         <div style="font-size:12px;color:#6B7280;text-transform:uppercase;letter-spacing:2px;font-weight:700">ברוך הבא · Welcome</div>
         <div id="wl-name" style="font-size:32px;font-weight:900;color:#7B4FA8;margin:10px 0 16px"></div>
-        <p style="font-size:14px;color:#6B7280;line-height:1.7;margin-bottom:28px">✓ השם שלך נשמר<br>ההתקדמות תישמר אוטומטית</p>
+        <p id="wl-sub" style="font-size:13px;color:#15803d;font-weight:700;line-height:1.6;margin:-6px 0 12px"></p>
+        <p style="font-size:14px;color:#6B7280;line-height:1.7;margin-bottom:28px">ההתקדמות נשמרת במכשיר הזה<br><span style="font-size:12px">Progress is saved on this device</span></p>
         <button id="start-btn"
           style="width:100%;padding:15px;background:linear-gradient(135deg,#4A5FD5,#7B4FA8,#C56B9E);color:#fff;border:none;border-radius:50px;font-size:17px;font-weight:800;cursor:pointer">
           ▶ &nbsp;בואו נתחיל! · Let's start!
@@ -771,6 +787,7 @@ footer{
       <div class="ix-bar-labels"><span id="ix-prog-l">0 / 26 שיעורים</span><span id="ix-prog-r">0%</span></div>
       <button class="btn-ix-continue" id="ix-btn" onclick="var g=this.getAttribute('data-goto');if(g)goto(g)">▶ התחל שיעור 1 · Start Lesson 1</button>
     </div>
+    <div class="ix-sync" id="ix-sync"></div>
     <div class="ix-section-head">שיעורים · Lessons</div>
     <div class="dot-legend">🔁 Flip Cards &nbsp;·&nbsp; 🃏 Vocab Quiz &nbsp;·&nbsp; ✍️ Grammar</div>
     <div id="ix-list"></div>
@@ -10582,43 +10599,40 @@ function getState(){
 }
 function saveState(s){
   try{ localStorage.setItem('ulpan_state', JSON.stringify(s)); }catch{}
-  // Cloud sync if configured and student has a name
-  if(SYNC_URL && s.name) cloudSave(s);
+  // Cloud sync only if the student created or entered a code (no name is ever sent)
+  if(SYNC_URL && s.syncId) cloudSave(s);
 }
 
 // ── CLOUD: save to Google Sheets ──────────────────────────────
 function cloudSave(s){
   if(!SYNC_URL) return;
   const payload = {
-    id: s.name.toLowerCase().replace(/\s+/g,'_'),
-    name: s.name,
+    id: s.syncId,
     done: s.done || [],
     xp: s.xp || 0,
     lastPage: s.lastPage || ''
   };
   fetch(SYNC_URL, {
     method:'POST',
-    headers:{'Content-Type':'application/json'},
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
     body: JSON.stringify(payload)
   }).catch(()=>{}); // silent fail — local state is primary
 }
 
 // ── CLOUD: load from Google Sheets ───────────────────────────
-async function cloudLoad(studentName){
-  if(!SYNC_URL || !studentName) return null;
+async function cloudLoad(code){
+  if(!SYNC_URL || !code) return null;
   try{
-    const id = studentName.toLowerCase().replace(/\s+/g,'_');
-    const res = await fetch(SYNC_URL+'?id='+encodeURIComponent(id));
+    const res = await fetch(SYNC_URL+'?id='+encodeURIComponent(code));
     const data = await res.json();
     if(data.found){
       // Merge with local (take whichever has more progress)
       const local = getState();
       const localDone = local.done || [];
       const cloudDone = data.done || [];
-      // Union of both
       const merged = [...new Set([...localDone, ...cloudDone])];
       const merged_xp = Math.max(local.xp||0, data.xp||0);
-      const newState = {...local, done:merged, xp:merged_xp, name:studentName,
+      const newState = {...local, done:merged, xp:merged_xp, syncId:code,
         lastPage: data.lastPage || local.lastPage || ''};
       saveState(newState);
       return newState;
@@ -10626,6 +10640,43 @@ async function cloudLoad(studentName){
     return null;
   }catch(e){ return null; }
 }
+
+// ── SYNC CODE: random code, no name leaves the device ─────────
+const CODE_CHARS='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function normCode(v){ return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
+function validCode(c){ return /^[A-HJKMNP-Z2-9]{8}$/.test(c); }
+function fmtCode(c){ return c.slice(0,4)+'-'+c.slice(4); }
+function makeCode(){
+  let out='';
+  try{
+    const a=new Uint8Array(8); crypto.getRandomValues(a);
+    for(let i=0;i<8;i++) out+=CODE_CHARS[a[i]%CODE_CHARS.length];
+  }catch(e){
+    for(let i=0;i<8;i++) out+=CODE_CHARS[Math.floor(Math.random()*CODE_CHARS.length)];
+  }
+  return out;
+}
+function createSyncCode(){
+  const s=getState();
+  if(!s.syncId){ s.syncId=makeCode(); }
+  saveState(s);
+  renderSync();
+}
+function renderSync(){
+  const box=document.getElementById('ix-sync'); if(!box) return;
+  const s=getState();
+  if(s.syncId){
+    box.innerHTML='<div class="ix-sync-t">☁️ ההתקדמות נשמרת גם במכשירים אחרים · Saved across devices</div>'
+      +'<div class="ix-sync-code">'+fmtCode(s.syncId)+'</div>'
+      +'<div class="ix-sync-n">רשום את הקוד! עם הקוד אפשר להמשיך מכל מכשיר.<br>Write this code down. Use it on any device to continue.<br>'
+      +'<span>נשמרים ב-Google רק הקוד וההתקדמות, בלי שם. · Only the code and your progress are stored (Google), never a name.</span></div>';
+  }else{
+    box.innerHTML='<div class="ix-sync-t">☁️ רוצה להמשיך גם במכשיר אחר? · Continue on another device?</div>'
+      +'<button class="ix-sync-b" onclick="createSyncCode()">צור קוד · Create a code</button>'
+      +'<div class="ix-sync-n"><span>ההתקדמות עכשיו נשמרת רק במכשיר הזה. · Right now your progress stays on this device only.</span></div>';
+  }
+}
+
 function markDone(id,xp){
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){
@@ -10683,7 +10734,7 @@ function route(){
 
   if(!hash || hash==='home'){
     const s=getState();
-    if(!s.name){
+    if(!s.name && !s.anon && !s.syncId){
       document.getElementById('page-home').classList.add('active');
       currentPage='home'; return;
     }
@@ -10779,6 +10830,7 @@ function renderIndex(){
     }
   }
 
+  renderSync();
   const _sname=getState().name||'';
   if(_sname) document.getElementById('ix-xp').title='👤 '+_sname;
   document.getElementById('ix-xp').textContent=xp;
@@ -11436,26 +11488,11 @@ route();
   var startBtn = document.getElementById('start-btn');
   if(!nameBtn) return;
 
-  nameBtn.addEventListener('click', function(){
-    var nm = nameInput.value.trim();
-    if(!nm){ nameInput.focus(); return; }
-    nameBtn.disabled = true;
-    nameBtn.textContent = '✓ שומר...';
-    try{
-      var s = JSON.parse(localStorage.getItem('ulpan_state')||'{}');
-      s.name = nm;
-      localStorage.setItem('ulpan_state', JSON.stringify(s));
-    }catch(e){}
-    document.getElementById('wl-name').textContent = nm;
-    // נסה לשחזר התקדמות מה-cloud
-    if(typeof cloudLoad === 'function'){
-      cloudLoad(nm).then(function(loaded){
-        if(loaded && loaded.done && loaded.done.length > 0){
-          document.getElementById('wl-sub') && 
-            (document.getElementById('wl-sub').innerHTML = 
-              '✅ ההתקדמות שלך שוחזרה!<br>' + loaded.done.length + ' תרגילים הושלמו · Progress restored!');
-        }
-      }).catch(function(){});
+  function showWelcome(label, restoredN){
+    document.getElementById('wl-name').textContent = label;
+    var sub = document.getElementById('wl-sub');
+    if(sub && restoredN){
+      sub.innerHTML = '✅ ההתקדמות שלך שוחזרה!<br>' + restoredN + ' תרגילים הושלמו · Progress restored!';
     }
     document.getElementById('step1').style.opacity = '0';
     document.getElementById('step1').style.transition = 'opacity .25s';
@@ -11463,7 +11500,50 @@ route();
       document.getElementById('step1').style.display = 'none';
       document.getElementById('step2').style.display = 'block';
     }, 250);
+  }
+
+  nameBtn.addEventListener('click', function(){
+    var nm = nameInput.value.trim();
+    nameBtn.disabled = true;
+    try{
+      var s = JSON.parse(localStorage.getItem('ulpan_state')||'{}');
+      if(nm){ s.name = nm; delete s.anon; } else { s.anon = true; }
+      localStorage.setItem('ulpan_state', JSON.stringify(s));
+    }catch(e){}
+    showWelcome(nm || '🦉', 0);
   });
+
+  var codeLink = document.getElementById('code-link');
+  var codeBox = document.getElementById('code-box');
+  var codeInput = document.getElementById('code-input');
+  var codeBtn = document.getElementById('code-btn');
+  var codeMsg = document.getElementById('code-msg');
+  if(codeLink){
+    codeLink.addEventListener('click', function(ev){
+      ev.preventDefault();
+      codeBox.style.display = codeBox.style.display === 'none' ? 'block' : 'none';
+      if(codeBox.style.display === 'block') codeInput.focus();
+    });
+  }
+  if(codeBtn){
+    codeBtn.addEventListener('click', function(){
+      var c = normCode(codeInput.value);
+      if(!validCode(c)){ codeMsg.textContent = 'קוד לא תקין · Invalid code'; codeInput.focus(); return; }
+      codeMsg.textContent = '';
+      codeBtn.disabled = true;
+      cloudLoad(c).then(function(loaded){
+        codeBtn.disabled = false;
+        if(!loaded){ codeMsg.textContent = 'הקוד לא נמצא · Code not found'; return; }
+        var nm = '';
+        try{ nm = (JSON.parse(localStorage.getItem('ulpan_state')||'{}').name) || ''; }catch(e){}
+        showWelcome(nm || '🦉', (loaded.done||[]).length);
+      }).catch(function(){
+        codeBtn.disabled = false;
+        codeMsg.textContent = 'לא הצלחנו להתחבר · Could not connect';
+      });
+    });
+    codeInput.addEventListener('keydown', function(e){ if(e.key === 'Enter') codeBtn.click(); });
+  }
 
   nameInput.addEventListener('keydown', function(e){
     if(e.key === 'Enter') nameBtn.click();

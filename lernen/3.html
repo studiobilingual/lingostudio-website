@@ -1189,9 +1189,9 @@ let currentPage = null;
 function getState(){ try{ return JSON.parse(localStorage.getItem('ulpan_state')||'{}'); }catch(e){ return {}; } }
 function saveState(s){
   try{ localStorage.setItem('ulpan_state', JSON.stringify(s)); }catch(e){}
-  if(SYNC_URL && s.name){
-    const p={id:s.name.toLowerCase().replace(/\s+/g,'_'),name:s.name,done:s.done||[],xp:s.xp||0,lastPage:s.lastPage||''};
-    fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)}).catch(()=>{});
+  if(SYNC_URL && s.syncId){
+    const p={id:s.syncId,done:s.done||[],xp:s.xp||0,lastPage:s.lastPage||''};
+    fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).catch(()=>{});
   }
 }
 function markDone(id,xp){
