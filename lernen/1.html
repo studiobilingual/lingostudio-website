@@ -288,7 +288,7 @@ const SYNC_URL='https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9p
 let currentPage=null;
 function getState(){try{return JSON.parse(localStorage.getItem('ulpan_state')||'{}');}catch(e){return {};}}
 function saveState(s){try{localStorage.setItem('ulpan_state',JSON.stringify(s));}catch(e){}if(SYNC_URL&&s.syncId){const p={id:s.syncId,done:s.done||[],xp:s.xp||0,lastPage:s.lastPage||''};fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).catch(()=>{});}}
-function markDone(id,xp){const s=getState();const done=s.done||[];if(!done.includes(id)){done.push(id);s.done=done;s.xp=(s.xp||0)+xp;saveState(s);}}
+function markDone(id,xp){try{if(window.zaraz)zaraz.track('step_done',{lesson:LESSON_N,step:id});}catch(e){}const s=getState();const done=s.done||[];if(!done.includes(id)){done.push(id);s.done=done;s.xp=(s.xp||0)+xp;saveState(s);}}
 function navTo(url){const a=document.createElement('a');a.href=url;a.target='_top';a.rel='noopener';document.body.appendChild(a);a.click();document.body.removeChild(a);}
 function goto(id){
   if(!id)return;

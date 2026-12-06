@@ -981,6 +981,7 @@ function saveState(s){
   }
 }
 function markDone(id,xp){
+  try{ if(window.zaraz) zaraz.track('step_done',{lesson:id,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
@@ -1073,7 +1074,7 @@ function testSuccess(){
   }
   launchConfetti();
   markDone('test3', T.xp+50);
-  document.getElementById('test-area').innerHTML='<div class="result-screen show"><div class="result-icon">🏆</div><div class="result-title">יחידה 3 הושלמה! · Unit 3 Complete!</div><div class="result-sub">עברת את המבחן! · You passed — '+acc+'% ✓</div><div class="result-stats"><div class="rstat"><div class="rstat-n">'+T.correct+'/'+T.qs.length+'</div><div class="rstat-l">Correct</div></div><div class="rstat"><div class="rstat-n">'+acc+'%</div><div class="rstat-l">Score</div></div><div class="rstat"><div class="rstat-n">'+T.xp+'⭐</div><div class="rstat-l">XP earned</div></div></div><div class="result-btns">'<button class="btn-go-next" onclick="navTo(NEXT_URL)">המשך לשיעור 16 · Continue to Lesson 16 →</button><a href="https://www.lingostudio.ch" target="_blank" rel="noopener noreferrer" class="btn-retry" style="text-decoration:none;display:block;margin-top:10px;">🎓 Weiter mit einem echten Lehrer? →</a></div></div>';</div></div>';
+  document.getElementById('test-area').innerHTML='<div class="result-screen show"><div class="result-icon">🏆</div><div class="result-title">יחידה 3 הושלמה! · Unit 3 Complete!</div><div class="result-sub">עברת את המבחן! · You passed — '+acc+'% ✓</div><div class="result-stats"><div class="rstat"><div class="rstat-n">'+T.correct+'/'+T.qs.length+'</div><div class="rstat-l">Correct</div></div><div class="rstat"><div class="rstat-n">'+acc+'%</div><div class="rstat-l">Score</div></div><div class="rstat"><div class="rstat-n">'+T.xp+'⭐</div><div class="rstat-l">XP earned</div></div></div><div class="result-btns"><button class="btn-go-next" onclick="navTo(NEXT_URL)">המשך לשיעור 16 · Continue to Lesson 16 →</button><a href="https://www.lingostudio.ch" target="_blank" rel="noopener noreferrer" class="btn-retry" style="text-decoration:none;display:block;margin-top:10px;">🎓 Weiter mit einem echten Lehrer? →</a></div></div>';
 }
 function testFail(){
   document.getElementById('test-area').innerHTML='<div class="result-screen show"><div class="result-icon">💔</div><div class="result-title">נגמרו הלבבות · No more hearts!</div><div class="result-sub">חזור על החומר ונסה שוב!<br>Review lessons 11–15 and try again!</div><div class="result-btns"><button class="btn-go-next" onclick="startTest()">נסה שוב · Try again 🔄</button></div></div>';
