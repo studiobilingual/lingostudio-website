@@ -882,8 +882,8 @@ const LESSON_DATA = {
     he: 'מֵאָה',
     translit: 'me-A',
     en: 'Hundred (100)',
-    example: 'הַחַלָּה עוֹלָה עֶשְׂרִים וְחָמֵשׁ שֶׁקֶל.',
-    exampleEn: 'The challah costs twenty-five shekels.',
+    example: 'הַכֹּל עוֹלֶה מֵאָה שְׁקָלִים.',
+    exampleEn: 'Everything costs one hundred shekels.',
     pos: 'num',
     gender: null,
     tip: 'Numbers above 100:\n100 מֵאָה · 200 מָאתַיִם · 300 שְׁלוֹשׁ מֵאוֹת\n1000 אֶלֶף · 2000 אַלְפַּיִם\nPrice: עוֹלֶה מֵאָה שֶׁקֶל = costs 100 shekels',
@@ -902,7 +902,7 @@ const LESSON_DATA = {
   },
   {
     he: 'צָרִיךְ',
-    translit: 'tsa-RIKH',
+    translit: 'tza-RIKH',
     en: 'Needs / Must (m)',
     example: 'דָּן צָרִיךְ לִקְנוֹת לֶחֶם וְחָלָב.',
     exampleEn: 'Dan needs to buy bread and milk.',
@@ -913,7 +913,7 @@ const LESSON_DATA = {
   },
   {
     he: 'צְרִיכָה',
-    translit: 'tse-ri-KHA',
+    translit: 'tze-ri-KHA',
     en: 'Needs / Must (f)',
     example: 'תָּמָר צְרִיכָה לָלֶכֶת לַחֲנוּת.',
     exampleEn: 'Tamar needs to go to the store.',
@@ -974,7 +974,7 @@ const LESSON_DATA = {
     exampleEn: 'Here everything is cheap!',
     pos: 'adv',
     gender: null,
-    tip: 'בְּזוֹל = cheap · בְּיֹקֶר = expensive\nזוֹל (adj, m) · יָקָר (adj, m)\nהַמָּקוֹם הַזֶּה זוֹל = This place is cheap',
+    tip: 'בְּזוֹל = cheap · בְּיוֹקֶר = expensive\nזוֹל (adj, m) · יָקָר (adj, m)\nהַמָּקוֹם הַזֶּה זוֹל = This place is cheap',
     isReview: false
   },
   {
@@ -1019,7 +1019,7 @@ const LESSON_DATA = {
     questions:[
   {
     he: 'צָרִיךְ',
-    translit: 'tsa-RIKH',
+    translit: 'tza-RIKH',
     correct: 'Needs / Must (m)',
     options: ['Needs / Must (m)', 'Needs / Must (f)', 'Wants (m)', 'Pays (m)'],
     example: 'דָּן צָרִיךְ לִקְנוֹת לֶחֶם.',
@@ -1079,7 +1079,7 @@ const LESSON_DATA = {
     correct: 'Cheap / Inexpensive',
     options: ['Cheap / Inexpensive', 'Expensive', 'On sale', 'For free'],
     example: 'פֹּה הַכֹּל בְּזוֹל!',
-    hint: 'בְּזוֹל ↔ בְּיֹקֶר · זוֹל/יָקָר as adjectives'
+    hint: 'בְּזוֹל ↔ בְּיוֹקֶר · זוֹל/יָקָר as adjectives'
   },
   {
     he: 'חַלָּה',
@@ -1180,11 +1180,11 @@ const LESSON_DATA = {
     en: 'In <em>total</em>, eighty-five shekels.',
     pre: '',
     post: 'שְׁמוֹנִים וְחָמֵשׁ שֶׁקֶל.',
-    options: ['בְּזוֹל', 'בְּסַךְ הַכֹּל', 'בְּיֹקֶר'],
+    options: ['בְּזוֹל', 'בְּסַךְ הַכֹּל', 'בְּיוֹקֶר'],
     correct: 1,
     hint: 'Cashier announces final amount → <strong>בְּסַךְ הַכֹּל</strong>',
     feedback: {
-      rule: '<strong>בְּסַךְ הַכֹּל</strong> שְׁמוֹנִים וְחָמֵשׁ שֶׁקֶל = In total, 85 shekels.<br>Used at checkout to announce the total.<br>בְּזוֹל = cheap · בְּיֹקֶר = expensive (both describe price, not total)',
+      rule: '<strong>בְּסַךְ הַכֹּל</strong> שְׁמוֹנִים וְחָמֵשׁ שֶׁקֶל = In total, 85 shekels.<br>Used at checkout to announce the total.<br>בְּזוֹל = cheap · בְּיוֹקֶר = expensive (both describe price, not total)',
       sentence: 'בְּסַךְ הַכֹּל שְׁמוֹנִים וְחָמֵשׁ שֶׁקֶל.'
     }
   },
@@ -1204,11 +1204,11 @@ const LESSON_DATA = {
     en: 'If it is <em>cheap</em>, Tamar buys three bottles.',
     pre: 'אִם זֶה',
     post: ', תָּמָר קוֹנָה שְׁלוֹשָׁה בַּקְבּוּקִים.',
-    options: ['בְּיֹקֶר', 'בְּסַךְ הַכֹּל', 'בְּזוֹל'],
+    options: ['בְּיוֹקֶר', 'בְּסַךְ הַכֹּל', 'בְּזוֹל'],
     correct: 2,
-    hint: 'cheap = <strong>בְּזוֹל</strong> (not expensive = בְּיֹקֶר)',
+    hint: 'cheap = <strong>בְּזוֹל</strong> (not expensive = בְּיוֹקֶר)',
     feedback: {
-      rule: 'אִם זֶה <strong>בְּזוֹל</strong>, תָּמָר קוֹנָה שְׁלוֹשָׁה בַּקְבּוּקִים.<br>בְּזוֹל = cheap/inexpensive · בְּיֹקֶר = expensive<br>זוֹל (adj) vs בְּזוֹל (adv: cheaply/for cheap)',
+      rule: 'אִם זֶה <strong>בְּזוֹל</strong>, תָּמָר קוֹנָה שְׁלוֹשָׁה בַּקְבּוּקִים.<br>בְּזוֹל = cheap/inexpensive · בְּיוֹקֶר = expensive<br>זוֹל (adj) vs בְּזוֹל (adv: cheaply/for cheap)',
       sentence: 'אִם זֶה בְּזוֹל, תָּמָר קוֹנָה שְׁלוֹשָׁה בַּקְבּוּקִים.'
     }
   }
