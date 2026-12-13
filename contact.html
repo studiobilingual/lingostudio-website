@@ -487,7 +487,7 @@ margin: 0 10px;
         
         <form id="contactForm" class="contact-form">
             <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
-                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                <label>Leave empty <input type="text" name="ls_hp_check" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label>
             </div>
             <div class="form-group">
                 <label class="form-label">Name <span class="required">*</span></label>
@@ -594,7 +594,7 @@ margin: 0 10px;
             phone: form.phone.value.trim() || 'Nicht angegeben',
             subject: form.subject.value,
             message: form.message.value.trim() || 'Keine Nachricht',
-            website: form.website.value,
+            website: form.ls_hp_check.value,
             elapsed: Date.now() - FORM_LOADED_AT,
             turnstile: (TURNSTILE_SITE_KEY && window.turnstile) ? turnstile.getResponse(turnstileWidgetId) : '',
             timestamp: new Date().toLocaleString('de-CH'),
