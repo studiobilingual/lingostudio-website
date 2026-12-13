@@ -121,10 +121,13 @@ export async function onRequestPost(context) {
   };
   if (lang) payload.lang = lang;
   if (reasons.length) {
-    payload.name = '⚠️ חשד לספאם/עוקץ – ' + d.name;
+    // Name and Interesse go into an LTR email subject/table, so keep them Latin.
+    // Hebrew lines are wrapped in RTL embedding marks so they read right-to-left in Gmail.
+    const rtl = function (t) { return '\u202B' + t + '\u202C'; };
+    payload.name = '⚠️ SPAM? ' + d.name;
     payload.subject = '⚠️ SPAM? ' + d.subject;
-    payload.message = '⚠️ חשד לספאם או עוקץ. לא לענות ולא ללחוץ על קישורים לפני בדיקה.\n'
-      + 'סיבות: ' + reasons.join(' | ') + '\n'
+    payload.message = rtl('⚠️ חשד לספאם או עוקץ. לא לענות ולא ללחוץ על קישורים לפני בדיקה.') + '\n'
+      + rtl('סיבות: ' + reasons.join(' | ')) + '\n'
       + '────────────\n' + d.message;
   }
 
