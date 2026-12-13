@@ -1,0 +1,116 @@
+// Content for the internal trial (lessons 0-2).
+// Words come from /lernen/1.html and /lernen/2.html (same text), with 3 small fixes noted below.
+// Audio: put a recording at nisayon/audio/<id>.mp3 and its play button starts working.
+
+// ---------- Lesson 0: letters ----------
+// sound = what the learner picks in the quiz. Letters with the same sound (א/ע, ט/ת) are never offered together.
+const LETTERS = [
+  // part 1
+  {id:'alef',  ch:'א', name:'Alef',  sound:'silent', ex:'אֲנִי', exEn:'I', mark:'א', note:'Alef has no sound of its own. It carries a vowel: אֲ = "a".', part:1},
+  {id:'bet',   ch:'ב', name:'Bet / Vet', sound:'b / v', ex:'בַּיִת', exEn:'house', mark:'ב', note:'With a dot inside (בּ) = b. Without the dot (ב) = v, as in תֵּל אָבִיב.', part:1},
+  {id:'gimel', ch:'ג', name:'Gimel', sound:'g', ex:'גַּם', exEn:'also', mark:'ג', note:'Always a hard g, as in "go".', part:1},
+  {id:'dalet', ch:'ד', name:'Dalet', sound:'d', ex:'דָּן', exEn:'Dan (a name)', mark:'ד', note:'Looks a bit like ר (r). Dalet has a corner.', part:1},
+  {id:'he',    ch:'ה', name:'He',    sound:'h', ex:'הוּא', exEn:'he', mark:'ה', note:'At the end of a word ה is usually silent: מִשְׁפָּחָה.', part:1},
+  {id:'vav',   ch:'ו', name:'Vav',   sound:'v (or o, u)', ex:'שָׁלוֹם', exEn:'hello', mark:'ו', note:'Vav is a v, but it is also a vowel: וֹ = o, וּ = u.', part:1},
+  // part 2
+  {id:'zayin', ch:'ז', name:'Zayin', sound:'z', ex:'זֶה', exEn:'this', mark:'ז', note:'Looks like ו (v) with a little hat.', part:2},
+  {id:'het',   ch:'ח', name:'Het',   sound:'kh', ex:'חָמֵשׁ', exEn:'five', mark:'ח', note:'A "kh" from the throat, like Bach in German.', part:2},
+  {id:'tet',   ch:'ט', name:'Tet',   sound:'t', ex:'טוֹב', exEn:'good', mark:'ט', note:'Sounds the same as ת (Tav).', part:2},
+  {id:'yod',   ch:'י', name:'Yod',   sound:'y', ex:'יִשְׂרָאֵל', exEn:'Israel', mark:'י', note:'The smallest letter. It is also part of the vowel "i": מִי.', part:2},
+  {id:'kaf',   ch:'כ', name:'Kaf / Khaf', sound:'k / kh', ex:'כֵּן', exEn:'yes', mark:'כ', note:'With a dot (כּ) = k. Without the dot (כ) = kh, as in עַכְשָׁיו.', part:2},
+  {id:'lamed', ch:'ל', name:'Lamed', sound:'l', ex:'לֹא', exEn:'no', mark:'ל', note:'The tallest letter. It goes up above the line.', part:2},
+  // part 3
+  {id:'mem',   ch:'מ', name:'Mem',   sound:'m', ex:'מִי', exEn:'who?', mark:'מ', note:'At the end of a word it looks different: ם.', part:3},
+  {id:'nun',   ch:'נ', name:'Nun',   sound:'n', ex:'נָעִים', exEn:'pleasant', mark:'נ', note:'At the end of a word it looks different: ן.', part:3},
+  {id:'samekh',ch:'ס', name:'Samekh',sound:'s', ex:'סְטוּדֶנְט', exEn:'student', mark:'ס', note:'A closed circle. Sounds like שׂ (Sin).', part:3},
+  {id:'ayin',  ch:'ע', name:'Ayin',  sound:'silent', ex:'עִיר', exEn:'city', mark:'ע', note:'Like Alef, it carries a vowel and has no sound of its own today.', part:3},
+  {id:'pe',    ch:'פ', name:'Pe / Fe', sound:'p / f', ex:'פֹּה', exEn:'here', mark:'פ', note:'With a dot (פּ) = p. Without the dot = f. At the end of a word: ף.', part:3},
+  {id:'tzadi', ch:'צ', name:'Tzadi', sound:'tz', ex:'צִפּוֹר', exEn:'bird', mark:'צ', note:'"tz" as in "pizza". At the end of a word: ץ.', part:3},
+  // part 4
+  {id:'kuf',   ch:'ק', name:'Kuf',   sound:'k', ex:'קָטָן', exEn:'small', mark:'ק', note:'Sounds like כּ (Kaf with a dot). Its leg goes below the line.', part:4},
+  {id:'resh',  ch:'ר', name:'Resh',  sound:'r', ex:'רְחוֹב', exEn:'street', mark:'ר', note:'Round corner. Compare ד (d), which has a sharp corner.', part:4},
+  {id:'shin',  ch:'ש', name:'Shin / Sin', sound:'sh / s', ex:'שֵׁם', exEn:'name', mark:'ש', note:'Dot on the right (שׁ) = sh. Dot on the left (שׂ) = s, as in יִשְׂרָאֵל.', part:4},
+  {id:'tav',   ch:'ת', name:'Tav',   sound:'t', ex:'תֵּל אָבִיב', exEn:'Tel Aviv', mark:'ת', note:'Sounds the same as ט (Tet).', part:4},
+  {id:'kaf-s', ch:'ך', name:'Final Khaf', sound:'kh (end)', ex:'מֶלֶךְ', exEn:'king', mark:'ך', note:'This is כ at the end of a word. Long leg down.', part:4},
+  {id:'mem-s', ch:'ם', name:'Final Mem',  sound:'m (end)', ex:'שָׁלוֹם', exEn:'hello', mark:'ם', note:'This is מ at the end of a word. A closed box.', part:4},
+  {id:'nun-s', ch:'ן', name:'Final Nun',  sound:'n (end)', ex:'כֵּן', exEn:'yes', mark:'ן', note:'This is נ at the end of a word. A long line down.', part:4},
+  {id:'pe-s',  ch:'ף', name:'Final Fe',   sound:'f (end)', ex:'כֶּסֶף', exEn:'money', mark:'ף', note:'This is פ at the end of a word.', part:4},
+  {id:'tzadi-s',ch:'ץ',name:'Final Tzadi',sound:'tz (end)', ex:'אֶרֶץ', exEn:'country', mark:'ץ', note:'This is צ at the end of a word.', part:4}
+];
+
+// Part 5: vowels (nikud), then reading real words from lessons 1-2.
+const VOWELS = [
+  {id:'v-a', show:'בָּ  בַּ', say:'a', note:'A small T or a line under the letter = "a" (ba).'},
+  {id:'v-e', show:'בֶּ  בֵּ', say:'e', note:'Three dots or two dots under the letter = "e" (be).'},
+  {id:'v-i', show:'בִּי  בִּ', say:'i', note:'One dot under the letter = "i" (bi). Often with י after it.'},
+  {id:'v-o', show:'בּוֹ  בֹּ', say:'o', note:'A dot on top = "o" (bo). Often on a ו: וֹ.'},
+  {id:'v-u', show:'בּוּ  בֻּ', say:'u', note:'A ו with a dot in its middle (וּ), or three slanted dots = "u" (bu).'},
+  {id:'v-sh', show:'בְּ', say:'short e / nothing', note:'Two dots one above the other (shva) = a very short "e", or no vowel.'}
+];
+const READ_WORDS = [
+  {he:'מִי', say:'mi'}, {he:'לֹא', say:'lo'}, {he:'גַּם', say:'gam'}, {he:'כֵּן', say:'ken'},
+  {he:'הוּא', say:'hu'}, {he:'הִיא', say:'hi'}, {he:'שֵׁם', say:'shem'}, {he:'טוֹב', say:'tov'},
+  {he:'דָּן', say:'dan'}, {he:'פֹּה', say:'po'}, {he:'עִיר', say:'ir'}, {he:'שָׁם', say:'sham'}
+];
+
+// ---------- Lessons 1-2: words ----------
+// pair:true = two forms on one card (e.g. yes / no). Those are practised by choosing, not by spelling.
+const WORDS = [
+  // Lesson 1, step 1
+  {id:'w101', l:1, s:1, he:'שָׁלוֹם', tr:'sha-LOM', en:'Hello / Peace', ex:'שָׁלוֹם! אֲנִי דָּן.', exEn:'Hello! I am Dan.', tip:'שָׁלוֹם = hello, goodbye and peace.'},
+  {id:'w102', l:1, s:1, he:'אֲנִי', tr:'a-NI', en:'I', ex:'אֲנִי גָּר בְּתֵל אָבִיב.', exEn:'I live in Tel Aviv.', tip:'No "am" in Hebrew: אֲנִי דָּן = I am Dan.'},
+  {id:'w103', l:1, s:1, he:'אַתָּה', tr:'a-TA', en:'You (m)', g:'m', ex:'אַתָּה יִשְׂרְאֵלִי?', exEn:'Are you (m) Israeli?', tip:'To a man: אַתָּה. To a woman: אַתְּ.'},
+  {id:'w104', l:1, s:1, he:'אַתְּ', tr:'at', en:'You (f)', g:'f', ex:'אַתְּ יִשְׂרְאֵלִית?', exEn:'Are you (f) Israeli?', tip:'Said just "at".'},
+  {id:'w105', l:1, s:1, he:'הוּא', tr:'hu', en:'He', g:'m', ex:'הוּא סְטוּדֶנְט.', exEn:'He is a student.'},
+  // Lesson 1, step 2
+  {id:'w106', l:1, s:2, he:'הִיא', tr:'hi', en:'She', g:'f', ex:'הִיא מוֹרָה.', exEn:'She is a teacher.'},
+  {id:'w107', l:1, s:2, he:'אֲנַחְנוּ', tr:'a-NAKH-nu', en:'We', ex:'אֲנַחְנוּ עוֹלִים חֲדָשִׁים.', exEn:'We are new immigrants.', tip:'Same for men and women.'},
+  {id:'w108', l:1, s:2, he:'מִי', tr:'mi', en:'Who?', ex:'מִי אַתָּה?', exEn:'Who are you (m)?'},
+  {id:'w109', l:1, s:2, he:'שֵׁם', tr:'shem', en:'Name', g:'m', ex:'מַה שִּׁמְךָ? שְׁמִי דָּן.', exEn:'What is your name? My name is Dan.'},
+  {id:'w110', l:1, s:2, he:'כֵּן / לֹא', tr:'ken / lo', en:'Yes / No', pair:true, ex:'אַתָּה מִגֶּרְמַנְיָה? כֵּן!', exEn:'Are you from Germany? Yes!'},
+  // Lesson 1, step 3
+  {id:'w111', l:1, s:3, he:'גַּם', tr:'gam', en:'Also / Too', ex:'גַּם אֲנִי!', exEn:'Me too!', tip:'גַּם comes before the word: גַּם אֲנִי = me too.'},
+  {id:'w112', l:1, s:3, he:'מֵאֵיפֹה', tr:'me-e-FO', en:'From where?', ex:'מֵאֵיפֹה אַתָּה?', exEn:'Where are you (m) from?', tip:'מֵ = from + אֵיפֹה = where.'},
+  {id:'w113', l:1, s:3, he:'עַכְשָׁיו', tr:'akh-SHAV', en:'Now', ex:'עַכְשָׁיו אֲנִי בְּיִשְׂרָאֵל!', exEn:'Now I am in Israel!'},
+  {id:'w114', l:1, s:3, he:'נָעִים מְאוֹד', tr:'na-IM me-OD', en:'Nice to meet you', ex:'שְׁמִי דָּן. נָעִים מְאוֹד!', exEn:'My name is Dan. Nice to meet you!'},
+  {id:'w115', l:1, s:3, he:'מִשְׁפָּחָה', tr:'mish-pa-KHA', en:'Family', g:'f', ex:'הַמִּשְׁפָּחָה שֶׁלִּי בְּגֶרְמַנְיָה.', exEn:'My family is in Germany.'},
+  // Lesson 2, step 1
+  {id:'w201', l:2, s:1, he:'אֵיפֹה', tr:'e-FO', en:'Where?', ex:'אֵיפֹה אַתָּה גָּר?', exEn:'Where do you (m) live?'},
+  {id:'w202', l:2, s:1, he:'גָּר / גָּרָה', tr:'gar / ga-RA', en:'Lives (m / f)', pair:true, ex:'דָּן גָּר בְּתֵל אָבִיב.', exEn:'Dan lives in Tel Aviv.', tip:'A man: גָּר. A woman: גָּרָה.'},
+  {id:'w203', l:2, s:1, he:'עִיר', tr:'ir', en:'City', g:'f', ex:'תֵּל אָבִיב הִיא עִיר גְּדוֹלָה.', exEn:'Tel Aviv is a big city.'},
+  {id:'w204', l:2, s:1, he:'רְחוֹב', tr:'re-KHOV', en:'Street', g:'m', ex:'דָּן גָּר בִּרְחוֹב דִּיזֶנְגוֹף.', exEn:'Dan lives on Dizengoff Street.'},
+  {id:'w205', l:2, s:1, he:'בַּיִת', tr:'BA-yit', en:'House / Home', g:'m', ex:'הַבַּיִת שֶׁל דָּן קָטָן אֲבָל יָפֶה.', exEn:'Dan\'s house is small but nice.'},
+  // Lesson 2, step 2
+  {id:'w206', l:2, s:2, he:'שְׁכוּנָה', tr:'shku-NA', en:'Neighborhood', g:'f', ex:'דָּן גָּר בִּשְׁכוּנָה שְׁקֵטָה.', exEn:'Dan lives in a quiet neighborhood.'},
+  {id:'w207', l:2, s:2, he:'מִסְפָּר', tr:'mis-PAR', en:'Number', g:'m', ex:'מַה מִסְפַּר הַבַּיִת שֶׁלְּךָ?', exEn:'What is your house number?'},
+  {id:'w208', l:2, s:2, he:'אֶחָד / אַחַת', tr:'e-KHAD / a-KHAT', en:'One (m / f)', pair:true, ex:'דָּן גָּר עִם כֶּלֶב אֶחָד.', exEn:'Dan lives with one dog.'},
+  {id:'w209', l:2, s:2, he:'שְׁנַיִם / שְׁתַּיִם', tr:'SHNA-yim / SHTA-yim', en:'Two (m / f)', pair:true, ex:'דָּן גָּר בְּקוֹמָה שְׁתַּיִם.', exEn:'Dan lives on floor two.'},
+  {id:'w210', l:2, s:2, he:'שָׁלוֹשׁ', tr:'sha-LOSH', en:'Three', ex:'דָּן גָּר שָׁלוֹשׁ שָׁנִים בְּיִשְׂרָאֵל.', exEn:'Dan has lived in Israel for three years.'},
+  // Lesson 2, step 3
+  {id:'w211', l:2, s:3, he:'אַרְבַּע', tr:'ar-BA', en:'Four', ex:'דָּן גָּר בְּקוֹמָה אַרְבַּע.', exEn:'Dan lives on floor four.'},
+  {id:'w212', l:2, s:3, he:'חָמֵשׁ', tr:'kha-MESH', en:'Five', ex:'דָּן גָּר בְּקוֹמָה חָמֵשׁ.', exEn:'Dan lives on floor five.'},
+  {id:'w213', l:2, s:3, he:'פֹּה / שָׁם', tr:'po / sham', en:'Here / There', pair:true, ex:'אַתָּה גָּר פֹּה אוֹ שָׁם?', exEn:'Do you live here or there?'},
+  {id:'w214', l:2, s:3, he:'עוֹלֶה חָדָשׁ', tr:'o-LE kha-DASH', en:'New immigrant (m)', g:'m', ex:'דָּן עוֹלֶה חָדָשׁ מִגֶּרְמַנְיָה.', exEn:'Dan is a new immigrant from Germany.'},
+  {id:'w215', l:2, s:3, he:'טוֹב', tr:'tov', en:'Good (m)', g:'m', ex:'הַבַּיִת שֶׁלְּךָ טוֹב?', exEn:'Is your house good?'}
+];
+
+// Short sentences: pick the missing word. Only after its word was taught (need = word id).
+const SENTENCES = [
+  {need:'w102', l:1, s:1, pre:'', post:'דָּן.', opts:['אַתָּה','הוּא','אֲנִי'], ok:'אֲנִי', en:'I am Dan.'},
+  {need:'w103', l:1, s:1, pre:'', post:'יִשְׂרְאֵלִי?', opts:['אַתְּ','הוּא','אַתָּה'], ok:'אַתָּה', en:'Are you (m) Israeli?'},
+  {need:'w104', l:1, s:1, pre:'', post:'יִשְׂרְאֵלִית?', opts:['אַתָּה','הוּא','אַתְּ'], ok:'אַתְּ', en:'Are you (f) Israeli?'},
+  {need:'w106', l:1, s:2, pre:'', post:'מוֹרָה.', opts:['הוּא','אַתָּה','הִיא'], ok:'הִיא', en:'She is a teacher.'},
+  {need:'w108', l:1, s:2, pre:'', post:'אַתָּה?', opts:['אֲנִי','הִיא','מִי'], ok:'מִי', en:'Who are you (m)?'},
+  {need:'w107', l:1, s:2, pre:'', post:'עוֹלִים חֲדָשִׁים.', opts:['אֲנִי','הוּא','אֲנַחְנוּ'], ok:'אֲנַחְנוּ', en:'We are new immigrants.'},
+  {need:'w111', l:1, s:3, pre:'', post:'אֲנִי!', opts:['לֹא','מִי','גַּם'], ok:'גַּם', en:'Me too!'},
+  {need:'w112', l:1, s:3, pre:'', post:'אַתָּה?', opts:['מִי','עַכְשָׁיו','מֵאֵיפֹה'], ok:'מֵאֵיפֹה', en:'Where are you (m) from?'},
+  {need:'w114', l:1, s:3, pre:'שְׁמִי דָּן.', post:'!', opts:['מִשְׁפָּחָה','עַכְשָׁיו','נָעִים מְאוֹד'], ok:'נָעִים מְאוֹד', en:'My name is Dan. Nice to meet you!'},
+  {need:'w201', l:2, s:1, pre:'', post:'אַתָּה גָּר?', opts:['מִי','גַּם','אֵיפֹה'], ok:'אֵיפֹה', en:'Where do you (m) live?'},
+  {need:'w202', l:2, s:1, pre:'דָּן', post:'בְּתֵל אָבִיב.', opts:['גָּרָה','גָּרְתִּי','גָּר'], ok:'גָּר', en:'Dan lives (m) in Tel Aviv.'},
+  {need:'w202', l:2, s:1, pre:'תָּמָר', post:'בְּחֵיפָה.', opts:['גָּר','גָּרְנוּ','גָּרָה'], ok:'גָּרָה', en:'Tamar lives (f) in Haifa.'},
+  {need:'w208', l:2, s:2, pre:'דָּן גָּר בְּחֶדֶר', post:'.', opts:['אַחַת','שְׁנַיִם','אֶחָד'], ok:'אֶחָד', en:'Dan lives in one room. (room = m)'},
+  {need:'w210', l:2, s:2, pre:'דָּן גָּר בְּיִשְׂרָאֵל', post:'שָׁנִים.', opts:['אֶחָד','שְׁנַיִם','שָׁלוֹשׁ'], ok:'שָׁלוֹשׁ', en:'Dan has lived in Israel for three years.'},
+  {need:'w213', l:2, s:3, pre:'דָּן גָּר', post:'עַכְשָׁיו.', opts:['שָׁם','אֵיפֹה','פֹּה'], ok:'פֹּה', en:'Dan lives here now.'},
+  {need:'w214', l:2, s:3, pre:'דָּן', post:'מִגֶּרְמַנְיָה.', opts:['עוֹלָה חֲדָשָׁה','יִשְׂרְאֵלִי','עוֹלֶה חָדָשׁ'], ok:'עוֹלֶה חָדָשׁ', en:'Dan is a new immigrant (m) from Germany.'},
+  {need:'w212', l:2, s:3, pre:'דָּן גָּר בְּקוֹמָה', post:'.', opts:['שָׁלוֹשׁ','אַרְבַּע','חָמֵשׁ'], ok:'חָמֵשׁ', en:'Dan lives on floor five.'}
+];
