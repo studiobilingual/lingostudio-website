@@ -488,6 +488,9 @@ margin: 0 10px;
         </div>
         
         <form id="contactForm" class="contact-form">
+            <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+                <label>Leave empty <input type="text" name="ls_hp_check" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label>
+            </div>
             <div class="form-group">
                 <label class="form-label">Name <span class="required">*</span></label>
                 <input type="text" name="name" class="form-input" placeholder="Ihr vollständiger Name" required>
@@ -520,6 +523,8 @@ margin: 0 10px;
                 <textarea name="message" class="form-textarea" placeholder="Erzählen Sie mir von Ihren Lernzielen, Fragen oder besonderen Wünschen..."></textarea>
             </div>
             
+            <div id="turnstileBox"></div>
+
             <button type="submit" class="submit-btn">
                 📧 Nachricht senden
             </button>
@@ -561,7 +566,23 @@ margin: 0 10px;
 </footer>
 
     <script>
-    var GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNWzMM8f-zPbqpGEPbMSJeSK6twDswz4Fqta3KLmDwx_dKSBa6UgPw_ZfeCGiDp9moxw/exec';
+    // Spam protection: form goes to /api/contact (Cloudflare), which checks it and forwards it.
+    // To turn on Cloudflare Turnstile, put the site key here (and TURNSTILE_SECRET in Cloudflare Pages settings).
+    var TURNSTILE_SITE_KEY = '';
+    var FORM_LOADED_AT = Date.now();
+    var turnstileWidgetId = null;
+    if (TURNSTILE_SITE_KEY) {
+        window.onTurnstileLoad = function() {
+            turnstileWidgetId = turnstile.render('#turnstileBox', {
+                sitekey: TURNSTILE_SITE_KEY,
+                appearance: 'interaction-only'
+            });
+        };
+        var ts = document.createElement('script');
+        ts.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+        ts.async = true; ts.defer = true;
+        document.head.appendChild(ts);
+    }
 
     document.getElementById('contactForm').addEventListener('submit', function(e) {
         e.preventDefault();
@@ -576,6 +597,9 @@ margin: 0 10px;
             phone: form.phone.value.trim() || 'Nicht angegeben',
             subject: form.subject.value,
             message: form.message.value.trim() || 'Keine Nachricht',
+            website: form.ls_hp_check.value,
+            elapsed: Date.now() - FORM_LOADED_AT,
+            turnstile: (TURNSTILE_SITE_KEY && window.turnstile) ? turnstile.getResponse(turnstileWidgetId) : '',
             timestamp: new Date().toLocaleString('de-CH')
         };
         
@@ -587,20 +611,22 @@ margin: 0 10px;
         submitBtn.textContent = 'Wird gesendet...';
         submitBtn.disabled = true;
         
-        fetch(GOOGLE_SCRIPT_URL, {
+        fetch('/api/contact', {
             method: 'POST',
-            mode: 'no-cors',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(formData)
         })
-        .then(function() {
+        .then(function(res) {
+            if (!res.ok) throw new Error('send failed');
             showMessage('success', '✅ Vielen Dank! Ihre Nachricht wurde gesendet. Ich melde mich innerhalb von 24 Stunden.');
             form.reset();
+            FORM_LOADED_AT = Date.now();
         })
         .catch(function() {
             showMessage('error', '❌ Fehler beim Senden. Bitte kontaktieren Sie mich direkt per E-Mail.');
         })
         .finally(function() {
+            if (turnstileWidgetId !== null && window.turnstile) turnstile.reset(turnstileWidgetId);
             submitBtn.textContent = '📧 Nachricht senden';
             submitBtn.disabled = false;
         });
