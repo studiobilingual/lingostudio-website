@@ -29,7 +29,7 @@ button{font-family:inherit;cursor:pointer}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .brand{font-weight:800;font-size:18px;color:var(--deep)}
 .brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.icon-btn{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:6px 10px;font-size:15px;color:var(--muted)}
+.icon-btn{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:6px 12px;font-size:15px;color:var(--muted);min-height:44px;min-width:44px}
 
 /* cards */
 .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
@@ -87,7 +87,7 @@ input.txt:focus{outline:none;border-color:var(--g1)}
 .tip{font-size:13px;color:var(--deep);background:#eef1ff;border-radius:10px;padding:8px 10px;margin-top:10px}
 .tip [lang=he]{font-size:15px}
 .audio{display:flex;justify-content:center;margin:8px 0}
-.audio button{background:#fff;border:2px solid var(--g1);color:var(--g1);border-radius:30px;padding:8px 18px;font-size:15px;font-weight:700}
+.audio button{background:#fff;border:2px solid var(--g1);color:var(--g1);border-radius:30px;padding:11px 20px;font-size:15px;font-weight:700;min-height:44px}
 .audio button.missing{border-style:dashed;border-color:#cbd5e1;color:var(--muted)}
 .opts{display:grid;gap:10px;margin-top:6px}
 .opt{background:#fff;border:2px solid var(--border);border-radius:14px;padding:14px;font-size:17px;font-weight:600;color:var(--ink);text-align:center;min-height:54px}
@@ -112,7 +112,7 @@ input.txt:focus{outline:none;border-color:var(--g1)}
 .kb button.wide{max-width:none;flex:3;font-size:14px}
 .kb button.act{background:#e0e7ff;font-size:16px}
 .hint-row{display:flex;justify-content:space-between;margin-top:10px}
-.linkbtn{background:none;border:none;color:var(--g1);font-size:14px;font-weight:600;padding:6px}
+.linkbtn{background:none;border:none;color:var(--g1);font-size:15px;font-weight:600;padding:12px 10px;min-height:44px}
 
 /* feedback sheet */
 .sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;z-index:20}
@@ -141,7 +141,8 @@ input.txt:focus{outline:none;border-color:var(--g1)}
 .lv i.on{background:var(--ok)}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
 .toast.show{opacity:1}
-.switch{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+.switch{display:flex;align-items:center;justify-content:space-between;padding:12px 0;min-height:48px;border-bottom:1px solid var(--border)}
+.switch input[type=checkbox]{width:24px;height:24px;accent-color:var(--g1)}.switch select{font-size:16px;padding:6px}
 .hidden{display:none!important}
 body.big .he-big{font-size:56px}body.big .opt[lang=he]{font-size:30px}body.big .sentence{font-size:32px}body.big .ex .h{font-size:24px}body.big .opt{font-size:20px}
 .go{margin-bottom:14px}
@@ -200,8 +201,15 @@ function norm(s,loose){
   return t;
 }
 function checkTyped(given,target){
-  if(norm(given)===norm(target))return true;
-  return norm(given,true)===norm(target,true)&&norm(given).length>0;
+  const g=norm(given),t=norm(target);
+  if(!g)return false;
+  if(g===t)return true;
+  if(norm(given,true)!==norm(target,true))return false;
+  // full / defective spelling: ו and י may be added or left out, but never swapped (הוא is not היא)
+  const vy=x=>x.slice(1,-1).replace(/[^וי]/g,''),a=vy(g),b=vy(t);
+  const sub=(x,y)=>{let i=0;for(const c of y)if(c===x[i])i++;return i===x.length;};
+  if(!(sub(a,b)||sub(b,a)))return false;
+  return !WORDS.some(w=>w.he!==target&&w.he.split(' / ').some(f=>norm(f)===g)); // another real word is not accepted
 }
 function learnedCount(){return Object.keys(S.words).length;}
 // Gentle return after a break: at most 20 reviews a day, the most overdue first.
@@ -216,8 +224,16 @@ function isDone(id){return S.done.includes(id);}
 // Recordings go to nisayon/audio/<id>.mp3 (Haseri's own voice). No computer voice.
 const audioOK={};
 function audioBtn(id){
-  const miss=audioOK[id]===false;
-  return '<div class="audio"><button class="'+(miss?'missing':'')+'" onclick="playAudio(\''+id+'\',this)">'+(miss?'🔈 Recording coming soon':'🔊 Listen')+'</button></div>';
+  if(audioOK[id]===undefined)setTimeout(()=>probeAudio(id),0);
+  const ok=audioOK[id]===true;
+  return '<div class="audio"><button data-aid="'+id+'" class="'+(ok?'':'missing')+'" onclick="playAudio(\''+id+'\',this)">'+(ok?'🔊 Listen':'🔈 Recording soon')+'</button></div>';
+}
+function probeAudio(id){ // find out once whether a recording exists
+  if(audioOK[id]!==undefined)return;audioOK[id]=null;
+  const a=new Audio();a.preload='metadata';
+  a.onloadedmetadata=()=>{audioOK[id]=true;document.querySelectorAll('[data-aid="'+id+'"]').forEach(b=>{b.classList.remove('missing');b.textContent='🔊 Listen';});};
+  a.onerror=()=>{audioOK[id]=false;};
+  a.src='audio/'+id+'.mp3';
 }
 function playAudio(id,btn){
   const a=new Audio('audio/'+id+'.mp3');a.playbackRate=S.slow?0.75:1;
@@ -262,11 +278,12 @@ function screenOnboard(i){
 }
 function obPick(i,v){
   S[OB[i].k]=v;
-  if(OB[i].k==='read')S.skip0=(v==='yes');
+  if(OB[i].k==='read'&&S.skip0===undefined)S.skip0=(v==='yes');
   save();
   if(i+1<OB.length)return screenOnboard(i+1);
   S.onboarded=true;save();screenHome();
 }
+const WHY={family:'for your family',travel:'for Israel',heritage:'for your roots',course:'for your course'};
 function wordsPerDay(){return {'5':4,'10':8,'15':12}[S.mins||'10'];}
 function goalDate(){
   const left=Math.max(0,TOTAL-learnedCount());const days=Math.ceil(left/wordsPerDay());
@@ -290,18 +307,19 @@ function stepLabel(l,s){
 }
 function screenHome(){
   if(!S.name&&!S.anon&&!S.syncId)return screenWelcome();
-  if(!S.onboarded&&!S.syncId)return screenOnboard();
+  if(!S.onboarded)return screenOnboard();
   const n=learnedCount(),due=dueNow().length,nx=nextStep();
   let h=`<div class="top"><div class="brand"><span>500</span> Words</div><button class="icon-btn" onclick="screenSettings()">⚙️</button></div>
   <div class="hero">
     <div class="sub">${S.name?'Hi '+esc(S.name)+'!':'Welcome back!'}</div>
     <div class="big">${n} <small>/ ${TOTAL} words</small></div>
     <div class="bar"><i style="width:${Math.max(1,n/TOTAL*100)}%"></i></div>
-    <div class="sub" style="margin-top:8px">Your goal: 500 words by <b>${goalDate()}</b> (${S.mins||10} min a day).${n?' Tap to see your words.':''}</div>
+    <div class="sub" style="margin-top:8px">${n>=TOTAL?'Goal reached! 🎉':'Your goal'+(WHY[S.why]?' ('+WHY[S.why]+')':'')+': 500 words by <b>'+goalDate()+'</b> ('+(S.mins||10)+' min a day).'}</div>
     ${weekHtml()}
   </div>
+  ${n?'<button class="btn sec" style="margin-bottom:14px" onclick="screenWords()">📖 My words and their level</button>':''}
   <div class="go"><button class="btn" onclick="goNext()">${nx||due?'▶ Continue':'✓ All done for today'}</button><div class="what">${goWhat(nx,due)}</div></div>`;
-  if(due>5)h+=`<div class="card review-card"><div><h3>🔁 Review: ${due} word${due>1?'s':''}</h3><p>Words you learned before. 1–2 minutes.</p></div><button class="btn small" onclick="startReview()">Start</button></div>`;
+  if(due>5&&due<=10)h+=`<div class="card review-card"><div><h3>🔁 Review: ${due} word${due>1?'s':''}</h3><p>Words you learned before. 1–2 minutes.</p></div><button class="btn small" onclick="startReview()">Start</button></div>`;
   for(const l of [0,1,2]){
     const I=LESSON_INFO[l],nSteps=l===0?5:3;
     h+=`<div class="card lesson"><div class="lesson-head"><div class="lesson-num">${l}</div><div><div class="lesson-title">${I.title} · ${he(I.heTitle)}</div><div class="lesson-sub">${I.sub}</div></div></div><div class="steps">`;
@@ -314,7 +332,6 @@ function screenHome(){
   }
   h+=syncCard();
   render(h);
-  const hero=document.querySelector('.hero');if(n)hero.onclick=screenWords,hero.style.cursor='pointer';
 }
 function weekHtml(){
   const t=today(),labels=['M','T','W','T','F','S','S'];
@@ -323,12 +340,15 @@ function weekHtml(){
   return '<div class="week">'+h+'<span class="sub" style="margin:0 0 0 6px">'+c+' of 7 days this week</span></div>';
 }
 function goWhat(nx,due){
-  const parts=[];if(due)parts.push('review '+Math.min(due,5)+' word'+(due>1?'s':''));
+  const parts=[];
+  if(due>10||(!nx&&due))return 'Review '+due+' word'+(due>1?'s':'')+' first (words you learned before)';
+  if(due)parts.push('review '+Math.min(due,5)+' word'+(due>1?'s':''));
   if(nx){const m=nx.match(/L(\d)S(\d)/);parts.push((m[1]==='0'?'Letters part ':'Lesson '+m[1]+', step ')+m[2]);}
   return parts.length?parts.join(' + '):'Come back tomorrow for your review.';
 }
 function goNext(){
   const nx=nextStep();
+  if(dueNow().length>10)return startReview(); // after a break: first catch up, then new words
   if(nx){const m=nx.match(/L(\d)S(\d)/);return startStep(+m[1],+m[2]);}
   if(dueNow().length)return startReview();
   toast('All done for today. See you tomorrow!');
@@ -341,7 +361,7 @@ function screenWords(){
   const ids=Object.keys(S.words).filter(id=>W[id]);
   let h=`<div class="top"><button class="icon-btn" onclick="screenHome()">← Back</button><div class="brand">My words</div><span></span></div>
   <div class="card"><div class="muted">Green dots = how well you know a word (1–5). A word moves up when you remember it in a review.</div><div class="wordlist">`;
-  ids.forEach(id=>{const w=W[id],b=S.words[id].b;h+=`<div class="wl"><div>${he(w.he)}<div class="muted">${esc(w.en)}</div></div><div class="lv">${[1,2,3,4,5].map(i=>'<i class="'+(i<=b?'on':'')+'"></i>').join('')}</div></div>`;});
+  ids.forEach(id=>{const w=W[id],b=S.words[id].b;h+=`<div class="wl"><div>${he(H(w.he))}<div class="muted">${esc(w.en)}</div></div><div class="lv">${[1,2,3,4,5].map(i=>'<i class="'+(i<=b?'on':'')+'"></i>').join('')}</div></div>`;});
   h+='</div></div>';render(h);
 }
 function screenSettings(){
@@ -356,7 +376,7 @@ function screenSettings(){
   <div class="card"><div class="muted">Trial version for testing. Progress is saved in this browser${S.syncId?' and online with your code':''}.</div><div style="height:10px"></div><button class="btn ghost" onclick="if(confirmReset())resetAll()">Start over (delete progress on this device)</button></div>`);
 }
 function confirmReset(){return window.confirm('Delete all progress on this device?');}
-function resetAll(){localStorage.removeItem(KEY);S={words:{},done:[],letters:[],translit:true,nikud:true,days:[],rev:{d:0,n:0}};screenWelcome();}
+function resetAll(){localStorage.removeItem(KEY);document.body.classList.remove('big');S={words:{},done:[],letters:[],translit:true,nikud:true,days:[],rev:{d:0,n:0}};screenWelcome();}
 
 // ======================= session engine =======================
 // A session is a queue of tasks. A wrong answer puts the same task back 3 places later. No hearts, no penalty.
@@ -366,7 +386,8 @@ function runSession(tasks,meta){
   showTask();
 }
 function progressHtml(){
-  const p=Q.i/Q.tasks.length*100;
+  const base=Q.tasks.filter(t=>!t.again&&!t.copy&&!t.filler).length,done=Q.tasks.slice(0,Q.i).filter(t=>!t.again&&!t.copy&&!t.filler).length;
+  const p=done/base*100;
   return `<div class="sess-top"><button class="icon-btn" onclick="quitSession()">✕</button><div class="sbar"><i style="width:${p}%"></i></div></div>`;
 }
 function quitSession(){hideSheet();Q=null;screenHome();}
@@ -378,13 +399,24 @@ function showTask(){
   TASKS[t.type](t);
 }
 function next(){Q.i++;showTask();}
-function answered(ok,t,solutionHtml,msg){
+function answered(ok,t,solutionHtml,msg,hinted){
   if(Q.answered)return;Q.answered=true;
+  if(ok&&hinted){ // most letters came from hints: fine, but it does not count as remembered
+    if(t.review&&!t.counted){t.counted=true;}
+    const key=t.type+':'+(t.wid||'');if(!(key in Q.firstTry))Q.firstTry[key]=false;
+    Q.tasks.splice(Math.min(Q.i+4,Q.tasks.length),0,Object.assign({},t,{again:true,counted:true}));
+    return showSheet(true,solutionHtml,'Done with help. It comes back once more, so you can do it alone.');
+  }
   const key=t.type+':'+(t.wid||t.lid||t.key||'');
   if(!(key in Q.firstTry))Q.firstTry[key]=ok;
   if(t.review&&!t.counted){t.counted=true;reviewResult(t.wid,ok);}
   if(!ok){
-    const copy=Object.assign({},t,{again:true,counted:true});Q.tasks.splice(Math.min(Q.i+4,Q.tasks.length),0,copy);
+    const copy=Object.assign({},t,{again:true,counted:true});
+    // keep at least 3 other questions between the mistake and the retry
+    const ahead=Q.tasks.slice(Q.i+1).filter(x=>!['introWord','introLetter','introVowel','grammar'].includes(x.type)).length;
+    if(ahead<3&&t.wid){const pool=Object.keys(S.words).concat(Q.meta.words||[]).filter((id,i,a)=>id!==t.wid&&W[id]&&a.indexOf(id)===i);
+      shuffle(pool).slice(0,3-ahead).forEach(id=>Q.tasks.push({type:'pickEn',wid:id,filler:true}));}
+    Q.tasks.splice(Math.min(Q.i+4,Q.tasks.length),0,copy);
     // After a mistake in spelling: write the right answer once, right now.
     if((t.type==='tiles'||t.type==='type')&&!t.copy)Q.tasks.splice(Q.i+1,0,{type:'tiles',wid:t.wid,copy:true});
   }
@@ -407,7 +439,7 @@ const TASKS={
       <div class="en">${esc(w.en)}${w.g?'<span class="tag '+w.g+'">'+(w.g==='m'?'masc.':'fem.')+'</span>':''}</div>
       ${audioBtn(w.id)}
       <div class="ex"><div class="h" lang="he">${esc(H(w.ex))}</div><div class="e">${esc(w.exEn)}</div></div>
-      ${w.tip?'<div class="tip">💡 '+tipHtml(w.tip)+'</div>':''}
+      ${w.tip?'<div class="tip">💡 '+tipHtml(H(w.tip))+'</div>':''}
     </div>
     <div class="bottom"><div class="in"><button class="btn" onclick="next()">Got it</button>${t.canKnow?'<button class="btn ghost" onclick="iKnow(\''+w.id+'\')">I already know this word</button>':''}</div></div>`);
   },
@@ -431,36 +463,36 @@ const TASKS={
     const letters=[...target];
     const pool='אבגדהוזחטיכלמנסעפצקרשת'.split('').filter(c=>!letters.includes(c));
     const extra=shuffle(pool).slice(0,Math.min(3,Math.max(2,6-letters.length+2)));
-    Q.tile={target,tiles:shuffle(t.copy?letters:[...letters,...extra]).map((c,i)=>({c,i,used:false})),built:[]};Q.hint=0;
+    Q.hintLetters=0;Q.tile={target,tiles:shuffle(t.copy?letters:[...letters,...extra]).map((c,i)=>({c,i,used:false})),built:[]};Q.hint=0;
     const head=t.copy?'<div class="copyword" lang="he">'+esc(H(w.he))+'</div><div class="en" style="font-size:18px">'+esc(w.en)+'</div>'
       :'<div class="en" style="font-size:24px">'+esc(w.en)+'</div>'+audioBtn(w.id);
     render(progressHtml()+`<div class="kind">${t.copy?'Now write it once yourself':t.review?'Review':'Build the word'}</div><div class="card">${head}</div>
       <div class="slots" id="slots"></div><div class="answer" id="ans"></div><div class="tiles" id="tiles"></div>
       ${t.copy?'':'<div class="hint-row"><button class="linkbtn" onclick="tileHint()">💡 Hint</button><button class="linkbtn" onclick="giveUp()">Show me</button></div>'}
       <div class="bottom"><div class="in"><button class="btn" id="chk" onclick="checkTiles()" disabled>Check</button></div></div>`);
-    Q.cur={t,sol:esc(w.he)};
+    Q.cur={t,sol:esc(H(w.he))};
     drawTiles();
   },
   type(t){ // type with the in-app Hebrew keyboard
     const w=W[t.wid];
-    Q.typed='';Q.hint=0;
+    Q.typed='';Q.hint=0;Q.hintLetters=0;
     render(progressHtml()+`<div class="kind">${t.review?'Review':'Write it in Hebrew'}</div><div class="card"><div class="en" style="font-size:24px">${esc(w.en)}</div>${audioBtn(w.id)}<div class="muted" style="text-align:center">No vowel dots needed.</div></div>
       <div class="slots" id="slots"></div><div class="typed" id="typed" lang="he"></div>${keyboardHtml()}
       <div class="hint-row"><button class="linkbtn" onclick="typeHint()">💡 Hint</button><button class="linkbtn" onclick="giveUp()">Show me</button></div>
       <div style="height:8px"></div><button class="btn" onclick="checkType()">Check</button>`);
-    Q.cur={t,sol:esc(w.he),target:w.he};
+    Q.cur={t,sol:esc(H(w.he)),target:w.he};
     drawTyped();
   },
   cloze(t){
     const s=t.sent;
-    render(progressHtml()+`<div class="kind">${t.review?'Review':'Complete the sentence'}</div><div class="card"><div class="sentence" lang="he">${esc(H(s.pre))} <span class="blank">&nbsp;?&nbsp;</span>${sp(s.post)}${esc(H(s.post))}</div><div class="muted" style="text-align:center">${esc(s.en)}</div></div>
+    render(progressHtml()+`<div class="kind">${t.review?'Review':'Complete the sentence'}</div><div class="card"><div class="sentence" lang="he">${esc(H(s.pre))} <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>${sp(s.post)}${esc(H(s.post))}</div><div class="muted" style="text-align:center">${esc(s.en)}</div></div>
       <div class="opts">${shuffle(s.opts).map(o=>'<button class="opt" lang="he" data-ok="'+(o===s.ok)+'" onclick="pick(this)">'+esc(H(o))+'</button>').join('')}</div>`);
     Q.cur={t,sol:esc(H((s.pre+' '+s.ok+sp(s.post)+s.post).trim()))};
   },
   dialog(t){
     const D=t.dlg;let gap=null;
     const lines=D.lines.map(L=>{
-      if(L.ok){gap=L;return `<div class="line"><span class="who" lang="he">${esc(L.who)}:</span><div class="bub" lang="he">${esc(H(L.pre))} <span class="blank">&nbsp;?&nbsp;</span>${sp(L.post)}${esc(H(L.post))}<small>${esc(L.en)}</small></div></div>`;}
+      if(L.ok){gap=L;return `<div class="line"><span class="who" lang="he">${esc(L.who)}:</span><div class="bub" lang="he">${esc(H(L.pre))} <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>${sp(L.post)}${esc(H(L.post))}<small>${esc(L.en)}</small></div></div>`;}
       return `<div class="line"><span class="who" lang="he">${esc(L.who)}:</span><div class="bub" lang="he">${esc(H(L.he))}<small>${esc(L.en)}</small></div></div>`;
     }).join('');
     render(progressHtml()+`<div class="kind">Short dialogue: fill the gap</div><div class="card dialog">${lines}</div>
@@ -486,8 +518,8 @@ const TASKS={
   },
   pickSound(t){ // letter -> choose its sound
     const L=LETTERS.find(x=>x.id===t.lid);
-    const pool=LETTERS.filter(x=>x.part<=t.part&&x.sound!==L.sound&&soundBase(x)!==soundBase(L));
-    const others=uniqBy(shuffle(pool.filter(x=>looksLike(L.ch,x.ch))).concat(shuffle(pool)),x=>soundBase(x)).slice(0,3);
+    const pool=LETTERS.filter(x=>x.part<=t.part&&!sameSound(x,L));
+    const others=[];for(const x of uniqBy(shuffle(pool.filter(x=>looksLike(L.ch,x.ch))).concat(shuffle(pool)),x=>x.id)){if(others.length<3&&!others.some(o=>sameSound(o,x)))others.push(x);}
     const opts=shuffle([L,...others]);
     render(progressHtml()+`<div class="kind">What sound is this letter?</div><div class="card"><div class="letter-big" lang="he">${L.ch}</div></div>
       <div class="opts" style="grid-template-columns:1fr 1fr">${opts.map(o=>'<button class="opt" data-ok="'+(o.id===L.id)+'" onclick="pick(this)">'+esc(o.sound)+'</button>').join('')}</div>`);
@@ -495,7 +527,7 @@ const TASKS={
   },
   pickLetter(t){ // sound + example -> choose the letter
     const L=LETTERS.find(x=>x.id===t.lid);
-    const pool=LETTERS.filter(x=>x.part<=t.part&&x.id!==L.id&&soundBase(x)!==soundBase(L));
+    const pool=LETTERS.filter(x=>x.part<=t.part&&x.id!==L.id&&!sameSound(x,L));
     const alike=pool.filter(x=>looksLike(L.ch,x.ch));
     const opts=shuffle([L,...uniqBy(shuffle(alike).concat(shuffle(pool)),x=>x.id).slice(0,3)]);
     render(progressHtml()+`<div class="kind">Which letter?</div><div class="card"><div class="en" style="font-size:28px">${esc(L.sound)}</div><div class="muted" style="text-align:center">as in ${he(L.ex)} (${esc(L.exEn)})</div></div>
@@ -520,7 +552,9 @@ const TASKS={
 };
 function sp(post){return /^[.!?,]/.test(post)?'':' ';}
 function looksLike(a,b){return LOOKALIKE.some(g=>g.includes(a)&&g.includes(b));}
-function soundBase(L){return L.sound.replace(' (end)','').split(' ')[0];}
+function sounds(L){return L.sound.replace(' (end)','').replace('(or o, u)','/ o / u').split('/').map(x=>x.trim()).filter(Boolean);}
+function sameSound(a,b){const x=sounds(a);return sounds(b).some(s=>x.includes(s));}
+function soundBase(L){return sounds(L).join('/');}
 function uniqBy(a,f){const s=new Set();return a.filter(x=>{const k=f(x);if(s.has(k))return false;s.add(k);return true;});}
 function tipHtml(t){return esc(t).replace(/([֐-׿][֐-׿\s"'?!.=\-]*[֐-׿.?!]|[֐-׿])/g,'<span lang="he" dir="rtl">$1</span>');}
 function distract(w,n){
@@ -528,7 +562,7 @@ function distract(w,n){
   // Prefer words that are easy to mix up: same group (pronouns, numbers...), shared letters, same lesson.
   const base=stripNikud(w.he);
   const score=x=>(GROUP[x.id]&&GROUP[x.id]===GROUP[w.id]?4:0)+[...new Set(stripNikud(x.he))].filter(c=>base.includes(c)&&c!==' ').length+(x.l===w.l?1:0)+Math.random();
-  return WORDS.filter(x=>x.id!==w.id&&x.en!==w.en&&(S.words[x.id]||x.l===w.l)).sort((a,b)=>score(b)-score(a)).slice(0,n)
+  return WORDS.filter(x=>x.id!==w.id&&x.en!==w.en&&(S.words[x.id]||(x.l===w.l&&x.s===w.s))).sort((a,b)=>score(b)-score(a)).slice(0,n)
     .concat(shuffle(WORDS.filter(x=>x.id!==w.id))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,n);
 }
 function pick(btn){
@@ -545,6 +579,7 @@ function iKnow(wid){
   const keep=own.find(t=>t.type==='tiles'||t.type==='type'||t.type==='pickHe')||own[own.length-1];
   Q.tasks=Q.tasks.slice(0,Q.i+1).concat(rest.filter(t=>t.wid!==wid||t===keep));
   Q.known=(Q.known||[]).concat(wid);
+  toast('Great! We will check it once at the end.');
   next();
 }
 // tiles
@@ -563,13 +598,14 @@ function showSlots(target){
 function tileHint(){
   const T=Q.tile;Q.hint++;
   if(Q.hint===1)return showSlots(T.target); // step 1: number of letters + first letter
+  Q.hintLetters=(Q.hintLetters||0)+1;
   // remove wrong letters at the end, then add the next correct one
   let ok=0;while(ok<T.built.length&&T.built[ok].c===T.target[ok])ok++;
   T.built.splice(ok).forEach(ti=>ti.used=false);
   if(ok<T.target.length){const ti=T.tiles.find(x=>!x.used&&x.c===T.target[ok]);if(ti){ti.used=true;T.built.push(ti);}}
   drawTiles();
 }
-function checkTiles(){const g=Q.tile.built.map(t=>t.c).join('');answered(checkTyped(g,Q.tile.target),Q.cur.t,Q.cur.sol);}
+function checkTiles(){const g=Q.tile.built.map(t=>t.c).join('');answered(checkTyped(g,Q.tile.target),Q.cur.t,Q.cur.sol,'',(Q.hintLetters||0)*2>=Q.tile.target.length);}
 // typing
 const KB=[['ק','ר','א','ט','ו','ן','ם','פ'],['ש','ד','ג','כ','ע','י','ח','ל','ך','ף'],['ז','ס','ב','ה','נ','מ','צ','ת','ץ']];
 function keyboardHtml(){
@@ -581,15 +617,17 @@ function drawTyped(){$('typed').innerHTML=esc(Q.typed)+'<span class="cur"></span
 function typeHint(){
   const target=stripNikud(Q.cur.target);Q.hint++;
   if(Q.hint===1)return showSlots(target.replace(/[^\u05D0-\u05EA]/g,''));
+  Q.hintLetters=(Q.hintLetters||0)+1;
   let k=0;
   while(k<Q.typed.length&&Q.typed[k]===target[k])k++;
   Q.typed=target.slice(0,k+1);drawTyped();
 }
 function checkType(){
+  if(!Q.typed.trim()){toast('Write the word first, or tap "Show me"');return;}
   const ok=checkTyped(Q.typed,Q.cur.target);
   let msg='';
   if(ok&&stripNikud(Q.typed).replace(/\s/g,'')!==stripNikud(Q.cur.target).replace(/[^א-ת]/g,''))msg='Accepted. This is the usual spelling:';
-  answered(ok,Q.cur.t,Q.cur.sol,msg);
+  answered(ok,Q.cur.t,Q.cur.sol,msg,ok&&(Q.hintLetters||0)*2>=stripNikud(Q.cur.target).replace(/[^\u05D0-\u05EA]/g,'').length);
 }
 function giveUp(){answered(false,Q.cur.t,Q.cur.sol,'Try to remember it. It comes back in a moment.');}
 
@@ -603,12 +641,12 @@ function reviewTask(wid,review){
 }
 function dueTasks(max){return dueNow().slice(0,max).map(id=>reviewTask(id,true));}
 function startReview(){
-  const tasks=dueTasks(12);
+  const tasks=dueTasks(DAILY_REVIEW);
   if(!tasks.length){toast('Nothing to review right now');return;}
   runSession(tasks,{kind:'review'});
 }
 function startStep(l,s){
-  if(l===0)return runSession(letterTasks(s),{kind:'step',id:'L0S'+s,l,s});
+  if(l===0)return runSession(dueTasks(5).concat(letterTasks(s)),{kind:'step',id:'L0S'+s,l,s});
   const ws=WORDS.filter(w=>w.l===l&&w.s===s);
   const tasks=dueTasks(5); // 1. review first (only words that are due)
   // 2. introduce + recognise, two or three words at a time
@@ -652,11 +690,12 @@ function reviewResult(wid,ok){
   r.d=today()+INTERVAL[r.b];
   save();
 }
+function lettersKnown(){return LETTERS.filter(L=>isDone('L0S'+L.part)).length;}
 function finishSession(){
   hideSheet();
   const m=Q.meta,before=learnedCount();
   if(m.kind==='step'){
-    if(m.words)m.words.forEach(id=>{if(!S.words[id]){const known=(Q.known||[]).includes(id);S.words[id]={b:known?2:1,d:today()+(known?2:1)};}});
+    if(m.words)m.words.forEach(id=>{if(!S.words[id]){const known=(Q.known||[]).includes(id)&&!Object.keys(Q.firstTry).some(k=>k.endsWith(':'+id)&&Q.firstTry[k]===false);S.words[id]={b:known?2:1,d:today()+(known?2:1)};}});
     if(!S.done.includes(m.id))S.done.push(m.id);
     track('proto_step_done',{step:m.id});
   }else track('proto_review_done',{});
@@ -669,8 +708,9 @@ function finishSession(){
   else if(m.l===0){title=m.s===5?'You can read Hebrew words!':'Part '+m.s+' done!';line=m.s===5?'You read 12 real words from lessons 1 and 2.':'Next: part '+(m.s+1)+'.';}
   else{title='Step done!';line='You learned '+added+' new word'+(added===1?'':'s')+'.';}
   render(`<div class="finish"><div class="emoji">${m.kind==='review'?'🔁':'🎉'}</div><h2>${title}</h2><p class="muted">${line}</p>
-    <div class="card" style="margin-top:20px"><div class="muted">You know</div><div class="count">${n} / ${TOTAL}</div><div class="muted">words</div></div>
-    <div class="muted">Words come back for review: tomorrow, then after 2, 4, 8 and 16 days. A mistake moves a word back only one step.</div></div>
+    ${m.l===0&&m.s<5?`<div class="card" style="margin-top:20px"><div class="muted">You know</div><div class="count">${lettersKnown()} / 27</div><div class="muted">letters</div></div>`
+     :`<div class="card" style="margin-top:20px"><div class="muted">You know</div><div class="count">${n} / ${TOTAL}</div><div class="muted">words</div></div>
+    <div class="muted">Words come back for review: tomorrow, then after 2, 4, 8 and 16 days. A mistake moves a word back only one step.</div>`}</div>
     <div class="bottom"><div class="in"><button class="btn" onclick="screenHome()">Continue</button></div></div>`);
   Q=null;
 }
@@ -683,6 +723,8 @@ function normCode(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'')
 function createCode(){S.syncId=makeCode();save();cloudSave();screenHome();toast('Code created. Write it down!');}
 function encodeState(){
   const out=S.done.map(id=>'P|s|'+id);
+  ['read','mins','why','skip0','onboarded'].forEach(k=>{if(S[k]!==undefined)out.push('P|o|'+k+'|'+S[k]);});
+  (S.days||[]).forEach(d=>out.push('P|d|'+d));
   for(const id in S.words)out.push('P|w|'+id+'|'+S.words[id].b+'|'+S.words[id].d);
   return out;
 }
@@ -700,6 +742,8 @@ async function enterCode(){
     (d.done||[]).forEach(e=>{
       const p=String(e).split('|');if(p[0]!=='P')return;
       if(p[1]==='s'&&!S.done.includes(p[2]))S.done.push(p[2]);
+      if(p[1]==='o'&&S[p[2]]===undefined)S[p[2]]=p[3]==='true'?true:p[3]==='false'?false:p[3];
+      if(p[1]==='d'&&!S.days.includes(+p[2]))S.days.push(+p[2]);
       if(p[1]==='w'){const b=+p[3],dd=+p[4],cur=S.words[p[2]];if(!cur||b>cur.b)S.words[p[2]]={b,d:dd};}
     });
     S.syncId=c;save();screenHome();toast('Welcome back!');

@@ -11,7 +11,7 @@ const LETTERS = [
   {id:'gimel', ch:'ג', name:'Gimel', sound:'g', ex:'גַּם', exEn:'also', mark:'ג', note:'Always a hard g, as in "go".', part:1},
   {id:'dalet', ch:'ד', name:'Dalet', sound:'d', ex:'דָּן', exEn:'Dan (a name)', mark:'ד', note:'Looks a bit like ר (r). Dalet has a corner.', part:1},
   {id:'he',    ch:'ה', name:'He',    sound:'h', ex:'הוּא', exEn:'he', mark:'ה', note:'At the end of a word ה is usually silent: מִשְׁפָּחָה.', part:1},
-  {id:'vav',   ch:'ו', name:'Vav',   sound:'v (or o, u)', ex:'שָׁלוֹם', exEn:'hello', mark:'ו', note:'Vav is a v, but it is also a vowel: וֹ = o, וּ = u.', part:1},
+  {id:'vav',   ch:'ו', name:'Vav',   sound:'v (or o, u)', ex:'וֶרֶד', exEn:'rose', mark:'ו', note:'Vav is a v, but it is also a vowel: וֹ = o (שָׁלוֹם), וּ = u (הוּא).', part:1},
   // part 2
   {id:'zayin', ch:'ז', name:'Zayin', sound:'z', ex:'זֶה', exEn:'this', mark:'ז', note:'Looks like ו (v) with a little hat.', part:2},
   {id:'het',   ch:'ח', name:'Het',   sound:'kh', ex:'חָמֵשׁ', exEn:'five', mark:'ח', note:'A "kh" from the throat, like Bach in German.', part:2},
@@ -40,7 +40,7 @@ const LETTERS = [
 
 // Part 5: vowels (nikud), then reading real words from lessons 1-2.
 const VOWELS = [
-  {id:'v-a', show:'בָּ  בַּ', say:'a', note:'A small T or a line under the letter = "a" (ba).'},
+  {id:'v-a', show:'בָּ  בַּ  אֲ', say:'a', note:'A small T or a line under the letter = "a" (ba). With two dots next to it (אֲ, as in אֲנִי) it is a short "a".'},
   {id:'v-e', show:'בֶּ  בֵּ', say:'e', note:'Three dots or two dots under the letter = "e" (be).'},
   {id:'v-i', show:'בִּי  בִּ', say:'i', note:'One dot under the letter = "i" (bi). Often with י after it.'},
   {id:'v-o', show:'בּוֹ  בֹּ', say:'o', note:'A dot on top = "o" (bo). Often on a ו: וֹ.'},
@@ -66,7 +66,7 @@ const WORDS = [
   {id:'w106', l:1, s:2, he:'הִיא', tr:'hi', en:'She', g:'f', ex:'הִיא מוֹרָה.', exEn:'She is a teacher.'},
   {id:'w107', l:1, s:2, he:'אֲנַחְנוּ', tr:'a-NAKH-nu', en:'We', ex:'אֲנַחְנוּ עוֹלִים חֲדָשִׁים.', exEn:'We are new immigrants.', tip:'Same for men and women.'},
   {id:'w108', l:1, s:2, he:'מִי', tr:'mi', en:'Who?', ex:'מִי אַתָּה?', exEn:'Who are you (m)?'},
-  {id:'w109', l:1, s:2, he:'שֵׁם', tr:'shem', en:'Name', g:'m', ex:'מַה שִּׁמְךָ? שְׁמִי דָּן.', exEn:'What is your name? My name is Dan.'},
+  {id:'w109', l:1, s:2, he:'שֵׁם', tr:'shem', en:'Name', g:'m', ex:'מַה שִּׁמְךָ? שְׁמִי דָּן.', exEn:'What is your (m) name? My name is Dan.'},
   {id:'w110', l:1, s:2, he:'כֵּן / לֹא', tr:'ken / lo', en:'Yes / No', pair:true, ex:'אַתָּה מִגֶּרְמַנְיָה? כֵּן!', exEn:'Are you from Germany? Yes!'},
   // Lesson 1, step 3
   {id:'w111', l:1, s:3, he:'גַּם', tr:'gam', en:'Also / Too', ex:'גַּם אֲנִי!', exEn:'Me too!', tip:'גַּם comes before the word: גַּם אֲנִי = me too.'},
@@ -81,14 +81,14 @@ const WORDS = [
   {id:'w204', l:2, s:1, he:'רְחוֹב', tr:'re-KHOV', en:'Street', g:'m', ex:'דָּן גָּר בִּרְחוֹב דִּיזֶנְגוֹף.', exEn:'Dan lives on Dizengoff Street.'},
   {id:'w205', l:2, s:1, he:'בַּיִת', tr:'BA-yit', en:'House / Home', g:'m', ex:'הַבַּיִת שֶׁל דָּן קָטָן אֲבָל יָפֶה.', exEn:'Dan\'s house is small but nice.'},
   // Lesson 2, step 2
-  {id:'w206', l:2, s:2, he:'שְׁכוּנָה', tr:'shku-NA', en:'Neighborhood', g:'f', ex:'דָּן גָּר בִּשְׁכוּנָה שְׁקֵטָה.', exEn:'Dan lives in a quiet neighborhood.'},
-  {id:'w207', l:2, s:2, he:'מִסְפָּר', tr:'mis-PAR', en:'Number', g:'m', ex:'מַה מִסְפַּר הַבַּיִת שֶׁלְּךָ?', exEn:'What is your house number?'},
+  {id:'w206', l:2, s:2, he:'שְׁכוּנָה', tr:'shkhu-NA', en:'Neighborhood', g:'f', ex:'דָּן גָּר בִּשְׁכוּנָה שְׁקֵטָה.', exEn:'Dan lives in a quiet neighborhood.'},
+  {id:'w207', l:2, s:2, he:'מִסְפָּר', tr:'mis-PAR', en:'Number', g:'m', ex:'מַה מִּסְפַּר הַבַּיִת שֶׁלְּךָ?', exEn:'What is your (m) house number?'},
   {id:'w208', l:2, s:2, he:'אֶחָד / אַחַת', tr:'e-KHAD / a-KHAT', en:'One (m / f)', pair:true, ex:'דָּן גָּר עִם כֶּלֶב אֶחָד.', exEn:'Dan lives with one dog.'},
   {id:'w209', l:2, s:2, he:'שְׁנַיִם / שְׁתַּיִם', tr:'SHNA-yim / SHTA-yim', en:'Two (m / f)', pair:true, ex:'דָּן גָּר בְּקוֹמָה שְׁתַּיִם.', exEn:'Dan lives on floor two.'},
-  {id:'w210', l:2, s:2, he:'שָׁלוֹשׁ', tr:'sha-LOSH', en:'Three', ex:'דָּן גָּר שָׁלוֹשׁ שָׁנִים בְּיִשְׂרָאֵל.', exEn:'Dan has lived in Israel for three years.'},
+  {id:'w210', l:2, s:2, he:'שָׁלוֹשׁ', tr:'sha-LOSH', en:'Three (f / counting)', ex:'דָּן גָּר שָׁלוֹשׁ שָׁנִים בְּיִשְׂרָאֵל.', exEn:'Dan has lived in Israel for three years.'},
   // Lesson 2, step 3
-  {id:'w211', l:2, s:3, he:'אַרְבַּע', tr:'ar-BA', en:'Four', ex:'דָּן גָּר בְּקוֹמָה אַרְבַּע.', exEn:'Dan lives on floor four.'},
-  {id:'w212', l:2, s:3, he:'חָמֵשׁ', tr:'kha-MESH', en:'Five', ex:'דָּן גָּר בְּקוֹמָה חָמֵשׁ.', exEn:'Dan lives on floor five.'},
+  {id:'w211', l:2, s:3, he:'אַרְבַּע', tr:'ar-BA', en:'Four (f / counting)', ex:'דָּן גָּר בְּקוֹמָה אַרְבַּע.', exEn:'Dan lives on floor four.'},
+  {id:'w212', l:2, s:3, he:'חָמֵשׁ', tr:'kha-MESH', en:'Five (f / counting)', ex:'דָּן גָּר בְּקוֹמָה חָמֵשׁ.', exEn:'Dan lives on floor five.'},
   {id:'w213', l:2, s:3, he:'פֹּה / שָׁם', tr:'po / sham', en:'Here / There', pair:true, ex:'אַתָּה גָּר פֹּה אוֹ שָׁם?', exEn:'Do you live here or there?'},
   {id:'w214', l:2, s:3, he:'עוֹלֶה חָדָשׁ', tr:'o-LE kha-DASH', en:'New immigrant (m)', g:'m', ex:'דָּן עוֹלֶה חָדָשׁ מִגֶּרְמַנְיָה.', exEn:'Dan is a new immigrant from Germany.'},
   {id:'w215', l:2, s:3, he:'טוֹב', tr:'tov', en:'Good (m)', g:'m', ex:'הַבַּיִת שֶׁלְּךָ טוֹב?', exEn:'Is your house good?'}
@@ -106,9 +106,9 @@ const SENTENCES = [
   {l:1, s:3, pre:'', post:'אַתָּה?', opts:['מִי','עַכְשָׁיו','מֵאֵיפֹה'], ok:'מֵאֵיפֹה', en:'Where are you (m) from?'},
   {l:1, s:3, pre:'שָׁלוֹם, אֲנִי דָּן.', post:'!', opts:['מִשְׁפָּחָה','עַכְשָׁיו','נָעִים מְאוֹד'], ok:'נָעִים מְאוֹד', en:'Hello, I am Dan. Nice to meet you!'},
   {l:2, s:1, pre:'', post:'אַתָּה גָּר?', opts:['מִי','גַּם','אֵיפֹה'], ok:'אֵיפֹה', en:'Where do you (m) live?'},
-  {l:2, s:1, pre:'דָּן', post:'בְּתֵל אָבִיב.', opts:['גָּרָה','גָּרְתִּי','גָּר'], ok:'גָּר', en:'Dan lives (m) in Tel Aviv.'},
-  {l:2, s:1, pre:'תָּמָר', post:'בְּחֵיפָה.', opts:['גָּר','גָּרְנוּ','גָּרָה'], ok:'גָּרָה', en:'Tamar lives (f) in Haifa.'},
-  {l:2, s:2, pre:'אַחַת,', post:', שָׁלוֹשׁ', opts:['שְׁנַיִם','חָמֵשׁ','שְׁתַּיִם'], ok:'שְׁתַּיִם', en:'One, two, three (counting uses the female form)'},
+  {l:2, s:1, pre:'דָּן', post:'בְּתֵל אָבִיב.', opts:['גָּרָה','אֵיפֹה','גָּר'], ok:'גָּר', en:'Dan lives (m) in Tel Aviv.'},
+  {l:2, s:1, pre:'תָּמָר', post:'בְּחֵיפָה.', opts:['גָּר','עִיר','גָּרָה'], ok:'גָּרָה', en:'Tamar lives (f) in Haifa.'},
+  {l:2, s:2, pre:'אַחַת,', post:', שָׁלוֹשׁ', opts:['שְׁנַיִם','אֶחָד','שְׁתַּיִם'], ok:'שְׁתַּיִם', en:'One, two, three (counting uses the female form)'},
   {l:2, s:2, pre:'אַחַת, שְׁתַּיִם,', post:'', opts:['אֶחָד','שְׁנַיִם','שָׁלוֹשׁ'], ok:'שָׁלוֹשׁ', en:'One, two, three'},
   {l:2, s:3, pre:'דָּן גָּר', post:'עַכְשָׁיו.', opts:['שָׁם','אֵיפֹה','פֹּה'], ok:'פֹּה', en:'Dan lives here now.'},
   {l:2, s:3, pre:'דָּן', post:'מִגֶּרְמַנְיָה.', opts:['עוֹלָה חֲדָשָׁה','טוֹב','עוֹלֶה חָדָשׁ'], ok:'עוֹלֶה חָדָשׁ', en:'Dan is a new immigrant (m) from Germany.'},
@@ -134,7 +134,7 @@ const GRAMMAR = {
   L1S2:{t:'Man or woman?', b:'Some words change for a man or a woman. Others are the same for both.', ex:[['אַתָּה · הוּא','you · he (a man)'],['אַתְּ · הִיא','you · she (a woman)'],['אֲנִי · אֲנַחְנוּ · מִי','the same for both']]},
   L1S3:{t:'"from" at the start of a word', b:'מֵ or מִ at the start of a word means "from".', ex:[['מֵאֵיפֹה?','from where?'],['מִגֶּרְמַנְיָה','from Germany']]},
   L2S1:{t:'Verbs: man or woman', b:'The verb changes for a man or a woman. And בְּ at the start of a word means "in".', ex:[['דָּן גָּר','Dan lives'],['תָּמָר גָּרָה','Tamar lives'],['בְּתֵל אָבִיב','in Tel Aviv']]},
-  L2S2:{t:'Numbers have two forms', b:'One and two change for male and female words. When you just count, use the female form.', ex:[['בַּיִת אֶחָד','one house (house = m)'],['עִיר אַחַת','one city (city = f)'],['אַחַת, שְׁתַּיִם, שָׁלוֹשׁ','counting: 1, 2, 3']]},
+  L2S2:{t:'Numbers have two forms', b:'Every number has a male and a female form. Here you learn the female forms of 3, 4 and 5, because we use them when we count.', ex:[['בַּיִת אֶחָד','one house (house = m)'],['עִיר אַחַת','one city (city = f)'],['אַחַת, שְׁתַּיִם, שָׁלוֹשׁ','counting: 1, 2, 3']]},
   L2S3:{t:'The describing word comes after', b:'First the thing, then what it is like.', ex:[['בַּיִת טוֹב','a good house']]}
 };
 
