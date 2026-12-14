@@ -2,56 +2,60 @@
 // Words come from /lernen/1.html and /lernen/2.html (same text), with 3 small fixes noted below.
 // Audio: put a recording at nisayon/audio/<id>.mp3 and its play button starts working.
 
-// ---------- Lesson 0: letters ----------
+// ---------- Letters ----------
+// No whole-alphabet gate (outside review, 14 Dec 2026): lesson 0 teaches 3-4 letters + 1 vowel per part
+// and ends each part by reading real words. part:0 = taught "just in time", right before the first word that needs it.
 // sound = what the learner picks in the quiz. Letters with the same sound (א/ע, ט/ת) are never offered together.
 const LETTERS = [
   // part 1
   {id:'alef',  ch:'א', name:'Alef',  sound:'silent', ex:'אֲנִי', exEn:'I', mark:'א', note:'Alef has no sound of its own. It carries a vowel: אֲ = "a".', part:1},
   {id:'bet',   ch:'ב', name:'Bet / Vet', sound:'b / v', ex:'בַּיִת', exEn:'house', mark:'ב', note:'With a dot inside (בּ) = b. Without the dot (ב) = v, as in תֵּל אָבִיב.', part:1},
-  {id:'gimel', ch:'ג', name:'Gimel', sound:'g', ex:'גַּם', exEn:'also', mark:'ג', note:'Always a hard g, as in "go".', part:1},
-  {id:'dalet', ch:'ד', name:'Dalet', sound:'d', ex:'דָּן', exEn:'Dan (a name)', mark:'ד', note:'Looks a bit like ר (r). Dalet has a corner.', part:1},
-  {id:'he',    ch:'ה', name:'He',    sound:'h', ex:'הוּא', exEn:'he', mark:'ה', note:'At the end of a word ה is usually silent: מִשְׁפָּחָה.', part:1},
-  {id:'vav',   ch:'ו', name:'Vav',   sound:'v (or o, u)', ex:'וֶרֶד', exEn:'rose', mark:'ו', note:'Vav is a v, but it is also a vowel: וֹ = o (שָׁלוֹם), וּ = u (הוּא).', part:1},
+  {id:'gimel', ch:'ג', name:'Gimel', sound:'g', ex:'גַּם', exEn:'also', mark:'ג', note:'Always a hard g, as in "go".', part:2},
+  {id:'dalet', ch:'ד', name:'Dalet', sound:'d', ex:'דָּן', exEn:'Dan (a name)', mark:'ד', note:'Looks a bit like ר (r). Dalet has a corner.', part:2},
+  {id:'he',    ch:'ה', name:'He',    sound:'h', ex:'הוּא', exEn:'he', mark:'ה', note:'At the end of a word ה is usually silent: מִשְׁפָּחָה.', part:2},
+  {id:'vav',   ch:'ו', name:'Vav',   sound:'v (or o, u)', ex:'וֶרֶד', exEn:'rose', mark:'ו', note:'Vav is a v, but it is also a vowel: וֹ = o (שָׁלוֹם), וּ = u (הוּא).', part:0},
   // part 2
-  {id:'zayin', ch:'ז', name:'Zayin', sound:'z', ex:'זֶה', exEn:'this', mark:'ז', note:'Looks like ו (v) with a little hat.', part:2},
-  {id:'het',   ch:'ח', name:'Het',   sound:'kh', ex:'חָמֵשׁ', exEn:'five', mark:'ח', note:'A "kh" from the throat, like Bach in German.', part:2},
-  {id:'tet',   ch:'ט', name:'Tet',   sound:'t', ex:'טוֹב', exEn:'good', mark:'ט', note:'Sounds the same as ת (Tav).', part:2},
-  {id:'yod',   ch:'י', name:'Yod',   sound:'y', ex:'יִשְׂרָאֵל', exEn:'Israel', mark:'י', note:'The smallest letter. It is also part of the vowel "i": מִי.', part:2},
-  {id:'kaf',   ch:'כ', name:'Kaf / Khaf', sound:'k / kh', ex:'כֵּן', exEn:'yes', mark:'כ', note:'With a dot (כּ) = k. Without the dot (כ) = kh, as in עַכְשָׁיו.', part:2},
-  {id:'lamed', ch:'ל', name:'Lamed', sound:'l', ex:'לֹא', exEn:'no', mark:'ל', note:'The tallest letter. It goes up above the line.', part:2},
+  {id:'zayin', ch:'ז', name:'Zayin', sound:'z', ex:'זֶה', exEn:'this', mark:'ז', note:'Looks like ו (v) with a little hat.', part:0},
+  {id:'het',   ch:'ח', name:'Het',   sound:'kh', ex:'חָמֵשׁ', exEn:'five', mark:'ח', note:'A "kh" from the throat, like Bach in German.', part:0},
+  {id:'tet',   ch:'ט', name:'Tet',   sound:'t', ex:'טוֹב', exEn:'good', mark:'ט', note:'Sounds the same as ת (Tav).', part:0},
+  {id:'yod',   ch:'י', name:'Yod',   sound:'y', ex:'יִשְׂרָאֵל', exEn:'Israel', mark:'י', note:'The smallest letter. It is also part of the vowel "i": מִי.', part:3},
+  {id:'kaf',   ch:'כ', name:'Kaf / Khaf', sound:'k / kh', ex:'כֵּן', exEn:'yes', mark:'כ', note:'With a dot (כּ) = k. Without the dot (כ) = kh, as in עַכְשָׁיו.', part:0},
+  {id:'lamed', ch:'ל', name:'Lamed', sound:'l', ex:'לֹא', exEn:'no', mark:'ל', note:'The tallest letter. It goes up above the line.', part:3},
   // part 3
   {id:'mem',   ch:'מ', name:'Mem',   sound:'m', ex:'מִי', exEn:'who?', mark:'מ', note:'At the end of a word it looks different: ם.', part:3},
-  {id:'nun',   ch:'נ', name:'Nun',   sound:'n', ex:'נָעִים', exEn:'pleasant', mark:'נ', note:'At the end of a word it looks different: ן.', part:3},
-  {id:'samekh',ch:'ס', name:'Samekh',sound:'s', ex:'סְטוּדֶנְט', exEn:'student', mark:'ס', note:'A closed circle. Sounds like שׂ (Sin).', part:3},
-  {id:'ayin',  ch:'ע', name:'Ayin',  sound:'silent', ex:'עִיר', exEn:'city', mark:'ע', note:'Like Alef, it carries a vowel and has no sound of its own today.', part:3},
-  {id:'pe',    ch:'פ', name:'Pe / Fe', sound:'p / f', ex:'פֹּה', exEn:'here', mark:'פ', note:'With a dot (פּ) = p. Without the dot = f. At the end of a word: ף.', part:3},
-  {id:'tzadi', ch:'צ', name:'Tzadi', sound:'tz', ex:'צִפּוֹר', exEn:'bird', mark:'צ', note:'"tz" as in "pizza". At the end of a word: ץ.', part:3},
+  {id:'nun',   ch:'נ', name:'Nun',   sound:'n', ex:'נָעִים', exEn:'pleasant', mark:'נ', note:'At the end of a word it looks different: ן.', part:0},
+  {id:'samekh',ch:'ס', name:'Samekh',sound:'s', ex:'סְטוּדֶנְט', exEn:'student', mark:'ס', note:'A closed circle. Sounds like שׂ (Sin).', part:0},
+  {id:'ayin',  ch:'ע', name:'Ayin',  sound:'silent', ex:'עִיר', exEn:'city', mark:'ע', note:'Like Alef, it carries a vowel and has no sound of its own today.', part:0},
+  {id:'pe',    ch:'פ', name:'Pe / Fe', sound:'p / f', ex:'פֹּה', exEn:'here', mark:'פ', note:'With a dot (פּ) = p. Without the dot = f. At the end of a word: ף.', part:0},
+  {id:'tzadi', ch:'צ', name:'Tzadi', sound:'tz', ex:'צִפּוֹר', exEn:'bird', mark:'צ', note:'"tz" as in "pizza". At the end of a word: ץ.', part:0},
   // part 4
-  {id:'kuf',   ch:'ק', name:'Kuf',   sound:'k', ex:'קָטָן', exEn:'small', mark:'ק', note:'Sounds like כּ (Kaf with a dot). Its leg goes below the line.', part:4},
-  {id:'resh',  ch:'ר', name:'Resh',  sound:'r', ex:'רְחוֹב', exEn:'street', mark:'ר', note:'Round corner. Compare ד (d), which has a sharp corner.', part:4},
-  {id:'shin',  ch:'ש', name:'Shin / Sin', sound:'sh / s', ex:'שֵׁם', exEn:'name', mark:'ש', note:'Dot on the right (שׁ) = sh. Dot on the left (שׂ) = s, as in יִשְׂרָאֵל.', part:4},
-  {id:'tav',   ch:'ת', name:'Tav',   sound:'t', ex:'תֵּל אָבִיב', exEn:'Tel Aviv', mark:'ת', note:'Sounds the same as ט (Tet).', part:4},
-  {id:'kaf-s', ch:'ך', name:'Final Khaf', sound:'kh (end)', ex:'מֶלֶךְ', exEn:'king', mark:'ך', note:'This is כ at the end of a word. Long leg down.', part:4},
-  {id:'mem-s', ch:'ם', name:'Final Mem',  sound:'m (end)', ex:'שָׁלוֹם', exEn:'hello', mark:'ם', note:'This is מ at the end of a word. A closed box.', part:4},
-  {id:'nun-s', ch:'ן', name:'Final Nun',  sound:'n (end)', ex:'כֵּן', exEn:'yes', mark:'ן', note:'This is נ at the end of a word. A long line down.', part:4},
-  {id:'pe-s',  ch:'ף', name:'Final Fe',   sound:'f (end)', ex:'כֶּסֶף', exEn:'money', mark:'ף', note:'This is פ at the end of a word.', part:4},
-  {id:'tzadi-s',ch:'ץ',name:'Final Tzadi',sound:'tz (end)', ex:'אֶרֶץ', exEn:'country', mark:'ץ', note:'This is צ at the end of a word.', part:4}
+  {id:'kuf',   ch:'ק', name:'Kuf',   sound:'k', ex:'קָטָן', exEn:'small', mark:'ק', note:'Sounds like כּ (Kaf with a dot). Its leg goes below the line.', part:0},
+  {id:'resh',  ch:'ר', name:'Resh',  sound:'r', ex:'רְחוֹב', exEn:'street', mark:'ר', note:'Round corner. Compare ד (d), which has a sharp corner.', part:0},
+  {id:'shin',  ch:'ש', name:'Shin / Sin', sound:'sh / s', ex:'שֵׁם', exEn:'name', mark:'ש', note:'Dot on the right (שׁ) = sh. Dot on the left (שׂ) = s, as in יִשְׂרָאֵל.', part:0},
+  {id:'tav',   ch:'ת', name:'Tav',   sound:'t', ex:'תֵּל אָבִיב', exEn:'Tel Aviv', mark:'ת', note:'Sounds the same as ט (Tet).', part:1},
+  {id:'kaf-s', ch:'ך', name:'Final Khaf', sound:'kh (end)', ex:'מֶלֶךְ', exEn:'king', mark:'ך', note:'This is כ at the end of a word. Long leg down.', part:0},
+  {id:'mem-s', ch:'ם', name:'Final Mem',  sound:'m (end)', ex:'שָׁלוֹם', exEn:'hello', mark:'ם', note:'This is מ at the end of a word. A closed box.', part:3},
+  {id:'nun-s', ch:'ן', name:'Final Nun',  sound:'n (end)', ex:'כֵּן', exEn:'yes', mark:'ן', note:'This is נ at the end of a word. A long line down.', part:0},
+  {id:'pe-s',  ch:'ף', name:'Final Fe',   sound:'f (end)', ex:'כֶּסֶף', exEn:'money', mark:'ף', note:'This is פ at the end of a word.', part:0},
+  {id:'tzadi-s',ch:'ץ',name:'Final Tzadi',sound:'tz (end)', ex:'אֶרֶץ', exEn:'country', mark:'ץ', note:'This is צ at the end of a word.', part:0}
 ];
 
 // Part 5: vowels (nikud), then reading real words from lessons 1-2.
+// Vowel signs. part = taught in lesson 0; part 0 = just in time. marks = nikud signs that make this vowel.
 const VOWELS = [
-  {id:'v-a', show:'בָּ  בַּ  אֲ', say:'a', note:'A small T or a line under the letter = "a" (ba). With two dots next to it (אֲ, as in אֲנִי) it is a short "a".'},
-  {id:'v-e', show:'בֶּ  בֵּ', say:'e', note:'Three dots or two dots under the letter = "e" (be).'},
-  {id:'v-i', show:'בִּי  בִּ', say:'i', note:'One dot under the letter = "i" (bi). Often with י after it.'},
-  {id:'v-o', show:'בּוֹ  בֹּ', say:'o', note:'A dot on top = "o" (bo). Often on a ו: וֹ.'},
-  {id:'v-u', show:'בּוּ  בֻּ', say:'u', note:'A ו with a dot in its middle (וּ), or three slanted dots = "u" (bu).'},
-  {id:'v-sh', show:'בְּ', say:'short e / nothing', note:'Two dots one above the other (shva) = a very short "e", or no vowel.'}
+  {id:'v-a', part:1, marks:'ֲַָ', show:'בָּ  בַּ', say:'a', note:'A small T or a line under the letter = "a": בָּ = ba. Two dots next to it (אֲ, as in אֲנִי) is a short "a".'},
+  {id:'v-i', part:3, marks:'ִ', show:'בִּי  בִּ', say:'i', note:'One dot under the letter = "i": בִּ = bi. Often with a י after it, which is then silent.'},
+  {id:'v-o', part:0, marks:'ֹ', show:'בּוֹ  בֹּ', say:'o', note:'A dot on top = "o": בּוֹ = bo. Often on a ו (וֹ): then the ו is not "v", it is "o".'},
+  {id:'v-u', part:0, marks:'', show:'בּוּ  בֻּ', say:'u', note:'A ו with a dot in its middle (וּ) = "u": בּוּ = bu. Three slanted dots (בֻּ) are also "u".'},
+  {id:'v-e', part:0, marks:'ֱֵֶ', show:'בֶּ  בֵּ', say:'e', note:'Three dots or two dots under the letter = "e": בֶּ = be.'},
+  {id:'v-sh', part:0, marks:'ְ', show:'בְּ', say:'short e / nothing', note:'Two dots one above the other (shva) = a very short "e", or no vowel at all: אַתְּ = at.'}
 ];
-const READ_WORDS = [
-  {he:'מִי', say:'mi'}, {he:'לֹא', say:'lo'}, {he:'גַּם', say:'gam'}, {he:'כֵּן', say:'ken'},
-  {he:'הוּא', say:'hu'}, {he:'הִיא', say:'hi'}, {he:'שֵׁם', say:'shem'}, {he:'טוֹב', say:'tov'},
-  {he:'דָּן', say:'dan'}, {he:'פֹּה', say:'po'}, {he:'עִיר', say:'ir'}, {he:'שָׁם', say:'sham'}
-];
+// Lesson 0: what each part reads at the end. Only letters and vowels taught so far.
+const READ = {
+  1:{items:[{he:'אַבָּא', say:'a-ba', en:'dad'},{he:'בַּת', say:'bat', en:'daughter'},{he:'בָּא', say:'ba', en:'comes'}], fake:['ta','at','tab']},
+  2:{items:[{he:'דָּג', say:'dag', en:'fish'},{he:'גַּג', say:'gag', en:'roof'},{he:'אַתָּה', say:'a-ta', en:'you (m)'}], fake:['gad','dad','ha-ta']},
+  3:{items:[{he:'מִי', say:'mi', en:'who?'},{he:'אִמָּא', say:'i-ma', en:'mom'},{he:'יָם', say:'yam', en:'sea'},{he:'לִי', say:'li', en:'to me'}], fake:['ma','lam','yi-ma']}
+};
 
 // ---------- Lessons 1-2: words ----------
 // pair:true = two forms on one card (e.g. yes / no). Those are practised by choosing, not by spelling.
