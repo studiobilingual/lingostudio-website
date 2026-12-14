@@ -94,23 +94,52 @@ const WORDS = [
   {id:'w215', l:2, s:3, he:'טוֹב', tr:'tov', en:'Good (m)', g:'m', ex:'הַבַּיִת שֶׁלְּךָ טוֹב?', exEn:'Is your house good?'}
 ];
 
-// Short sentences: pick the missing word. Only after its word was taught (need = word id).
+// Short sentences: pick the missing word. Only words already taught (names and places are allowed).
 const SENTENCES = [
-  {need:'w102', l:1, s:1, pre:'', post:'דָּן.', opts:['אַתָּה','הוּא','אֲנִי'], ok:'אֲנִי', en:'I am Dan.'},
-  {need:'w103', l:1, s:1, pre:'', post:'יִשְׂרְאֵלִי?', opts:['אַתְּ','הוּא','אַתָּה'], ok:'אַתָּה', en:'Are you (m) Israeli?'},
-  {need:'w104', l:1, s:1, pre:'', post:'יִשְׂרְאֵלִית?', opts:['אַתָּה','הוּא','אַתְּ'], ok:'אַתְּ', en:'Are you (f) Israeli?'},
-  {need:'w106', l:1, s:2, pre:'', post:'מוֹרָה.', opts:['הוּא','אַתָּה','הִיא'], ok:'הִיא', en:'She is a teacher.'},
-  {need:'w108', l:1, s:2, pre:'', post:'אַתָּה?', opts:['אֲנִי','הִיא','מִי'], ok:'מִי', en:'Who are you (m)?'},
-  {need:'w107', l:1, s:2, pre:'', post:'עוֹלִים חֲדָשִׁים.', opts:['אֲנִי','הוּא','אֲנַחְנוּ'], ok:'אֲנַחְנוּ', en:'We are new immigrants.'},
-  {need:'w111', l:1, s:3, pre:'', post:'אֲנִי!', opts:['לֹא','מִי','גַּם'], ok:'גַּם', en:'Me too!'},
-  {need:'w112', l:1, s:3, pre:'', post:'אַתָּה?', opts:['מִי','עַכְשָׁיו','מֵאֵיפֹה'], ok:'מֵאֵיפֹה', en:'Where are you (m) from?'},
-  {need:'w114', l:1, s:3, pre:'שְׁמִי דָּן.', post:'!', opts:['מִשְׁפָּחָה','עַכְשָׁיו','נָעִים מְאוֹד'], ok:'נָעִים מְאוֹד', en:'My name is Dan. Nice to meet you!'},
-  {need:'w201', l:2, s:1, pre:'', post:'אַתָּה גָּר?', opts:['מִי','גַּם','אֵיפֹה'], ok:'אֵיפֹה', en:'Where do you (m) live?'},
-  {need:'w202', l:2, s:1, pre:'דָּן', post:'בְּתֵל אָבִיב.', opts:['גָּרָה','גָּרְתִּי','גָּר'], ok:'גָּר', en:'Dan lives (m) in Tel Aviv.'},
-  {need:'w202', l:2, s:1, pre:'תָּמָר', post:'בְּחֵיפָה.', opts:['גָּר','גָּרְנוּ','גָּרָה'], ok:'גָּרָה', en:'Tamar lives (f) in Haifa.'},
-  {need:'w208', l:2, s:2, pre:'דָּן גָּר בְּחֶדֶר', post:'.', opts:['אַחַת','שְׁנַיִם','אֶחָד'], ok:'אֶחָד', en:'Dan lives in one room. (room = m)'},
-  {need:'w210', l:2, s:2, pre:'דָּן גָּר בְּיִשְׂרָאֵל', post:'שָׁנִים.', opts:['אֶחָד','שְׁנַיִם','שָׁלוֹשׁ'], ok:'שָׁלוֹשׁ', en:'Dan has lived in Israel for three years.'},
-  {need:'w213', l:2, s:3, pre:'דָּן גָּר', post:'עַכְשָׁיו.', opts:['שָׁם','אֵיפֹה','פֹּה'], ok:'פֹּה', en:'Dan lives here now.'},
-  {need:'w214', l:2, s:3, pre:'דָּן', post:'מִגֶּרְמַנְיָה.', opts:['עוֹלָה חֲדָשָׁה','יִשְׂרְאֵלִי','עוֹלֶה חָדָשׁ'], ok:'עוֹלֶה חָדָשׁ', en:'Dan is a new immigrant (m) from Germany.'},
-  {need:'w212', l:2, s:3, pre:'דָּן גָּר בְּקוֹמָה', post:'.', opts:['שָׁלוֹשׁ','אַרְבַּע','חָמֵשׁ'], ok:'חָמֵשׁ', en:'Dan lives on floor five.'}
+  {l:1, s:1, pre:'', post:'דָּן.', opts:['אַתָּה','הוּא','אֲנִי'], ok:'אֲנִי', en:'I am Dan.'},
+  {l:1, s:1, pre:'', post:'דָּן?', opts:['אַתְּ','אֲנִי','אַתָּה'], ok:'אַתָּה', en:'Are you (m) Dan?'},
+  {l:1, s:1, pre:'', post:'תָּמָר?', opts:['אַתָּה','הוּא','אַתְּ'], ok:'אַתְּ', en:'Are you (f) Tamar?'},
+  {l:1, s:2, pre:'', post:'תָּמָר.', opts:['הוּא','אַתָּה','הִיא'], ok:'הִיא', en:'She is Tamar.'},
+  {l:1, s:2, pre:'', post:'אַתָּה?', opts:['אֲנִי','הִיא','מִי'], ok:'מִי', en:'Who are you (m)?'},
+  {l:1, s:2, pre:'שָׁלוֹם!', post:'דָּן וְתָמָר.', opts:['אֲנִי','הוּא','אֲנַחְנוּ'], ok:'אֲנַחְנוּ', en:'Hello! We are Dan and Tamar.'},
+  {l:1, s:3, pre:'', post:'אֲנִי!', opts:['לֹא','מִי','גַּם'], ok:'גַּם', en:'Me too!'},
+  {l:1, s:3, pre:'', post:'אַתָּה?', opts:['מִי','עַכְשָׁיו','מֵאֵיפֹה'], ok:'מֵאֵיפֹה', en:'Where are you (m) from?'},
+  {l:1, s:3, pre:'שָׁלוֹם, אֲנִי דָּן.', post:'!', opts:['מִשְׁפָּחָה','עַכְשָׁיו','נָעִים מְאוֹד'], ok:'נָעִים מְאוֹד', en:'Hello, I am Dan. Nice to meet you!'},
+  {l:2, s:1, pre:'', post:'אַתָּה גָּר?', opts:['מִי','גַּם','אֵיפֹה'], ok:'אֵיפֹה', en:'Where do you (m) live?'},
+  {l:2, s:1, pre:'דָּן', post:'בְּתֵל אָבִיב.', opts:['גָּרָה','גָּרְתִּי','גָּר'], ok:'גָּר', en:'Dan lives (m) in Tel Aviv.'},
+  {l:2, s:1, pre:'תָּמָר', post:'בְּחֵיפָה.', opts:['גָּר','גָּרְנוּ','גָּרָה'], ok:'גָּרָה', en:'Tamar lives (f) in Haifa.'},
+  {l:2, s:2, pre:'אַחַת,', post:', שָׁלוֹשׁ', opts:['שְׁנַיִם','חָמֵשׁ','שְׁתַּיִם'], ok:'שְׁתַּיִם', en:'One, two, three (counting uses the female form)'},
+  {l:2, s:2, pre:'אַחַת, שְׁתַּיִם,', post:'', opts:['אֶחָד','שְׁנַיִם','שָׁלוֹשׁ'], ok:'שָׁלוֹשׁ', en:'One, two, three'},
+  {l:2, s:3, pre:'דָּן גָּר', post:'עַכְשָׁיו.', opts:['שָׁם','אֵיפֹה','פֹּה'], ok:'פֹּה', en:'Dan lives here now.'},
+  {l:2, s:3, pre:'דָּן', post:'מִגֶּרְמַנְיָה.', opts:['עוֹלָה חֲדָשָׁה','טוֹב','עוֹלֶה חָדָשׁ'], ok:'עוֹלֶה חָדָשׁ', en:'Dan is a new immigrant (m) from Germany.'},
+  {l:2, s:3, pre:'שָׁלוֹשׁ,', post:', חָמֵשׁ', opts:['שְׁתַּיִם','אַרְבַּע','אַחַת'], ok:'אַרְבַּע', en:'Three, four, five'},
+  {l:2, s:3, pre:'בַּיִת', post:'!', opts:['טוֹבָה','אַרְבַּע','טוֹב'], ok:'טוֹב', en:'A good house! (house = m)'}
 ];
+
+// Short dialogues at the end of each lesson. One line has a gap.
+const DIALOGS = [
+  {l:1, s:3, lines:[
+    {who:'דָּן', he:'שָׁלוֹם! מִי אַתְּ?', en:'Hello! Who are you (f)?'},
+    {who:'תָּמָר', pre:'אֲנִי תָּמָר.', post:'אַתָּה?', ok:'מֵאֵיפֹה', opts:['מֵאֵיפֹה','מִי','עַכְשָׁיו'], en:'I am Tamar. Where are you from?'},
+    {who:'דָּן', he:'אֲנִי מִגֶּרְמַנְיָה.', en:'I am from Germany.'}]},
+  {l:2, s:3, lines:[
+    {who:'תָּמָר', he:'אֵיפֹה אַתָּה גָּר?', en:'Where do you (m) live?'},
+    {who:'דָּן', pre:'אֲנִי גָּר', post:', בְּתֵל אָבִיב.', ok:'פֹּה', opts:['פֹּה','אֵיפֹה','חָמֵשׁ'], en:'I live here, in Tel Aviv.'},
+    {who:'תָּמָר', he:'גַּם אֲנִי גָּרָה בְּתֵל אָבִיב!', en:'I live in Tel Aviv too!'}]}
+];
+
+// One small grammar note per step, shown before the sentences.
+const GRAMMAR = {
+  L1S1:{t:'No "am / is / are"', b:'Hebrew has no word for "am", "is" or "are" in the present.', ex:[['אֲנִי דָּן.','I am Dan.'],['אַתָּה דָּן?','Are you Dan?']]},
+  L1S2:{t:'Man or woman?', b:'Some words change for a man or a woman. Others are the same for both.', ex:[['אַתָּה · הוּא','you · he (a man)'],['אַתְּ · הִיא','you · she (a woman)'],['אֲנִי · אֲנַחְנוּ · מִי','the same for both']]},
+  L1S3:{t:'"from" at the start of a word', b:'מֵ or מִ at the start of a word means "from".', ex:[['מֵאֵיפֹה?','from where?'],['מִגֶּרְמַנְיָה','from Germany']]},
+  L2S1:{t:'Verbs: man or woman', b:'The verb changes for a man or a woman. And בְּ at the start of a word means "in".', ex:[['דָּן גָּר','Dan lives'],['תָּמָר גָּרָה','Tamar lives'],['בְּתֵל אָבִיב','in Tel Aviv']]},
+  L2S2:{t:'Numbers have two forms', b:'One and two change for male and female words. When you just count, use the female form.', ex:[['בַּיִת אֶחָד','one house (house = m)'],['עִיר אַחַת','one city (city = f)'],['אַחַת, שְׁתַּיִם, שָׁלוֹשׁ','counting: 1, 2, 3']]},
+  L2S3:{t:'The describing word comes after', b:'First the thing, then what it is like.', ex:[['בַּיִת טוֹב','a good house']]}
+};
+
+// Letters that look alike: practised against each other.
+const LOOKALIKE = [['ב','כ','פ'],['ד','ר','ך'],['ה','ח','ת'],['ו','ז','ן'],['ס','ם'],['ע','צ'],['ג','נ'],['ט','מ'],['ש','ע']];
+
+// Word groups that are easy to mix up (used for wrong options).
+const GROUP = {w102:'pr',w103:'pr',w104:'pr',w105:'pr',w106:'pr',w107:'pr',w108:'q',w112:'q',w201:'q',w208:'n',w209:'n',w210:'n',w211:'n',w212:'n',w203:'pl',w204:'pl',w205:'pl',w206:'pl',w213:'pl'};
