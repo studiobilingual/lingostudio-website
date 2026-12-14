@@ -53,7 +53,7 @@ const VOWELS = [
 // Lesson 0: what each part reads at the end. Only letters and vowels taught so far.
 const READ = {
   1:{items:[{id:'r-aba',he:'אַבָּא', say:'A-ba', en:'dad'},{id:'r-bat',he:'בַּת', say:'bat', en:'daughter'},{id:'r-ba',he:'בָּא', say:'ba', en:'comes / came (m)'}], fake:['ta','at','tab']},
-  2:{items:[{id:'r-dag',he:'דָּג', say:'dag', en:'fish'},{id:'r-gag',he:'גַּג', say:'gag', en:'roof'},{id:'w103',he:'אַתָּה', say:'a-TA', en:'you (m)'},{id:'r-dod',he:'דּוֹד', say:'dod', en:'uncle'}], fake:['gad','dad','HA-ta','dud']},
+  2:{items:[{id:'r-dag',he:'דָּג', say:'dag', en:'fish'},{id:'r-gag',he:'גַּג', say:'gag', en:'roof'},{id:'r-dod',he:'דּוֹד', say:'dod', en:'uncle'},{id:'r-hadod',he:'הַדּוֹד', say:'ha-DOD', en:'the uncle'}], fake:['gad','dad','ha-DAG','dud']},
   3:{items:[{id:'w108',he:'מִי', say:'mi', en:'who?'},{id:'r-ima',he:'אִמָּא', say:'I-ma', en:'mom'},{id:'r-yam',he:'יָם', say:'yam', en:'sea'},{id:'r-li',he:'לִי', say:'li', en:'to me'}], fake:['ma','lam','YI-ma']}
 };
 

@@ -322,7 +322,7 @@ function nextStep(){
   return null;
 }
 const LESSON_INFO={
-  0:{title:'Start reading',heTitle:'מַתְחִילִים לִקְרוֹא',sub:'3 short parts. Your first real word in 2 minutes. More letters come later, just before you need them.',steps:['3 letters + "a": read אַבָּא','4 letters + "o": read דּוֹד','4 letters + "i": read אִמָּא']},
+  0:{title:'Start reading',heTitle:'מַתְחִילִים לִקְרוֹא',sub:'3 short parts. Your first real word in 2 minutes. More letters come later, just before you need them.',steps:[['3 letters + "a": read ','אַבָּא'],['4 letters + "o": read ','דּוֹד'],['4 letters + "i": read ','אִמָּא']]},
   1:{title:'Hello',heTitle:'שָׁלוֹם',sub:'Introduce yourself',steps:[]},
   2:{title:'Where do you live?',heTitle:'אֵיפֹה גָּר?',sub:'Places and numbers 1–5',steps:[]}
 };
@@ -351,8 +351,8 @@ function screenHome(){
     h+=`<div class="card lesson"><div class="lesson-head"><div class="lesson-num">${l}</div><div><div class="lesson-title">${I.title} · ${he(I.heTitle)}</div><div class="lesson-sub">${I.sub}</div></div></div><div class="steps">`;
     for(let s=1;s<=nSteps;s++){
       const id=stepId(l,s),d=isDone(id),isNext=id===nx;
-      const lab=stepLabel(l,s),labHe=/[א-ת]/.test(lab);
-      h+=`<button class="step ${d?'done':''} ${isNext?'next':''}" onclick="pickStep(${l},${s})"><span class="dot">${d?'✓':s}</span><span style="white-space:nowrap">${l===0?'Part':'Step'} ${s}${isNext?' · <b>next</b>':''}</span>${labHe?'<span class="st-he" lang="he" dir="rtl">'+esc(lab)+'</span>':'<span class="st-he">'+esc(lab)+'</span>'}</button>`;
+      const lab=stepLabel(l,s),labHe=!Array.isArray(lab)&&/[א-ת]/.test(lab);
+      h+=`<button class="step ${d?'done':''} ${isNext?'next':''}" onclick="pickStep(${l},${s})"><span class="dot">${d?'✓':s}</span><span style="white-space:nowrap">${l===0?'Part':'Step'} ${s}${isNext?' · <b>next</b>':''}</span>${Array.isArray(lab)?'<span class="st-he">'+esc(lab[0])+he(lab[1])+'</span>':labHe?'<span class="st-he" lang="he" dir="rtl">'+esc(lab)+'</span>':'<span class="st-he">'+esc(lab)+'</span>'}</button>`;
     }
     h+='</div></div>';
   }
@@ -424,18 +424,19 @@ function showTask(){
   hideSheet();
   if(Q.i>=Q.tasks.length)return finishSession();
   S.sess={tasks:Q.tasks,i:Q.i,meta:Q.meta,firstTry:Q.firstTry,known:Q.known||[],label:(Q.meta.label||'Review')+' · '+Math.round(Q.i/Q.tasks.length*100)+'% done'};save();
-  Q.answered=false;
+  Q.answered=false;Q.t0=Date.now();
   const t=Q.tasks[Q.i];
   TASKS[t.type](t);
 }
 function next(){Q.i++;showTask();}
+function measure(t,ok){try{const ms=Date.now()-(Q.t0||Date.now());track('proto_task',{type:t.type,item:t.wid||t.lid||t.key||'',ok:ok?1:0,again:t.again?1:0,ms});}catch(e){}}
 const NOT_Q=['introWord','introLetter','introVowel','grammar'];
 function retryAt(){ // place a retry after 3 real questions
   let n=0;for(let j=Q.i+1;j<Q.tasks.length;j++){if(!NOT_Q.includes(Q.tasks[j].type))n++;if(n===3)return j+1;}
   return Q.tasks.length;
 }
 function answered(ok,t,solutionHtml,msg,hinted){
-  if(Q.answered)return;Q.answered=true;
+  if(Q.answered)return;Q.answered=true;measure(t,ok&&!hinted);
   if(ok&&hinted){ // most letters came from hints: fine, but it does not count as remembered
     if(t.review&&!t.counted){t.counted=true;reviewKeep(t.wid);}
     const key=t.type+':'+(t.wid||'');if(!(key in Q.firstTry))Q.firstTry[key]=false;
@@ -470,7 +471,7 @@ const TASKS={
     const w=W[t.wid];
     render(progressHtml()+`<div class="card"><div class="kind">New word</div>
       <div class="he-big" lang="he">${esc(H(w.he))}</div>
-      ${S.translit?'<div class="tr">'+esc(w.tr)+'</div>':''}
+      ${S.translit?'<div class="tr">'+esc(w.tr)+'</div>'+(/[A-Z]/.test(w.tr)?'<div class="muted" style="text-align:center;font-size:12px">CAPITALS = say this part stronger</div>':''):''}
       <div class="en">${esc(w.en)}${w.g?'<span class="tag '+w.g+'">'+(w.g==='m'?'masc.':'fem.')+'</span>':''}</div>
       ${audioBtn(w.id)}
       <div class="ex"><div class="h" lang="he">${esc(H(w.ex))}</div><div class="e">${esc(w.exEn)}</div></div>
@@ -568,9 +569,9 @@ const TASKS={
     const pool=letterPool(new Set(t.pool||[])).filter(x=>x.id!==L.id&&!sameSound(x,L));
     const others=[];for(const x of uniqBy(shuffle(pool.filter(x=>looksLike(L.ch,x.ch))).concat(shuffle(pool)),x=>x.id)){if(others.length<3&&!others.some(o=>sameSound(o,x)))others.push(x);}
     const opts=shuffle([L,...others]);
-    render(progressHtml()+`<div class="kind">Which letter?</div><div class="card"><div class="en" style="font-size:28px">${esc(L.sound)}</div><div class="muted" style="text-align:center">as in ${he(t.exHe||L.ex)} (${esc(t.exEn||L.exEn)})</div></div>
+    render(progressHtml()+`<div class="kind">Which letter?</div><div class="card"><div class="en" style="font-size:28px">${esc(L.sound)}</div></div>
       <div class="opts" style="grid-template-columns:1fr 1fr">${opts.map(o=>'<button class="opt" lang="he" style="font-size:40px" data-ok="'+(o.id===L.id)+'" onclick="pick(this)">'+o.ch+'</button>').join('')}</div>`);
-    Q.cur={t,sol:L.ch};
+    Q.cur={t,sol:L.ch+' <span style="font-size:16px;font-weight:500" dir="ltr">as in</span> '+esc(t.exHe||L.ex)};
   },
   introVowel(t){
     const V=VOWELS.find(x=>x.id===t.key);
@@ -736,6 +737,9 @@ function startStep(l,s){
   if(l===0)return runSession(dueTasks(5).concat(letterTasks(s)),{kind:'step',id:'L0S'+s,l,s,signs:LETTERS.filter(x=>x.part===s).map(x=>x.id).concat(VOWELS.filter(v=>v.part===s).map(v=>v.id)),label:'Start reading, part '+s});
   const ws=WORDS.filter(w=>w.l===l&&w.s===s);
   const tasks=dueTasks(5); // 1. review first (only words that are due)
+  if(tasks.length<3){ // nothing due yet: a quick warm-up with words learned earlier today (does not move boxes)
+    Object.keys(S.words).filter(id=>W[id]&&!tasks.some(t=>t.wid===id)).sort((a,b)=>S.words[b].d-S.words[a].d).slice(0,3-tasks.length).forEach(id=>tasks.push({type:'pickEn',wid:id,warm:true}));
+  }
   // 2. introduce + recognise, two or three words at a time
   const groups=[ws.slice(0,2),ws.slice(2,4),ws.slice(4)];
   const taught=new Set();
@@ -764,15 +768,20 @@ function startStep(l,s){
 function letterTasks(p){
   // a few letters + one vowel, then read real words made only of what was taught
   const Ls=LETTERS.filter(x=>x.part===p),Vs=VOWELS.filter(v=>v.part===p),P=READ[p],tasks=[];
-  const taught=new Set(LETTERS.filter(x=>x.part&&x.part<p).map(x=>x.id));
+  const taught=new Set(LETTERS.filter(x=>x.part&&x.part<p).map(x=>x.id).concat(VOWELS.filter(v=>v.part&&v.part<p).map(v=>v.id)));
   const exFor=L=>P.items.find(r=>r.he.includes(L.ch))||{};
+  const early=[];
+  const readNow=()=>P.items.forEach(r=>{if(!early.includes(r.he)&&needs(r.he).every(x=>taught.has(x)||knowsSign(x))){early.push(r.he);tasks.push({type:'readWord',key:r.he,part:p});}});
   Ls.forEach((L,i)=>{
-    if(i===Ls.length-1)Vs.filter(V=>V.id!=='v-o').forEach(V=>tasks.push({type:'introVowel',key:V.id})); // the vowel sits on letters already shown
+    if(i===Ls.length-1){Vs.filter(V=>V.id!=='v-o').forEach(V=>{tasks.push({type:'introVowel',key:V.id});taught.add(V.id);});readNow();} // read a real word as soon as possible
     const ex=exFor(L);tasks.push({type:'introLetter',lid:L.id,exHe:ex.he,exEn:ex.en});taught.add(L.id);
   });
-  Vs.filter(V=>V.id==='v-o').forEach(V=>tasks.push({type:'introVowel',key:V.id})); // o comes right after ו
-  shuffle(Ls).forEach(L=>tasks.push({type:'pickSound',lid:L.id,pool:[...taught]}));
-  shuffle(Ls).forEach(L=>{const ex=exFor(L);tasks.push({type:'pickLetter',lid:L.id,pool:[...taught],exHe:ex.he,exEn:ex.en});});
+  Vs.filter(V=>V.id==='v-o').forEach(V=>{tasks.push({type:'introVowel',key:V.id});taught.add(V.id);}); // o comes right after ו
+  readNow();
+  // letters taught before this part count as known for reading
+  LETTERS.filter(x=>x.part&&x.part<p).forEach(x=>taught.add(x.id));VOWELS.filter(v=>v.part&&v.part<p).forEach(v=>taught.add(v.id));
+  shuffle(Ls).forEach(L=>tasks.push({type:'pickSound',lid:L.id,pool:[...taught].filter(x=>!x.startsWith('v-'))}));
+  shuffle(Ls).forEach(L=>{const ex=exFor(L);tasks.push({type:'pickLetter',lid:L.id,pool:[...taught].filter(x=>!x.startsWith('v-')),exHe:ex.he,exEn:ex.en});});
   shuffle(P.items).forEach(r=>tasks.push({type:'readWord',key:r.he,part:p}));
   if(p>1)shuffle(READ[p-1].items).slice(0,1).forEach(r=>tasks.push({type:'readWord',key:r.he,part:p-1}));
   return tasks;
