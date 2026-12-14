@@ -142,7 +142,7 @@ input.txt:focus{outline:none;border-color:var(--g1)}
 .toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--deep);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
 .toast.show{opacity:1}
 .switch{display:flex;align-items:center;justify-content:space-between;padding:12px 0;min-height:48px;border-bottom:1px solid var(--border)}
-.switch input[type=checkbox]{width:24px;height:24px;accent-color:var(--g1)}.switch select{font-size:16px;padding:6px}
+.switch input[type=checkbox]{width:24px;height:24px;accent-color:var(--g1)}.switch select{font-size:16px;padding:8px;min-height:44px;min-width:64px}
 .hidden{display:none!important}
 body.big .he-big{font-size:56px}body.big .opt[lang=he]{font-size:30px}body.big .sentence{font-size:32px}body.big .ex .h{font-size:24px}body.big .opt{font-size:20px}
 .go{margin-bottom:14px}
@@ -202,17 +202,28 @@ function norm(s,loose){
 }
 // Letters that sound the same today. In spelling recall a swap is "almost", not wrong (outside review, 14 Dec 2026).
 const SAME_SOUND=[['ט','ת'],['כ','ח'],['כ','ק'],['ב','ו'],['ס','ש'],['א','ע']];
-function soundSwap(given,target){
-  const g=norm(given),t=norm(target);
-  if(!g||g.length!==t.length||g===t)return null;
-  for(let i=0;i<g.length;i++){
-    if(g[i]===t[i])continue;
-    const a=g[i],b=t[i];
-    if(i===g.length-1&&[a,b].sort().join('')==='אה')continue;
-    if(!SAME_SOUND.some(p=>p.includes(a)&&p.includes(b)))return null;
-  }
-  for(let i=0;i<g.length;i++)if(g[i]!==t[i])return {wrote:g[i],right:t[i]};
-  return null;
+function soundSwap(given,target){ // target WITH nikud: the dots decide (בּ/ב, כּ/כ, שׁ/שׂ, וֹ/וּ)
+  const g=norm(given),T=[];
+  for(let i=0;i<target.length;i++){const c=target[i];
+    if(/[\u05D0-\u05EA]/.test(c)){let m='';for(let j=i+1;j<target.length&&/[\u0591-\u05C7]/.test(target[j]);j++)m+=target[j];T.push({c:FINALS[c]||c,m});}}
+  if(!g||g.length!==T.length||g===T.map(x=>x.c).join(''))return null;
+  const dag=x=>x.m.includes('\u05BC'),ok=(a,x,last)=>{
+    const b=x.c,pair=[a,b].sort().join('');
+    if(pair==='טת'||pair==='אע')return true;
+    if(last&&pair==='אה')return true;
+    if(b==='כ'&&a==='ח')return !dag(x);
+    if(b==='ח'&&a==='כ')return true;
+    if(b==='כ'&&a==='ק')return dag(x);
+    if(b==='ק'&&a==='כ')return true;
+    if(b==='ב'&&a==='ו')return !dag(x);
+    if(b==='ו'&&a==='ב')return !x.m.includes('\u05B9')&&!(dag(x)&&!/[\u05B0-\u05BB]/.test(x.m)); // only a consonant ו (v)
+    if(b==='ש'&&a==='ס')return x.m.includes('\u05C2'); // only sin (שׂ)
+    if(b==='ס'&&a==='ש')return true;
+    return false;
+  };
+  let diff=null;
+  for(let i=0;i<g.length;i++){if(g[i]===T[i].c)continue;if(!ok(g[i],T[i],i===g.length-1))return null;if(!diff)diff={wrote:g[i],right:T[i].c};}
+  return diff;
 }
 function checkTyped(given,target){
   const g=norm(given),t=norm(target);
@@ -311,7 +322,7 @@ function nextStep(){
   return null;
 }
 const LESSON_INFO={
-  0:{title:'Start reading',heTitle:'מַתְחִילִים לִקְרוֹא',sub:'3 short parts. Your first real word in 2 minutes. More letters come later, just before you need them.',steps:['א ב ת · אַ → אַבָּא','ה ד ג → דָּג','מ ל י · אִ → אִמָּא']},
+  0:{title:'Start reading',heTitle:'מַתְחִילִים לִקְרוֹא',sub:'3 short parts. Your first real word in 2 minutes. More letters come later, just before you need them.',steps:['3 letters + "a": read אַבָּא','4 letters + "o": read דּוֹד','4 letters + "i": read אִמָּא']},
   1:{title:'Hello',heTitle:'שָׁלוֹם',sub:'Introduce yourself',steps:[]},
   2:{title:'Where do you live?',heTitle:'אֵיפֹה גָּר?',sub:'Places and numbers 1–5',steps:[]}
 };
@@ -332,7 +343,7 @@ function screenHome(){
     ${weekHtml()}
   </div>
   ${n?'<button class="btn sec" style="margin-bottom:14px" onclick="screenWords()">📖 My words and their level</button>':''}
-  <div class="go">${S.sess?`<button class="btn" onclick="resumeSession()">▶ Continue where you stopped</button><div class="what">${esc(S.sess.label||'')}</div>`
+  <div class="go">${sessOk(S.sess)?`<button class="btn" onclick="resumeSession()">▶ Continue where you stopped</button><div class="what">${esc(S.sess.label||'')}</div>`
     :`<button class="btn" onclick="goNext()">${nx||due?'▶ Continue':'✓ All done for today'}</button><div class="what">${goWhat(nx,due)}</div>`}</div>`;
   if(due>5&&due<=10)h+=`<div class="card review-card"><div><h3>🔁 Review: ${due} word${due>1?'s':''}</h3><p>Words you learned before. 1–2 minutes.</p></div><button class="btn small" onclick="startReview()">Start</button></div>`;
   for(const l of [0,1,2]){
@@ -341,7 +352,7 @@ function screenHome(){
     for(let s=1;s<=nSteps;s++){
       const id=stepId(l,s),d=isDone(id),isNext=id===nx;
       const lab=stepLabel(l,s),labHe=/[א-ת]/.test(lab);
-      h+=`<button class="step ${d?'done':''} ${isNext?'next':''}" onclick="startStep(${l},${s})"><span class="dot">${d?'✓':s}</span><span style="white-space:nowrap">${l===0?'Part':'Step'} ${s}${isNext?' · <b>next</b>':''}</span>${labHe?'<span class="st-he" lang="he" dir="rtl">'+esc(lab)+'</span>':'<span class="st-he">'+esc(lab)+'</span>'}</button>`;
+      h+=`<button class="step ${d?'done':''} ${isNext?'next':''}" onclick="pickStep(${l},${s})"><span class="dot">${d?'✓':s}</span><span style="white-space:nowrap">${l===0?'Part':'Step'} ${s}${isNext?' · <b>next</b>':''}</span>${labHe?'<span class="st-he" lang="he" dir="rtl">'+esc(lab)+'</span>':'<span class="st-he">'+esc(lab)+'</span>'}</button>`;
     }
     h+='</div></div>';
   }
@@ -407,7 +418,8 @@ function progressHtml(){
   return `<div class="sess-top"><button class="icon-btn" onclick="quitSession()">✕</button><div class="sbar"><i style="width:${p}%"></i></div></div>`;
 }
 function quitSession(){hideSheet();Q=null;screenHome();}
-function resumeSession(){const x=S.sess;if(!x)return goNext();Q={tasks:x.tasks,i:x.i,meta:x.meta,firstTry:x.firstTry||{},known:x.known||[],answered:false};showTask();}
+function sessOk(x){return x&&x.tasks&&x.tasks.every(t=>!t.wid||W[t.wid])&&x.tasks.every(t=>!t.lid||LETTERS.some(L=>L.id===t.lid))&&!(x.meta.id&&isDone(x.meta.id));}
+function resumeSession(){const x=S.sess;if(!sessOk(x)){delete S.sess;save();return goNext();}Q={tasks:x.tasks,i:x.i,meta:x.meta,firstTry:x.firstTry||{},known:x.known||[],answered:false};showTask();}
 function showTask(){
   hideSheet();
   if(Q.i>=Q.tasks.length)return finishSession();
@@ -417,12 +429,17 @@ function showTask(){
   TASKS[t.type](t);
 }
 function next(){Q.i++;showTask();}
+const NOT_Q=['introWord','introLetter','introVowel','grammar'];
+function retryAt(){ // place a retry after 3 real questions
+  let n=0;for(let j=Q.i+1;j<Q.tasks.length;j++){if(!NOT_Q.includes(Q.tasks[j].type))n++;if(n===3)return j+1;}
+  return Q.tasks.length;
+}
 function answered(ok,t,solutionHtml,msg,hinted){
   if(Q.answered)return;Q.answered=true;
   if(ok&&hinted){ // most letters came from hints: fine, but it does not count as remembered
-    if(t.review&&!t.counted){t.counted=true;}
+    if(t.review&&!t.counted){t.counted=true;reviewKeep(t.wid);}
     const key=t.type+':'+(t.wid||'');if(!(key in Q.firstTry))Q.firstTry[key]=false;
-    Q.tasks.splice(Math.min(Q.i+4,Q.tasks.length),0,Object.assign({},t,{again:true,counted:true}));
+    Q.tasks.splice(retryAt(),0,Object.assign({},t,{again:true,counted:true}));save();
     return showSheet(true,solutionHtml,'Done with help. It comes back once more, so you can do it alone.');
   }
   const key=t.type+':'+(t.wid||t.lid||t.key||'');
@@ -431,10 +448,10 @@ function answered(ok,t,solutionHtml,msg,hinted){
   if(!ok){
     const copy=Object.assign({},t,{again:true,counted:true});
     // keep at least 3 other questions between the mistake and the retry
-    const ahead=Q.tasks.slice(Q.i+1).filter(x=>!['introWord','introLetter','introVowel','grammar'].includes(x.type)).length;
+    const ahead=Q.tasks.slice(Q.i+1).filter(x=>!NOT_Q.includes(x.type)).length;
     if(ahead<3&&t.wid){const pool=Object.keys(S.words).concat(Q.meta.words||[]).filter((id,i,a)=>id!==t.wid&&W[id]&&a.indexOf(id)===i);
       shuffle(pool).slice(0,3-ahead).forEach(id=>Q.tasks.push({type:'pickEn',wid:id,filler:true}));}
-    Q.tasks.splice(Math.min(Q.i+4,Q.tasks.length),0,copy);
+    Q.tasks.splice(retryAt(),0,copy);
     // After a mistake in spelling: write the right answer once, right now.
     if((t.type==='tiles'||t.type==='type')&&!t.copy)Q.tasks.splice(Q.i+1,0,{type:'tiles',wid:t.wid,copy:true});
   }
@@ -480,7 +497,8 @@ const TASKS={
     const w=W[t.wid];
     const target=stripNikud(w.he).replace(/[^א-ת]/g,'');
     const letters=[...target];
-    const pool='אבגדהוזחטיכלמנסעפצקרשת'.split('').filter(c=>!letters.includes(c));
+    const known=letterPool().map(L=>L.ch).filter(c=>!'ךםןףץ'.includes(c));
+    const pool=(known.length>=letters.length+3?known:'אבגדהוזחטיכלמנסעפצקרשת'.split('')).filter(c=>!letters.includes(c));
     const extra=shuffle(pool).slice(0,Math.min(3,Math.max(2,6-letters.length+2)));
     Q.hintLetters=0;Q.tile={target,tiles:shuffle(t.copy?letters:[...letters,...extra]).map((c,i)=>({c,i,used:false})),built:[]};Q.hint=0;
     const head=t.copy?'<div class="copyword" lang="he">'+esc(H(w.he))+'</div><div class="en" style="font-size:18px">'+esc(w.en)+'</div>'
@@ -548,8 +566,8 @@ const TASKS={
   pickLetter(t){ // sound + example -> choose the letter
     const L=LETTERS.find(x=>x.id===t.lid);
     const pool=letterPool(new Set(t.pool||[])).filter(x=>x.id!==L.id&&!sameSound(x,L));
-    const alike=pool.filter(x=>looksLike(L.ch,x.ch));
-    const opts=shuffle([L,...uniqBy(shuffle(alike).concat(shuffle(pool)),x=>x.id).slice(0,3)]);
+    const others=[];for(const x of uniqBy(shuffle(pool.filter(x=>looksLike(L.ch,x.ch))).concat(shuffle(pool)),x=>x.id)){if(others.length<3&&!others.some(o=>sameSound(o,x)))others.push(x);}
+    const opts=shuffle([L,...others]);
     render(progressHtml()+`<div class="kind">Which letter?</div><div class="card"><div class="en" style="font-size:28px">${esc(L.sound)}</div><div class="muted" style="text-align:center">as in ${he(t.exHe||L.ex)} (${esc(t.exEn||L.exEn)})</div></div>
       <div class="opts" style="grid-template-columns:1fr 1fr">${opts.map(o=>'<button class="opt" lang="he" style="font-size:40px" data-ok="'+(o.id===L.id)+'" onclick="pick(this)">'+o.ch+'</button>').join('')}</div>`);
     Q.cur={t,sol:L.ch};
@@ -559,7 +577,7 @@ const TASKS={
     render(progressHtml()+`<div class="card"><div class="kind">Vowel sign</div>
       <div class="letter-big" lang="he" style="font-size:80px">${V.show}</div>
       <div class="en" style="font-size:26px">"${esc(V.say)}"</div>${audioBtn(V.id)}
-      ${t.word?'<div class="ex"><div class="e" style="text-align:center">You need it for the next word:</div><div class="h" lang="he" style="text-align:center;font-size:28px">'+esc(W[t.word].he)+'</div></div>':''}
+      ${t.word?'<div class="ex"><div class="e" style="text-align:center">You need it for the next word:</div><div class="h" lang="he" style="text-align:center;font-size:28px">'+esc(W[t.word].he)+'</div><div class="e" style="text-align:center">'+esc(W[t.word].en)+'</div></div>':''}
       <div class="tip">💡 ${tipHtml(V.note)}</div></div>
       <div class="bottom"><div class="in"><button class="btn" onclick="next()">Got it</button></div></div>`);
   },
@@ -567,7 +585,7 @@ const TASKS={
     const P=READ[t.part],R=P.items.find(x=>x.he===t.key);
     const others=uniqBy(shuffle(P.items.filter(x=>x!==R).map(x=>x.say).concat(P.fake)),x=>x).filter(x=>x!==R.say).slice(0,3);
     const opts=shuffle([R.say,...others]);
-    render(progressHtml()+`<div class="kind">Read it! How does it sound?</div><div class="card"><div class="he-big" lang="he" style="font-size:56px">${esc(R.he)}</div></div>
+    render(progressHtml()+`<div class="kind">Read it! How does it sound?</div><div class="card"><div class="he-big" lang="he" style="font-size:56px">${esc(R.he)}</div>${audioBtn(R.id)}</div>
       <div class="opts" style="grid-template-columns:1fr 1fr">${opts.map(o=>'<button class="opt" data-ok="'+(o===R.say)+'" onclick="pick(this)">'+esc(o)+'</button>').join('')}</div>`);
     Q.cur={t,sol:esc(R.he)+' = <span dir="ltr">'+esc(R.say)+' ('+esc(R.en)+')</span>'};
   }
@@ -590,11 +608,11 @@ function needs(text){
 }
 function knowsSign(id,extra){return !!S.skip0||S.lk.includes(id)||(extra&&extra.has(id));}
 function canSpell(w,extra){return needs(w.he).filter(id=>!id.startsWith('v-')).every(id=>knowsSign(id,extra));}
-function letterPool(extra){const k=LETTERS.filter(L=>knowsSign(L.id,extra));return k.length>=4?k:LETTERS.filter(L=>L.part>0||knowsSign(L.id,extra));}
+function letterPool(extra){return LETTERS.filter(L=>knowsSign(L.id,extra));} // only letters already taught
 function screenChart(){
   render(`<div class="top"><button class="icon-btn" onclick="screenHome()">← Back</button><div class="brand">All letters</div><span></span></div>
   <div class="card"><div class="muted" style="margin-bottom:10px">Green = you learned it. New letters come in the lessons, just before the first word that needs them. Tap a letter to hear it.</div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl">${LETTERS.map(L=>`<button class="opt" style="padding:8px 4px;${knowsSign(L.id)?'border-color:var(--ok);background:var(--okbg)':''}" onclick="playAudio('letter-${L.id}');toast(${JSON.stringify(L.name+' · '+L.sound)})"><div lang="he" style="font-size:30px">${L.ch}</div><div style="font-size:11px;color:var(--muted);direction:ltr">${esc(L.sound)}</div></button>`).join('')}</div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl">${LETTERS.map(L=>`<button class="opt" style="padding:8px 4px;${knowsSign(L.id)?'border-color:var(--ok);background:var(--okbg)':''}" onclick="playAudio('letter-${L.id}');toast(this.dataset.t)" data-t="${esc(L.name+' · '+L.sound)}"><div lang="he" style="font-size:30px">${L.ch}</div><div style="font-size:11px;color:var(--muted);direction:ltr">${esc(L.sound)}</div></button>`).join('')}</div></div>
   <div class="card"><div class="q" style="font-size:16px">Vowel signs</div>${VOWELS.map(V=>`<div class="wl"><span lang="he" style="font-size:24px">${V.show}</span><span>${esc(V.say)}${knowsSign(V.id)?' ✓':''}</span></div>`).join('')}</div>`);
 }
 function sp(post){return /^[.!?,]/.test(post)?'':' ';}
@@ -603,7 +621,7 @@ function sounds(L){return L.sound.replace(' (end)','').replace('(or o, u)','/ o 
 function sameSound(a,b){const x=sounds(a);return sounds(b).some(s=>x.includes(s));}
 function soundBase(L){return sounds(L).join('/');}
 function uniqBy(a,f){const s=new Set();return a.filter(x=>{const k=f(x);if(s.has(k))return false;s.add(k);return true;});}
-function tipHtml(t){return esc(t).replace(/([֐-׿][֐-׿\s"'?!.=\-]*[֐-׿.?!]|[֐-׿])/g,'<span lang="he" dir="rtl">$1</span>');}
+function tipHtml(t){return esc(t).replace(/([֐-׿][֐-׿\s"'=\-]*[֐-׿]|[֐-׿])/g,'<span lang="he" dir="rtl">$1</span>');}
 function distract(w,n){
   // Prefer words from the same lesson, never the same English.
   // Prefer words that are easy to mix up: same group (pronouns, numbers...), shared letters, same lesson.
@@ -654,12 +672,14 @@ function tileHint(){
   drawTiles();
 }
 function checkTiles(){const g=Q.tile.built.map(t=>t.c).join('');const ok=checkTyped(g,Q.tile.target);
-  if(!ok&&!Q.cur.t.copy){const sw=soundSwap(g,Q.tile.target);if(sw)return almost(sw);}
+  if(!ok&&!Q.cur.t.copy){const sw=soundSwap(g,W[Q.cur.t.wid].he);if(sw)return almost(sw);}
   answered(ok,Q.cur.t,Q.cur.sol,'',(Q.hintLetters||0)*2>=Q.tile.target.length);}
 function almost(sw){ // sounds right, spelled with a same-sound letter: retype, the word keeps its box
   if(Q.answered)return;Q.answered=true;const t=Q.cur.t;
-  if(t.review)t.counted=true;
-  Q.tasks.splice(Q.i+1,0,{type:'tiles',wid:t.wid,copy:true});
+  if(t.review&&!t.counted){t.counted=true;reviewKeep(t.wid);}
+  // write it once now, then once more alone a few questions later
+  Q.tasks.splice(retryAt(),0,Object.assign({},t,{again:true,counted:true}));
+  Q.tasks.splice(Q.i+1,0,{type:'tiles',wid:t.wid,copy:true});save();
   $('sheetIn').innerHTML=`<h4 style="color:#b45309">Almost! It sounds right.</h4><div class="sol">${Q.cur.sol}</div><div class="msg">This word is written with <b lang="he">${sw.right}</b>, not <b lang="he">${sw.wrote}</b>. They sound the same, so you learn the spelling with the word. Write it once more.</div><button class="btn" onclick="next()">Continue</button>`;
   $('sheet').className='sheet show no';
 }
@@ -704,6 +724,14 @@ function startReview(){
   if(!tasks.length){toast('Nothing to review right now');return;}
   runSession(tasks,{kind:'review',label:'Review'});
 }
+function pickStep(l,s){
+  if(sessOk(S.sess)&&S.sess.meta.id!==stepId(l,s))return render(`<div class="card" style="margin-top:30px"><div class="q">You have an unfinished step</div><div class="muted" style="margin-bottom:14px">${esc(S.sess.label||'')}</div>
+    <button class="btn" onclick="resumeSession()">Continue it</button><div style="height:10px"></div><button class="btn sec" onclick="delete S.sess;save();pickStep(${l},${s})">Start the new one</button></div>`);
+  if(sessOk(S.sess)&&S.sess.meta.id===stepId(l,s))return resumeSession();
+  if(l>0&&!S.skip0&&!isDone('L0S3'))return render(`<div class="card" style="margin-top:30px"><div class="q">Can you already read Hebrew letters?</div><div class="muted" style="margin-bottom:14px">"Start reading" teaches the first letters in 3 short parts (about 2–3 minutes each). Without it, lesson ${l} brings many new letters at once.</div>
+    <button class="btn" onclick="startStep(0,${[1,2,3].find(p=>!isDone('L0S'+p))})">Start reading first (recommended)</button><div style="height:10px"></div><button class="btn sec" onclick="S.skip0=true;save();startStep(${l},${s})">I can read Hebrew letters</button><div style="height:6px"></div><button class="btn ghost" onclick="screenHome()">Back</button></div>`);
+  startStep(l,s);
+}
 function startStep(l,s){
   if(l===0)return runSession(dueTasks(5).concat(letterTasks(s)),{kind:'step',id:'L0S'+s,l,s,signs:LETTERS.filter(x=>x.part===s).map(x=>x.id).concat(VOWELS.filter(v=>v.part===s).map(v=>v.id)),label:'Start reading, part '+s});
   const ws=WORDS.filter(w=>w.l===l&&w.s===s);
@@ -739,14 +767,20 @@ function letterTasks(p){
   const taught=new Set(LETTERS.filter(x=>x.part&&x.part<p).map(x=>x.id));
   const exFor=L=>P.items.find(r=>r.he.includes(L.ch))||{};
   Ls.forEach((L,i)=>{
-    if(i===Ls.length-1)Vs.forEach(V=>tasks.push({type:'introVowel',key:V.id})); // the vowel sits on letters already shown
+    if(i===Ls.length-1)Vs.filter(V=>V.id!=='v-o').forEach(V=>tasks.push({type:'introVowel',key:V.id})); // the vowel sits on letters already shown
     const ex=exFor(L);tasks.push({type:'introLetter',lid:L.id,exHe:ex.he,exEn:ex.en});taught.add(L.id);
   });
+  Vs.filter(V=>V.id==='v-o').forEach(V=>tasks.push({type:'introVowel',key:V.id})); // o comes right after ו
   shuffle(Ls).forEach(L=>tasks.push({type:'pickSound',lid:L.id,pool:[...taught]}));
   shuffle(Ls).forEach(L=>{const ex=exFor(L);tasks.push({type:'pickLetter',lid:L.id,pool:[...taught],exHe:ex.he,exEn:ex.en});});
   shuffle(P.items).forEach(r=>tasks.push({type:'readWord',key:r.he,part:p}));
   if(p>1)shuffle(READ[p-1].items).slice(0,1).forEach(r=>tasks.push({type:'readWord',key:r.he,part:p-1}));
   return tasks;
+}
+function reviewKeep(wid){ // answered with help: the box stays, the word comes back tomorrow
+  const r=S.words[wid];if(!r)return;
+  if(!S.rev||S.rev.d!==today())S.rev={d:today(),n:0};S.rev.n++;
+  r.d=today()+1;save();
 }
 function reviewResult(wid,ok){
   const r=S.words[wid];if(!r)return;
