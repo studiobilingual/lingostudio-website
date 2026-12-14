@@ -144,6 +144,9 @@ input.txt:focus{outline:none;border-color:var(--g1)}
 .switch{display:flex;align-items:center;justify-content:space-between;padding:12px 0;min-height:48px;border-bottom:1px solid var(--border)}
 .switch input[type=checkbox]{width:24px;height:24px;accent-color:var(--g1)}.switch select{font-size:16px;padding:8px;min-height:44px;min-width:64px}
 .hidden{display:none!important}
+/* the question area: light background so the learner sees at once what is asked */
+.kind+.card{background:#eef3ff;border:2px solid #c7d2fe;box-shadow:none}
+.kind+.card .ex,.kind+.card .bub{background:#fff}
 body.big .he-big{font-size:56px}body.big .opt[lang=he]{font-size:30px}body.big .sentence{font-size:32px}body.big .ex .h{font-size:24px}body.big .opt{font-size:20px}
 .go{margin-bottom:14px}
 .go .btn{font-size:18px;padding:16px}
@@ -381,7 +384,8 @@ function goNext(){
   toast('All done for today. See you tomorrow!');
 }
 function syncCard(){
-  if(S.syncId)return `<div class="card"><div class="muted">☁️ Your code for other devices:</div><div class="code">${fmtCode(S.syncId)}</div><div class="muted">Write it down. Only the code and your progress are saved online, never your name.</div></div>`;
+  if(S.syncId)return `<div class="card"><div class="muted">☁️ Your code for other devices:</div><div class="code">${fmtCode(S.syncId)}</div><div class="muted">Write it down. Only the code and your progress are saved online, never your name.</div>
+    <div class="row" style="margin-top:10px"><button class="btn sec small" style="flex:1" onclick="copyCode()">📋 Copy</button><a class="btn sec small" style="flex:1;text-align:center;text-decoration:none" href="mailto:?subject=${encodeURIComponent('My 500 Words code')}&body=${encodeURIComponent('My code: '+fmtCode(S.syncId)+'\n\nOpen the app and tap "Already learning on another device?" to continue.')}">✉️ Email it to me</a></div></div>`;
   return `<div class="card"><div class="q" style="font-size:16px">☁️ Continue on another device?</div><div class="muted" style="margin-bottom:10px">Right now your progress stays on this device only.</div><button class="btn sec" onclick="createCode()">Create my code</button></div>`;
 }
 function screenWords(){
@@ -829,6 +833,7 @@ const CODE_CHARS='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function makeCode(){let o='';const a=new Uint8Array(8);crypto.getRandomValues(a);for(let i=0;i<8;i++)o+=CODE_CHARS[a[i]%CODE_CHARS.length];return o;}
 function fmtCode(c){return c.slice(0,4)+'-'+c.slice(4);}
 function normCode(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+function copyCode(){try{navigator.clipboard.writeText(fmtCode(S.syncId)).then(()=>toast('Code copied'),()=>toast(fmtCode(S.syncId)));}catch(e){toast(fmtCode(S.syncId));}}
 function createCode(){S.syncId=makeCode();save();cloudSave();screenHome();toast('Code created. Write it down!');}
 function encodeState(){
   const out=S.done.map(id=>'P|s|'+id);
