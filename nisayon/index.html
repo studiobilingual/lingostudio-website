@@ -478,7 +478,7 @@ const TASKS={
       ${S.translit?'<div class="tr">'+esc(w.tr)+'</div>'+(/[A-Z]/.test(w.tr)?'<div class="muted" style="text-align:center;font-size:12px">CAPITALS = say this part stronger</div>':''):''}
       <div class="en">${esc(w.en)}${w.g?'<span class="tag '+w.g+'">'+(w.g==='m'?'masc.':'fem.')+'</span>':''}</div>
       ${audioBtn(w.id)}
-      <div class="ex"><div class="h" lang="he">${esc(H(w.ex))}</div><div class="e">${esc(w.exEn)}</div></div>
+      ${w.ex?'<div class="ex"><div class="h" lang="he">'+esc(H(w.ex))+'</div><div class="e">'+esc(w.exEn)+'</div></div>':''}
       ${w.tip?'<div class="tip">💡 '+tipHtml(H(w.tip))+'</div>':''}
     </div>
     <div class="bottom"><div class="in"><button class="btn" onclick="next()">Got it</button>${t.canKnow?'<button class="btn ghost" onclick="iKnow(\''+w.id+'\')">I already know this word</button>':''}</div></div>`);
@@ -596,7 +596,7 @@ const TASKS={
   }
 };
 // ---------- which letters and vowel signs a word needs ----------
-const LETTER_BY_CH={};LETTERS.forEach(L=>{LETTER_BY_CH[L.ch]=L.id;});
+const LETTER_BY_CH={};LETTERS.forEach(L=>{LETTER_BY_CH[L.ch]=L.id;if(L.final)LETTER_BY_CH[L.final]=L.id;}); // final forms are on their letter's card
 function needs(text){
   const out=[],add=x=>{if(x&&!out.includes(x))out.push(x);};
   for(let i=0;i<text.length;i++){
@@ -771,7 +771,7 @@ function startStep(l,s){
 }
 function letterTasks(p){
   // a few letters + one vowel, then read real words made only of what was taught
-  const Ls=LETTERS.filter(x=>x.part===p),Vs=VOWELS.filter(v=>v.part===p),P=READ[p],tasks=[];
+  const Ls=LETTERS.filter(x=>x.part===p&&!x.onCard),Vs=VOWELS.filter(v=>v.part===p),P=READ[p],tasks=[];
   const taught=new Set(LETTERS.filter(x=>x.part&&x.part<p).map(x=>x.id).concat(VOWELS.filter(v=>v.part&&v.part<p).map(v=>v.id)));
   const exFor=L=>P.items.find(r=>r.he.includes(L.ch))||{};
   const early=[];
