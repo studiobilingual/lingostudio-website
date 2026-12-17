@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>500 Words · trial version (internal)</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4A5FD5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="500 Words">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -116,7 +122,7 @@ input.txt:focus{outline:none;border-color:var(--g1)}
 
 /* feedback sheet */
 .sheet{visibility:hidden;position:fixed;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;z-index:20}
-.sheet.show{transform:none;visibility:visible}
+.sheet.show{transform:none;visibility:visible;max-height:92vh;overflow-y:auto}
 .sheet .in{max-width:520px;margin:0 auto}
 .sheet.ok{background:var(--okbg);border-top:3px solid var(--ok)}
 .sheet.no{background:var(--soft);border-top:3px solid var(--acc)}
@@ -182,12 +188,56 @@ body.big .he-big{font-size:56px}body.big .opt[lang=he]{font-size:30px}body.big .
 .oklist [lang=he],.badlist [lang=he]{font-size:20px}
 .warn{background:#fff7e6;border:2px solid var(--softb);border-radius:14px;padding:12px;font-size:14px;margin-bottom:12px}
 .he-hint{font-size:22px;color:var(--g2);text-align:center;direction:rtl}
+/* phase 3: tabs, marks, report, offline, dark mode */
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:center;z-index:15;padding-bottom:env(safe-area-inset-bottom)}
+.tabs .in{display:flex;max-width:520px;width:100%}
+.tabs button{flex:1;background:none;border:none;padding:8px 4px 10px;min-height:56px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button b{font-size:20px;font-weight:400;line-height:1.2}
+.tabs button[aria-current=page]{color:var(--g1);font-weight:700}
+.opt.right::before{content:'✓ ';color:var(--ok);font-weight:800}
+.opt.wrong::before{content:'✗ ';color:#b45309;font-weight:800}
+.rep{margin:4px 0 2px}.rep .linkbtn{font-size:13px;color:var(--muted);padding:6px 0;min-height:36px;text-decoration:underline}
+.repbox{background:var(--card);border-radius:12px;padding:10px;margin:6px 0}
+.repbox .choice{padding:10px;margin-bottom:6px;font-size:14px}
+.repbox textarea{width:100%;min-height:60px;border:2px solid var(--border);border-radius:10px;padding:8px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
+.offline{display:inline-block;background:var(--acc);color:#1a1060;border-radius:8px;padding:0 6px;margin-left:6px;font-weight:700}
+.sline{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.sline b{color:var(--ink)}
+.search{margin:0 0 10px}
+.wl .lvl{font-size:11px;color:var(--muted);text-align:right;direction:ltr}
+.wl.not{opacity:.5}
+.newtag{background:var(--acc2);color:#1a1060;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px}
+.note-btn{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:none;border-bottom:1px solid var(--border);padding:12px 0;font-size:15px;color:var(--ink);text-align:left;min-height:48px}
+.switch .sub{display:block;font-size:12px;color:var(--muted)}
+.switch input[type=time]{font-size:16px;padding:6px;min-height:44px}
+body.noanim *,body.noanim *::before{transition:none!important;animation:none!important}
+body.dark{--bg:#0f1220;--card:#1a1f33;--ink:#e8eaf6;--muted:#a3a9c2;--deep:#dfe3ff;--border:#2e3552;--okbg:#123222;--soft:#33270f;--ok:#4ade80;--shadow:0 4px 20px rgba(0,0,0,.4);color-scheme:dark}
+body.dark .opt,body.dark .tile,body.dark .choice,body.dark .answer,body.dark .typed,body.dark .icon-btn,body.dark .chip,body.dark .demo,body.dark .audio button,body.dark .kb button,body.dark .btn.sec,body.dark input.txt,body.dark select{background:var(--card);color:var(--ink)}
+body.dark .kb button{box-shadow:0 2px 0 #000}
+body.dark .btn.sec{color:#aab6ff;border-color:#6b7cf0}
+body.dark .kind+.card{background:#18244a;border-color:#34488f}
+body.dark .kind+.card .ex,body.dark .kind+.card .bub{background:var(--card)}
+body.dark .tip,body.dark .step.next,body.dark .choice.sel,body.dark .chip.sel,body.dark .shape .opt.sel{background:#232c55}
+body.dark .warn{background:#33270f;border-color:#8a6a1f}
+body.dark .sheet.al{background:#33270f}
+body.dark .sheet.no h4,body.dark .sheet.al h4{color:#fbbf24}
+body.dark .sbar{background:#2e3552}
+body.dark .lv i{background:#2e3552}body.dark .lv i.on{background:var(--ok)}
+body.dark .linkbtn,body.dark .linkish,body.dark .capline button,body.dark .audio button{color:#aab6ff}
+body.dark .audio button{border-color:#6b7cf0}
+body.dark .tabs button[aria-current=page]{color:#aab6ff}
+body.dark .tag.m{background:#26306b;color:#c7d2fe}body.dark .tag.f{background:#5a1f3f;color:#fbcfe8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
-<div class="trial-banner"><b>Internal trial</b> · not public · lessons 0–2 only</div>
-<div id="app" class="wrap"></div>
-<div id="sheet" class="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="trial-banner"><b>Internal trial</b> · not public · lessons 0–2 only<span id="offline" class="offline hidden" role="status">Offline</span></div>
+<main id="app" class="wrap"></main>
+<nav id="tabs" class="tabs hidden" aria-label="Main"><div class="in">
+  <button data-tab="learn" onclick="screenHome()"><b aria-hidden="true">🏠</b>Learn</button>
+  <button data-tab="words" onclick="screenWords()"><b aria-hidden="true">📖</b>My words</button>
+  <button data-tab="letters" onclick="screenChart()"><b aria-hidden="true">🔤</b>Letters</button></div></nav>
+<div id="sheet" class="sheet" role="dialog" aria-live="polite" aria-label="Feedback"><div class="in" id="sheetIn"></div></div>
 <div id="toast" class="toast" role="status"></div>
 <script src="data.js"></script>
 <script src="check.js"></script>
@@ -206,7 +256,39 @@ let S=(()=>{const raw=load();if(raw&&raw.v!==2){try{localStorage.setItem(KEY+'_v
 let syncTimer=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(S.syncId){clearTimeout(syncTimer);syncTimer=setTimeout(cloudSave,1500);}}
 save();
-function track(ev,props){try{if(window.zaraz)zaraz.track(ev,props||{})}catch(e){}}
+// owner events (§10): anonymous random device id, never a name or email
+const DEV=(()=>{let d=localStorage.getItem('proto500_dev');if(!d){const a=new Uint8Array(8);crypto.getRandomValues(a);d=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('proto500_dev',d)}catch(e){}}return d;})();
+function track(ev,props){try{if(window.zaraz)zaraz.track(ev,Object.assign({dev:DEV},props||{}))}catch(e){}}
+// display settings: dark mode (system / on / off), animations, bigger letters
+const darkMQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null,calmMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+function applyPrefs(){
+  const dark=S.dark==='on'||(S.dark!=='off'&&!!(darkMQ&&darkMQ.matches));
+  document.body.classList.toggle('dark',dark);
+  document.body.classList.toggle('noanim',S.anim===false||(S.anim===undefined&&!!(calmMQ&&calmMQ.matches)));
+  document.body.classList.toggle('big',!!S.big);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?'#0f1220':'#4A5FD5';
+}
+if(darkMQ&&darkMQ.addEventListener)darkMQ.addEventListener('change',applyPrefs);
+// offline sign; sync again when back online
+function netSign(){$('offline').classList.toggle('hidden',navigator.onLine!==false);}
+addEventListener('online',()=>{netSign();if(S.syncId)cloudSave();});addEventListener('offline',netSign);
+const standalone=()=>!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone);
+// service worker: app files + recorded audio for offline (scope nisayon/)
+function swStart(){
+  if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+  navigator.serviceWorker.register('sw.js',{scope:'./'}).then(reg=>{
+    navigator.serviceWorker.ready.then(r=>{if(r.active)r.active.postMessage({type:'audio',ids:allAudioIds()});remindToSW();});
+  }).catch(()=>{});
+}
+// sound effects: two short synthesized tones (not speech, not recordings)
+let actx=null;
+function sfx(ok){
+  if(S.sfx===false||S.mute)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
+    o.type='sine';o.frequency.setValueAtTime(ok?660:300,t);if(ok)o.frequency.setValueAtTime(880,t+.09);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);
+    o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.27);}catch(e){}
+}
 
 // ======================= helpers =======================
 const $=id=>document.getElementById(id);
@@ -255,15 +337,22 @@ function playAudio(id,btn){
 function autoplay(id){if(!S.mute&&audioOK[id]===true)playAudio(id);}
 
 // ======================= screens =======================
-function render(html){$('app').innerHTML=html;window.scrollTo(0,0);}
+function render(html,tab){$('app').innerHTML=html;window.scrollTo(0,0);
+  $('tabs').classList.toggle('hidden',!tab);document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
 const brand='<div class="brand"><span>500</span> Words</div>';
 
 function screenWelcome(){
+  // the installed app (Home Screen; on iPhone no storage shared with Safari) opens with "Continue with your code?"
+  if((standalone()||/[?&]app=1/.test(location.search))&&!S.syncId&&!Object.keys(S.words).length&&!S.done.length)return render(`<div class="top">${brand}</div>
+  <div class="card" id="installed"><div class="q">Continue with your code?</div><div class="muted" style="margin-bottom:6px">This Home Screen app keeps its own progress. Type the code you saved, and your words come back.</div>
+    <input id="cd" class="txt" placeholder="Your code, e.g. ABCD-2345" maxlength="9" aria-label="Your code" style="text-transform:uppercase;direction:ltr" autocomplete="off">
+    <button class="btn" id="usecode" onclick="enterCode()">Continue with my code</button></div>
+  <div class="card"><div class="muted" style="margin-bottom:8px">No code? Start fresh. No account, no email.</div><button class="btn sec" id="start" onclick="obRead()">I am new: start</button></div>`);
   render(`<div class="top">${brand}</div>
   <div class="hero"><div class="big">Learn your first<br>500 Hebrew words</div><div class="sub">5–8 minutes a day. Mistakes are fine. Nothing is ever lost.</div></div>
   <div class="card"><button class="btn" id="start" onclick="obRead()">Start</button><div class="muted" style="margin-top:8px">No account, no email.</div></div>
   <div class="card"><div class="q" style="font-size:16px">Already learning on another device?</div>
-    <input id="cd" class="txt" placeholder="Your code, e.g. ABCD-2345" maxlength="9" style="text-transform:uppercase;direction:ltr">
+    <input id="cd" class="txt" placeholder="Your code, e.g. ABCD-2345" maxlength="9" aria-label="Your code" style="text-transform:uppercase;direction:ltr">
     <button class="btn sec" onclick="enterCode()">Continue with my code</button></div>`);
 }
 // ---------- onboarding (§2) ----------
@@ -296,44 +385,55 @@ const LESSON_INFO={
 function screenHome(){
   if(!S.onboarded)return S.syncId?obRead():screenWelcome();
   const c=E.counts(S),day=today(),due=E.todayReviews(S,day).length,nx=E.nextStep(S),cap=E.capReached(S,day);
-  const warm=E.warmupDue(S,day).length,pile=E.pileLine(S,day);
+  const warm=E.warmupDue(S,day).length,pile=E.pileLine(S,day),lc=E.lessonCheckState(S,day);
+  // when "Know well" drops, a line says why (shown for the rest of that day)
+  if(S.cnt&&c.well<S.cnt.well)S.drop={d:day,from:S.cnt.well,to:c.well};
+  S.cnt={well:c.well,prac:c.prac};save();
   const firstWeek=S.days.length&&day-Math.min(...S.days)<7;
-  const stats=firstWeek?`<div><b>${c.prac}</b>Practising</div><div><b>${c.well}</b>Know well</div>`:`<div><b>${c.well}</b>Know well</div><div><b>${c.prac}</b>Practising</div>`;
-  const stepToday=E.stepsToday(S,day)>0,revDone=due===0;
+  const W=`<div id="st-well"><b>${c.well}</b>Know well</div>`,P=`<div id="st-prac"><b>${c.prac}</b>Practising</div>`;
+  const stats=(firstWeek?P+W:W+P)+`<div style="align-self:flex-end;padding-bottom:2px">of 500</div>`;
+  const stepToday=E.stepsToday(S,day)>0,revDone=due===0,goal=(stepToday||!nx)&&revDone;
   let go;
   if(sessOk(S.sess))go=`<button class="btn" id="go" onclick="resumeSession()">▶ Continue where you stopped</button><div class="what">${esc(S.sess.label||'')}</div>`;
-  else if(!nx&&!due)go=`<div class="card"><b>Pilot complete: keep reviewing your words. Lesson 3 is coming.</b></div>`;
+  else if(!nx)go=`<div class="card" id="pilotdone"><b>Pilot complete: keep reviewing your words. Lesson 3 is coming.</b></div>`+(due?`<button class="btn" id="go" onclick="goNext()">▶ Continue</button><div class="what">review ${due} word${due>1?'s':''}</div>`:`<button class="btn" id="go" onclick="startPractice()">▶ Free practice</button><div class="what">Nothing due. Only mistakes move words down.</div>`);
   else if(cap&&!due)go=`<button class="btn" id="go" disabled>Done for today, review comes tomorrow</button><button class="linkish" id="anyway" onclick="goNext(true)">One more step anyway</button>`;
   else go=`<button class="btn" id="go" onclick="goNext()">▶ Continue</button><div class="what">${goWhat(nx,due)}</div>`;
-  let h=`<div class="top">${brand}<button class="icon-btn" aria-label="Settings" onclick="screenSettings()">⚙️</button></div>
+  let h=`<div class="top">${brand}<button class="icon-btn" id="gear" aria-label="Settings" onclick="screenSettings()">⚙️</button></div>
   <div class="hero"><div class="sub">${S.name?'Hi '+esc(S.name)+'!':'Welcome back!'}</div>
-    <div class="stats">${stats}<div><b>${TOTAL}</b>words in all</div></div>
-    <div class="bar"><i style="width:${Math.max(1,c.total/TOTAL*100)}%"></i></div>
-    <div class="sub" style="margin-top:8px">Today: 1 step ${stepToday?'✓':''} + today's reviews ${revDone?'✓':''}</div>${weekHtml()}</div>
+    <div class="stats" aria-label="Know well ${c.well}, Practising ${c.prac}, of 500 words">${stats}</div>
+    <div class="bar" aria-hidden="true"><i style="width:${Math.max(1,c.total/TOTAL*100)}%"></i></div>
+    ${S.drop&&S.drop.d===day?`<div class="sub" id="dropline" style="margin-top:8px">Know well went from ${S.drop.from} to ${S.drop.to}: a word you missed in a review goes back one level, so you practise it more. That is normal.</div>`:''}
+    <div class="sub" id="daygoal" style="margin-top:8px">Today: 1 step ${stepToday?'✓':''} + today's reviews ${revDone?'✓':''}${goal?' · <b>day goal done ✓</b>':''}</div>${weekHtml()}</div>
   <div class="go">${go}</div>`;
-  if(pile)h+=`<div class="warn">${esc(pile)}</div>`;
+  if(S.remind&&S.remind.stopped===day)h+=`<div class="warn">Reminders stopped after 7 days without a visit. You can turn them on again in Settings.</div>`;
+  if(pile)h+=`<div class="warn" id="pile">${esc(pile)}</div>`;
   if(due&&!sessOk(S.sess))h+=`<div class="card review-card"><div><h3>🔁 Review: ${due} word${due>1?'s':''}</h3><p>Words you learned before. 1–3 minutes.</p></div><button class="btn small" onclick="startReview()">Start</button></div>`;
+  if(lc==='due'&&!sessOk(S.sess))h+=`<div class="card review-card" id="lcheck"><div><h3>📝 Lesson check</h3><p>Lessons 1–2 · 10 questions, no hints · about 3 minutes</p></div><button class="btn small" id="lcstart" onclick="startLessonCheck()">Start</button></div>`;
+  else if(lc==='soon')h+=`<div class="muted" style="margin-bottom:12px">📝 The lesson check opens 2 days after lesson 2.</div>`;
   if(warm&&!sessOk(S.sess))h+=`<div class="card review-card"><div><h3>🔤 Letter warm-up</h3><p>${warm} letter${warm>1?'s':''} · about 1.5 minutes</p></div><button class="btn small" id="warm" onclick="startWarmup()">Start</button></div>`;
   for(const l of [0,1,2]){
-    if(l===0&&S.read==='yes'&&!E.PARTS.some(p=>E.isDone(S,p)))continue;
+    if(l===0&&(S.read==='yes'||S.skip0)&&!E.PARTS.some(p=>E.isDone(S,p)))continue;
     const I=LESSON_INFO[l],ids=l===0?E.PARTS:E.STEPS.filter(k=>k[1]==l),allDone=ids.every(k=>E.isDone(S,k));
     h+=`<div class="card lesson"><div class="lesson-head"><div class="lesson-num">${l}</div><div><div class="lesson-title">${I.title}</div><div class="lesson-sub">${I.sub}</div></div></div><div class="steps">`;
     ids.forEach((k,i)=>{
       const d=E.isDone(S,k),isNext=k===nx;
       const lab=l===0?mix(I.parts[i]):he(E.stepWords(k).map(w=>w.he.split(' / ')[0]).join(' · '));
-      h+=`<button class="step ${d?'done':''} ${isNext?'next':''}" data-step="${k}" onclick="pickStep('${k}')"><span class="dot">${d?'✓':i+1}</span><span style="white-space:nowrap">${l===0?'Part':'Step'} ${i+1}${isNext?' · <b>next</b>':''}</span><span class="st-he">${lab}</span></button>`;
+      h+=`<button class="step ${d?'done':''} ${isNext?'next':''}" data-step="${k}" onclick="pickStep('${k}')" aria-label="${(l===0?'Part ':'Step ')+(i+1)+(d?', done':isNext?', next':'')}"><span class="dot" aria-hidden="true">${d?'✓':i+1}</span><span style="white-space:nowrap">${l===0?'Part':'Step'} ${i+1}${isNext?' · <b>next</b>':''}</span><span class="st-he">${lab}</span></button>`;
     });
-    if(l>0&&!allDone&&S.read!=='no')h+=`<button class="step" data-test="${l}" onclick="startLessonTest(${l})"><span class="dot">⤼</span><span>Test out of this lesson</span></button>`;
+    if(l>0&&!allDone&&S.read!=='no')h+=`<button class="step" data-test="${l}" onclick="startLessonTest(${l})"><span class="dot" aria-hidden="true">⤼</span><span>Test out of this lesson</span></button>`;
     h+='</div></div>';
   }
-  h+=`<div class="row" style="margin-bottom:14px"><button class="btn sec" onclick="screenChart()">🔤 Letters</button><button class="btn sec" onclick="screenWords()">📖 My words</button></div>`;
   h+=syncCard();
-  render(h);
+  render(h,'learn');
 }
+// week dots: a day counts when one step or one review set is finished. Week starts on the device's first weekday (Monday by default).
+function firstWeekday(){try{const L=new Intl.Locale(navigator.language||'en');const w=L.getWeekInfo?L.getWeekInfo():L.weekInfo;if(w&&w.firstDay)return w.firstDay%7;}catch(e){}return 1;} // 0 = Sunday … 6
 function weekHtml(){
-  const t=today(),labels=['M','T','W','T','F','S','S'],dow=(new Date().getDay()+6)%7,start=t-dow;let c=0,h='';
-  for(let i=0;i<7;i++){const on=S.days.includes(start+i);if(on)c++;h+='<i class="'+(on?'on':'')+'">'+labels[i]+'</i>';}
-  return '<div class="week">'+h+'<span class="sub" style="margin:0 0 0 6px">'+c+' of 7 days this week</span></div>';
+  const t=today(),fd=firstWeekday(),dow=((t+4)%7+7)%7,start=t-((dow-fd+7)%7),names=['S','M','T','W','T','F','S'],full=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  let c=0,h='';
+  for(let i=0;i<7;i++){const d=start+i,on=S.days.includes(d),wd=(fd+i)%7;if(on)c++;h+='<i class="'+(on?'on':'')+'" aria-label="'+full[wd]+(on?': done':'')+'"'+(d===t?' style="outline:2px solid #fff"':'')+'>'+names[wd]+'</i>';}
+  const goal=+S.weekGoal||0;
+  return '<div class="week" id="week" role="group" aria-label="This week">'+h+'<span class="sub" style="margin:0 0 0 6px">'+(goal?c+' of '+goal+' days this week'+(c>=goal?' ✓':''):c+' day'+(c===1?'':'s')+' this week')+'</span></div>';
 }
 function stepName(k){return k.startsWith('L0')?'Start reading, part '+k[3]:'Lesson '+k[1]+', step '+k[3];}
 function goWhat(nx,due){
@@ -352,40 +452,136 @@ function goNext(anyway){
   if(E.capReached(S,day)&&!anyway)return screenHome();
   startStep(nx);
 }
+function codeLinks(){return `<div class="code" id="mycode">${fmtCode(S.syncId)}</div><div class="row" style="margin-top:10px"><button class="btn sec small" style="flex:1" onclick="copyCode()">📋 Copy</button><a class="btn sec small" style="flex:1;text-align:center;text-decoration:none" href="mailto:?subject=${encodeURIComponent('My 500 Words code')}&body=${encodeURIComponent('My code: '+fmtCode(S.syncId)+'\n\nOpen the app and tap "Already learning on another device?" to continue.')}">✉️ Email it to me</a></div>`;}
 function syncCard(){
-  if(S.syncId)return `<div class="card"><div class="muted">☁️ Your code for other devices:</div><div class="code">${fmtCode(S.syncId)}</div><div class="muted">Write it down. Only the code and your progress are saved online.</div>
-    <div class="row" style="margin-top:10px"><button class="btn sec small" style="flex:1" onclick="copyCode()">📋 Copy</button><a class="btn sec small" style="flex:1;text-align:center;text-decoration:none" href="mailto:?subject=${encodeURIComponent('My 500 Words code')}&body=${encodeURIComponent('My code: '+fmtCode(S.syncId)+'\n\nOpen the app and tap "Already learning on another device?" to continue.')}">✉️ Email it to me</a></div></div>`;
+  if(S.syncId)return `<div class="card"><div class="muted">☁️ Your code for other devices:</div>${codeLinks()}<div class="muted" style="margin-top:8px">Write it down. Only the code and your progress are saved online.</div></div>`;
   return `<div class="card"><div class="q" style="font-size:16px">☁️ Continue on another device?</div><div class="muted" style="margin-bottom:10px">Right now your progress stays on this device only.</div><button class="btn sec" onclick="createCode()">Create my code</button></div>`;
 }
+
+// ---------- My words tab: levels, stats, search, "I already know", missed, free practice, My notes ----------
+const latin=s=>String(s||'').toLowerCase().replace(/[^a-z]/g,'');
+function wordLevel(w){
+  const rs=E.FORMS_OF[w.id].map(id=>S.words[id]).filter(Boolean);
+  if(!rs.length)return {b:0,st:'Not yet'};
+  const b=Math.min(...rs.map(r=>r.b)),well=rs.length===E.FORMS_OF[w.id].length&&rs.every(r=>r.b>=4&&!r.pr);
+  return {b,st:well?'Know well':'Practising',know:rs.some(r=>r.src==='know')};
+}
 function screenWords(){
-  const ids=Object.keys(S.words).filter(id=>E.FORM[id]);
-  let h=`<div class="top"><button class="icon-btn" onclick="screenHome()">← Back</button><div class="brand">My words</div><span></span></div>
-  <div class="card"><div class="muted">Green dots = level (box 1–5). A word moves up when you remember it in a review. "Practising" = still new for you.</div><div class="wordlist">`;
-  ids.forEach(id=>{const f=E.FORM[id],r=S.words[id];h+=`<div class="wl"><div>${he(f.he)}<div class="muted">${esc(f.en)}${r.pr?' · Practising':''}${r.src==='know'?' · <button class="linkbtn" style="padding:0 4px;min-height:0" onclick="E.undoKnow(S,\'${f.word}\');save();screenWords()">undo "I already know"</button>':''}</div></div><div class="lv">${[1,2,3,4,5].map(i=>'<i class="'+(i<=r.b?'on':'')+'"></i>').join('')}</div></div>`;});
-  if(!ids.length)h+='<div class="muted">No words yet.</div>';
-  h+='</div></div>';
-  const weak=ids.filter(id=>S.words[id].miss&&today()-S.words[id].miss<=7);
-  if(weak.length)h+=`<div class="card"><div class="q" style="font-size:16px">Missed in the last 7 days</div>${weak.map(id=>'<div class="wl">'+he(E.FORM[id].he)+'<span>'+esc(E.FORM[id].en)+'</span></div>').join('')}<div style="height:10px"></div><button class="btn sec" onclick="startPractice(true)">Practise these</button></div>`;
-  render(h);
+  const day=today(),c=E.counts(S),dueN=E.dueList(S,day).length,ear=Object.keys(S.ear||{}).length;
+  let h=`<div class="top">${brand}<span class="muted">My words</span></div>
+  <div class="card"><div class="sline" id="wstats">Know well <b>${c.well}</b> · Practising <b>${c.prac}</b> · Not yet <b>${c.notYet}</b> · Due today <b>${dueN}</b> · Understood by ear <b>${ear}</b></div>
+  <input id="wsearch" class="txt search" type="search" placeholder="Search in Latin letters, e.g. shalom" aria-label="Search words in Latin letters" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="filterWords(this.value)">
+  <div class="wordlist" id="wlist">`;
+  for(const l of [1,2]){
+    h+=`<div class="muted" style="margin-top:10px;font-weight:700">Lesson ${l}: ${esc(LESSON_INFO[l].title)}</div>`;
+    WORDS.filter(w=>w.l===l).forEach(w=>{
+      const L=wordLevel(w),forms=w.forms?w.forms.map(f=>f.tr).join(' ')+' '+w.tr:w.tr;
+      h+=`<div class="wl ${L.b?'':'not'}" data-s="${esc(latin(forms)+' '+latin(w.en))}" data-wid="${w.id}"><div>${he(w.he)}<div class="muted">${esc(w.tr)} · ${esc(w.en)}</div></div><div><div class="lv" role="img" aria-label="${L.b?'Level '+L.b+' of 5':'Not learned yet'}">${[1,2,3,4,5].map(i=>'<i class="'+(i<=L.b?'on':'')+'"></i>').join('')}</div><div class="lvl">${L.st}</div></div></div>`;
+    });
+  }
+  h+=`<div class="muted hidden" id="nohit" style="margin-top:8px">No word matches.</div></div><div class="muted" style="margin-top:8px">Dots = level 1–5. A word moves up when you remember it in a review, and down one level when you miss it.</div></div>`;
+  // "I already know" list with undo
+  const known=WORDS.filter(w=>E.FORMS_OF[w.id].some(id=>S.words[id]&&S.words[id].src==='know'));
+  if(known.length)h+=`<div class="card" id="knownlist"><div class="q" style="font-size:16px">"I already know"</div><div class="muted">These count as Practising until you get them right on 2 different days.</div>${known.map(w=>`<div class="wl">${he(w.he)}<span>${esc(w.en)} <button class="linkbtn" id="undo-${w.id}" onclick="E.undoKnow(S,'${w.id}');save();screenWords()">Undo</button></span></div>`).join('')}</div>`;
+  // missed in the last 7 days, with the right answers
+  const weak=Object.keys(S.words).filter(id=>E.FORM[id]&&S.words[id].miss!=null&&day-S.words[id].miss<=7&&day-S.words[id].miss>=0);
+  if(weak.length)h+=`<div class="card" id="missed"><div class="q" style="font-size:16px">Missed in the last 7 days</div>${weak.map(id=>{const f=E.FORM[id];return '<div class="wl"><div>'+he(f.he)+'<div class="muted">'+esc(f.tr)+'</div></div><span>'+esc(f.en)+'</span></div>';}).join('')}<div style="height:10px"></div><button class="btn sec" id="practweak" onclick="startPractice(true)">Practise these</button></div>`;
+  if(Object.keys(S.words).length)h+=`<div class="card"><div class="q" style="font-size:16px">Free practice</div><div class="muted" style="margin-bottom:10px">${dueN?dueN+' word'+(dueN>1?'s are':' is')+' due: do the review on Learn first. ':''}Practice any time. Only mistakes move a word down.</div><button class="btn sec" id="freeprac" onclick="startPractice()">Practise my words</button></div>`;
+  // My notes: every grammar note to reopen (also notes of lessons skipped by a test-out, marked new)
+  const notes=E.STEPS.filter(k=>GRAMMAR[k]&&((S.notes||[]).includes(k)||E.isDone(S,k)));
+  h+=`<div class="card" id="mynotes"><div class="q" style="font-size:16px">My notes</div>${notes.length?notes.map(k=>`<button class="note-btn" data-note="${k}" onclick="screenNote('${k}')"><span>${mix(GRAMMAR[k].t)}${(S.notes||[]).includes(k)?'':'<span class="newtag">new</span>'}</span><span class="muted">${stepName(k)}</span></button>`).join(''):'<div class="muted">Grammar notes appear here after the steps that teach them.</div>'}</div>`;
+  render(h,'words');
 }
+function filterWords(v){
+  const q=latin(v);let n=0;
+  document.querySelectorAll('#wlist .wl').forEach(r=>{const hit=!q||r.dataset.s.split(' ').some(x=>x.includes(q));r.classList.toggle('hidden',!hit);if(hit)n++;});
+  $('nohit').classList.toggle('hidden',n>0);
+}
+function screenNote(k){
+  const G=GRAMMAR[k];S.notes=S.notes||[];if(!S.notes.includes(k)){S.notes.push(k);save();}
+  render(`<div class="top"><button class="icon-btn" onclick="screenWords()">← Back</button><div class="brand">My notes</div><span></span></div>
+    <div class="card"><div class="kind">${stepName(k)}</div><div class="q">${mix(G.t)}</div><div style="font-size:16px;line-height:1.6">${mix(G.b)}</div>
+    ${G.ex.map(e=>'<div class="ex"><div class="h" lang="he">'+esc(e[0])+'</div><div class="e">'+esc(e[1])+'</div></div>').join('')}</div>`,'words');
+}
+
+// ---------- settings: all in one place (§10) ----------
+function setOpt(k,v){S[k]=v;save();applyPrefs();}
+function sw(id,label,on,js,sub,dis){return `<label class="switch"><span>${label}${sub?'<span class="sub">'+sub+'</span>':''}</span><input type="checkbox" id="${id}" ${on?'checked':''} ${dis?'disabled':''} onchange="${js}"></label>`;}
 function screenSettings(){
+  const r=S.remind||{};
   render(`<div class="top"><button class="icon-btn" onclick="screenHome()">← Back</button><div class="brand">Settings</div><span></span></div>
-  <div class="card"><label class="switch"><span>Show pronunciation in Latin letters</span><input type="checkbox" ${S.translit?'checked':''} onchange="S.translit=this.checked;save()"></label>
-  <label class="switch"><span>Bigger Hebrew letters</span><input type="checkbox" ${S.big?'checked':''} onchange="S.big=this.checked;document.body.classList.toggle('big',S.big);save()"></label>
-  <label class="switch"><span>Slower audio</span><input type="checkbox" ${S.slow?'checked':''} onchange="S.slow=this.checked;save()"></label>
-  <label class="switch"><span>Steps a day</span><select onchange="S.cap=+this.value;save()">${[1,2,3].map(m=>'<option '+((S.cap||1)===m?'selected':'')+'>'+m+'</option>').join('')}</select></label>
-  <label class="switch"><span>Hebrew speaks to me as</span><select onchange="S.g=this.value||null;save()"><option value="">(not set)</option><option value="m" ${S.g==='m'?'selected':''}>a man</option><option value="f" ${S.g==='f'?'selected':''}>a woman</option></select></label>
-  <label class="switch"><span>Short steps (3 + 2 words)</span><input type="checkbox" ${S.hard?'checked':''} onchange="S.hard=this.checked;save()"></label></div>
+  <div class="card">
+  ${sw('set-tr','Show pronunciation in Latin letters',S.translit,"setOpt('translit',this.checked)")}
+  ${sw('set-big','Bigger Hebrew letters',S.big,"setOpt('big',this.checked)")}
+  ${sw('set-slow','Slower audio',S.slow,"setOpt('slow',this.checked)",'0.75× on every clip')}
+  ${sw('set-mute','Sound off',S.mute,"setOpt('mute',this.checked)",'No sound; listening tasks are replaced by reading tasks')}
+  ${sw('set-sfx','Sound effects',S.sfx!==false,"setOpt('sfx',this.checked)",'A short tone after each answer')}
+  ${sw('set-anim','Animations',S.anim!==false&&!(S.anim===undefined&&calmMQ&&calmMQ.matches),"setOpt('anim',this.checked)")}
+  <label class="switch"><span>Dark mode</span><select id="set-dark" onchange="setOpt('dark',this.value)">${[['auto','Like my phone'],['on','On'],['off','Off']].map(o=>'<option value="'+o[0]+'" '+((S.dark||'auto')===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')}</select></label>
+  ${sw('set-kb',"Use my phone's own keyboard",S.ownkb,"setOpt('ownkb',this.checked)",'Instead of the Hebrew keyboard in the app')}
+  </div><div class="card">
+  <label class="switch"><span>Steps a day</span><select id="set-cap" onchange="setOpt('cap',+this.value)">${[1,2,3].map(m=>'<option '+((S.cap||1)===m?'selected':'')+'>'+m+'</option>').join('')}</select></label>
+  ${sw('set-hard','Short steps (3 + 2 words)',S.hard,"setOpt('hard',this.checked)")}
+  <label class="switch"><span>Days a week goal<span class="sub">Optional</span></span><select id="set-week" onchange="setOpt('weekGoal',+this.value)"><option value="0">none</option>${[1,2,3,4,5,6,7].map(m=>'<option '+((+S.weekGoal||0)===m?'selected':'')+'>'+m+'</option>').join('')}</select></label>
+  <label class="switch"><span>Hebrew speaks to me as</span><select id="set-g" onchange="setOpt('g',this.value||null)"><option value="">(not set)</option><option value="m" ${S.g==='m'?'selected':''}>a man</option><option value="f" ${S.g==='f'?'selected':''}>a woman</option></select></label>
+  ${sw('set-skip0','Skip lesson 0 "Start reading"',S.skip0||S.read==='yes',"setOpt('skip0',this.checked);if(this.checked&&S.read==='no')toast('Lesson 1 expects you to read Hebrew letters. Its letters come first as cards.')",S.read==='yes'?'You read Hebrew letters':'',S.read==='yes')}
+  ${sw('set-rem','Daily reminder',r.on,"setReminder(this.checked,$('set-remtime').value)",'Opt-in. Stops by itself after 7 days without a visit.')}
+  <label class="switch"><span>Reminder time</span><input type="time" id="set-remtime" value="${esc(r.time||'18:00')}" onchange="if(S.remind&&S.remind.on)setReminder(true,this.value)"></label>
+  </div>
   ${syncCard()}
-  <div class="card"><div class="muted">Trial version. Vowel dots (nikud) are always shown. Progress is saved in this browser${S.syncId?' and online with your code':''}.</div><div style="height:10px"></div><button class="btn ghost" onclick="if(confirm('Delete all progress on this device?'))resetAll()">Start over (delete progress on this device)</button></div>`);
+  <div class="card"><div class="q" style="font-size:16px">About</div><div class="muted">500 words = a solid beginner base (about A1–A2). Then: live classes.</div><div class="muted" style="margin-top:8px">Trial version. Vowel dots (nikud) are always shown. Progress is saved in this browser${S.syncId?' and online with your code':''}.</div><div style="height:10px"></div><button class="btn ghost" onclick="if(confirm('Delete all progress on this device?'))resetAll()">Start over (delete progress on this device)</button></div>`);
 }
-function resetAll(){localStorage.removeItem(KEY);document.body.classList.remove('big');S=E.fresh();save();screenWelcome();}
+function resetAll(){localStorage.removeItem(KEY);S=E.fresh();save();applyPrefs();screenWelcome();}
 function screenChart(){
   const known=L=>E.knows(S,L.id);
-  render(`<div class="top"><button class="icon-btn" onclick="screenHome()">← Back</button><div class="brand">Letters</div><span></span></div>
-  <div class="card"><div class="muted" style="margin-bottom:10px">Green = taught. New letters come just before the first word that needs them.</div>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl">${LETTERS.filter(L=>!L.onCard||true).map(L=>`<button class="opt" style="padding:8px 4px;${known(L)?'border-color:var(--ok);background:var(--okbg)':''}" onclick="playAudio('letter-${L.id}');toast(this.dataset.t)" data-t="${esc(L.name+' · '+L.sound)}"><div lang="he" style="font-size:30px">${L.ch}${L.final?' '+L.final:''}</div><div style="font-size:11px;color:var(--muted);direction:ltr">${esc(L.sound)}${known(L)?' ✓':''}</div></button>`).join('')}</div></div>
-  <div class="card"><div class="q" style="font-size:16px">Vowel signs</div>${VOWELS.map(V=>`<div class="wl"><span lang="he" style="font-size:24px">${V.show}</span><span>${esc(V.say)}${E.knows(S,V.id)?' ✓':''}</span></div>`).join('')}</div>`);
+  render(`<div class="top">${brand}<span class="muted">Letters</span></div>
+  <div class="card"><div class="muted" style="margin-bottom:10px">Green ✓ = taught. New letters come just before the first word that needs them. Tap a letter to hear it.</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl">${LETTERS.map(L=>`<button class="opt" style="padding:8px 4px;${known(L)?'border-color:var(--ok);background:var(--okbg)':''}" onclick="playAudio('${esc((L.clips&&L.clips[0][1])||'letter-'+L.id)}');toast(this.dataset.t)" data-t="${esc(L.name+' · '+L.sound)}" aria-label="${esc(L.name+', '+L.sound+(known(L)?', taught':''))}"><div lang="he" style="font-size:30px">${L.ch}${L.final?' '+L.final:''}</div><div style="font-size:11px;color:var(--muted);direction:ltr">${esc(L.sound)}${known(L)?' ✓':''}</div></button>`).join('')}</div></div>
+  <div class="card"><div class="q" style="font-size:16px">Vowel signs</div>${VOWELS.map(V=>`<div class="wl"><span lang="he" style="font-size:24px">${V.show}</span><span>${esc(V.say)}${E.knows(S,V.id)?' ✓':''}</span></div>`).join('')}</div>
+  ${E.warmupDue(S,today()).length?'<button class="btn sec" onclick="startWarmup()">🔤 Letter warm-up</button>':''}`,'letters');
+}
+
+// ---------- finish-screen extra card (at most one per visit): save code → Home Screen → reminder ----------
+let extraShown=false,installEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e;});
+function extraCard(day){
+  if(extraShown)return '';
+  let h='';
+  if(!S.syncId&&!S.codeOffered){S.codeOffered=day;h=`<div class="card" id="codecard"><div class="q" style="font-size:16px">Save your code</div><div class="muted" style="margin-bottom:8px">With a code you can continue on another device. No name, no email.</div><button class="btn sec" id="mkcode" onclick="createCode(true)">Create my code</button></div>`;}
+  else if(!standalone()&&!S.a2hsOffered){S.a2hsOffered=day;
+    const ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+    h=`<div class="card" id="a2hs"><div class="q" style="font-size:16px">Add to your Home Screen</div>
+      ${S.syncId?`<div class="muted">First your code: write it down. The Home Screen app may start empty and ask for it.</div><div class="code">${fmtCode(S.syncId)}</div>`:`<div class="muted" style="margin-bottom:8px">First create your code: the Home Screen app may start empty and ask for it.</div><div id="codecard"><button class="btn sec" onclick="createCode(true)">Create my code</button></div>`}
+      <div class="muted" style="margin-top:8px">${ios?'In Safari: tap Share, then "Add to Home Screen".':'In Chrome: menu ⋮, then "Add to Home screen" or "Install app".'}</div>
+      ${installEv?'<div style="height:8px"></div><button class="btn sec" onclick="installEv.prompt();installEv=null;this.remove()">Add to Home Screen</button>':''}</div>`;}
+  else if(!S.remind&&!S.remOffered){S.remOffered=day;
+    h=`<div class="card" id="remcard"><div class="q" style="font-size:16px">A daily reminder?</div><div class="muted">Only if you want one. You pick the time. It stops by itself after 7 days without a visit.</div>
+      <label class="switch"><span>Time</span><input type="time" id="remtime" value="18:00"></label>
+      <div class="row"><button class="btn sec small" style="flex:1" onclick="setReminder(true,$('remtime').value);$('remcard').innerHTML='<div class=muted>✓ Reminder set. Change it in Settings.</div>'">Yes, remind me</button><button class="btn ghost small" style="flex:1" onclick="$('remcard').remove()">No thanks</button></div></div>`;}
+  if(h)extraShown=true;
+  return h;
+}
+// small non-blocking chips (at most 3 finish screens)
+function chipsHtml(){
+  if((S.chipN||0)>=3||S.done.length<2)return '';
+  const c=[];
+  if(S.translit&&!S.chipTr)c.push(`<button class="chip" onclick="S.translit=false;S.chipTr=1;save();this.textContent='✓ Latin letters hidden';this.disabled=true">Hide Latin letters?</button>`);
+  if(!S.slow&&!S.chipSlow)c.push(`<button class="chip" onclick="S.slow=true;S.chipSlow=1;save();this.textContent='✓ Slower audio';this.disabled=true">Always play slower?</button>`);
+  if(!c.length)return '';
+  S.chipN=(S.chipN||0)+1;
+  return '<div class="chips" id="chips">'+c.join('')+'</div>';
+}
+// reminder (opt-in, learner-chosen time). Shown by the service worker where the browser allows it (no server).
+function setReminder(on,time){
+  S.remind=Object.assign(S.remind||{},{on:!!on,time:time||'18:00',stopped:null});save();
+  if(on&&'Notification' in window&&Notification.permission!=='granted')Notification.requestPermission().then(p=>{if(p!=='granted')toast('Notifications are blocked in this browser, so the reminder cannot show.');remindToSW();}).catch(()=>{});
+  remindToSW();
+}
+function remindToSW(){
+  try{const r=S.remind||{},d=new Date(),local=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+    if(!('serviceWorker' in navigator)||location.protocol==='file:')return;
+    navigator.serviceWorker.ready.then(reg=>{if(reg.active)reg.active.postMessage({type:'remind',on:!!r.on,time:r.time||'18:00',visit:local});
+      if(r.on&&reg.periodicSync)reg.periodicSync.register('remind',{minInterval:3600e3}).catch(()=>{});});}catch(e){}
 }
 
 // ======================= starting things =======================
@@ -424,10 +620,15 @@ function startReview(thenStep){
 function startWarmup(){const t=E.warmupSet(S,today());if(!t.length)return toast('No letters due');run(t,{kind:'warm',label:'Letter warm-up'});}
 function startPractice(weak){ // free practice: only mistakes move boxes
   let ids=Object.keys(S.words).filter(id=>E.FORM[id]);
+  if(weak)ids=ids.filter(id=>S.words[id].miss!=null&&today()-S.words[id].miss<=7);
   ids=ids.sort((a,b)=>(S.words[b].mc||0)-(S.words[a].mc||0)||S.words[a].b-S.words[b].b).slice(0,8);
-  if(weak)ids=ids.filter(id=>S.words[id].miss&&today()-S.words[id].miss<=7);
   if(!ids.length)return toast('No words to practise yet');
   run(shuffle(ids).map(id=>({type:'recog',fid:id,mode:'en2he',near:1,n:1})),{kind:'practice',label:'Practice'});
+}
+function startLessonCheck(){ // 2 days after lesson 2: 10 items, no hints, missed words only move down
+  const t=E.lessonCheck(S,today());
+  if(!t.length)return toast('No words to check yet');
+  run(t,{kind:'lcheck',label:'Lesson check'});
 }
 function startLessonTest(l){
   if(S.read==='no')return toast('The test-out needs reading. Start with "Start reading".');
@@ -445,7 +646,7 @@ function showTask(){
   if(Q.i>=Q.tasks.length)return finish();
   const counted=Q.tasks.filter(t=>t.n).length,doneN=Q.tasks.slice(0,Q.i).filter(t=>t.n).length;
   S.sess={tasks:Q.tasks,i:Q.i,meta:Q.meta,wrong:Q.wrong,first:Q.first,right:Q.right,label:(Q.meta.label||'')+' · '+doneN+' of '+counted+' done'};save();
-  Q.answered=false;Q.t0=Date.now();Q.hint=0;Q.hintUsed=false;Q.revealed=false;Q.cur=null;
+  Q.answered=false;Q.t0=Date.now();Q.hint=0;Q.hintUsed=false;Q.revealed=false;Q.cur=null;Q.ear=false;Q.lastAns='';
   const t=Q.tasks[Q.i];
   const f=fmtOf(t);
   if(f&&!S.fmt.includes(f))return demo(f);
@@ -455,7 +656,7 @@ function showTask(){
 function next(){Q.i++;showTask();}
 function progressHtml(){
   const all=!Q.tasks.some(t=>t.n),f=t=>all||t.n,base=Q.tasks.filter(f).length||1,done=Q.tasks.slice(0,Q.i).filter(f).length;
-  return `<div class="sess-top"><button class="icon-btn" aria-label="Stop" onclick="quitSession()">✕</button><div class="sbar"><i style="width:${done/base*100}%"></i></div></div>`;
+  return `<div class="sess-top"><button class="icon-btn" aria-label="Stop" onclick="quitSession()">✕</button><div class="sbar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${base}" aria-valuenow="${done}"><i style="width:${done/base*100}%"></i></div></div>`;
 }
 function quitSession(){if(!confirm('Stop here? Your answers are saved.'))return;hideSheet();Q=null;screenHome();}
 function fmtOf(t){
@@ -476,7 +677,9 @@ function demo(f){
   render(progressHtml()+`<div class="card"><div class="kind">New kind of task</div><div class="q">${d[0]}</div><div style="font-size:15px">${d[1]}</div><div class="demo">${d[2]}</div></div>
   <div class="bottom"><div class="in"><button class="btn" id="demoOk" onclick="S.fmt.push('${f}');save();TASKS[Q.tasks[Q.i].type](Q.tasks[Q.i])">Got it</button></div></div>`);
 }
-function measure(t,res){try{track('proto_task',{type:t.type+(t.mode?'/'+t.mode:''),item:t.fid||t.wid||t.lid||t.rid||t.cid||'',res,again:t.again?1:0,ms:Date.now()-(Q.t0||Date.now()),box:t.fid&&S.words[t.fid]?S.words[t.fid].b:0});}catch(e){}}
+// owner event per answer: device id (in track), item, task type, result, box, days since learned and since last review (-1 = none)
+function measure(t,res){try{const r=t.fid&&S.words[t.fid],day=today();track('proto_task',{type:t.type+(t.mode?'/'+t.mode:''),item:t.fid||t.wid||t.lid||t.rid||t.cid||'',res,again:t.again?1:0,ms:Date.now()-(Q.t0||Date.now()),
+  box:r?r.b:0,learned:r&&typeof r.l==='number'?day-r.l:-1,lastrev:r&&r.last?day-r.last:-1,kind:Q.meta.kind});}catch(e){}}
 function qAhead(from,n){let c=0;for(let j=from;j<Q.tasks.length;j++){if(!NOT_Q.includes(Q.tasks[j].type)){c++;if(c===n)return j+1;}}return Q.tasks.length;}
 const spelling=t=>(t.type==='recall'&&t.mode!=='chunk')||t.type==='type';
 // res: right | almost | hint | wrong. Answers inside a step never move boxes; in reviews the first answer does (§9).
@@ -488,6 +691,8 @@ function result(t,res,sol,why,extra){
   if(Q.meta.kind==='practice'&&res==='wrong'&&!t.again&&!t.counted){t.counted=1;E.applyReview(S,t.fid,'wrong',day);}
   if(t.lt&&!t.again&&!t.counted){t.counted=1;E.applyLetter(S,t.lt,res==='right',day);}
   if(t.older&&t.fid&&S.words[t.fid]){const since=day-(S.words[t.fid].l||day);if(since===7||since===30)track('proto_silent_check',{item:t.fid,days:since,res});}
+  if(Q.ear&&res==='right'&&t.fid&&E.FORM[t.fid]){S.ear=S.ear||{};S.ear[E.FORM[t.fid].word]=1;} // "Understood by ear"
+  if(t.check&&res!=='right'&&!t.counted){t.counted=1;const fid=t.fid||(E.clozeForm(SENTENCES.find(x=>x.id===t.cid))||{}).id;if(fid&&S.words[fid])E.checkMiss(S,fid,day);t.missed=fid||t.cid;}
   if(t.test){if(res==='right')Q.right.push(t.wid||t.lid||t.he);}
   else if(res==='wrong'&&!t.copy){
     const w=t.fid||id;Q.wrong[w]=(Q.wrong[w]||0)+1;
@@ -495,17 +700,37 @@ function result(t,res,sol,why,extra){
     if(spelling(t))Q.tasks.splice(Q.i+1,0,{type:'copy',fid:t.fid,n:0});                        // spelling mistake: copy task now
     if(Q.wrong[w]===2&&t.fid&&!E.FORM[t.fid].chunk)Q.tasks.splice(Q.i+1+(spelling(t)?1:0),0,{type:'recall',fid:t.fid,mode:'enTiles',hint1:1,again:1,n:0}); // 2nd mistake: extra copy task with the first hint
   }else if(res==='almost'&&spelling(t))Q.tasks.splice(Q.i+1,0,{type:'copy',fid:t.fid,n:0});      // see the right form, retype it
-  save();
+  save();sfx(res==='right');
   showSheet(res,sol,why,extra);
   if(t.fid&&t.type!=='read')autoplay(t.fid);
 }
 function showSheet(res,sol,why,extra){
   const head={right:'✓ '+['Right!','Great!','Yes!'][Math.floor(Math.random()*3)],almost:'≈ Almost!',hint:'✓ Done with a hint',wrong:'✗ Not quite'}[res];
   const msg={right:'',almost:'See the right form and write it once more. The word stays at its level.',hint:'Fine! A hint means it stays at its level and comes back soon.',wrong:Q&&Q.tasks[Q.i]&&Q.tasks[Q.i].test?'':'You will see it again in a moment.'}[res];
-  $('sheetIn').innerHTML=`<h4 id="res" data-res="${res}">${head}</h4>${sol?'<div class="sol">'+sol+'</div>':''}<div class="msg">${why?mix(why)+'<br>':''}${msg}</div>${extra||''}<button class="btn" id="cont" onclick="next()">Continue</button>`;
+  $('sheetIn').innerHTML=`<h4 id="res" data-res="${res}">${head}</h4>${sol?'<div class="sol">'+sol+'</div>':''}<div class="msg">${why?mix(why)+'<br>':''}${msg}</div>${extra||''}${repHtml()}<button class="btn" id="cont" onclick="next()">Continue</button>`;
   $('sheet').className='sheet show '+(res==='right'?'ok':res==='wrong'?'no':'al');
+  try{$('cont').focus({preventScroll:true});}catch(e){}
 }
 function hideSheet(){$('sheet').className='sheet';}
+// "Report a problem" (§6) on every feedback screen: 3 choices + free text. Saved here, sent with the sync payload (P|r|… lines).
+function repHtml(){return '<div class="rep"><button class="linkbtn" id="repbtn" onclick="openReport()">⚑ Report a problem</button></div><div id="repbox"></div>';}
+function openReport(){
+  const b=$('repbox');if(!b||b.innerHTML)return;
+  b.innerHTML=`<div class="repbox" role="group" aria-label="Report a problem"><div class="muted" style="margin-bottom:6px">What is wrong?</div>
+    <button class="choice" data-c="accept" aria-pressed="false" onclick="repPick(this)">My answer should be accepted</button>
+    <button class="choice" data-c="hebrew" aria-pressed="false" onclick="repPick(this)">Nikud, spelling or sound is wrong</button>
+    <button class="choice" data-c="other" aria-pressed="false" onclick="repPick(this)">Something else (write below)</button>
+    <textarea id="reptext" maxlength="300" aria-label="Describe the problem (optional)" placeholder="Tell us more (optional)"></textarea>
+    <button class="btn sec" id="repsend" onclick="sendReport()" disabled>Send report</button></div>`;
+}
+function repPick(btn){document.querySelectorAll('#repbox .choice').forEach(x=>{x.classList.toggle('sel',x===btn);x.setAttribute('aria-pressed',String(x===btn));});$('repsend').disabled=false;}
+function sendReport(){
+  const sel=document.querySelector('#repbox .choice.sel');if(!sel)return;
+  const t=(Q&&Q.tasks[Q.i])||{};
+  const r={d:today(),item:t.fid||t.wid||t.sid||t.lid||t.rid||t.cid||t.did||t.he||'',type:(t.type||'')+(t.mode?'/'+t.mode:''),c:sel.dataset.c,ans:(Q&&Q.lastAns)||'',text:$('reptext').value.trim().slice(0,300)};
+  S.reports=S.reports||[];S.reports.push(r);save();track('proto_report',{item:r.item,type:r.type,c:r.c});
+  $('repbox').innerHTML='<div class="muted" id="repdone" role="status">✓ Thank you. Your report is saved'+(S.syncId?' and sent with your progress.':' on this device.')+'</div>';const rb=$('repbtn');if(rb)rb.remove();
+}
 function optsHtml(list,isHe,cols){ // list: [{label, ok, sub}]
   return '<div class="opts"'+(cols?' style="grid-template-columns:1fr 1fr"':'')+'>'+list.map((o,i)=>'<button class="opt" '+(isHe?'lang="he"':'')+' data-ok="'+(!!o.ok)+'" data-i="'+i+'" onclick="pick(this)">'+(isHe?esc(o.label):esc(o.label))+(o.sub?'<div class="trh hidden" dir="ltr" style="font-size:13px;color:var(--g2);font-weight:500">'+esc(o.sub)+'</div>':'')+'</button>').join('')+'</div>';
 }
@@ -514,6 +739,7 @@ function pick(btn){
   const ok=btn.dataset.ok==='true';
   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.dataset.ok==='true')b.classList.add('right');});
   if(!ok)btn.classList.add('wrong');
+  Q.lastAns=btn.textContent;
   const C=Q.cur;
   if(C.onPick)return C.onPick(btn,ok);
   result(C.t,ok?(Q.revealed?'hint':'right'):'wrong',C.sol,ok?C.whyOk:C.why,C.extra);
@@ -525,6 +751,9 @@ function poolFor(){ // words the learner knows + this step's words (for "far" wr
 function heOpts(f,near){return shuffle([f,...E.distract(f.id,3,near,poolFor())]).map(x=>({label:x.he,ok:x.id===f.id,sub:x.tr}));}
 
 // ---------- task screens ----------
+const pre=t=>t.check?'Lesson check · ':t.review?'Review · ':'';
+const listenOK=()=>!S.mute&&!(S.noListen>Date.now());
+function cantListen(){return '<div class="hint-row"><button class="linkbtn" id="cantlisten" onclick="S.noListen=Date.now()+15*60000;save();toast(\'Listening tasks are off for 15 minutes.\');TASKS[Q.tasks[Q.i].type](Q.tasks[Q.i])">🔇 Can\'t listen now</button></div>';}
 const TASKS={
   sign(t){
     const id=t.sid,k=E.signKind(id),O=E.signObj(id);
@@ -549,7 +778,7 @@ const TASKS={
     const ch=O.check;
     render(progressHtml()+`<div class="card">${body}${ch?`<div class="check1"><div class="q">${mix(ch.q)}</div>${optsHtml(shuffle(ch.opts).map(o=>({label:o,ok:o===ch.ok})),/[\u0590-\u05FF]/.test(ch.opts[0]),true)}<div class="msg" id="chkmsg"></div></div>`:''}</div>
       <div class="bottom"><div class="in"><button class="btn" id="cont" onclick="next()" ${ch?'disabled':''}>Got it</button></div></div>`);
-    Q.cur={t,onPick:(btn,ok)=>{Q.answered=true;measure(t,ok?'right':'wrong');$('chkmsg').innerHTML=ok?'✓ Right!':'✗ It is '+esc(ch.ok)+'.';$('cont').disabled=false;$('cont').textContent='Continue';}};
+    Q.cur={t,onPick:(btn,ok)=>{Q.answered=true;measure(t,ok?'right':'wrong');sfx(ok);$('chkmsg').innerHTML=(ok?'✓ Right!':'✗ It is '+mix(ch.ok)+'.')+repHtml();$('chkmsg').setAttribute('role','status');$('cont').disabled=false;$('cont').textContent='Continue';}};
   },
   intro(t){
     const w=E.WORD[t.wid],ws=Q.meta.words||[],idx=ws.indexOf(w.id);
@@ -572,18 +801,18 @@ const TASKS={
     const draw=mode=>{
       if(mode==='he2en'){
         const opts=shuffle([f,...E.distract(f.id,3,!!t.near,poolFor())]).map(x=>({label:x.en,ok:x.id===f.id}));
-        render(progressHtml()+`<div class="kind">${t.review?'Review · ':''}What does it mean?</div><div class="card"><div class="he-big" lang="he">${esc(f.he)}</div>${S.translit&&!t.review?'<div class="tr">'+esc(f.tr)+'</div>':''}</div>${optsHtml(opts)}`);
+        render(progressHtml()+`<div class="kind">${pre(t)}What does it mean?</div><div class="card"><div class="he-big" lang="he">${esc(f.he)}</div>${S.translit&&!t.review&&!t.test?'<div class="tr">'+esc(f.tr)+'</div>':''}</div>${optsHtml(opts)}`);
         Q.cur={t,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};
       }else if(mode==='listen'){
-        render(progressHtml()+`<div class="kind">${t.review?'Review · ':''}Listen and pick the Hebrew</div><div class="card">${audioBtn(f.id,'Listen again')}</div>${optsHtml(heOpts(f,!!t.near),true)}`);
-        Q.cur={t,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};autoplay(f.id);
+        render(progressHtml()+`<div class="kind">${pre(t)}Listen and pick the Hebrew</div><div class="card">${audioBtn(f.id,'Listen again')}</div>${optsHtml(heOpts(f,!!t.near),true)}${cantListen()}`);
+        Q.cur={t,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};Q.ear=true;autoplay(f.id);
       }else{ // en2he
-        render(progressHtml()+`<div class="kind">${t.review?'Review · ':''}Pick the Hebrew</div><div class="card"><div class="en" style="font-size:26px">${esc(f.en)}</div></div>${optsHtml(heOpts(f,!!t.near),true)}
-          <div class="hint-row"><button class="linkbtn" id="reveal" onclick="revealTr()">💡 Show how they sound</button></div>`);
+        render(progressHtml()+`<div class="kind">${pre(t)}Pick the Hebrew</div><div class="card"><div class="en" style="font-size:26px">${esc(f.en)}</div></div>${optsHtml(heOpts(f,!!t.near),true)}
+          ${t.test?'':'<div class="hint-row"><button class="linkbtn" id="reveal" onclick="revealTr()">💡 Show how they sound</button></div>'}`);
         Q.cur={t,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};
       }
     };
-    if(t.mode==='listen')whenAudio(f.id,ok=>{if(Q&&Q.tasks[Q.i]===t)draw(ok?'listen':'en2he');}); // until audio exists: English → pick the Hebrew
+    if(t.mode==='listen')whenAudio(f.id,ok=>{if(Q&&Q.tasks[Q.i]===t)draw(ok&&listenOK()?'listen':'en2he');}); // until audio exists / sound off / "Can't listen now": English → pick the Hebrew
     else draw(t.mode);
   },
   recall(t){
@@ -593,7 +822,7 @@ const TASKS={
       Q.cur={t,sol:he(f.he)};return;
     }
     const go=listen=>{if(Q&&Q.tasks[Q.i]===t)tileTask(t,f,listen);};
-    if(t.mode==='listenTiles')whenAudio(f.id,go);else go(false);
+    if(t.mode==='listenTiles')whenAudio(f.id,ok=>go(ok&&listenOK()));else go(false);
   },
   type(t){tileTask(t,E.FORM[t.fid],false,true);},
   copy(t){
@@ -696,10 +925,12 @@ function tileTask(t,f,listen,typing){
   const T=E.tilesFor(S,f.id,t.review?2:2);
   Q.tile={target:T.target,tiles:T.tiles.map(c=>({c,used:false})),built:[]};Q.typed='';Q.listen=listen;Q.typing=!!typing;Q.hint=t.hint1?1:0;
   const prompt=listen?audioBtn(f.id,'Listen again'):'<div class="en" style="font-size:24px">'+esc(f.en)+gTag('')+'</div>';
-  const kindTxt=(t.review?'Review · ':'')+(listen?'Listen and build the word':typing?'Write it in Hebrew':'Build the word');
+  const kindTxt=pre(t)+(listen?'Listen and build the word':typing?'Write it in Hebrew':'Build the word');
+  Q.ear=!!listen;
   render(progressHtml()+`<div class="kind">${kindTxt}</div><div class="card">${prompt}${typing?'<div class="muted" style="text-align:center">No vowel dots needed.</div>':''}</div>
-    <div class="slots" id="slots"></div>${typing?'<div class="typed" id="typed" lang="he"></div>'+keyboardHtml():'<div class="answer" id="ans"></div><div class="tiles" id="tiles"></div>'}
+    <div class="slots" id="slots" aria-live="polite"></div>${typing?typingHtml():'<div class="answer" id="ans" aria-label="Your answer"></div><div class="tiles" id="tiles" role="group" aria-label="Letter tiles"></div>'}
     <div class="hint-row"><button class="linkbtn" id="hint" onclick="hint()">💡 Hint</button>${typing?'<button class="linkbtn" id="usetiles" onclick="useTiles()">Use tiles instead</button>':'<button class="linkbtn" id="typeinstead" onclick="typeInstead()">⌨️ Type instead</button>'}</div>
+    ${listen?cantListen():''}<div style="height:80px"></div>
     <div class="bottom"><div class="in"><button class="btn" id="chk" onclick="checkSpell()">Check</button></div></div>`);
   Q.cur={t,f,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};
   if(listen)autoplay(f.id);
@@ -708,8 +939,8 @@ function tileTask(t,f,listen,typing){
 }
 function drawTiles(){
   const T=Q.tile;if(!$('ans'))return;
-  $('ans').innerHTML=T.built.length?T.built.map((ti,k)=>'<button class="tile" onclick="untile('+k+')">'+ti.c+'</button>').join(''):'<span class="ph">Tap the letters in order (right to left)</span>';
-  $('tiles').innerHTML=T.tiles.map((ti,k)=>'<button class="tile '+(ti.used?'used':'')+'" data-c="'+ti.c+'" onclick="usetile('+k+')">'+ti.c+'</button>').join('');
+  $('ans').innerHTML=T.built.length?T.built.map((ti,k)=>'<button class="tile" lang="he" aria-label="Remove '+ti.c+'" onclick="untile('+k+')">'+ti.c+'</button>').join(''):'<span class="ph">Tap the letters in order (right to left)</span>';
+  $('tiles').innerHTML=T.tiles.map((ti,k)=>'<button class="tile '+(ti.used?'used':'')+'" lang="he" data-c="'+ti.c+'" '+(ti.used?'aria-hidden="true" tabindex="-1"':'')+' onclick="usetile('+k+')">'+ti.c+'</button>').join('');
   $('chk').disabled=T.built.length===0;
 }
 function usetile(k){if(Q.answered)return;const ti=Q.tile.tiles[k];if(ti.used)return;ti.used=true;Q.tile.built.push(ti);drawTiles();}
@@ -726,15 +957,22 @@ function hint(){ // 1st = letter count + first letter; 2nd = next letter; 3rd = 
   }
   $('slots').innerHTML='<span class="copyword" lang="he" style="font-size:30px">'+esc(Q.cur.f.he)+'</span><br>Copy it.';$('hint').disabled=true;
 }
-function typeInstead(){if(Q.answered)return;Q.typing=true;Q.typed=Q.tile.built.map(x=>x.c).join('');const a=$('ans'),ti=$('tiles');a.outerHTML='<div class="typed" id="typed" lang="he"></div>';ti.outerHTML=keyboardHtml();$('typeinstead').remove();drawTyped();} // counted like tiles, not a hint
+function typeInstead(){if(Q.answered)return;Q.typing=true;Q.typed=Q.tile.built.map(x=>x.c).join('');const a=$('ans'),ti=$('tiles');ti.remove();a.outerHTML=typingHtml();$('typeinstead').remove();drawTyped();} // counted like tiles, not a hint
+// typing: the in-app Hebrew keyboard, or (setting / link) the phone's own keyboard
+function typingHtml(){
+  if(S.ownkb)return '<div id="typearea"><input class="typed" id="typedIn" lang="he" dir="rtl" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Your answer in Hebrew" oninput="Q.typed=this.value;$(\'chk\').disabled=!this.value.trim()" style="width:100%;font-family:inherit;color:var(--ink)"><button class="linkbtn" onclick="kbSwitch(false)">Use the app keyboard</button></div>';
+  return '<div id="typearea"><div class="typed" id="typed" lang="he" role="textbox" aria-label="Your answer in Hebrew"></div>'+keyboardHtml()+'<button class="linkbtn" onclick="kbSwitch(true)">Use my phone keyboard</button></div>';
+}
+function kbSwitch(own){if(Q.answered)return;S.ownkb=own;save();$('typearea').outerHTML=typingHtml();drawTyped();if(own&&$('typedIn'))$('typedIn').focus();}
 function useTiles(){if(Q.answered)return;const t=Q.cur.t,h=Math.max(Q.hint,1);tileTask(t,Q.cur.f,Q.listen,false);Q.hint=h;Q.hintUsed=true;showHint1();} // counts as a hint
 const KB=[['ק','ר','א','ט','ו','ן','ם','פ'],['ש','ד','ג','כ','ע','י','ח','ל','ך','ף'],['ז','ס','ב','ה','נ','מ','צ','ת','ץ']];
-function keyboardHtml(){return '<div class="kb">'+KB.map(r=>'<div class="kr">'+r.map(c=>'<button data-k="'+c+'" onclick="key(\''+c+'\')">'+c+'</button>').join('')+'</div>').join('')+'<div class="kr"><button class="act wide" onclick="key(\'⌫\')">⌫ delete</button><button class="wide" onclick="key(\' \')">space</button></div></div>';}
+function keyboardHtml(){return '<div class="kb" role="group" aria-label="Hebrew keyboard">'+KB.map(r=>'<div class="kr">'+r.map(c=>'<button data-k="'+c+'" lang="he" onclick="key(\''+c+'\')">'+c+'</button>').join('')+'</div>').join('')+'<div class="kr"><button class="act wide" aria-label="Delete" onclick="key(\'⌫\')">⌫ delete</button><button class="wide" onclick="key(\' \')">space</button></div></div>';}
 function key(c){if(Q.answered)return;Q.typed=c==='⌫'?Q.typed.slice(0,-1):Q.typed+c;drawTyped();}
-function drawTyped(){$('typed').innerHTML=esc(Q.typed)+'<span class="cur"></span>';if($('chk'))$('chk').disabled=!Q.typed.trim();}
+function drawTyped(){if($('typedIn'))$('typedIn').value=Q.typed;else $('typed').innerHTML=esc(Q.typed)+'<span class="cur"></span>';if($('chk'))$('chk').disabled=!Q.typed.trim();}
 function checkSpell(){
   const A=Q.typing?Q.typed:Q.tile.built.map(x=>x.c).join('');
   if(!A.trim())return; // Enter / Check on an empty answer does nothing
+  Q.lastAns=A;
   const f=Q.cur.f,r=Check.checkAnswer(A,{he:f.he,full:f.full,tr:f.tr},{audio:Q.listen,real:REAL,lookalike:LOOKALIKE});
   let res=r.res,why=r.why||'';
   if(res==='right'&&(Q.hintUsed||Q.hint>0))res='hint';
@@ -743,7 +981,19 @@ function checkSpell(){
 }
 function checkCopy(){const A=Q.tile.built.map(x=>x.c).join('');if(A===Q.tile.target){Q.answered=true;return showSheet('right',he(E.FORM[Q.cur.t.fid].he),'');}
   toast('Look at the word and try again');Q.tile.built.forEach(x=>x.used=false);Q.tile.built=[];drawTiles();}
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('sheet').classList.contains('show')){e.preventDefault();next();}});
+// keyboard: Enter = the one bottom button (Check, then Continue); Enter on an empty answer does nothing. Hebrew keys type into the answer.
+document.addEventListener('keydown',e=>{
+  const tag=(e.target&&e.target.tagName)||'';
+  if(tag==='TEXTAREA'||(tag==='INPUT'&&e.target.id!=='typedIn')||tag==='SELECT')return;
+  if(e.key==='Enter'){
+    if($('sheet').classList.contains('show')){if(tag!=='BUTTON'||e.target.id==='cont'){e.preventDefault();next();}return;}
+    const c=$('chk');if(Q&&!Q.answered&&c){e.preventDefault();if(!c.disabled)c.click();}
+    return;
+  }
+  if(Q&&Q.typing&&!Q.answered&&$('typed')&&!e.ctrlKey&&!e.metaKey){
+    if(/^[\u05D0-\u05EA ]$/.test(e.key)){e.preventDefault();key(e.key);}else if(e.key==='Backspace'){e.preventDefault();key('⌫');}
+  }
+});
 
 // ======================= finishing =======================
 function finish(){
@@ -761,7 +1011,8 @@ function finish(){
       <div class="bottom"><div class="in"><button class="btn" id="cont" onclick="run(E.composePart(${m.p}),{kind:'part',p:${m.p},id:'L0S${m.p}',label:'Start reading, part ${m.p}'})">Start part ${m.p}</button></div></div>`);
   }
   if(m.kind==='ltest'){
-    const r=E.applyLessonTest(S,m.l,new Set(Q.right),day);markDay();save();
+    const r=E.applyLessonTest(S,m.l,new Set(Q.right),day);markDay();
+    if(r.passed&&m.l===2&&S.l2day==null)S.l2day=day;save();
     const ws=WORDS.filter(w=>w.l===m.l),ok=ws.filter(w=>Q.right.includes(w.id)),bad=ws.filter(w=>!Q.right.includes(w.id));Q=null;
     const list=(a,c)=>a.map(w=>'<div class="wl">'+he(w.he)+'<span class="muted">'+esc(w.en)+'</span></div>').join('');
     let next;
@@ -777,6 +1028,13 @@ function finish(){
     if(m.kind==='pskip'&&!S.done.includes(m.id))S.done.push(m.id);
     markDay();save();Q=null;return afterLetters(m.then||'home');
   }
+  if(m.kind==='lcheck'){
+    const n=Q.right.length,tot=Q.tasks.filter(x=>x.check).length,miss=Q.tasks.filter(x=>x.check&&x.missed&&E.FORM[x.missed]).map(x=>E.FORM[x.missed]);
+    S.lcheck={d:day,score:n};markDay();save();track('proto_lesson_check',{score:n,of:tot});Q=null;
+    return render(`<div class="finish"><div class="emoji">📝</div><h2 id="lcres">${n}/${tot} remembered without help</h2><p class="muted" style="font-size:16px">${miss.length?'The words you missed go down one level and come back in your reviews.':'Every word remembered. Well done!'}</p></div>
+      ${miss.length?'<div class="card badlist"><div class="q" style="font-size:15px">To practise</div>'+miss.map(f=>'<div class="wl">'+he(f.he)+'<span class="muted">'+esc(f.en)+'</span></div>').join('')+'</div>':''}
+      <div style="height:90px"></div><div class="bottom"><div class="in"><button class="btn" id="cont" onclick="screenHome()">Continue</button></div></div>`);
+  }
   if(m.kind==='review'||m.kind==='warm'||m.kind==='practice'){
     markDay();save();
     title={review:'Review done!',warm:'Warm-up done!',practice:'Practice done!'}[m.kind];line='You remembered '+right+' of '+first.length+' on the first try.';
@@ -790,6 +1048,7 @@ function finish(){
     E.stepDone(S,m.id,day,[]);
     title='You read real Hebrew words!';line='You read '+READ[m.p].items.map(r=>he(r.he)).join(' · ')+'.';
     if(m.p===3&&S.know==='some'&&S.read!=='no')extra=`<div class="card"><div class="q" style="font-size:16px">You know some words already?</div><button class="btn sec" id="offer" onclick="startLessonTest(1)">Test out of lesson 1</button></div>`;
+    else extra=extraCard(day);
   }else if(m.kind==='step'&&m.half===1){
     S.half=S.half||{};S.half[m.id]=1;
     E.stepWords(m.id).slice(0,3).forEach(w=>E.FORMS_OF[w.id].forEach(fid=>E.enterNew(S,fid,day)));markDay();save();Q=null;
@@ -797,9 +1056,10 @@ function finish(){
       <div class="bottom"><div class="in"><button class="btn" id="cont" onclick="startStep('${m.id}')">Next short step</button><button class="btn ghost" onclick="screenHome()">Done for today</button></div></div>`);
   }else{
     E.stepDone(S,m.id,day);if(S.half)delete S.half[m.id];
+    if(S.l2day==null&&E.STEPS.slice(3).every(k=>E.isDone(S,k)))S.l2day=day; // the lesson check opens 2 days later
     const c=E.counts(S);title='Step done!';line='Know well '+c.well+' · Practising '+c.prac+' · of '+TOTAL;
-    if(m.id==='L1S3'||m.id==='L2S3')extra=`<div class="card"><div class="q" style="font-size:16px">How was lesson ${m.id[1]}?</div><div class="chips"><button class="chip" onclick="feel('easy',${m.id[1]})">Too easy</button><button class="chip" onclick="feel('ok')">Just right</button><button class="chip" onclick="feel('hard')">Too hard</button></div><div id="feelmsg" class="muted" style="text-align:center"></div></div>`;
-    else if(!S.syncId&&!S.codeOffered){S.codeOffered=day;extra=`<div class="card"><div class="q" style="font-size:16px">Save your code</div><div class="muted" style="margin-bottom:8px">With a code you can continue on another device. No name, no email.</div><button class="btn sec" onclick="createCode(true)">Create my code</button></div>`;}
+    if(m.id==='L1S3'||m.id==='L2S3'){extraShown=true;extra=`<div class="card"><div class="q" style="font-size:16px">How was lesson ${m.id[1]}?</div><div class="chips"><button class="chip" onclick="feel('easy',${m.id[1]})">Too easy</button><button class="chip" onclick="feel('ok')">Just right</button><button class="chip" onclick="feel('hard')">Too hard</button></div><div id="feelmsg" class="muted" style="text-align:center"></div></div>`;}
+    else extra=extraCard(day);
   }
   save();
   track('proto_step_done',{step:m.id,ms:Date.now()-(m.t0||Date.now())});
@@ -808,7 +1068,7 @@ function finish(){
   btns=(nx?(capped?`<button class="btn" id="cont" onclick="screenHome()">Done for today, review comes tomorrow</button><button class="linkish" id="anyway" onclick="goNext(true)">One more step anyway</button>`:`<button class="btn" id="cont" onclick="goNext()">Next step</button><button class="btn sec" onclick="screenHome()">Done for today</button>`)
     :`<button class="btn" id="cont" onclick="screenHome()">Pilot complete</button>`)+`<button class="btn ghost" onclick="startPractice()">Practise my weak words</button>`;
   Q=null;
-  render(`<div class="finish"><div class="emoji">🎉</div><h2>${title}</h2><p class="muted" style="font-size:16px">${line}</p>${capLine}</div>${extra}
+  render(`<div class="finish"><div class="emoji">🎉</div><h2>${title}</h2><p class="muted" style="font-size:16px">${line}</p>${capLine}${chipsHtml()}</div>${extra}
     <div class="muted" style="text-align:center">New words come back tomorrow, then after 2, 4, 8 and 16 days.</div><div style="height:170px"></div>
     <div class="bottom"><div class="in">${btns}</div></div>`);
 }
@@ -833,7 +1093,7 @@ function makeCode(){let o='';const a=new Uint8Array(8);crypto.getRandomValues(a)
 function fmtCode(c){return c.slice(0,4)+'-'+c.slice(4);}
 function normCode(v){return String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
 function copyCode(){try{navigator.clipboard.writeText(fmtCode(S.syncId)).then(()=>toast('Code copied'),()=>toast(fmtCode(S.syncId)));}catch(e){toast(fmtCode(S.syncId));}}
-function createCode(stay){S.syncId=makeCode();save();cloudSave();if(!stay)screenHome();toast('Your code: '+fmtCode(S.syncId)+'. Write it down!');}
+function createCode(stay){S.syncId=makeCode();save();cloudSave();if(!stay)screenHome();else if($('codecard'))$('codecard').innerHTML='<div class="muted">Your code. Write it down:</div>'+codeLinks();toast('Your code: '+fmtCode(S.syncId)+'. Write it down!');}
 function cloudSave(){
   if(!S.syncId)return;
   fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:S.syncId,done:E.encode(S),xp:E.counts(S).total,lastPage:'nisayon'})}).catch(()=>{});
@@ -852,7 +1112,16 @@ async function enterCode(){
 
 // test hook (used by tools/e2e.js; harmless in the app)
 window.__app={get S(){return S;},get Q(){return Q;},E,Check};
-if(S.big)document.body.classList.add('big');
+// reminders stop by themselves after 7 ignored days (7 reminder days in a row without a visit)
+(()=>{const d=today(),r=S.remind;if(r&&r.on&&typeof S.lastOpen==='number'&&d-S.lastOpen>7){r.on=false;r.stopped=d;}S.lastOpen=d;save();})();
+function allAudioIds(){ // every clip the app may play (the service worker caches the ones that exist)
+  const s=new Set(Object.keys(E.FORM));
+  LETTERS.forEach(L=>{s.add('letter-'+L.id);(L.clips||[]).forEach(c=>s.add(c[1]));});
+  VOWELS.filter(v=>!v.noAudio).forEach(v=>s.add(v.id));E.READ_ITEMS.forEach(r=>s.add(r.id));
+  ['syl-a','syl-ha','syl-o','syl-ho'].forEach(x=>s.add(x));
+  return [...s];
+}
+applyPrefs();netSign();swStart();
 screenHome();
 </script>
 </body>

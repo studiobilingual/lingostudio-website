@@ -5,6 +5,7 @@
 //   read:'no'|'little'|'yes', know:'new'|'some', g:'m'|'f'|null, onboarded, cap:1|2|3, sd:{d,n} (steps today),
 //   rev:{d,n} (reviews today), days:[], fmt:[formats demoed], half:{stepId:1}, hard:bool, readParts:[parts read],
 //   ptest:{part:true} (part test-out done), tested:{formId:1} (passed in a failed test-out: skip intro), seenSent:[ids]
+//   phase 3: skip0 (setting), l2day (day lesson 2 was finished), lcheck:{d,score}, reports:[{d,item,type,c,ans,text}]
 (function (root) {
   'use strict';
   const INTERVAL = [0, 1, 2, 4, 8, 16];
@@ -348,6 +349,34 @@
     }
     function applyLetter(S, id, ok, day) { const r = S.lt[id]; if (!r) return; r.b = ok ? Math.min(5, r.b + 1) : Math.max(1, r.b - 1); r.d = day + INTERVAL[r.b]; }
 
+    // ---------- lesson check, 2 days after lesson 2 (§9): 10 items, 4 EN->HE, 3 cloze, 3 listen; no hints; only moves down ----------
+    function l2Day(S) {
+      if (!STEPS.slice(3).every(k => isDone(S, k))) return null;
+      if (typeof S.l2day === 'number') return S.l2day;
+      return (S.days || []).length ? Math.max(...S.days) : null;
+    }
+    function lessonCheckState(S, day) {
+      if (S.lcheck) return 'done';
+      const d = l2Day(S);
+      if (d === null) return 'locked';
+      return day >= d + 2 ? 'due' : 'soon';
+    }
+    function lessonCheck(S, day) {
+      const learned = shuffle(D.WORDS.filter(w => w.l >= 1 && w.l <= 2 && S.words[FORMS_OF[w.id][0]]).map(w => FORMS_OF[w.id][0]));
+      const K = knownSet(S, [], null);
+      const okFor = c => !(S.g === 'f' && c.addr === 'm') && !(S.g === 'm' && c.addr === 'f');
+      const cl = shuffle(D.SENTENCES.filter(c => okFor(c) && textKnown(clozeText(c), K) && c.opts.every(x => textKnown(x, K)))).slice(0, 3);
+      const out = [];
+      const nEn = 4 + (3 - cl.length);
+      learned.slice(0, nEn).forEach(fid => out.push({type: 'recog', fid, wid: fid, mode: 'en2he', near: 1, test: 1, check: 1, n: 1}));
+      cl.forEach(c => out.push({type: 'cloze', cid: c.id, wid: c.id, test: 1, check: 1, n: 1}));
+      learned.slice(nEn, nEn + 3).forEach(fid => out.push({type: 'recog', fid, wid: fid, mode: 'listen', test: 1, check: 1, n: 1}));
+      return out;
+    }
+    function checkMiss(S, fid, day) { const r = S.words[fid]; if (!r) return; r.b = Math.max(1, r.b - 1); r.d = day + INTERVAL[r.b]; r.miss = day; r.mc = (r.mc || 0) + 1; }
+    // the word behind a cloze answer (to move it down when missed)
+    function clozeForm(c) { const t = normTok(c.ok); return Object.values(FORM).find(f => normTok(f.he) === t || formsText(WORD[f.word]).some(x => normTok(x) === t && FORMS_OF[f.word][0] === f.id)) || null; }
+
     // ---------- progress ----------
     function counts(S) { // Know well · Practising · of 500 (30 items: pair second forms and reading words do not count)
       let well = 0, prac = 0;
@@ -356,10 +385,10 @@
         if (!rs.length) continue;
         if (rs.length === FORMS_OF[w.id].length && rs.every(r => r.b >= 4 && !r.pr)) well++; else prac++;
       }
-      return {well, prac, total: well + prac};
+      return {well, prac, total: well + prac, notYet: D.WORDS.length - well - prac};
     }
     function nextStep(S) {
-      if (S.read !== 'yes') for (const p of PARTS) if (!isDone(S, p)) return p;
+      if (S.read !== 'yes' && !S.skip0) for (const p of PARTS) if (!isDone(S, p)) return p;
       for (const k of STEPS) if (!isDone(S, k)) return k;
       return null;
     }
@@ -374,7 +403,10 @@
     }
 
     // ---------- sync: P|… lines (same Apps Script as before, extended) ----------
-    const OPT_KEYS = ['read', 'know', 'g', 'cap', 'onboarded', 'hard', 'translit'];
+    const OPT_KEYS = ['read', 'know', 'g', 'cap', 'onboarded', 'hard', 'translit', 'skip0', 'l2day'];
+    // "Report a problem" (§6): P|r|day|item|task type|choice|learner's answer|free text  (readParts stay P|r|<part>, 3 fields)
+    const clean = x => String(x == null ? '' : x).replace(/[|\r\n]+/g, ' ').replace(/  +/g, ' ').slice(0, 300);
+    const repLine = r => ['P', 'r', r.d, r.item, r.type, r.c, r.ans, r.text].map(clean).join('|');
     function encode(S) {
       const out = ['P|v|2'];
       S.done.forEach(id => out.push('P|s|' + id));
@@ -386,6 +418,8 @@
       (S.readParts || []).forEach(p => out.push('P|r|' + p));
       Object.keys(S.tested || {}).forEach(id => out.push('P|t|' + id));
       (S.fmt || []).forEach(f => out.push('P|f|' + f));
+      (S.reports || []).forEach(r => out.push(repLine(r)));
+      if (S.lcheck) out.push('P|c|' + S.lcheck.d + '|' + S.lcheck.score);
       return out;
     }
     function decodeInto(S, lines) { // merge: keeps the higher box, never deletes
@@ -408,7 +442,9 @@
           const w = WORD[id]; if (v1 && w && w.forms && !S.words[w.forms[1].id]) S.words[w.forms[1].id] = Object.assign({}, r);
         }
         if (p[1] === 'L' && LET[p[2]]) { const cur = S.lt[p[2]]; if (!cur || +p[3] > cur.b) S.lt[p[2]] = {b: +p[3], d: +p[4]}; }
-        if (p[1] === 'r' && !S.readParts.includes(+p[2])) S.readParts.push(+p[2]);
+        if (p[1] === 'r' && p.length > 3) { S.reports = S.reports || []; const r = {d: +p[2], item: p[3], type: p[4], c: p[5], ans: p[6] || '', text: p[7] || ''}; if (!S.reports.some(x => repLine(x) === repLine(r))) S.reports.push(r); return; }
+        if (p[1] === 'r' && /^[123]$/.test(p[2]) && !S.readParts.includes(+p[2])) S.readParts.push(+p[2]);
+        if (p[1] === 'c' && !S.lcheck) S.lcheck = {d: +p[2], score: +p[3]};
         if (p[1] === 't') S.tested[p[2]] = 1;
         if (p[1] === 'f' && !S.fmt.includes(p[2])) S.fmt.push(p[2]);
       });
@@ -437,7 +473,8 @@
       fresh, migrate, partSigns, stepSigns, addSign, signKind, signObj, knownSet, textKnown, composePart, partTest, soundPool,
       composeStep, countTasks, letterStep, skippedSigns, lessonTest, applyLessonTest, enterNew, iKnow, undoKnow, applyReview,
       dueList, todayReviews, reviewsLeft, pileLine, gate, reviewTask, reviewSet, warmupDue, warmupSet, applyLetter, counts,
-      nextStep, stepsToday, capReached, stepDone, encode, decodeInto, distract, tilesFor, stepWords, shuffle, isDone, knows, canSpell};
+      nextStep, stepsToday, capReached, stepDone, encode, decodeInto, distract, tilesFor, stepWords, shuffle, isDone, knows, canSpell,
+      lessonCheck, lessonCheckState, l2Day, clozeForm, checkMiss};
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = {makeEngine};
