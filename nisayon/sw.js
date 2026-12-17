@@ -2,7 +2,7 @@
 // App files: network first (updates arrive at once when online), cache as fallback. Audio: cache first; only clips that exist are cached.
 // Reminder (§9, opt-in): shown here on Periodic Background Sync where the browser offers it; there is no server push.
 'use strict';
-const VERSION = 'p3-5';
+const VERSION = 'p3-6';
 const APP = 'nisayon-app-' + VERSION, AUDIO = 'nisayon-audio', META = 'nisayon-meta';
 const FILES = ['./', 'index.html', 'data.js', 'check.js', 'engine.js', 'manifest.json'];
 
@@ -39,12 +39,17 @@ async function appFile(req) {
   }
 }
 async function audio(req) {
+  // network first: a re-recorded clip keeps its file name, so the newest take must win; the cache is the offline copy
   const cache = await caches.open(AUDIO);
-  const hit = await cache.match(req.url);
-  if (hit) return hit;
-  const r = await fetch(req);
-  if (r.ok && r.status === 200) cache.put(req.url, r.clone()).catch(() => {});
-  return r;
+  try {
+    const r = await fetch(req, {cache: 'no-cache'});
+    if (r.ok && r.status === 200) { cache.put(req.url, r.clone()).catch(() => {}); return r; }
+    if (r.status === 404) { cache.delete(req.url).catch(() => {}); return r; }
+    const hit = await cache.match(req.url); return hit || r;
+  } catch (err) {
+    const hit = await cache.match(req.url); if (hit) return hit;
+    throw err;
+  }
 }
 
 // the page sends every clip id it may play; clips that exist are cached (missing ones are re-checked at most twice a day)

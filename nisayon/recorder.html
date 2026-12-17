@@ -62,7 +62,7 @@ td button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px
 </div>
 
 <div id="list" class="card">
-  <div class="filters"><button data-f="all" class="on" onclick="setFilter('all')">הכול</button><button data-f="miss" onclick="setFilter('miss')">רק מה שחסר</button><button data-f="flag" onclick="setFilter('flag')">רק מסומן להקליט שוב</button>
+  <div class="filters"><button data-f="all" class="on" onclick="setFilter('all')">הכול</button><button data-f="miss" onclick="setFilter('miss')">רק מה שחסר</button><button data-f="flag" onclick="setFilter('flag')">רק מסומן להקליט שוב</button><button data-f="sample" onclick="setFilter('sample')">דגימה ראשונה (12)</button>
     <span style="flex:1"></span><button class="big" onclick="nextMissing()">הקלט את החסר הבא ⏺</button></div>
   <table><thead><tr><th>קוד</th><th>מה אומרים</th><th></th><th>מצב</th><th></th></tr></thead><tbody id="rows"></tbody></table>
 </div>
@@ -107,6 +107,8 @@ function buildItems(){
   return out;
 }
 const ITEMS=buildItems();
+// first sample (17 Dec plan): lesson 0 part 1 (letters, vowel a, 3 reading words) + the 5 words of lesson 1 step 1
+const SAMPLE=new Set(['letter-alef','letter-bet','letter-tav','v-a','r-aba','r-bat','r-ba','w101','w102','w103','w108','w109']);
 let dir=null,files=new Set(),flags={},filter='all',cur=null;
 
 // ---------- folder (File System Access API), handle kept in IndexedDB ----------
@@ -140,14 +142,14 @@ function setFilter(f){filter=f;document.querySelectorAll('.filters [data-f]').fo
 function paint(){
   const done=ITEMS.filter(x=>files.has(x.id)).length;
   document.getElementById('bCount').textContent=done+'/'+ITEMS.length;
-  document.getElementById('rows').innerHTML=ITEMS.filter(x=>filter==='all'||status(x.id)===filter).map(x=>{const s=status(x.id);
+  document.getElementById('rows').innerHTML=ITEMS.filter(x=>filter==='all'||(filter==='sample'?SAMPLE.has(x.id):status(x.id)===filter)).map(x=>{const s=status(x.id);
     return `<tr><td class="code">${esc(x.id)}</td><td class="he" lang="he">${esc(x.he)}</td><td class="en">${esc(x.en)}</td><td><span class="st ${s}">${ST_TXT[s]}</span></td>
     <td><button onclick="playSaved('${x.id}')" ${files.has(x.id)?'':'disabled'}>🔊</button><button onclick="openStudio('${x.id}')">⏺ הקלט</button><button onclick="toggleFlag('${x.id}')">${flags[x.id]?'בטל סימון':'סמן שוב'}</button></td></tr>`;}).join('');
 }
 function showList(){stopAll();document.getElementById('setup').classList.remove('hide');document.getElementById('studio').classList.add('hide');document.getElementById('list').classList.remove('hide');paint();}
 function nextMissing(from){
-  const start=from==null?0:ITEMS.findIndex(x=>x.id===from)+1;
-  const pick=ITEMS.slice(start).find(x=>status(x.id)!=='done')||ITEMS.find(x=>status(x.id)!=='done');
+  const pool=filter==='sample'?ITEMS.filter(x=>SAMPLE.has(x.id)):ITEMS;
+  const pick=pool.slice(Math.max(0,pool.findIndex(x=>x.id===from)+1)).find(x=>status(x.id)!=='done')||pool.find(x=>status(x.id)!=='done');
   if(!pick){alert('הכול הוקלט! 🎉');return showList();}
   openStudio(pick.id);
 }
