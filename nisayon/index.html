@@ -225,6 +225,9 @@ body.dark .btn:disabled{background:#2e3552;color:#cbd2ea}
 @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .sheet.ok h4{animation:pop .3s ease-out}
 @media (prefers-reduced-motion:reduce){.sheet.ok h4{animation:none}}
+.btn.fillwait:disabled{background:linear-gradient(90deg,#c7cff3 50%,#d5dae3 50%) right/200% 100%;animation:fillbtn 2s linear forwards;color:#334155}
+@keyframes fillbtn{to{background-position:left}}
+@media (prefers-reduced-motion:reduce){.btn.fillwait:disabled{animation:none}}
 /* outside review 2 (17 Dec) */
 .choice small[lang=he]{font-size:22px;color:var(--ink);line-height:1.6}
 .capsnote{text-align:center;font-size:14px;color:var(--ink);margin:4px 0 10px}
@@ -752,6 +755,8 @@ function result(t,res,sol,why,extra){
   if(Q.answered)return;Q.answered=true;measure(t,res);
   const id=t.fid||t.wid||t.lid||t.rid||t.cid||t.did||t.he||'x',day=today();
   if(!t.again&&!(id in Q.first))Q.first[id]=res;
+  const spoken=(t.type==='say'||t.type==='readAloud');
+  if(spoken&&res==='right'&&!t.again){t.counted=1;Q.tasks.splice(qAhead(Q.i+1,3),0,{type:'recog',fid:t.fid,mode:Math.random()<.5&&listenOK()?'listen':'en2he',near:1,n:0,followUp:1,review:t.review,check:t.check});} // "I said it" never graduates a word alone: an app-scored check follows
   if(Q.meta.kind==='review'&&t.review&&!t.again&&!t.counted){t.counted=1;const r=E.applyReview(S,t.fid,res,day);if(r&&r.silent)track('proto_silent_check',{item:t.fid,days:r.since,mark:r.mark,res});}
   if(Q.meta.kind==='practice'&&res==='wrong'&&!t.again&&!t.counted){t.counted=1;E.applyReview(S,t.fid,'wrong',day);}
   if(t.lt&&!t.again&&!t.counted){t.counted=1;E.applyLetter(S,t.lt,res==='right',day);}
@@ -1010,15 +1015,16 @@ function letterVar(L,seed){const f=letterForms(L);return f[seed%f.length];}
 function speakTask(t,fromHe){
   const f=E.FORM[t.fid];
   const prompt=fromHe?`<div class="he-big" lang="he">${esc(f.he)}</div>`:`<div class="en" style="font-size:26px">${esc(f.en)}${gTag(f.g||'')}</div>`;
-  render(progressHtml()+`<div class="kind">${pre(t)}${fromHe?'Read it out loud':'Say it in Hebrew'}</div><div class="card">${prompt}<div class="muted" style="text-align:center;margin-top:6px">🗣️ ${fromHe?'Read the word out loud first.':'Say the Hebrew word out loud first.'}</div></div>
-    <div id="reveal"></div><div class="bottom"><div class="in" id="sayBtns"><button class="btn" id="show" onclick="sayReveal()">${fromHe?'Check: hear it':'Show me'}</button></div></div>`);
+  render(progressHtml()+`<div class="kind">${pre(t)}${fromHe?'Read it out loud':'Say it in Hebrew'}</div><div class="card">${prompt}<div class="muted" style="text-align:center;margin-top:6px">🗣️ ${fromHe?'Read it aloud now (a whisper is fine).':'Say it aloud now (a whisper is fine).'}</div></div>
+    <div id="reveal"></div><div class="bottom"><div class="in" id="sayBtns"><button class="btn fillwait" id="show" disabled onclick="sayReveal()">${fromHe?'Check: hear it':'Show me'}</button></div></div>`);
   Q.cur={t,f,fromHe,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};
+  setTimeout(()=>{const b=$('show');if(b&&Q&&Q.cur&&Q.cur.t===t)b.disabled=false;},2000); // a real attempt first: Show unlocks after about 2 s
 }
 function sayReveal(){
   const {t,f,fromHe}=Q.cur;
   $('reveal').innerHTML=`<div class="card" style="text-align:center">${fromHe?'':`<div class="he-big" lang="he">${esc(f.he)}</div>`}${S.translit?'<div class="tr">'+esc(f.tr)+'</div>':''}${fromHe?`<div class="en">${esc(f.en)}</div>`:''}${audioBtn(f.id,'Hear the teacher')}
     <div id="myrec">${navigator.mediaDevices&&window.MediaRecorder?'<button class="linkbtn" onclick="recMe()">🎙️ Record myself and compare</button>':''}</div></div>`;
-  $('sayBtns').innerHTML=`<div class="q" style="text-align:center;font-size:18px;margin:0">Did you say it right?</div><div class="row"><button class="btn sec" id="notyet" style="flex:1" disabled onclick="sayMark(false)">Not yet</button><button class="btn" id="saidit" style="flex:1" disabled onclick="sayMark(true)">✓ I said it</button></div>`;
+  $('sayBtns').innerHTML=`<div class="row"><button class="btn sec" id="notyet" style="flex:1" disabled onclick="sayMark(false)">Not yet</button><button class="btn" id="saidit" style="flex:1" disabled onclick="sayMark(true)">✓ I said it without help</button></div><div class="muted" style="text-align:center;font-size:15px">Not yet = I hesitated, missed part of it, or needed to hear it first.</div>`;
   padBottom();
   const enable=()=>{if(!$('saidit'))return;$('saidit').disabled=false;$('notyet').disabled=false;};
   whenAudio(f.id,ok=>{if(ok&&!S.mute){const a=new Audio('audio/'+f.id+'.mp3');a.playbackRate=S.slow?0.75:1;a.onended=enable;a.onerror=enable;a.play().catch(enable);setTimeout(enable,4000);}else enable();});
