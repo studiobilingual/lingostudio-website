@@ -116,7 +116,7 @@ const VOWELS = [
     note:'One dot under the letter = "i": בִּ = bi. Often with a י after it, which is then silent: מִי = mi.'},
   // shva family (L1S1): ְ = silent or a very quick "e"; ֲ = short "a". Card example only שְׁמִי (BUILD-NOTES review 6).
   {id:'v-shva', noAudio:true, part:0, step:'L1S1', at:'w102', order:1, marks:'\u05B0\u05B2', show:'שְׁמִי  ·  אֲ', say:'silent or quick e · short a', ex:'שְׁמִי', exEn:'my name',
-    note:'Two dots one above the other (ְ) = silent, or a very quick "e": שְׁמִי = shmi. With a line beside them (אֲ) = a short "a" (you need it in the next word).',
+    note:'Two dots one above the other under a letter (like under שׁ in שְׁמִי) = silent, or a very quick "e": שְׁמִי = shmi. With a line beside them (אֲ) = a short "a" (you need it in the next word).',
     check:{q:'How do you read שְׁמִי?', opts:['shmi','sha-MI'], ok:'shmi'}},
   // e (L1S1) = tsere ֵ only.
   {id:'v-e', part:0, step:'L1S1', at:'w109', marks:'\u05B5', show:'בֵּ', say:'e', ex:'שֵׁם', exEn:'name',

@@ -446,7 +446,7 @@ function goWhat(nx,due){
 function goNext(anyway){
   const day=today(),g=E.gate(S,day),nx=E.nextStep(S);
   if(g==='must')return startReview(true);
-  if(g==='offer'&&S.later!==day)return render(`<div class="card" style="margin-top:30px"><div class="q">Review first?</div><div class="muted" style="margin-bottom:14px">${E.todayReviews(S,day).length} word(s) to review. About 1–2 minutes.</div>
+  if(g==='offer'&&S.later!==day)return render(`<div class="card" style="margin-top:30px"><div class="q">Review first?</div><div class="muted" style="margin-bottom:14px">${(n=>n+(n===1?" word":" words"))(E.todayReviews(S,day).length)} to review. About 1–2 minutes.</div>
     <button class="btn" onclick="startReview(true)">Review now</button><div style="height:10px"></div><button class="btn sec" id="later" onclick="S.later=today();save();goNext(${!!anyway})">Later today</button></div>`);
   if(!nx){toast('All done for today. See you tomorrow!');return screenHome();}
   if(E.capReached(S,day)&&!anyway)return screenHome();
@@ -786,7 +786,7 @@ const TASKS={
     const ex=w.ex&&E.textKnown(w.ex,K)?w.ex:null; // card examples only with words the learner knows
     const forms=w.forms||[{id:w.id,he:w.he,tr:w.tr,en:w.en,g:w.g}];
     render(progressHtml()+`<div class="card"><div class="kind">New word</div>
-      ${forms.map(f=>`<div class="he-big" lang="he">${esc(f.he)}</div>${S.translit?'<div class="tr" data-tr>'+esc(f.tr)+'</div>':''}<div class="en">${esc(f.en)}${gTag(f.g||w.g)}</div>${audioBtn(f.id,'Hear the teacher')}`).join('<hr style="border:none;border-top:1px solid var(--border);margin:8px 0">')}
+      ${forms.map(f=>`<div class="he-big" lang="he">${esc(f.he)}</div>${S.translit?'<div class="tr" data-tr>'+esc(f.tr)+'</div>':''}<div class="en">${esc((f.g||w.g)?f.en.replace(/ \((m|f)\)$/,''):f.en)}${gTag(f.g||w.g)}</div>${audioBtn(f.id,'Hear the teacher')}`).join('<hr style="border:none;border-top:1px solid var(--border);margin:8px 0">')}
       ${S.translit?capsNote(w.tr):''}<div style="text-align:center"><button class="linkbtn" onclick="S.translit=!S.translit;save();TASKS.intro(Q.tasks[Q.i])">${S.translit?'Hide':'Show'} Latin letters</button></div>
       <div class="muted" style="text-align:center">🗣️ Say it out loud, then hear the teacher.</div>
       ${(w.alsoShows||[]).map(a=>'<div class="ex"><div class="h" lang="he">'+esc(a.he)+'</div><div class="e">'+esc(a.en)+(S.translit?' · '+esc(a.tr):'')+'</div></div>').join('')}
@@ -812,7 +812,7 @@ const TASKS={
         Q.cur={t,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};
       }
     };
-    if(t.mode==='listen')whenAudio(f.id,ok=>{if(Q&&Q.tasks[Q.i]===t)draw(ok&&listenOK()?'listen':'en2he');}); // until audio exists / sound off / "Can't listen now": English → pick the Hebrew
+    if(t.mode==='listen')whenAudio(f.id,ok=>{if(Q&&Q.tasks[Q.i]===t)draw(ok&&listenOK()?'listen':(t.fallback||'en2he'));}); // until audio exists / sound off / "Can't listen now": English → pick the Hebrew
     else draw(t.mode);
   },
   recall(t){
@@ -865,9 +865,9 @@ const TASKS={
   cloze(t){
     const c=SENTENCES.find(x=>x.id===t.cid);S.seenSent=S.seenSent||[];if(!S.seenSent.includes(c.id))S.seenSent.push(c.id);
     const full=(c.pre+' '+c.ok+sp(c.post)+c.post).trim();
-    render(progressHtml()+`<div class="kind">${t.review?'Review · ':''}Complete the sentence</div><div class="card"><div class="sentence" lang="he">${esc(c.pre)} <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>${sp(c.post)}${esc(c.post)}</div><div class="muted" style="text-align:center">${esc(c.en)}</div>${nameLabels(c.pre+' '+c.post)}</div>
+    render(progressHtml()+`<div class="kind">${t.review?'Review · ':''}Complete the sentence</div><div class="card"><div class="sentence" lang="he">${esc(c.pre)} <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;</span>${sp(c.post)}${esc(c.post)}</div>${nameLabels(c.pre+' '+c.post)}</div>
       ${optsHtml(shuffle(c.opts).map(o=>({label:o,ok:Check.checkChoice(o,c,S.g).res==='right'})),true)}`);
-    Q.cur={t,sol:he(full),why:c.why||''};
+    Q.cur={t,sol:he(full)+'<div class="muted" style="font-size:14px;direction:ltr">'+esc(c.en)+'</div>',why:c.why||''};
   },
   dialogue(t){
     const d=DIALOGUES.find(x=>x.id===t.did),pickL=d.lines.find(L=>L.pick);
@@ -1069,7 +1069,7 @@ function finish(){
     :`<button class="btn" id="cont" onclick="screenHome()">Pilot complete</button>`)+`<button class="btn ghost" onclick="startPractice()">Practise my weak words</button>`;
   Q=null;
   render(`<div class="finish"><div class="emoji">🎉</div><h2>${title}</h2><p class="muted" style="font-size:16px">${line}</p>${capLine}${chipsHtml()}</div>${extra}
-    <div class="muted" style="text-align:center">New words come back tomorrow, then after 2, 4, 8 and 16 days.</div><div style="height:170px"></div>
+    <div class="muted" style="text-align:center">${(m.kind==='part'||m.kind==='pskip'||m.kind==='ptest')?'Your new letters come back in a short warm-up before the next lessons.':'New words come back tomorrow, then after 2, 4, 8 and 16 days.'}</div><div style="height:170px"></div>
     <div class="bottom"><div class="in">${btns}</div></div>`);
 }
 function Q_LEN(m){return m.kind==='ptest'?E.partTest(m.p).length:15;}

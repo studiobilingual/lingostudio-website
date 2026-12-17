@@ -316,7 +316,7 @@
     function reviewTask(S, fid, day) {
       const f = FORM[fid], r = S.words[fid], b = r.b;
       const t = {fid, review: 1, n: 1};
-      if (b <= 1) return Object.assign(t, {type: 'recog', mode: (day + fid.length) % 2 ? 'listen' : 'he2en'});
+      if (b <= 1) { const h = [...fid].reduce((a, c) => a + c.charCodeAt(0), 0); return Object.assign(t, {type: 'recog', mode: (day + h) % 2 ? 'listen' : 'he2en', fallback: 'he2en'}); } // box 1: Hebrew → meaning or listen, varied per word (build review 1)
       if (b === 2 || f.chunk) return Object.assign(t, {type: 'recog', mode: f.chunk && b >= 3 && (day % 2) ? 'listen' : 'en2he', near: 1});
       if (!canSpell(S, fid)) return Object.assign(t, {type: 'recog', mode: 'en2he', near: 1});
       if (b === 3) return Object.assign(t, {type: 'recall', mode: (day % 2) ? 'listenTiles' : 'enTiles'});
