@@ -19,6 +19,9 @@
   'use strict';
   const FIN = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
   const DAGESH = '\u05BC', SIN = '\u05C2', HOLAM = /[\u05B9\u05BA]/, VOWEL = /[\u05B0-\u05BB]/;
+  // Sound pairs Haseri's German-speaking learners confuse that are NOT the same sound (T11): a swap in a long word is wrong, not a typo.
+  const SOUND_PAIRS = [['א','ה'],['ז','ס'],['צ','ז'],['ץ','ז']];
+  const soundPair = (a, b) => SOUND_PAIRS.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
   const LOOKALIKE_DEFAULT = [['ב','כ','פ'],['ד','ר','ך'],['ה','ח','ת'],['ו','ז','ן'],['ס','ם'],['ע','צ'],['ג','נ'],['ט','מ'],['ש','ע']];
 
   const strip = s => String(s || '').normalize('NFC').replace(/[\u0591-\u05C7]/g, '');
@@ -183,6 +186,8 @@
       if ([...X].length < 4) continue;
       const e = oneEdit(A, X);
       if (!e) continue;
+      if (e.kind === 'sub' && soundPair(e.wrote, e.right)) // teacher decision 17 Dec: his students' sound pairs are never a typo
+        return {res: 'wrong', rule: 7, pair: true, why: e.wrote + ' and ' + e.right + ' are different sounds. Here it is ' + e.right + '.'};
       if (e.kind === 'sub' && lookAlike(e.wrote, e.right, groups))
         return {res: 'wrong', rule: 7, why: e.wrote + ' and ' + e.right + ' look alike, but they are different letters.'};
       return {res: 'almost', rule: 7, kinds: ['typo'], why: 'Almost: one letter is off.'};
