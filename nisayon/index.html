@@ -188,6 +188,27 @@ body.big .he-big{font-size:56px}body.big .opt[lang=he]{font-size:30px}body.big .
 .oklist [lang=he],.badlist [lang=he]{font-size:20px}
 .warn{background:#fff7e6;border:2px solid var(--softb);border-radius:14px;padding:12px;font-size:14px;margin-bottom:12px}
 .he-hint{font-size:22px;color:var(--g2);text-align:center;direction:rtl}
+/* visual review 17 Dec */
+.tip [lang=he],.msg [lang=he],.check1 .q [lang=he],.sheet .msg [lang=he],.note-he [lang=he]{font-size:1.6em;line-height:1.5;background:rgba(255,255,255,.75);border-radius:6px;padding:0 5px;color:var(--deep);font-weight:600}
+body.dark .tip [lang=he],body.dark .msg [lang=he],body.dark .check1 .q [lang=he]{background:rgba(0,0,0,.25)}
+.muted [lang=he],.sub [lang=he],.lesson-sub [lang=he]{color:var(--ink);font-size:1.45em}
+.hero .sub [lang=he]{color:#fff}
+.step .st-he{color:var(--ink);font-size:18px}
+.wl.not{opacity:1}.wl.not .lvl::before{content:'Not yet · '}
+.pcount{flex:none;font-size:13px;font-weight:700;color:var(--muted);min-width:44px;text-align:right}
+.donecard{background:var(--okbg);border:2px solid var(--ok);border-radius:14px;padding:14px;text-align:center;font-weight:700;color:var(--ink);margin-bottom:8px}
+.btn:disabled{opacity:1;background:#d5dae3;color:#334155;box-shadow:none}
+body.dark .btn:disabled{background:#2e3552;color:#cbd2ea}
+.capline button{border:2px solid var(--border)!important;border-radius:10px;margin:0 3px}.capline button.sel{background:#eef1ff;border-color:var(--g1)!important}
+.rep{margin:4px 0 16px}
+.audio button.missing{border-style:solid}
+.demo{border-style:solid}
+.hero-pre{color:var(--g2)}
+.tile{font-size:32px}
+.kb button{font-family:'Heebo','Noto Sans Hebrew',Arial,sans-serif!important;font-weight:600}
+.kb button.wide,.kb button.act{font-family:inherit!important}
+.danger{color:#b91c1c!important;border:2px solid #fca5a5!important;background:none;border-radius:14px}
+.hero{background:linear-gradient(135deg,#3a4bc0,#653d90,#9e4f7c)}
 /* phase 3: tabs, marks, report, offline, dark mode */
 .tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:center;z-index:15;padding-bottom:env(safe-area-inset-bottom)}
 .tabs .in{display:flex;max-width:520px;width:100%}
@@ -300,7 +321,7 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');
 const plainHe=s=>String(s).replace(/[\u0591-\u05C7]/g,'').replace(/[^\u05D0-\u05EA]/g,'');
 const sp=post=>/^[.!?,]/.test(post)?'':' ';
 const gTag=g=>g?'<span class="tag '+g+'">'+(g==='m'?'(m)':'(f)')+'</span>':'';
-function capsNote(tr){return /[A-Z]/.test(tr||'')?'<div class="muted" style="text-align:center;font-size:12px">CAPITALS = say this part stronger</div>':'';}
+function capsNote(tr){if(!/[A-Z]/.test(tr||''))return '';S.capsN=(S.capsN||0)+1;if(S.capsN>3)return '';return true?'<div class="muted" style="text-align:center;font-size:12px">CAPITALS = say this part stronger</div>':'';}
 // names: shown the first time with a small label (name ♂ / name ♀ / city)
 function nameLabels(text){
   const out=[];S.names=S.names||[];
@@ -315,7 +336,7 @@ function audioBtn(id,label){
   if(!id||NO_AUDIO.has(id))return '';
   if(audioOK[id]===undefined)setTimeout(()=>probeAudio(id),0);
   const ok=audioOK[id]===true;
-  return '<div class="audio"><button data-aid="'+esc(id)+'" data-label="'+esc(label||'')+'" class="'+(ok?'':'missing')+'" onclick="playAudio(\''+esc(id)+'\',this)">'+(ok?'🔊 '+(label||'Listen'):'🔈 '+(label&&/[\u0590-\u05FF]/.test(label)?label.split(' ')[0]+' · ':'')+'Recording soon')+'</button></div>';
+  return '<div class="audio"><button data-aid="'+esc(id)+'" data-label="'+esc(label||'')+'" class="'+(ok?'':'missing')+'" onclick="playAudio(\''+esc(id)+'\',this)">'+(ok?'🔊 '+(label||'Listen'):'🔈 '+(label&&/[\u0590-\u05FF]/.test(label)?label+' · ':'')+'Recording soon')+'</button></div>';
 }
 function probeAudio(id,cb){
   if(cb){if(audioOK[id]===true||audioOK[id]===false)return cb(audioOK[id]);(audioWait[id]=audioWait[id]||[]).push(cb);}
@@ -337,8 +358,10 @@ function playAudio(id,btn){
 function autoplay(id){if(!S.mute&&audioOK[id]===true)playAudio(id);}
 
 // ======================= screens =======================
-function render(html,tab){$('app').innerHTML=html;window.scrollTo(0,0);
+function render(html,tab){$('app').innerHTML=html;window.scrollTo(0,0);padBottom();
   $('tabs').classList.toggle('hidden',!tab);document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});}
+function padBottom(){requestAnimationFrame(()=>{const b=document.querySelector('#app .bottom');$('app').style.paddingBottom=b?(b.offsetHeight+24)+'px':'';});}
+window.addEventListener('resize',padBottom);
 const brand='<div class="brand"><span>500</span> Words</div>';
 
 function screenWelcome(){
@@ -378,7 +401,7 @@ function obSet(k,v){
 
 // ---------- home ----------
 const LESSON_INFO={
-  0:{title:'Start reading',heTitle:'מִי',sub:'3 short parts. Your first real word in about a minute.',parts:['א ב ת + "a": read אַבָּא','ג ד ה + "o": read דּוֹד','מ ל י + "i": read אִמָּא']},
+  0:{title:'Start reading',heTitle:'מִי',sub:'3 short parts. Your first real word in about a minute.',parts:['Read אַבָּא · letters א ב ת','Read דּוֹד · letters ג ד ה','Read אִמָּא · letters מ ל י']},
   1:{title:'Who are you?',sub:'Hello, I, you, he, she, we'},
   2:{title:'Where do you live?',sub:'Places and numbers 1–5'}
 };
@@ -396,7 +419,7 @@ function screenHome(){
   let go;
   if(sessOk(S.sess))go=`<button class="btn" id="go" onclick="resumeSession()">▶ Continue where you stopped</button><div class="what">${esc(S.sess.label||'')}</div>`;
   else if(!nx)go=`<div class="card" id="pilotdone"><b>Pilot complete: keep reviewing your words. Lesson 3 is coming.</b></div>`+(due?`<button class="btn" id="go" onclick="goNext()">▶ Continue</button><div class="what">review ${due} word${due>1?'s':''}</div>`:`<button class="btn" id="go" onclick="startPractice()">▶ Free practice</button><div class="what">Nothing due. Only mistakes move words down.</div>`);
-  else if(cap&&!due)go=`<button class="btn" id="go" disabled>Done for today, review comes tomorrow</button><button class="linkish" id="anyway" onclick="goNext(true)">One more step anyway</button>`;
+  else if(cap&&!due)go=`<div class="donecard" id="go" role="status">✓ Done for today. Review comes tomorrow.</div><button class="btn sec" id="anyway" onclick="goNext(true)">One more step anyway</button>`;
   else go=`<button class="btn" id="go" onclick="goNext()">▶ Continue</button><div class="what">${goWhat(nx,due)}</div>`;
   let h=`<div class="top">${brand}<button class="icon-btn" id="gear" aria-label="Settings" onclick="screenSettings()">⚙️</button></div>
   <div class="hero"><div class="sub">${S.name?'Hi '+esc(S.name)+'!':'Welcome back!'}</div>
@@ -469,7 +492,7 @@ function wordLevel(w){
 function screenWords(){
   const day=today(),c=E.counts(S),dueN=E.dueList(S,day).length,ear=Object.keys(S.ear||{}).length;
   let h=`<div class="top">${brand}<span class="muted">My words</span></div>
-  <div class="card"><div class="sline" id="wstats">Know well <b>${c.well}</b> · Practising <b>${c.prac}</b> · Not yet <b>${c.notYet}</b> · Due today <b>${dueN}</b> · Understood by ear <b>${ear}</b></div>
+  <div class="card"><div class="sline" id="wstats">Know well <b>${c.well}</b> · Practising <b>${c.prac}</b> · Not yet <b>${c.notYet}</b> · Due&nbsp;today&nbsp;<b>${dueN}</b> · Understood by ear <b>${ear}</b></div>
   <input id="wsearch" class="txt search" type="search" placeholder="Search in Latin letters, e.g. shalom" aria-label="Search words in Latin letters" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="filterWords(this.value)">
   <div class="wordlist" id="wlist">`;
   for(const l of [1,2]){
@@ -529,7 +552,7 @@ function screenSettings(){
   <label class="switch"><span>Reminder time</span><input type="time" id="set-remtime" value="${esc(r.time||'18:00')}" onchange="if(S.remind&&S.remind.on)setReminder(true,this.value)"></label>
   </div>
   ${syncCard()}
-  <div class="card"><div class="q" style="font-size:16px">About</div><div class="muted">500 words = a solid beginner base (about A1–A2). Then: live classes.</div><div class="muted" style="margin-top:8px">Trial version. Vowel dots (nikud) are always shown. Progress is saved in this browser${S.syncId?' and online with your code':''}.</div><div style="height:10px"></div><button class="btn ghost" onclick="if(confirm('Delete all progress on this device?'))resetAll()">Start over (delete progress on this device)</button></div>`);
+  <div class="card"><div class="q" style="font-size:16px">About</div><div class="muted">500 words = a solid beginner base (about A1–A2). Then: live classes.</div><div class="muted" style="margin-top:8px">Trial version. Vowel dots (nikud) are always shown. Progress is saved in this browser${S.syncId?' and online with your code':''}.</div><div style="height:10px"></div><button class="btn danger" onclick="if(confirm('Delete all progress on this device? This cannot be undone.'))resetAll()">Start over (delete progress on this device)</button></div>`);
 }
 function resetAll(){localStorage.removeItem(KEY);S=E.fresh();save();applyPrefs();screenWelcome();}
 function screenChart(){
@@ -657,7 +680,7 @@ function showTask(){
 function next(){Q.i++;showTask();}
 function progressHtml(){
   const all=!Q.tasks.some(t=>t.n),f=t=>all||t.n,base=Q.tasks.filter(f).length||1,done=Q.tasks.slice(0,Q.i).filter(f).length;
-  return `<div class="sess-top"><button class="icon-btn" aria-label="Stop" onclick="quitSession()">✕</button><div class="sbar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${base}" aria-valuenow="${done}"><i style="width:${done/base*100}%"></i></div></div>`;
+  return `<div class="sess-top"><button class="icon-btn" aria-label="Stop" onclick="quitSession()">✕</button><div class="sbar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="${base}" aria-valuenow="${done}"><i style="width:${done/base*100}%"></i></div><span class="pcount">${Math.min(done+1,base)} / ${base}</span></div>`;
 }
 function quitSession(){if(!confirm('Stop here? Your answers are saved.'))return;hideSheet();Q=null;screenHome();}
 function fmtOf(t){
@@ -765,7 +788,7 @@ const TASKS={
       const clips=O.clips||[[O.ch,'letter-'+O.id,O.name]];
       body=`<div class="kind">New letter</div><div class="letter-big" lang="he">${O.ch}${O.final?' <span style="font-size:70px">'+O.final+'</span>':''}</div>
       <div class="en">${esc(O.name)} · <span style="color:var(--g2)">${esc(O.sound)}</span></div>
-      <div class="clips">${clips.map(c=>audioBtn(c[1],c[0]+' '+c[2].replace(/ \(.*/,''))).join('')}</div>
+      <div class="clips">${clips.map(c=>audioBtn(c[1],c[0]+' '+c[2])).join('')}</div>
       <div class="tip">✏️ ${mix(O.shape)}</div><div class="tip">💡 ${mix(O.note)}</div>${O.twin?'<div class="tip">👂 '+mix(O.twin)+'</div>':''}
       ${O.ex&&!O.part?'<div class="ex"><div class="e" style="text-align:center">You need it for the next word:</div><div class="h" lang="he" style="text-align:center;font-size:28px">'+esc(O.ex)+'</div><div class="e" style="text-align:center">'+esc(O.exEn)+'</div></div>':''}`;
     }else if(k==='vowel'){
@@ -774,12 +797,13 @@ const TASKS={
     }else{
       const inL0=Q.meta.kind==='part'||Q.meta.kind==='pskip';
       const ex=inL0&&O.exL0?[O.exL0,O.exL0En]:O.ex?[O.ex,O.exEn]:null;
-      body=`<div class="kind">${O.kind==='prefix'?'Small word part':O.kind==='note'?'Note':'Good to know'}</div><div class="he-mid" lang="he" style="font-size:44px">${esc(O.he)}</div><div class="en">${esc(O.say)}</div>
+      const inWord=O.kind==='prefix'&&ex?(ex[0].split(/[\s.,?!]+/).find(w=>w.startsWith(O.he))||''):'';
+      body=`<div class="kind">${O.kind==='prefix'?'Small word part':O.kind==='note'?'Note':'Good to know'}</div><div class="he-mid" lang="he" style="font-size:44px">${inWord?'<span class="hero-pre">'+esc(O.he)+'</span>'+esc(inWord.slice(O.he.length)):esc(O.he)}</div><div class="en">${esc(O.say)}</div>
       <div class="tip">💡 ${mix(O.note)}</div>${O.twin?'<div class="tip">👂 '+mix(O.twin)+'</div>':''}${ex?'<div class="ex"><div class="h" lang="he" style="text-align:center">'+esc(ex[0])+'</div><div class="e" style="text-align:center">'+esc(ex[1])+'</div></div>':''}`;
     }
     const ch=O.check;
     render(progressHtml()+`<div class="card">${body}${ch?`<div class="check1"><div class="q">${mix(ch.q)}</div>${optsHtml(shuffle(ch.opts).map(o=>({label:o,ok:o===ch.ok})),/[\u0590-\u05FF]/.test(ch.opts[0]),true)}<div class="msg" id="chkmsg"></div></div>`:''}</div>
-      <div class="bottom"><div class="in"><button class="btn" id="cont" onclick="next()" ${ch?'disabled':''}>Got it</button></div></div>`);
+      <div class="bottom"><div class="in"><button class="btn" id="cont" onclick="next()" ${ch?'disabled':''}>${ch?'Answer the question above first':'Got it'}</button></div></div>`);
     Q.cur={t,onPick:(btn,ok)=>{Q.answered=true;measure(t,ok?'right':'wrong');sfx(ok);$('chkmsg').innerHTML=(ok?'✓ Right!':'✗ It is '+mix(ch.ok)+'.')+repHtml();$('chkmsg').setAttribute('role','status');$('cont').disabled=false;$('cont').textContent='Continue';}};
   },
   intro(t){
@@ -943,6 +967,7 @@ function drawTiles(){
   $('ans').innerHTML=T.built.length?T.built.map((ti,k)=>'<button class="tile" lang="he" aria-label="Remove '+ti.c+'" onclick="untile('+k+')">'+ti.c+'</button>').join(''):'<span class="ph">Tap the letters in order (right to left)</span>';
   $('tiles').innerHTML=T.tiles.map((ti,k)=>'<button class="tile '+(ti.used?'used':'')+'" lang="he" data-c="'+ti.c+'" '+(ti.used?'aria-hidden="true" tabindex="-1"':'')+' onclick="usetile('+k+')">'+ti.c+'</button>').join('');
   $('chk').disabled=T.built.length===0;
+  const w=$('tiles').parentElement.clientWidth||340,per=Math.max(1,Math.floor((w+8)/60)),n=T.tiles.length,rows=Math.ceil(n/per);$('tiles').style.maxWidth=rows>1?(Math.ceil(n/rows)*60)+'px':'';$('tiles').style.margin='0 auto';
 }
 function usetile(k){if(Q.answered)return;const ti=Q.tile.tiles[k];if(ti.used)return;ti.used=true;Q.tile.built.push(ti);drawTiles();}
 function untile(k){if(Q.answered)return;const ti=Q.tile.built.splice(k,1)[0];ti.used=false;drawTiles();}
@@ -1066,9 +1091,9 @@ function finish(){
   save();
   track('proto_step_done',{step:m.id,ms:Date.now()-(m.t0||Date.now())});
   const capped=E.capReached(S,day),nx=E.nextStep(S);
-  const capLine=!S.capAsked?(S.capAsked=1,save(),`<div class="capline" id="capline">${S.cap||1} step${(S.cap||1)>1?'s':''} a day · change: ${[1,2,3].map(n=>`<button onclick="S.cap=${n};save();document.getElementById('capline').firstChild.textContent='${n} step${n>1?'s':''} a day · change: '">${n}</button>`).join('')}</div>`):'';
-  btns=(nx?(capped?`<button class="btn" id="cont" onclick="screenHome()">Done for today, review comes tomorrow</button><button class="linkish" id="anyway" onclick="goNext(true)">One more step anyway</button>`:`<button class="btn" id="cont" onclick="goNext()">Next step</button><button class="btn sec" onclick="screenHome()">Done for today</button>`)
-    :`<button class="btn" id="cont" onclick="screenHome()">Pilot complete</button>`)+`<button class="btn ghost" onclick="startPractice()">Practise my weak words</button>`;
+  const capLine=!S.capAsked?(S.capAsked=1,save(),`<div class="capline" id="capline">${S.cap||1} step${(S.cap||1)>1?'s':''} a day · change: ${[1,2,3].map(n=>`<button class="${(S.cap||1)===n?'sel':''}" aria-pressed="${(S.cap||1)===n}" onclick="S.cap=${n};save();document.getElementById('capline').firstChild.textContent='${n} step${n>1?'s':''} a day · change: ';document.querySelectorAll('#capline button').forEach(b=>{const on=b===this;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})">${n}</button>`).join('')}</div>`):'';
+  btns=(nx?(capped?`<button class="btn" id="cont" onclick="screenHome()">Done for today, review comes tomorrow</button><button class="btn sec" id="anyway" onclick="goNext(true)">One more step anyway</button>`:`<button class="btn" id="cont" onclick="goNext()">Next step</button><button class="btn sec" onclick="screenHome()">Done for today</button>`)
+    :`<button class="btn" id="cont" onclick="screenHome()">Pilot complete</button>`)+`<button class="linkish" onclick="startPractice(true)">Practise my weak words</button>`;
   Q=null;
   render(`<div class="finish"><div class="emoji">🎉</div><h2>${title}</h2><p class="muted" style="font-size:16px">${line}</p>${capLine}${chipsHtml()}</div>${extra}
     <div class="muted" style="text-align:center">${(m.kind==='part'||m.kind==='pskip'||m.kind==='ptest')?'Your new letters come back in a short warm-up before the next lessons.':'New words come back tomorrow, then after 2, 4, 8 and 16 days.'}</div><div style="height:230px"></div>

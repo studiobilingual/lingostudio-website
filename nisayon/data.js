@@ -137,10 +137,10 @@ const MINI = [
     note:'הַ at the start of a word = "the".', ex:'הַבַּיִת', exEn:'the house', exL0:'הַדּוֹד', exL0En:'the uncle'},
   {id:'m-h-silent', kind:'sign', step:'L1S1', at:'w103', he:'אַתָּה', say:'silent ה', note:'ה at the end of a word is silent: אַתָּה = a-TA.'},
   {id:'m-v',  kind:'sign', step:'L1S1', at:'end', he:'דָּוִד', say:'v', note:'ו with a vowel of its own = v: דָּוִד = da-VID.', twin:'ב without a dot sounds the same as ו.'},
-  {id:'m-ve', kind:'prefix', step:'L1S3', at:'w107', he:'וְ', say:'ve = and', note:'וְ at the start of a word = "and": דָּן וְדַלְיָה = Dan and Dalya.'},
+  {id:'m-ve', kind:'prefix', step:'L1S3', at:'w107', he:'וְ', say:'ve = and', note:'וְ at the start of a word = "and": דָּן וְדַלְיָה = Dan and Dalya.', ex:'דָּן וְדַלְיָה', exEn:'Dan and Dalya'},
   {id:'m-ei', kind:'sign', step:'L1S3', at:'w112', order:2, he:'אֵי', say:'ei', note:'ֵי = "ei", as in English "hey": מֵאֵיפֹה = me-EI-fo.'},
   {id:'m-av', kind:'sign', step:'L1S3', at:'w113', order:2, he:'שָׁיו', say:'av', note:'At the end of a word, ָ + י + ו = "av": עַכְשָׁיו = akh-SHAV.'},
-  {id:'m-be', kind:'prefix', step:'L2S1', at:'end', he:'בְּ', say:'be = in', note:'בְּ at the start of a word = "in": בְּתֵל אָבִיב = in Tel Aviv.'}
+  {id:'m-be', kind:'prefix', step:'L2S1', at:'end', he:'בְּ', say:'be = in', note:'בְּ at the start of a word = "in": בְּתֵל אָבִיב = in Tel Aviv.', ex:'בְּתֵל אָבִיב', exEn:'in Tel Aviv'}
 ];
 // מִ / מֵ = "from" is the L1S3 grammar note (not a mini card); allowed as a prefix from the end of L1S3.
 const PREFIXES = [

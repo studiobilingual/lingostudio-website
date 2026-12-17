@@ -33,7 +33,7 @@ const ignorable = m => {
 };
 
 async function newPage(browser, errors) {
-  const ctx = await browser.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2});
+  const ctx = await browser.newContext({viewport: {width: +(process.env.VW || 390), height: +(process.env.VH || 844)}, deviceScaleFactor: 2});
   await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort()); // no outside network in tests
   const page = await ctx.newPage();
   page.on('console', m => { if (m.type() === 'error' && !ignorable(m)) errors.push(m.text() + ' @ ' + ((m.location() || {}).url || '')); });
@@ -212,7 +212,7 @@ async function solve(page, plan, stopAfter, onSheet) {
     // My words tab
     await page.click('#app .btn.ghost');                                         // Home
     await page.click('#tabs [data-tab="words"]');
-    ok(/Know well 0 · Practising 15 · Not yet 15 · Due today 0 · Understood by ear 0/.test(await page.locator('#wstats').textContent()), 'My words stats line');
+    ok(/Know well 0 · Practising 15 · Not yet 15 · Due\s+today\s+0 · Understood by ear 0/.test(await page.locator('#wstats').textContent()), 'My words stats line');
     ok(await page.locator('#mynotes .newtag').count() === 3, 'My notes: the 3 notes of the tested-out lesson, marked new');
     await shot(page, '3-my-words');
     await page.fill('#wsearch', 'shalom');
