@@ -281,20 +281,29 @@ body.dark .tag.m{background:#26306b;color:#c7d2fe}body.dark .tag.f{background:#5
 <script>
 // ======================= boot =======================
 // Engine logic: engine.js (step composer, Leitner, test-outs, sync lines). Answer checking: check.js (§6).
-const KEY='proto500_state';
+// ?preview=L2S1 (any step): look at one step without doing the ones before. Separate storage, fresh each time, no sync, no tracking.
+const PREVIEW=(location.search.match(/[?&]preview=(L[0-2]S[1-3])/)||[])[1]||null;
+const KEY=PREVIEW?'proto500_preview':'proto500_state';
 const SYNC_URL='https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
 const TOTAL=500;
 const E=makeEngine({LETTERS,VOWELS,MINI,PREFIXES,READ,NAMES,WORDS,SENTENCES,DIALOGUES,GRAMMAR,LOOKALIKE});
 const REAL=Check.realWords(Object.values(E.FORM).map(f=>({he:f.he,full:f.full,tr:f.tr,en:f.en,word:f.word,g:f.g})).concat(E.READ_ITEMS.map(r=>({he:r.he,tr:r.say,en:r.en}))));
 function today(){const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)+(+localStorage.getItem('proto500_dayoffset')||0);}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
-let S=(()=>{const raw=load();if(raw&&raw.v!==2){try{localStorage.setItem(KEY+'_v1backup',JSON.stringify(raw))}catch(e){}}return E.migrate(raw);})();
+let S=(()=>{const raw=PREVIEW?null:load();if(raw&&raw.v!==2){try{localStorage.setItem(KEY+'_v1backup',JSON.stringify(raw))}catch(e){}}return E.migrate(raw);})();
 let syncTimer=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} if(S.syncId){clearTimeout(syncTimer);syncTimer=setTimeout(cloudSave,1500);}}
 save();
 // owner events (§10): anonymous random device id, never a name or email
 const DEV=(()=>{let d=localStorage.getItem('proto500_dev');if(!d){const a=new Uint8Array(8);crypto.getRandomValues(a);d=[...a].map(x=>x.toString(16).padStart(2,'0')).join('');try{localStorage.setItem('proto500_dev',d)}catch(e){}}return d;})();
-function track(ev,props){try{if(window.zaraz)zaraz.track(ev,Object.assign({dev:DEV},props||{}))}catch(e){}}
+function startPreview(k){
+  const d=today();Object.assign(S,{onboarded:true,read:'yes',g:'m',cap:3});
+  E.partSigns(1).concat(E.partSigns(2),E.partSigns(3)).filter(id=>E.signObj(id).kind!=='prefix').forEach(id=>E.addSign(S,id,d));
+  if(k.startsWith('L0')){save();return startStep(k);}
+  for(const st of E.STEPS){if(st===k)break;E.stepSigns(st).forEach(id=>E.addSign(S,id,d));E.stepDone(S,st,d);}
+  S.sd=null;save();toast('Preview: '+stepName(k)+' (your real progress is not touched)');startStep(k,{noLetters:true});
+}
+function track(ev,props){if(PREVIEW)return;try{if(window.zaraz)zaraz.track(ev,Object.assign({dev:DEV},props||{}))}catch(e){}}
 // display settings: dark mode (system / on / off), animations, bigger letters
 const darkMQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null,calmMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
 function applyPrefs(){
@@ -1180,7 +1189,7 @@ function allAudioIds(){ // every clip the app may play (the service worker cache
   return [...s];
 }
 applyPrefs();netSign();swStart();
-screenHome();
+if(PREVIEW)startPreview(PREVIEW);else screenHome();
 </script>
 </body>
 </html>
