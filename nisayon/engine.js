@@ -208,8 +208,9 @@
       ws.forEach((w, i) => {
         if (i < range[0] || i >= range[1]) return;
         if (w.chunk) rec.push({type: 'recall', fid: w.id, mode: 'chunk', n: 1});
-        else rec.push({type: 'recall', fid: w.id, mode: i % 2 === 0 ? 'listenTiles' : 'enTiles', n: 1});
-        if (w.forms) rec.push({type: 'recall', fid: w.forms[1].id, mode: 'enTiles', n: 1, extra: 1});
+        else if (S.write) rec.push({type: 'recall', fid: w.id, mode: i % 2 === 0 ? 'listenTiles' : 'enTiles', n: 1});
+        else rec.push({type: i % 2 === 0 ? 'say' : 'readAloud', fid: w.id, n: 1}); // default track (Haseri 17 Dec): reading and speaking; spelling only with S.write
+        if (w.forms) rec.push(S.write ? {type: 'recall', fid: w.forms[1].id, mode: 'enTiles', n: 1, extra: 1} : {type: 'say', fid: w.forms[1].id, n: 1, extra: 1});
       });
       t.push(...shuffle(rec));
       if (half === 1) return t;
@@ -327,6 +328,7 @@
       const t = {fid, review: 1, n: 1};
       if (b <= 1) { const h = [...fid].reduce((a, c) => a + c.charCodeAt(0), 0); return Object.assign(t, {type: 'recog', mode: (day + h) % 2 ? 'listen' : 'he2en', fallback: 'he2en'}); } // box 1: Hebrew → meaning or listen, varied per word (build review 1)
       if (b === 2 || f.chunk) return Object.assign(t, {type: 'recog', mode: f.chunk && b >= 3 && (day % 2) ? 'listen' : 'en2he', near: 1});
+      if (!S.write) return Object.assign(t, {type: (b === 3 ? day : day + 1) % 2 ? 'say' : 'readAloud'}); // default track: say it / read it aloud
       if (!canSpell(S, fid)) return Object.assign(t, {type: 'recog', mode: 'en2he', near: 1});
       if (b === 3) return Object.assign(t, {type: 'recall', mode: (day % 2) ? 'listenTiles' : 'enTiles'});
       return Object.assign(t, {type: 'type'});
@@ -414,7 +416,7 @@
     }
 
     // ---------- sync: P|… lines (same Apps Script as before, extended) ----------
-    const OPT_KEYS = ['read', 'know', 'g', 'cap', 'onboarded', 'hard', 'translit', 'skip0', 'l2day'];
+    const OPT_KEYS = ['read', 'know', 'g', 'cap', 'onboarded', 'hard', 'translit', 'skip0', 'l2day', 'write'];
     // "Report a problem" (§6): P|r|day|item|task type|choice|learner's answer|free text  (readParts stay P|r|<part>, 3 fields)
     const clean = x => String(x == null ? '' : x).replace(/[|\r\n]+/g, ' ').replace(/  +/g, ' ').slice(0, 300);
     const repLine = r => ['P', 'r', r.d, r.item, r.type, r.c, r.ans, r.text].map(clean).join('|');

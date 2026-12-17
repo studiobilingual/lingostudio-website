@@ -53,7 +53,7 @@ const peek = page => page.evaluate(() => {
     res: sheet ? document.getElementById('res').dataset.res : null, demo: !!document.getElementById('demoOk'),
     counted: Q.tasks.filter(x => x.n).length};
 });
-const ready = page => page.waitForSelector('#app [data-ok], #app #cont, #app #chk, #app .choice, #demoOk, #sheet.show #cont', {timeout: 8000});
+const ready = page => page.waitForSelector('#app [data-ok], #app #cont, #app #chk, #app #show, #app .choice, #demoOk, #sheet.show #cont', {timeout: 8000});
 
 async function buildTiles(page, word) {
   for (const c of word) await page.locator('#tiles .tile:not(.used)[data-c="' + c + '"]').first().click();
@@ -82,6 +82,13 @@ async function solve(page, plan, stopAfter, onSheet) {
     if (t === 'intro' || t === 'grammar') { await page.click('#app #cont'); seen.push({type: t}); continue; }
     if (t === 'askGender') { await page.locator('.choice').first().click(); continue; }
     if (t === 'shape') { /* not in these walks */ }
+    if (await page.locator('#app #show').count()) {                    // say it / read it aloud: reveal, wait for the self-mark, mark
+      await page.click('#app #show');
+      await page.waitForSelector('#saidit:not([disabled])', {timeout: 8000});
+      seen.push({type: t, said: 1});
+      await page.click(p === 'wrong' ? '#notyet' : '#saidit');
+      continue;
+    }
     if (await page.locator('#tiles, #typed').count()) {
       if (p && p.almost) { await page.click('#typeinstead'); await typeKeys(page, p.almost); }
       else if (p === 'wrong') await buildTiles(page, [...st.target].reverse().join(''));
@@ -107,6 +114,7 @@ async function solve(page, plan, stopAfter, onSheet) {
     let errors = [];
     let page = await newPage(browser, errors);
     await page.goto(URL);
+    await page.evaluate(() => { __app.S.write = true; });                 // this walk covers the writing track (tiles, keyboard)
     const t0 = Date.now();
     await page.click('#start');
     await page.click('.choice[data-v="no"]');
@@ -317,6 +325,23 @@ async function solve(page, plan, stopAfter, onSheet) {
     const down = Object.values(S.words).filter(r => r.b === 2).length, up = Object.values(S.words).filter(r => r.b > 3).length;
     ok(down === 2 && up === 0, 'missed words only move down (2 down, none up)');
     ok(S.lcheck && S.lcheck.score === 8, 'lesson check stored');
+    ok(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
+    await page.context().close();
+
+    // ---------- 7. default track: reading and speaking, no spelling ----------
+    console.log('7. Default track: say it / read it aloud, no tiles or keyboard');
+    errors = [];
+    page = await newPage(browser, errors);
+    await page.goto(URL);
+    await page.click('#start');
+    await page.click('.choice[data-v="yes"]');
+    await page.click('.choice[data-v="new"]');
+    await page.click('.choice[data-v="m"]');
+    let sawTiles = false;
+    const seen7 = await solve(page, s => (s.type === 'say' && !s.again && !sawTiles ? (sawTiles = 'w', 'wrong') : null), 0, async s => { if (await page.locator('#tiles, #typed').count()) sawTiles = true; });
+    ok(seen7.some(x => x.type === 'say') && seen7.some(x => x.type === 'readAloud'), 'L1S1 default: "Say it" and "Read it aloud" tasks');
+    ok(seen7.some(x => x.type === 'say' && x.res === 'wrong'), '"Not yet" counts as a miss (re-asked)');
+    ok(!seen7.some(x => x.type === 'recall' || x.type === 'type' || x.type === 'copy'), 'no tile, typing or copy task when writing is off');
     ok(errors.length === 0, 'no console errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
     await page.context().close();
 

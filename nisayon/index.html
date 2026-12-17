@@ -574,6 +574,7 @@ function screenSettings(){
   ${sw('set-big','Bigger Hebrew letters',S.big,"setOpt('big',this.checked)")}
   ${sw('set-slow','Slower audio',S.slow,"setOpt('slow',this.checked)",'0.75× on every clip')}
   ${sw('set-mute','Sound off',S.mute,"setOpt('mute',this.checked)",'No sound; listening tasks are replaced by reading tasks')}
+  ${sw('set-write','I also want to practise writing',!!S.write,"setOpt('write',this.checked)",'Letter tiles and the Hebrew keyboard. Off: you practise reading and speaking only.')}
   ${sw('set-sfx','Sound and vibration',S.sfx!==false,"setOpt('sfx',this.checked)",'A short tone (and a light buzz on phones) after each answer')}
   ${sw('set-anim','Animations',S.anim!==false&&!(S.anim===undefined&&calmMQ&&calmMQ.matches),"setOpt('anim',this.checked)")}
   <label class="switch"><span>Dark mode</span><select id="set-dark" onchange="setOpt('dark',this.value)">${[['auto','Like my phone'],['on','On'],['off','Off']].map(o=>'<option value="'+o[0]+'" '+((S.dark||'auto')===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')}</select></label>
@@ -722,6 +723,8 @@ function quitSession(){if(!confirm('Stop here? Your answers are saved.'))return;
 function fmtOf(t){
   if(t.type==='recall'&&t.mode!=='chunk'&&!t.again)return 'tiles';
   if(t.type==='type')return 'type';
+  if(t.type==='say'&&!t.again)return 'say';
+  if(t.type==='readAloud'&&!t.again)return 'readAloud';
   if(t.type==='cloze')return 'cloze';
   if(t.type==='dialogue')return 'dialogue';
   return null;
@@ -729,6 +732,8 @@ function fmtOf(t){
 const DEMO={
   tiles:['Build the word','Tap the letters in order. Hebrew goes from right to left.','<div class="answer" style="justify-content:flex-start"><span class="tile" style="display:inline-flex;align-items:center;justify-content:center">ש</span><span class="tile" style="display:inline-flex;align-items:center;justify-content:center">ל</span></div><div class="muted">No vowel dots needed. 💡 Hint shows the number of letters, then the next letter. "Type instead" opens a Hebrew keyboard.</div>'],
   type:['Write it in Hebrew','Use the Hebrew keyboard below the word. No vowel dots needed.','<div class="typed" lang="he">שָׁלוֹם → שלום</div><div class="muted">"Use tiles instead" is always there (counts as a hint).</div>'],
+  say:['Say it in Hebrew','You see the meaning. Say the Hebrew word out loud. Then tap to see and hear it, and mark yourself honestly.','<div class="en" style="font-size:22px">Hello</div><div class="muted" style="text-align:center">🗣️ “sha-LOM” … then: שָׁלוֹם 🔊</div>'],
+  readAloud:['Read it out loud','You see a Hebrew word with vowel dots. Read it out loud. Then tap to hear the teacher and see the meaning.','<div class="he-mid" lang="he">שָׁלוֹם</div><div class="muted" style="text-align:center">🗣️ … then: 🔊 sha-LOM = Hello</div>'],
   cloze:['Complete the sentence','Pick the word that fills the gap.','<div class="sentence" lang="he">אֲנִי <span class="blank">&nbsp;&nbsp;&nbsp;</span>.</div>'],
   dialogue:['Short dialogue','Read the two lines, then pick what the person says next.','<div class="muted">All lines use words you know.</div>']
 };
@@ -758,12 +763,12 @@ function result(t,res,sol,why,extra){
     const w=t.fid||id;Q.wrong[w]=(Q.wrong[w]||0)+1;
     Q.tasks.splice(qAhead(Q.i+1,3),0,Object.assign({},t,{again:1,n:0,counted:1}));           // re-asked after 3 other tasks
     if(spelling(t))Q.tasks.splice(Q.i+1,0,{type:'copy',fid:t.fid,n:0});                        // spelling mistake: copy task now
-    if(Q.wrong[w]===2&&t.fid&&!E.FORM[t.fid].chunk)Q.tasks.splice(Q.i+1+(spelling(t)?1:0),0,{type:'recall',fid:t.fid,mode:'enTiles',hint1:1,again:1,n:0}); // 2nd mistake: extra copy task with the first hint
+    if(S.write&&Q.wrong[w]===2&&t.fid&&!E.FORM[t.fid].chunk)Q.tasks.splice(Q.i+1+(spelling(t)?1:0),0,{type:'recall',fid:t.fid,mode:'enTiles',hint1:1,again:1,n:0}); // 2nd mistake: extra copy task with the first hint
   }else if(res==='almost'&&spelling(t))Q.tasks.splice(Q.i+1,0,{type:'copy',fid:t.fid,n:0});      // see the right form, retype it
   if(S.sess&&S.sess.tasks===Q.tasks)S.sess.i=Q.i+1; // answered: a reload during feedback goes on to the next task
   save();sfx(res==='right');
   showSheet(res,sol,why,extra);
-  if(t.fid&&t.type!=='read')autoplay(t.fid);
+  if(t.fid&&t.type!=='read'&&t.type!=='say'&&t.type!=='readAloud')autoplay(t.fid);
 }
 function showSheet(res,sol,why,extra){
   const head={right:'✓ '+['Right!','Great!','Yes!'][Math.floor(Math.random()*3)],almost:'≈ Almost!',hint:'✓ Done with a hint',wrong:'✗ Not quite'}[res];
@@ -809,7 +814,19 @@ function revealTr(){document.querySelectorAll('.trh').forEach(e=>e.classList.rem
 function poolFor(){ // words the learner knows + this step's words (for "far" wrong options)
   const s=new Set(Object.keys(S.words).map(id=>E.FORM[id]&&E.FORM[id].word).filter(Boolean));(Q.meta.words||[]).forEach(w=>s.add(w));return s;
 }
-function heOpts(f,near){return shuffle([f,...E.distract(f.id,3,near,poolFor())]).map(x=>({label:x.he,ok:x.id===f.id,sub:x.tr}));}
+// teacher's confusable pairs (T11): when the word has one of these letters, one option is the same word with the partner letter
+const PAIR_OF={'א':'ה','ה':'א','ע':'א','ח':'כ','כ':'ח','ז':'ס','ס':'ז','צ':'ז'};
+function pairFake(he){
+  const ch=[...he];for(let i=0;i<ch.length;i++){const p=PAIR_OF[ch[i]];if(!p)continue;if(ch[i]==='כ'&&ch[i+1]==='\u05BC')continue;
+    const fake=ch.slice(0,i).concat(p,ch.slice(i+1)).join('');const plain=x=>x.replace(/[\u0591-\u05C7]/g,'');
+    if(!Object.values(E.FORM).some(x=>plain(x.he)===plain(fake)))return fake;}
+  return null;
+}
+function heOpts(f,near){
+  const d=E.distract(f.id,3,near,poolFor()).map(x=>({label:x.he,ok:false,sub:x.tr}));
+  const fake=near&&pairFake(f.he);if(fake)d[d.length-1]={label:fake,ok:false,sub:''};
+  return shuffle([{label:f.he,ok:true,sub:f.tr},...d]);
+}
 
 // ---------- task screens ----------
 const pre=t=>t.check?'Lesson check · ':t.review?'Review · ':'';
@@ -886,6 +903,8 @@ const TASKS={
     const go=listen=>{if(Q&&Q.tasks[Q.i]===t)tileTask(t,f,listen);};
     if(t.mode==='listenTiles')whenAudio(f.id,ok=>go(ok&&listenOK()));else go(false);
   },
+  say(t){speakTask(t,false);},
+  readAloud(t){speakTask(t,true);},
   type(t){tileTask(t,E.FORM[t.fid],false,true);},
   copy(t){
     const f=E.FORM[t.fid],target=plainHe(f.he);
@@ -987,6 +1006,34 @@ function iKnow(wid){ // box 3, "Practising" until 2 right reviews on different d
 // letters with two sounds (בּ/ב, שׁ/שׂ, כּ/כ, פּ/פ): drills ask one form at a time (Haseri 17 Dec); "b / v" stays on the letter card only
 function letterForms(L){const f=(L.clips||[]).filter(c=>!/^Final/.test(c[2])).map(c=>({id:L.id,ch:c[0],sound:(c[2].match(/\(([^)]*)\)/)||[])[1]||L.sound,aid:c[1]}));return f.length>1?f:[{id:L.id,ch:L.ch,sound:L.sound,aid:'letter-'+L.id}];}
 function letterVar(L,seed){const f=letterForms(L);return f[seed%f.length];}
+// ---------- speaking (default track, Haseri 17 Dec): say it / read it aloud, reveal + teacher audio, then honest self-mark ----------
+function speakTask(t,fromHe){
+  const f=E.FORM[t.fid];
+  const prompt=fromHe?`<div class="he-big" lang="he">${esc(f.he)}</div>`:`<div class="en" style="font-size:26px">${esc(f.en)}${gTag(f.g||'')}</div>`;
+  render(progressHtml()+`<div class="kind">${pre(t)}${fromHe?'Read it out loud':'Say it in Hebrew'}</div><div class="card">${prompt}<div class="muted" style="text-align:center;margin-top:6px">🗣️ ${fromHe?'Read the word out loud first.':'Say the Hebrew word out loud first.'}</div></div>
+    <div id="reveal"></div><div class="bottom"><div class="in" id="sayBtns"><button class="btn" id="show" onclick="sayReveal()">${fromHe?'Check: hear it':'Show me'}</button></div></div>`);
+  Q.cur={t,f,fromHe,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};
+}
+function sayReveal(){
+  const {t,f,fromHe}=Q.cur;
+  $('reveal').innerHTML=`<div class="card" style="text-align:center">${fromHe?'':`<div class="he-big" lang="he">${esc(f.he)}</div>`}${S.translit?'<div class="tr">'+esc(f.tr)+'</div>':''}${fromHe?`<div class="en">${esc(f.en)}</div>`:''}${audioBtn(f.id,'Hear the teacher')}
+    <div id="myrec">${navigator.mediaDevices&&window.MediaRecorder?'<button class="linkbtn" onclick="recMe()">🎙️ Record myself and compare</button>':''}</div></div>`;
+  $('sayBtns').innerHTML=`<div class="q" style="text-align:center;font-size:18px;margin:0">Did you say it right?</div><div class="row"><button class="btn sec" id="notyet" style="flex:1" disabled onclick="sayMark(false)">Not yet</button><button class="btn" id="saidit" style="flex:1" disabled onclick="sayMark(true)">✓ I said it</button></div>`;
+  padBottom();
+  const enable=()=>{if(!$('saidit'))return;$('saidit').disabled=false;$('notyet').disabled=false;};
+  whenAudio(f.id,ok=>{if(ok&&!S.mute){const a=new Audio('audio/'+f.id+'.mp3');a.playbackRate=S.slow?0.75:1;a.onended=enable;a.onerror=enable;a.play().catch(enable);setTimeout(enable,4000);}else enable();});
+}
+function sayMark(ok){const {t}=Q.cur;result(t,ok?'right':'wrong',Q.cur.sol,ok?'':'No problem: it comes back in a moment.');}
+let recMedia=null;
+async function recMe(){
+  const box=$('myrec');if(!box)return;
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st),ch=[];
+    mr.ondataavailable=e=>ch.push(e.data);
+    mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());const url=URL.createObjectURL(new Blob(ch,{type:mr.mimeType}));recMedia=url;
+      box.innerHTML='<div class="row" style="justify-content:center"><button class="btn sec small" onclick="new Audio(recMedia).play()">▶ Me</button><button class="btn sec small" onclick="playAudio(Q.cur.f.id)">▶ Teacher</button><button class="linkbtn" onclick="recMe()">🎙️ Again</button></div>';};
+    box.innerHTML='<div class="muted" style="text-align:center">🔴 Recording… say the word (3 seconds)</div>';mr.start();setTimeout(()=>mr.state!=='inactive'&&mr.stop(),3000);
+  }catch(e){box.innerHTML='<div class="muted" style="text-align:center">The microphone is not available here.</div>';}
+}
 // ---------- tiles and typing (same checking rules, §6) ----------
 // tiles carry nikud (Haseri 17 Dec): each tile = letter + its vowel marks as in the word; extra tiles get a plausible vowel.
 // Checking still uses the bare letters (c); "show" is only what the tile displays.
