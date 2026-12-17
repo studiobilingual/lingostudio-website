@@ -17,6 +17,7 @@
 // part = lesson-0 part (1-3) or 0. step = lesson 1-2 step that teaches it (null in lesson 0 / after the pilot).
 // final = the end-of-word form, taught on the same card. Lesson-0 cards have no example word (ex:null):
 // the reading words of the part are the examples. In lessons 1-2 the example is the step word that needs the sign.
+// clips = audio clips per form [shown form, audio id from the content sheet, sheet English]; default = letter-<id>.
 // twin = the same-sound line on the card. check = the built-in 1-tap check (lessons 1-2).
 // sound = what the learner picks in the quiz. Letters with the same sound (א/ע, ט/ת, ח/כ, ס/שׂ) are never offered together.
 const LETTERS = [
@@ -24,7 +25,7 @@ const LETTERS = [
   {id:'alef',  ch:'א', name:'Alef', sound:'silent', part:1, step:null, ex:null, exEn:null, mark:'א',
     shape:'Two little arms on a slanted line.',
     note:'Alef has no sound of its own. It carries the vowel: אַ = a.'},
-  {id:'bet',   ch:'ב', name:'Bet / Vet', sound:'b / v', part:1, step:null, ex:null, exEn:null, mark:'ב',
+  {id:'bet',   ch:'ב', clips:[['בּ','letter-bet','Bet (b)'],['ב','letter-vet','Vet (v)']], name:'Bet / Vet', sound:'b / v', part:1, step:null, ex:null, exEn:null, mark:'ב',
     shape:'A house with a floor that sticks out at the bottom.',
     note:'With a dot inside (בּ) = b. Without the dot (ב) = v.'},
   {id:'tav',   ch:'ת', name:'Tav', sound:'t', part:1, step:null, ex:null, exEn:null, mark:'ת',
@@ -46,7 +47,7 @@ const LETTERS = [
     shape:'A straight line with a small hook on top.',
     note:'With a dot on top, וֹ = o.'},
   // Lesson 0, part 3: מ/ם ל י + "i"
-  {id:'mem',   ch:'מ', final:'ם', name:'Mem', sound:'m', part:3, step:null, ex:null, exEn:null, mark:'מ',
+  {id:'mem',   ch:'מ', clips:[['מ','letter-mem','Mem (m)'],['ם','letter-mem-s','Final Mem (m (end))']], final:'ם', name:'Mem', sound:'m', part:3, step:null, ex:null, exEn:null, mark:'מ',
     shape:'מ is open at the bottom left. At the end of a word it is a closed box: ם.',
     note:'One letter, two shapes: מ, and at the end of a word ם. Both = m.'},
   {id:'lamed', ch:'ל', name:'Lamed', sound:'l', part:3, step:null, ex:null, exEn:null, mark:'ל',
@@ -56,16 +57,16 @@ const LETTERS = [
     shape:'The smallest letter, a little hanging hook.',
     note:'With a vowel of its own י = y. After the "i" dot it is silent, part of "i".'},
   // Lesson 1, step 1: ש (shin/sin dot), נ/ן  (+ shva family and "e" in VOWELS)
-  {id:'shin',  ch:'ש', name:'Shin / Sin', sound:'sh / s', part:0, step:'L1S1', at:'w101', ex:'שָׁלוֹם', exEn:'hello', mark:'ש',
+  {id:'shin',  ch:'ש', clips:[['שׁ','letter-shin','Shin (sh)'],['שׂ','letter-sin','Sin (s)']], name:'Shin / Sin', sound:'sh / s', part:0, step:'L1S1', at:'w101', ex:'שָׁלוֹם', exEn:'hello', mark:'ש',
     shape:'Three arms, like a crown.',
     note:'Dot on the right (שׁ) = sh. Dot on the left (שׂ) = s.',
     check:{q:'Which one is "sh"?', opts:['שׁ','שׂ'], ok:'שׁ'}},
-  {id:'nun',   ch:'נ', final:'ן', name:'Nun', sound:'n', part:0, step:'L1S1', at:'w102', order:2, ex:'אֲנִי', exEn:'I', mark:'נ',
+  {id:'nun',   ch:'נ', clips:[['נ','letter-nun','Nun (n)'],['ן','letter-nun-s','Final Nun (n (end))']], final:'ן', name:'Nun', sound:'n', part:0, step:'L1S1', at:'w102', order:2, ex:'אֲנִי', exEn:'I', mark:'נ',
     shape:'נ is a narrow hook. At the end of a word it is a long line down: ן.',
     note:'One letter, two shapes: נ, and at the end of a word ן. Both = n.',
     check:{q:'Which letter is "n"?', opts:['נ','ג'], ok:'נ'}},
   // Lesson 1, step 2: כּ/כ/ך  (+ "u" in VOWELS)
-  {id:'kaf',   ch:'כ', final:'ך', name:'Kaf / Khaf', sound:'k / kh', part:0, step:'L1S2', at:'w110', ex:'כֵּן', exEn:'yes', mark:'כ',
+  {id:'kaf',   ch:'כ', clips:[['כּ','letter-kaf','Kaf (k)'],['כ','letter-khaf','Khaf (kh)'],['ך','letter-kaf-s','Final Khaf (kh (end))']], final:'ך', name:'Kaf / Khaf', sound:'k / kh', part:0, step:'L1S2', at:'w110', ex:'כֵּן', exEn:'yes', mark:'כ',
     shape:'A round back, open on the left.',
     note:'With a dot (כּ) = k. Without the dot (כ) = kh. At the end of a word: ך (kh), with a long leg down.',
     check:{q:'Which one is "k"?', opts:['כּ','כ'], ok:'כּ'}},
@@ -74,7 +75,7 @@ const LETTERS = [
     shape:'Like ה, but closed at the top left.',
     note:'A "kh" from the throat, like Bach in German.', twin:'Sounds like כ without a dot.',
     check:{q:'Which letter is "kh"?', opts:['ח','ה'], ok:'ח'}},
-  {id:'pe',    ch:'פ', final:'ף', name:'Pe / Fe', sound:'p / f', part:0, step:'L1S3', at:'w112', order:1, ex:'מִשְׁפָּחָה', exEn:'family', mark:'פ',
+  {id:'pe',    ch:'פ', clips:[['פּ','letter-pe','Pe (p)'],['פ','letter-fe','Fe (f)'],['ף','letter-pe-s','Final Fe (f (end))']], final:'ף', name:'Pe / Fe', sound:'p / f', part:0, step:'L1S3', at:'w112', order:1, ex:'מִשְׁפָּחָה', exEn:'family', mark:'פ',
     // BUILD-NOTES (review 7): the פ card must not show מֵאֵיפֹה before the ֵי mini card, so its example is מִשְׁפָּחָה.
     shape:'A mouth with a tooth inside.',
     note:'With a dot (פּ) = p. Without the dot (פ) = f. At the end of a word: ף (f).',
@@ -99,7 +100,7 @@ const LETTERS = [
     check:{q:'Which letter is "t"?', opts:['ט','מ'], ok:'ט'}},
   // After the pilot (not taught in lessons 0-2): shown on the letter chart only.
   {id:'zayin', ch:'ז', name:'Zayin', sound:'z', part:0, step:null, ex:null, exEn:null, mark:'ז', shape:'Looks like ו with a little hat.', note:'ז = z.'},
-  {id:'tzadi', ch:'צ', final:'ץ', name:'Tzadi', sound:'tz', part:0, step:null, ex:null, exEn:null, mark:'צ', shape:'A Y-shape with a flat foot.', note:'"tz" as in "pizza". At the end of a word: ץ.'},
+  {id:'tzadi', ch:'צ', clips:[['צ','letter-tzadi','Tzadi (tz)'],['ץ','letter-tzadi-s','Final Tzadi (tz (end))']], final:'ץ', name:'Tzadi', sound:'tz', part:0, step:null, ex:null, exEn:null, mark:'צ', shape:'A Y-shape with a flat foot.', note:'"tz" as in "pizza". At the end of a word: ץ.'},
   {id:'kuf',   ch:'ק', name:'Kuf', sound:'k', part:0, step:null, ex:null, exEn:null, mark:'ק', shape:'Its leg goes below the line.', note:'Sounds like כּ (Kaf with a dot).'}
 ];
 
@@ -107,14 +108,14 @@ const LETTERS = [
 // marks = the nikud signs that make this vowel (used to find which signs a word needs).
 // Not taught in the pilot (the checker rejects them): segol ֶ, qubuts ֻ, hataf segol ֱ, hataf kamatz ֳ, kamatz katan ׇ.
 const VOWELS = [
-  {id:'v-a', part:1, step:null, marks:'\u05B7\u05B8', show:'בַּ  בָּ', say:'a',
+  {id:'v-a', part:1, step:null, marks:'\u05B7\u05B8', show:'בָּ  בַּ', say:'a',
     note:'Two marks, same sound: a line (בַּ) or a small T (בָּ) under the letter = "a".'},
   {id:'v-o', part:2, step:null, marks:'\u05B9\u05BA', show:'בּוֹ  בֹּ', say:'o',
     note:'A dot on top = "o". Often on a ו: וֹ = o, as in דּוֹד.'},
   {id:'v-i', part:3, step:null, marks:'\u05B4', show:'בִּי  בִּ', say:'i',
     note:'One dot under the letter = "i": בִּ = bi. Often with a י after it, which is then silent: מִי = mi.'},
   // shva family (L1S1): ְ = silent or a very quick "e"; ֲ = short "a". Card example only שְׁמִי (BUILD-NOTES review 6).
-  {id:'v-shva', part:0, step:'L1S1', at:'w102', order:1, marks:'\u05B0\u05B2', show:'שְׁמִי  ·  אֲ', say:'silent or quick e · short a', ex:'שְׁמִי', exEn:'my name',
+  {id:'v-shva', noAudio:true, part:0, step:'L1S1', at:'w102', order:1, marks:'\u05B0\u05B2', show:'שְׁמִי  ·  אֲ', say:'silent or quick e · short a', ex:'שְׁמִי', exEn:'my name',
     note:'Two dots one above the other (ְ) = silent, or a very quick "e": שְׁמִי = shmi. With a line beside them (אֲ) = a short "a" (you need it in the next word).',
     check:{q:'How do you read שְׁמִי?', opts:['shmi','sha-MI'], ok:'shmi'}},
   // e (L1S1) = tsere ֵ only.
@@ -137,7 +138,7 @@ const MINI = [
   {id:'m-h-silent', kind:'sign', step:'L1S1', at:'w103', he:'אַתָּה', say:'silent ה', note:'ה at the end of a word is silent: אַתָּה = a-TA.'},
   {id:'m-v',  kind:'sign', step:'L1S1', at:'end', he:'דָּוִד', say:'v', note:'ו with a vowel of its own = v: דָּוִד = da-VID.', twin:'ב without a dot sounds the same as ו.'},
   {id:'m-ve', kind:'prefix', step:'L1S3', at:'w107', he:'וְ', say:'ve = and', note:'וְ at the start of a word = "and": דָּן וְדַלְיָה = Dan and Dalya.'},
-  {id:'m-ei', kind:'sign', step:'L1S3', at:'w112', order:2, he:'אֵי', say:'ei', note:'ֵי = "ei", as in English "hey": מֵאֵיפֹה = me-ei-FO.'},
+  {id:'m-ei', kind:'sign', step:'L1S3', at:'w112', order:2, he:'אֵי', say:'ei', note:'ֵי = "ei", as in English "hey": מֵאֵיפֹה = me-EI-fo.'},
   {id:'m-av', kind:'sign', step:'L1S3', at:'w113', order:2, he:'שָׁיו', say:'av', note:'At the end of a word, ָ + י + ו = "av": עַכְשָׁיו = akh-SHAV.'},
   {id:'m-be', kind:'prefix', step:'L2S1', at:'end', he:'בְּ', say:'be = in', note:'בְּ at the start of a word = "in": בְּתֵל אָבִיב = in Tel Aviv.'}
 ];
@@ -148,7 +149,7 @@ const PREFIXES = [
 ];
 
 // ---------- Lesson 0: reading words (examples of the part's letters; NOT taught words for sentences) ----------
-// NIKUD? stress of אַבָּא (A-ba) and אִמָּא (I-ma): teacher pass (BUILD-NOTES review 8).
+// Stress A-ba / I-ma as in everyday speech (D-12; content sheet 17 Dec, status ready to record).
 const READ = {
   1:{items:[{id:'r-aba',he:'אַבָּא', say:'A-ba', en:'dad'},{id:'r-bat',he:'בַּת', say:'bat', en:'daughter'},{id:'r-ba',he:'בָּא', say:'ba', en:'comes / came (m)'}], fake:['ta','at','tab']},
   2:{items:[{id:'r-dag',he:'דָּג', say:'dag', en:'fish'},{id:'r-gag',he:'גַּג', say:'gag', en:'roof'},{id:'r-dod',he:'דּוֹד', say:'dod', en:'uncle'},{id:'r-hadod',he:'הַדּוֹד', say:'ha-DOD', en:'the uncle'}], fake:['gad','dad','ha-DAG','dud']},
@@ -202,9 +203,9 @@ const WORDS = [
   // Lesson 1, step 3 (signs: ח, פּ/פ/ף, ע; mini: ֵי = ei, ָיו = av, וְ = and)
   {id:'w107', l:1, s:3, he:'אֲנַחְנוּ', tr:'a-NAKH-nu', en:'We', group:'pr', fullSpelling:'אנחנו', rank:null,
     ex:'אֲנַחְנוּ דָּן וְדַלְיָה.', exEn:'We are Dan and Dalya.', tip:'The same for men and women.'},
-  {id:'w112', l:1, s:3, he:'מֵאֵיפֹה', tr:'me-ei-FO', en:'From where?', group:'q', fullSpelling:'מאיפה', rank:null,
-    // NIKUD? stress me-ei-FO (teacher pass, BUILD-NOTES reviews 7-8)
-    ex:'מֵאֵיפֹה אַתָּה?', exEn:'Where are you (m) from?', tip:'מֵ = from. Said me-ei-FO.'},
+  {id:'w112', l:1, s:3, he:'מֵאֵיפֹה', tr:'me-EI-fo', en:'From where?', group:'q', fullSpelling:'מאיפה', rank:null,
+    // stress as in everyday speech (D-12, content sheet 17 Dec)
+    ex:'מֵאֵיפֹה אַתָּה?', exEn:'Where are you (m) from?', tip:'מֵ = from. Said me-EI-fo.'},
   {id:'w113', l:1, s:3, he:'עַכְשָׁיו', tr:'akh-SHAV', en:'Now', group:null, fullSpelling:'עכשיו', rank:null,
     ex:'עַכְשָׁיו? כֵּן, עַכְשָׁיו!', exEn:'Now? Yes, now!'},
   {id:'w114', l:1, s:3, he:'נָעִים מְאוֹד', tr:'na-IM me-OD', en:'Nice to meet you', chunk:true, group:null, fullSpelling:'נעים מאוד', rank:null,
@@ -212,8 +213,8 @@ const WORDS = [
   {id:'w115', l:1, s:3, he:'מִשְׁפָּחָה', tr:'mish-pa-KHA', en:'Family', g:'f', group:null, fullSpelling:'משפחה', rank:null,
     ex:'אֲנַחְנוּ מִשְׁפָּחָה.', exEn:'We are a family.'},
   // Lesson 2, step 1 (sign: ר; mini: הַ, בְּ)
-  {id:'w201', l:2, s:1, he:'אֵיפֹה', tr:'ei-FO', en:'Where?', group:'q', fullSpelling:'איפה', rank:null,
-    // NIKUD? stress ei-FO vs EI-fo (teacher pass)
+  {id:'w201', l:2, s:1, he:'אֵיפֹה', tr:'EI-fo', en:'Where?', group:'q', fullSpelling:'איפה', rank:null,
+    // stress as in everyday speech (D-12, content sheet 17 Dec)
     ex:'אֵיפֹה דָּן?', exEn:'Where is Dan?'},
   {id:'w202', l:2, s:1, he:'גָּר / גָּרָה', tr:'gar / ga-RA', en:'Lives (m / f)', pair:true, group:null, fullSpelling:'גר / גרה', rank:null,
     forms:[{id:'w202',  he:'גָּר', tr:'gar', en:'Lives (m)', g:'m', fullSpelling:'גר'},
@@ -233,17 +234,18 @@ const WORDS = [
     ex:'מָה? אַתְּ גָּרָה בְּחֵיפָה?', exEn:'What? You (f) live in Haifa?', tip:'In a sentence it is often written מַה. Same sound.'},
   {id:'w207', l:2, s:2, he:'מִסְפָּר', tr:'mis-PAR', en:'Number', g:'m', group:null, fullSpelling:'מספר', rank:null,
     ex:'מַה הַמִּסְפָּר?', exEn:'What is the number?'}, // NIKUD? מַה before הַ
-  {id:'w208', l:2, s:2, he:'אַחַת', tr:'a-KHAT', en:'One (counting)', group:'n', fullSpelling:'אחת', rank:null,
+  // Ids follow the content sheet: אַחַת = w208b, שְׁתַּיִם = w209b. The m forms w208 אֶחָד / w209 שְׁנַיִם stay out of the pilot (T3).
+  {id:'w208b', l:2, s:2, he:'אַחַת', tr:'a-KHAT', en:'One (f)', group:'n', fullSpelling:'אחת', rank:null,
     ex:'מִסְפָּר אַחַת!', exEn:'Number one!'},
-  {id:'w209', l:2, s:2, he:'שְׁתַּיִם', tr:'SHTA-yim', en:'Two (counting)', group:'n', fullSpelling:'שתיים', rank:null,
+  {id:'w209b', l:2, s:2, he:'שְׁתַּיִם', tr:'SHTA-yim', en:'Two (f)', group:'n', fullSpelling:'שתיים', rank:null,
     ex:'אַחַת, שְׁתַּיִם!', exEn:'One, two!'},
-  {id:'w210', l:2, s:2, he:'שָׁלוֹשׁ', tr:'sha-LOSH', en:'Three (counting)', group:'n', fullSpelling:'שלוש', rank:null,
+  {id:'w210', l:2, s:2, he:'שָׁלוֹשׁ', tr:'sha-LOSH', en:'Three (f / counting)', group:'n', fullSpelling:'שלוש', rank:null,
     ex:'אַחַת, שְׁתַּיִם, שָׁלוֹשׁ!', exEn:'One, two, three!'},
   // Lesson 2, step 3 (sign: ט)
-  {id:'w211', l:2, s:3, he:'אַרְבַּע', tr:'ar-BA', en:'Four (counting)', group:'n', fullSpelling:'ארבע', rank:null,
-    // NIKUD? stress ar-BA (standard) vs AR-ba (everyday): teacher pass
+  {id:'w211', l:2, s:3, he:'אַרְבַּע', tr:'AR-ba', en:'Four (f / counting)', group:'n', fullSpelling:'ארבע', rank:null,
+    // stress as in everyday speech: AR-ba (D-12, content sheet 17 Dec)
     ex:'אַחַת, שְׁתַּיִם, שָׁלוֹשׁ, אַרְבַּע!', exEn:'One, two, three, four!'},
-  {id:'w212', l:2, s:3, he:'חָמֵשׁ', tr:'kha-MESH', en:'Five (counting)', group:'n', fullSpelling:'חמש', rank:null,
+  {id:'w212', l:2, s:3, he:'חָמֵשׁ', tr:'kha-MESH', en:'Five (f / counting)', group:'n', fullSpelling:'חמש', rank:null,
     ex:'מִסְפָּר חָמֵשׁ.', exEn:'Number five.'},
   {id:'w213', l:2, s:3, he:'פֹּה / שָׁם', tr:'po / sham', en:'Here / There', pair:true, group:'pl', fullSpelling:'פה / שם', rank:null,
     forms:[{id:'w213',  he:'פֹּה', tr:'po', en:'Here', fullSpelling:'פה'},
