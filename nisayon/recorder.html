@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>דף הקלטה · 500 מילים</title>
+<style>
+:root{--ink:#1e1b4b;--muted:#64748b;--bg:#f1f5f9;--card:#fff;--g1:#4A5FD5;--ok:#16a34a;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}
+body{margin:0;font-family:Heebo,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:#1e1b4b;color:#fff;display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+.bar b{color:#fde047}.bar .sp{flex:1}
+.bar button,.bar a{background:#fff;color:#1e1b4b;border:none;border-radius:8px;padding:8px 14px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none}
+main{max-width:980px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px #0001}
+.warn{background:#fee2e2;color:#991b1b;border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:600}
+.note{background:#fef9c3;border-radius:10px;padding:10px 12px;margin:8px 0}
+button.big{font-size:18px;padding:12px 20px;border-radius:12px;border:none;background:var(--g1);color:#fff;font-weight:700;cursor:pointer}
+button.sec{background:#e0e7ff;color:#1e1b4b}
+button:disabled{opacity:.5;cursor:default}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filters button{border:1px solid #cbd5e1;background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font-size:14px}
+.filters button.big{background:var(--g1);color:#fff;border:none;padding:10px 18px;font-size:16px}
+.filters button.on{background:var(--g1);color:#fff;border-color:var(--g1)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 6px;border-bottom:1px solid #e2e8f0;text-align:right;vertical-align:middle}
+th{font-size:13px;color:var(--muted)}
+td.code{direction:ltr;font-family:monospace;font-size:13px;color:var(--muted)}
+td.he{font-size:24px}
+td.en{direction:ltr;text-align:left;font-size:13px;color:var(--muted)}
+.st{font-size:13px;font-weight:700;border-radius:12px;padding:3px 10px;white-space:nowrap}
+.st.miss{background:#f1f5f9;color:var(--muted)}.st.done{background:#dcfce7;color:#166534}.st.flag{background:#fef3c7;color:#92400e}
+td button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:14px;margin-inline-start:4px}
+#studio{text-align:center}
+#studio .he{font-size:88px;line-height:1.3;margin:10px 0}
+#studio .meta{color:var(--muted);direction:ltr}
+#studio .tip{color:var(--warn);font-weight:600}
+.meter{height:14px;background:#e2e8f0;border-radius:7px;overflow:hidden;margin:14px auto;max-width:420px}
+.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .05s}
+.meter.clip i{background:var(--bad)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.rec{background:var(--bad)!important;margin-inline-start:40px}
+.count{font-size:60px;font-weight:800;color:var(--bad);height:70px}
+.keys{font-size:13px;color:var(--muted);margin-top:12px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="bar"><span>🎙️ <b>מצב הקלטה</b></span><span id="bFolder">תיקייה: לא נבחרה</span><span id="bCount"></span><span id="bMic"></span><span class="sp"></span>
+<button onclick="showList()">רשימה</button><a href="./" id="exit">יציאה לאפליקציה</a></div>
+<main>
+<div id="setup" class="card">
+  <h2 style="margin-top:0">לפני שמתחילים</h2>
+  <div id="browserWarn" class="warn hide">הדף הזה עובד רק ב־Chrome או ב־Edge במחשב. בדפדפן אחר כל הקלטה יורדת כקובץ רגיל.</div>
+  <div class="note">פעם אחת: ב־Windows לכבות את Voice Clarity ואת Audio enhancements במיקרופון. 48kHz. לרשום את עוצמת הקלט ולא לשנות אותה.</div>
+  <p>1. בוחרים את התיקייה במחשב שבה נשמרים קבצי ה־WAV. האפליקציה זוכרת אותה.</p>
+  <button class="big" id="pick" onclick="pickFolder()">בחר תיקייה</button>
+  <p>2. בוחרים מיקרופון.</p>
+  <select id="micSel" style="font-size:16px;padding:6px;min-width:260px"></select> <button class="big sec" onclick="openMic()">פתח מיקרופון</button>
+  <div id="micWarn"></div>
+</div>
+
+<div id="list" class="card">
+  <div class="filters"><button data-f="all" class="on" onclick="setFilter('all')">הכול</button><button data-f="miss" onclick="setFilter('miss')">רק מה שחסר</button><button data-f="flag" onclick="setFilter('flag')">רק מסומן להקליט שוב</button>
+    <span style="flex:1"></span><button class="big" onclick="nextMissing()">הקלט את החסר הבא ⏺</button></div>
+  <table><thead><tr><th>קוד</th><th>מה אומרים</th><th></th><th>מצב</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+
+<div id="studio" class="card hide">
+  <div class="meta" id="sCode"></div>
+  <div class="he" id="sHe" lang="he"></div>
+  <div class="meta" id="sEn"></div>
+  <div class="tip" id="sTip"></div>
+  <div class="meter" id="meter"><i></i></div>
+  <div class="count" id="count"></div>
+  <div class="row" id="rowRec"><button class="big sec" id="bPlayOld" onclick="playSaved(cur)">🔊 השמע את השמור</button><button class="big rec" id="bRec" onclick="startRec()">⏺ הקלט</button></div>
+  <div class="row hide" id="rowStop"><button class="big rec" onclick="stopRec()">⏹ עצור</button></div>
+  <div class="row hide" id="rowReview"><button class="big sec" onclick="playTake()">🔊 שוב להשמיע</button><button class="big" onclick="keep()">✓ תקין, שמור והמשך</button><button class="big sec" onclick="again()">↺ שוב</button></div>
+  <div class="row"><button class="big sec" onclick="toggleFlag(cur);paintStudio()" id="bFlag">סמן: להקליט שוב</button><button class="big sec" onclick="go(-1)">→ הקודם</button><button class="big sec" onclick="showList()">לרשימה</button></div>
+  <div class="keys">מקשים: רווח = הקלט / עצור / שמור והמשך · R = שוב · F = סמן להקליט שוב · חץ ימינה = הקודם</div>
+  <div id="saveErr"></div>
+</div>
+</main>
+<script src="data.js"></script>
+<script src="check.js"></script>
+<script src="engine.js"></script>
+<script>
+// Recording page, version 1 (contract 01 §6, decision D-13). Not linked from the app; learners never load this code.
+// Status comes only from the files in the chosen folder: <code>.wav = recorded; _flags.json = "record again" marks.
+const E=makeEngine({LETTERS,VOWELS,MINI,PREFIXES,READ,NAMES,WORDS,SENTENCES,DIALOGUES,GRAMMAR,LOOKALIKE});
+const HE_NAME={alef:'אָלֶף',bet:'בֵּית',vet:'בֵית',gimel:'גִּימֶל',dalet:'דָּלֶת',he:'הֵא',vav:'וָו',zayin:'זַיִן',het:'חֵית',tet:'טֵית',yod:'יוֹד',kaf:'כַּף',khaf:'כַף',lamed:'לָמֶד',mem:'מֵם',nun:'נוּן',samekh:'סָמֶךְ',ayin:'עַיִן',pe:'פֵּא',fe:'פֵא',tzadi:'צָדִי',kuf:'קוֹף',resh:'רֵישׁ',shin:'שִׁין',sin:'שִׂין',tav:'תָּו'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- the list: same ids the app plays (allAudioIds in index.html), lesson 0 first ----------
+function buildItems(){
+  const out=[],seen=new Set(),add=(id,he,en,tip,batch)=>{if(seen.has(id))return;seen.add(id);out.push({id,he,en,tip:tip||'',batch});};
+  LETTERS.forEach(L=>{
+    const clips=L.clips||[[L.ch,'letter-'+L.id,L.name]];
+    clips.forEach(c=>{const key=c[1].replace(/^letter-/,'').replace(/-s$/,'');const nm=HE_NAME[key]||'';
+      add(c[1],(nm?nm+'  ':'')+'('+c[0]+')',c[2],'שם האות'+(/-s$/.test(c[1])?' + סוֹפִית':''),1);});
+  });
+  VOWELS.filter(v=>!v.noAudio).forEach(v=>add(v.id,v.show.split(/\s+/)[0],'"'+v.say+'"','הברה אחת',1));
+  [['syl-a','אַ','a'],['syl-ha','הַ','ha'],['syl-o','אוֹ','o'],['syl-ho','הוֹ','ho']].forEach(x=>add(x[0],x[1],x[2],'הברה בלבד (להבדיל בין א ל־ה)',1));
+  E.READ_ITEMS.forEach(r=>add(r.id,r.he,r.en+' · '+r.say,'',1));
+  Object.values(E.FORM).sort((a,b)=>a.l-b.l||a.s-b.s||a.id.localeCompare(b.id)).forEach(f=>add(f.id,f.he,f.en+' · '+f.tr,'',f.l===1?2:3));
+  return out;
+}
+const ITEMS=buildItems();
+let dir=null,files=new Set(),flags={},filter='all',cur=null;
+
+// ---------- folder (File System Access API), handle kept in IndexedDB ----------
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('rec500',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>ok(r.result);r.onerror=no;});
+async function kv(k,v){const db=await idb();return new Promise(ok=>{const tx=db.transaction('kv',v===undefined?'readonly':'readwrite'),st=tx.objectStore('kv');const r=v===undefined?st.get(k):st.put(v,k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);});}
+async function pickFolder(){
+  if(!window.showDirectoryPicker){alert('בדפדפן הזה אין בחירת תיקייה. כל הקלטה תרד כקובץ.');return;}
+  try{dir=await showDirectoryPicker({id:'rec500',mode:'readwrite'});}catch(e){return;}try{await kv('dir',dir);}catch(e){}await scan();
+}
+async function ensurePerm(){
+  if(!dir)return false;
+  if(await dir.queryPermission({mode:'readwrite'})==='granted')return true;
+  return (await dir.requestPermission({mode:'readwrite'}))==='granted';
+}
+async function scan(){
+  files=new Set();flags={};
+  if(dir&&await ensurePerm()){
+    for await(const [name,h] of dir.entries()){if(h.kind==='file'&&name.endsWith('.wav'))files.add(name.slice(0,-4));}
+    try{flags=JSON.parse(await (await (await dir.getFileHandle('_flags.json')).getFile()).text());}catch(e){flags={};}
+    document.getElementById('bFolder').textContent='תיקייה: '+dir.name+' ✓';document.getElementById('pick').textContent='החלף תיקייה';
+  }
+  paint();
+}
+async function saveFlags(){if(!dir)return;try{const w=await (await dir.getFileHandle('_flags.json',{create:true})).createWritable();await w.write(JSON.stringify(flags,null,1));await w.close();}catch(e){}}
+async function toggleFlag(id){if(flags[id])delete flags[id];else flags[id]=new Date().toISOString().slice(0,10);await saveFlags();paint();}
+const status=id=>flags[id]?'flag':files.has(id)?'done':'miss';
+const ST_TXT={miss:'חסר',done:'הוקלט',flag:'להקליט שוב'};
+
+// ---------- list ----------
+function setFilter(f){filter=f;document.querySelectorAll('.filters [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===f));paint();}
+function paint(){
+  const done=ITEMS.filter(x=>files.has(x.id)).length;
+  document.getElementById('bCount').textContent=done+'/'+ITEMS.length;
+  document.getElementById('rows').innerHTML=ITEMS.filter(x=>filter==='all'||status(x.id)===filter).map(x=>{const s=status(x.id);
+    return `<tr><td class="code">${esc(x.id)}</td><td class="he" lang="he">${esc(x.he)}</td><td class="en">${esc(x.en)}</td><td><span class="st ${s}">${ST_TXT[s]}</span></td>
+    <td><button onclick="playSaved('${x.id}')" ${files.has(x.id)?'':'disabled'}>🔊</button><button onclick="openStudio('${x.id}')">⏺ הקלט</button><button onclick="toggleFlag('${x.id}')">${flags[x.id]?'בטל סימון':'סמן שוב'}</button></td></tr>`;}).join('');
+}
+function showList(){stopAll();document.getElementById('setup').classList.remove('hide');document.getElementById('studio').classList.add('hide');document.getElementById('list').classList.remove('hide');paint();}
+function nextMissing(from){
+  const start=from==null?0:ITEMS.findIndex(x=>x.id===from)+1;
+  const pick=ITEMS.slice(start).find(x=>status(x.id)!=='done')||ITEMS.find(x=>status(x.id)!=='done');
+  if(!pick){alert('הכול הוקלט! 🎉');return showList();}
+  openStudio(pick.id);
+}
+function go(d){const i=ITEMS.findIndex(x=>x.id===cur);const n=ITEMS[i+d];if(n)openStudio(n.id);}
+
+// ---------- microphone: processing off, opened once per session, 300 ms pre-roll ----------
+let ctx,stream,node,rate=48000,ring=[],ringLen=0,take=null,recBufs=null,recording=false,counting=false;
+async function listMics(){
+  try{const devs=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');const want=await kv('mic');
+    document.getElementById('micSel').innerHTML=devs.map(d=>`<option value="${esc(d.deviceId)}" ${d.deviceId===want?'selected':''}>${esc(d.label||'מיקרופון')}</option>`).join('');}catch(e){}
+}
+async function openMic(){
+  stopMic();
+  const id=document.getElementById('micSel').value;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{deviceId:id?{exact:id}:undefined,echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+  }catch(e){document.getElementById('micWarn').innerHTML='<div class="warn">לא הצלחתי לפתוח את המיקרופון. צריך לאשר גישה בדפדפן.</div>';return;}
+  const tr=stream.getAudioTracks()[0],st=tr.getSettings();await kv('mic',st.deviceId||id);await listMics();
+  const w=[];['echoCancellation','noiseSuppression','autoGainControl'].forEach(k=>{if(st[k])w.push(k);});
+  if(/bluetooth|airpods|headset.*hands/i.test(tr.label))w.push('Bluetooth: איכות נמוכה');
+  document.getElementById('micWarn').innerHTML=w.length?'<div class="warn">אזהרה: '+esc(w.join(', '))+' עדיין פועל. ההקלטה עלולה להישמע מעובדת.</div>':'<div class="note">✓ עיבוד הדפדפן כבוי.</div>';
+  document.getElementById('bMic').textContent='🎙️ '+(tr.label||'מיקרופון');
+  ctx=new AudioContext();rate=ctx.sampleRate;
+  const code=`class P extends AudioWorkletProcessor{process(i){const c=i[0]&&i[0][0];if(c)this.port.postMessage(c.slice(0));return true;}}registerProcessor('p',P);`;
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([code],{type:'application/javascript'})));
+  node=new AudioWorkletNode(ctx,'p');ctx.createMediaStreamSource(stream).connect(node);
+  const pre=Math.round(rate*0.3);
+  node.port.onmessage=e=>{const b=e.data;meter(b);
+    if(recording)recBufs.push(b);
+    else{ring.push(b);ringLen+=b.length;while(ringLen-ring[0].length>=pre){ringLen-=ring.shift().length;}}};
+}
+function stopMic(){try{stream&&stream.getTracks().forEach(t=>t.stop());ctx&&ctx.close();}catch(e){}stream=ctx=node=null;}
+let peakHold=0;
+function meter(b){let p=0;for(let i=0;i<b.length;i++){const a=Math.abs(b[i]);if(a>p)p=a;}
+  const m=document.getElementById('meter');m.firstChild.style.width=Math.min(100,p*100)+'%';
+  if(p>=0.99){m.classList.add('clip');peakHold=Date.now();}else if(Date.now()-peakHold>1500)m.classList.remove('clip');
+  if(recording&&p>=0.99)take_clipped=true;}
+let take_clipped=false;
+
+// ---------- studio ----------
+function openStudio(id){
+  stopAll();cur=id;take=null;
+  document.getElementById('list').classList.add('hide');document.getElementById('studio').classList.remove('hide');if(ctx&&dir)document.getElementById('setup').classList.add('hide');
+  paintStudio();showRow('rowRec');
+}
+function paintStudio(){
+  const x=ITEMS.find(i=>i.id===cur);
+  document.getElementById('sCode').textContent=x.id+' · '+ST_TXT[status(x.id)];
+  document.getElementById('sHe').textContent=x.he;document.getElementById('sEn').textContent=x.en;document.getElementById('sTip').textContent=x.tip;
+  document.getElementById('bPlayOld').disabled=!files.has(x.id);
+  document.getElementById('bFlag').textContent=flags[x.id]?'בטל סימון':'סמן: להקליט שוב';
+}
+function showRow(r){['rowRec','rowStop','rowReview'].forEach(x=>document.getElementById(x).classList.toggle('hide',x!==r));}
+async function startRec(){
+  if(!ctx){alert('קודם פותחים מיקרופון (למעלה).');document.getElementById('setup').scrollIntoView();return;}
+  if(dir&&!(await ensurePerm())){alert('אין גישה לתיקייה. בחר אותה שוב.');return;}
+  await ctx.resume();counting=true;const c=document.getElementById('count');
+  for(const n of ['3','2','1']){c.textContent=n;await new Promise(r=>setTimeout(r,450));if(!counting)return c.textContent='';}
+  c.textContent='●';counting=false;
+  recBufs=ring.slice();ring=[];ringLen=0;take_clipped=false;recording=true;showRow('rowStop');
+}
+function stopRec(){
+  if(!recording)return;recording=false;document.getElementById('count').textContent='';
+  let n=0;recBufs.forEach(b=>n+=b.length);const all=new Float32Array(n);let o=0;recBufs.forEach(b=>{all.set(b,o);o+=b.length;});recBufs=null;
+  take=wav(all,rate);showRow('rowReview');
+  document.getElementById('saveErr').innerHTML=take_clipped?'<div class="warn">היה קליפינג (חזק מדי). כדאי להקליט שוב, קצת רחוק יותר.</div>':'';
+  playTake();
+}
+let player=null;
+function stopAll(){counting=false;if(recording)recording=false;if(player){player.pause();player=null;}}
+function playBlob(b){if(player)player.pause();player=new Audio(URL.createObjectURL(b));player.play().catch(()=>{});}
+function playTake(){if(take)playBlob(take);}
+async function playSaved(id){try{playBlob(await (await dir.getFileHandle(id+'.wav')).getFile());}catch(e){}}
+function again(){take=null;showRow('rowRec');startRec();}
+async function keep(){
+  if(!take)return;const id=cur;
+  try{
+    if(dir){
+      if(files.has(id)){ // never delete: the old take moves to _old/<code>-<date time>.wav
+        const old=await (await dir.getFileHandle(id+'.wav')).getFile();const od=await dir.getDirectoryHandle('_old',{create:true});
+        const stamp=new Date().toISOString().replace(/[:T]/g,'-').slice(0,19);
+        const w0=await (await od.getFileHandle(id+'-'+stamp+'.wav',{create:true})).createWritable();await w0.write(old);await w0.close();
+      }
+      const w=await (await dir.getFileHandle(id+'.wav',{create:true})).createWritable();await w.write(take);await w.close();
+      files.add(id);if(flags[id]){delete flags[id];await saveFlags();}
+    }else{const a=document.createElement('a');a.href=URL.createObjectURL(take);a.download=id+'.wav';a.click();files.add(id);}
+    take=null;document.getElementById('saveErr').innerHTML='';paint();nextMissing(id);
+  }catch(e){document.getElementById('saveErr').innerHTML='<div class="warn">השמירה נכשלה. ההקלטה עדיין בזיכרון: בחר תיקייה שוב ולחץ "תקין, שמור".</div>';}
+}
+// 16-bit mono WAV, sample rate from the AudioContext
+function wav(f,sr){const b=new ArrayBuffer(44+f.length*2),v=new DataView(b);const s=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i));};
+  s(0,'RIFF');v.setUint32(4,36+f.length*2,true);s(8,'WAVE');s(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);s(36,'data');v.setUint32(40,f.length*2,true);
+  for(let i=0;i<f.length;i++){const x=Math.max(-1,Math.min(1,f[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true);}
+  return new Blob([b],{type:'audio/wav'});}
+
+// keys: space = record / stop / keep · R = again · F = flag · ArrowRight = previous (RTL)
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('studio').classList.contains('hide')||e.target.tagName==='SELECT')return;
+  const vis=r=>!document.getElementById(r).classList.contains('hide');
+  if(e.code==='Space'){e.preventDefault();if(recording)stopRec();else if(vis('rowReview'))keep();else if(!counting)startRec();}
+  else if(e.key==='r'||e.key==='R'||e.key==='ר'){if(vis('rowReview'))again();}
+  else if(e.key==='f'||e.key==='F'||e.key==='כ'){toggleFlag(cur).then(paintStudio);}
+  else if(e.key==='ArrowRight')go(-1);
+});
+document.getElementById('exit').addEventListener('click',()=>stopMic());
+if(!window.showDirectoryPicker)document.getElementById('browserWarn').classList.remove('hide');
+(async()=>{listMics();try{dir=await kv('dir');}catch(e){}if(dir&&(await dir.queryPermission({mode:'readwrite'}))==='granted')await scan();else{paint();if(dir)document.getElementById('bFolder').innerHTML='תיקייה: '+esc(dir.name)+' <button onclick="scan()">אשר גישה</button>';}})();
+window.__rec={ITEMS,wav};
+</script>
+</body>
+</html>
