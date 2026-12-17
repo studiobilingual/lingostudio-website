@@ -885,15 +885,17 @@ const TASKS={
     Q.cur={t,sol:he(t.he)+' = <span dir="ltr">'+esc(t.say)+'</span>'};
   },
   pickLetter(t){ // hear the sound → pick the letter (options never contain two same-sound letters)
-    const L=E.LET[t.lid],pool=E.soundPool(S,t.part).filter(x=>x.id!==L.id&&!sameSound(x,L));
-    const others=[];for(const x of shuffle(pool)){if(others.length<3&&!others.some(o=>sameSound(o,x)))others.push(x);}
-    render(progressHtml()+`<div class="kind">Which letter makes this sound?</div><div class="card"><div class="en" style="font-size:30px">“${esc(L.sound)}”</div>${audioBtn('letter-'+L.id)}</div>
+    if(t.v===undefined)t.v=Math.floor(Math.random()*6);
+    const L0=E.LET[t.lid],L=letterVar(L0,t.v),pool=E.soundPool(S,t.part).filter(x=>x.id!==L0.id&&!sameSound(x,L0));
+    const others=[];for(const x of shuffle(pool)){if(others.length<3&&!others.some(o=>sameSound(o,x)))others.push(letterVar(x,t.v));}
+    render(progressHtml()+`<div class="kind">Which letter makes this sound?</div><div class="card"><div class="en" style="font-size:30px">“${esc(L.sound)}”</div>${audioBtn(L.aid)}</div>
       ${optsHtml(shuffle([L,...others]).map(o=>({label:o.ch,ok:o.id===L.id})),true,true)}`);
     Q.cur={t,sol:he(L.ch)+' = <span dir="ltr">'+esc(L.sound)+'</span>'};
   },
   pickSound(t){
-    const L=E.LET[t.lid],pool=E.soundPool(S,t.part).filter(x=>x.id!==L.id&&!sameSound(x,L));
-    const others=[];for(const x of shuffle(pool)){if(others.length<3&&!others.some(o=>sameSound(o,x)))others.push(x);}
+    if(t.v===undefined)t.v=Math.floor(Math.random()*6);
+    const L0=E.LET[t.lid],L=letterVar(L0,t.v),pool=E.soundPool(S,t.part).filter(x=>x.id!==L0.id&&!sameSound(x,L0));
+    const others=[];for(const x of shuffle(pool)){if(others.length<3&&!others.some(o=>sameSound(o,x)))others.push(letterVar(x,t.v));}
     render(progressHtml()+`<div class="kind">Which sound?</div><div class="card"><div class="letter-big" lang="he">${L.ch}</div></div>${optsHtml(shuffle([L,...others]).map(o=>({label:o.sound,ok:o.id===L.id})),false,true)}`);
     Q.cur={t,sol:he(L.ch)+' = <span dir="ltr">'+esc(L.sound)+'</span>'};
   },
@@ -961,6 +963,9 @@ function iKnow(wid){ // box 3, "Practising" until 2 right reviews on different d
   save();toast('Moved to "I already know" (undo in My words).');next();
 }
 
+// letters with two sounds (בּ/ב, שׁ/שׂ, כּ/כ, פּ/פ): drills ask one form at a time (Haseri 17 Dec); "b / v" stays on the letter card only
+function letterForms(L){const f=(L.clips||[]).filter(c=>!/^Final/.test(c[2])).map(c=>({id:L.id,ch:c[0],sound:(c[2].match(/\(([^)]*)\)/)||[])[1]||L.sound,aid:c[1]}));return f.length>1?f:[{id:L.id,ch:L.ch,sound:L.sound,aid:'letter-'+L.id}];}
+function letterVar(L,seed){const f=letterForms(L);return f[seed%f.length];}
 // ---------- tiles and typing (same checking rules, §6) ----------
 // tiles carry nikud (Haseri 17 Dec): each tile = letter + its vowel marks as in the word; extra tiles get a plausible vowel.
 // Checking still uses the bare letters (c); "show" is only what the tile displays.
