@@ -853,7 +853,7 @@ const TASKS={
   type(t){tileTask(t,E.FORM[t.fid],false,true);},
   copy(t){
     const f=E.FORM[t.fid],target=plainHe(f.he);
-    Q.tile={target,tiles:shuffle([...target]).map(c=>({c,used:false})),built:[],copy:true};
+    Q.tile={target,tiles:tileItems(target,f.he,[]),built:[],copy:true};
     render(progressHtml()+`<div class="kind">Now write it once yourself</div><div class="card"><div class="copyword" lang="he">${esc(f.he)}</div><div class="en" style="font-size:18px">${esc(f.en)}</div></div>
       <div class="answer" id="ans"></div><div class="tiles" id="tiles"></div><div class="bottom"><div class="in"><button class="btn" id="chk" onclick="checkCopy()" disabled>Check</button></div></div>`);
     Q.cur={t};drawTiles();
@@ -947,9 +947,20 @@ function iKnow(wid){ // box 3, "Practising" until 2 right reviews on different d
 }
 
 // ---------- tiles and typing (same checking rules, §6) ----------
+// tiles carry nikud (Haseri 17 Dec): each tile = letter + its vowel marks as in the word; extra tiles get a plausible vowel.
+// Checking still uses the bare letters (c); "show" is only what the tile displays.
+function heClusters(w){const out=[];for(const ch of nfcHe(w)){if(/[\u05D0-\u05EA]/.test(ch))out.push(ch);else if(/[\u0591-\u05C7]/.test(ch)&&out.length)out[out.length-1]+=ch;}return out;}
+const nfcHe=w=>(w||'').normalize('NFC');
+const FINALS='ךםןףץ',EXTRA_V=['\u05B8','\u05B7','\u05B4','\u05B5'];
+function tileItems(target,he,extra){
+  const cl=heClusters(he).filter(x=>x),base=cl.map(x=>x[0]).join('');
+  const own=base===target?cl:[...target];
+  const ex=(extra||[]).map(c=>FINALS.includes(c)||c==='ו'||c==='י'?c:(c==='ש'?c+'\u05C1':c)+EXTRA_V[Math.floor(Math.random()*EXTRA_V.length)]);
+  return shuffle(own.concat(ex)).map(show=>({c:show[0],show,used:false}));
+}
 function tileTask(t,f,listen,typing){
   const T=E.tilesFor(S,f.id,t.review?2:2);
-  Q.tile={target:T.target,tiles:T.tiles.map(c=>({c,used:false})),built:[]};Q.typed='';Q.listen=listen;Q.typing=!!typing;Q.hint=t.hint1?1:0;
+  Q.tile={target:T.target,tiles:tileItems(T.target,f.he,(()=>{const left=[...T.target];return T.tiles.filter(c=>{const i=left.indexOf(c);if(i>=0){left.splice(i,1);return false;}return true;});})()),built:[]};Q.typed='';Q.listen=listen;Q.typing=!!typing;Q.hint=t.hint1?1:0;
   const prompt=listen?audioBtn(f.id,'Listen again'):'<div class="en" style="font-size:24px">'+esc(f.en)+gTag('')+'</div>';
   const kindTxt=pre(t)+(listen?'Listen and build the word':typing?'Write it in Hebrew':'Build the word');
   Q.ear=!!listen;
@@ -964,8 +975,8 @@ function tileTask(t,f,listen,typing){
 }
 function drawTiles(){
   const T=Q.tile;if(!$('ans'))return;
-  $('ans').innerHTML=T.built.length?T.built.map((ti,k)=>'<button class="tile" lang="he" aria-label="Remove '+ti.c+'" onclick="untile('+k+')">'+ti.c+'</button>').join(''):'<span class="ph">Tap the letters in order (right to left)</span>';
-  $('tiles').innerHTML=T.tiles.map((ti,k)=>'<button class="tile '+(ti.used?'used':'')+'" lang="he" data-c="'+ti.c+'" '+(ti.used?'aria-hidden="true" tabindex="-1"':'')+' onclick="usetile('+k+')">'+ti.c+'</button>').join('');
+  $('ans').innerHTML=T.built.length?T.built.map((ti,k)=>'<button class="tile" lang="he" aria-label="Remove '+ti.c+'" onclick="untile('+k+')">'+(ti.show||ti.c)+'</button>').join(''):'<span class="ph">Tap the letters in order (right to left)</span>';
+  $('tiles').innerHTML=T.tiles.map((ti,k)=>'<button class="tile '+(ti.used?'used':'')+'" lang="he" data-c="'+ti.c+'" '+(ti.used?'aria-hidden="true" tabindex="-1"':'')+' onclick="usetile('+k+')">'+(ti.show||ti.c)+'</button>').join('');
   $('chk').disabled=T.built.length===0;
   const w=$('tiles').parentElement.clientWidth||340,per=Math.max(1,Math.floor((w+8)/60)),n=T.tiles.length,rows=Math.ceil(n/per);$('tiles').style.maxWidth=rows>1?(Math.ceil(n/rows)*60)+'px':'';$('tiles').style.margin='0 auto';
 }
