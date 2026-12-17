@@ -4,7 +4,7 @@
 //
 // Rules kept here:
 // - Ids never change. New items get new ids (w216, w217); the second form of a pair gets the same id + "b" (w110b).
-// - Full nikud on all Hebrew (Hebrew Academy rules), ktiv male. Anything the teacher must decide is marked "NIKUD?".
+// - Full nikud on all Hebrew (Hebrew Academy rules), ktiv male. Teacher nikud decisions: D-12, D-14 to D-17 (decision log 06); מָה always with kamatz (D-15).
 // - Every sentence, card example and dialogue line uses ONLY words taught by that point (names allowed).
 //   Lesson-0 reading words do NOT count as taught words.
 // - Every Hebrew text uses only letters and vowel signs taught by that point (lesson 0 parts, then the §4 table).
@@ -157,7 +157,7 @@ const READ = {
 };
 
 // ---------- Names (not counted as words; first time shown with their label) ----------
-// NIKUD? stress: da-VID (formal) vs DA-vid (everyday); DAL-ya; KHEI-fa (teacher pass).
+// Stress: da-VID (D-14), DAL-ya, KHEI-fa.
 const NAMES = [
   {id:'n-david',  he:'דָּוִד', tr:'da-VID', en:'David', label:'name ♂'},
   {id:'n-dalya',  he:'דַּלְיָה', tr:'DAL-ya', en:'Dalya', label:'name ♀'},
@@ -230,8 +230,7 @@ const WORDS = [
     ex:'אֵיפֹה הַבַּיִת?', exEn:'Where is the house?'},
   // Lesson 2, step 2 (sign: ס). Numbers: counting (feminine) form only [T3].
   {id:'w216', l:2, s:2, he:'מָה', tr:'ma', en:'What?', group:'q', fullSpelling:'מה', rank:null,
-    sentenceForms:['מַה'], // NIKUD? in sentences the form follows the next word (מַה / מָה / מֶה): teacher pass
-    ex:'מָה? אַתְּ גָּרָה בְּחֵיפָה?', exEn:'What? You (f) live in Haifa?', tip:'In a sentence it is often written מַה. Same sound.'},
+    ex:'מָה? אַתְּ גָּרָה בְּחֵיפָה?', exEn:'What? You (f) live in Haifa?'},
   {id:'w207', l:2, s:2, he:'מִסְפָּר', tr:'mis-PAR', en:'Number', g:'m', group:null, fullSpelling:'מספר', rank:null,
     ex:'מָה הַמִּסְפָּר?', exEn:'What is the number?'}, // מָה before הַ (Academy rule; build review 1)
   // Ids follow the content sheet: אַחַת = w208b, שְׁתַּיִם = w209b. The m forms w208 אֶחָד / w209 שְׁנַיִם stay out of the pilot (T3).
@@ -285,7 +284,7 @@ const SENTENCES = [
   {id:'c-L2S2-1', l:2, s:2, pre:'אַחַת,', post:', שָׁלוֹשׁ', opts:['שְׁתַּיִם','מִסְפָּר','מָה'], ok:'שְׁתַּיִם', en:'One, two, three (we count with this form)'},
   {id:'c-L2S2-2', l:2, s:2, pre:'אַחַת, שְׁתַּיִם,', post:'', opts:['שָׁלוֹשׁ','אַחַת','מִסְפָּר'], ok:'שָׁלוֹשׁ', en:'One, two, three'},
   {id:'c-L2S2-3', l:2, s:2, pre:'', post:'הַמִּסְפָּר?', opts:['מָה','מִי','שָׁלוֹשׁ'], ok:'מָה', en:'What is the number?'}, // מָה before הַ (Academy rule)
-  {id:'c-L2S2-4', l:2, s:2, pre:'בַּיִת', post:'שָׁלוֹשׁ', opts:['מִסְפָּר','מָה','עִיר'], ok:'מִסְפָּר', en:'House number three'}, // NIKUD? counting form after מִסְפָּר (everyday usage)
+  {id:'c-L2S2-4', l:2, s:2, pre:'בַּיִת', post:'שָׁלוֹשׁ', opts:['מִסְפָּר','מָה','עִיר'], ok:'מִסְפָּר', en:'House number three'}, // correct as is (D-16)
   {id:'c-L2S3-1', l:2, s:3, pre:'שָׁלוֹשׁ,', post:', חָמֵשׁ', opts:['אַרְבַּע','שְׁתַּיִם','תּוֹדָה'], ok:'אַרְבַּע', en:'Three, four, five'},
   {id:'c-L2S3-2', l:2, s:3, pre:'דָּן גָּר', post:'עַכְשָׁיו.', opts:['פֹּה','אֵיפֹה','תּוֹדָה'], ok:'פֹּה', en:'Dan lives here now.'},
   {id:'c-L2S3-3', l:2, s:3, pre:'בַּיִת', post:'!', opts:['טוֹב','תּוֹדָה','חָמֵשׁ'], ok:'טוֹב', en:'A good house!'},
@@ -300,7 +299,7 @@ const DIALOGUES = [
     {who:'דַּלְיָה', he:'שָׁלוֹם! אֲנִי דַּלְיָה. מִי אַתָּה?', en:'Hello! I am Dalya. Who are you (m)?'},
     {who:'דָּוִד', he:'אֲנִי דָּוִד. נָעִים מְאוֹד! מֵאֵיפֹה אַתְּ?', en:'I am David. Nice to meet you! Where are you (f) from?'},
     {who:'דַּלְיָה', pick:[
-      {he:'מֵחֵיפָה. וְאַתָּה?', en:'From Haifa. And you (m)?', ok:true}, // NIKUD? מֵחֵיפָה (מִ → מֵ before ח)
+      {he:'מֵחֵיפָה. וְאַתָּה?', en:'From Haifa. And you (m)?', ok:true}, // מֵחֵיפָה correct (D-17)
       {he:'כֵּן, אֲנִי דַּלְיָה.', en:'Yes, I am Dalya.', why:'David asked where she is from.'},
       {he:'הוּא דָּוִד.', en:'He is David.', why:'David asked where she is from.'}]}]},
   {id:'d-L2', l:2, s:3, lines:[
