@@ -235,6 +235,8 @@
         const d = D.DIALOGUES.find(x => key(x.l, x.s) === k && x.lines.every(L => L.pick ? L.pick.filter(o => o.ok).every(o => textKnown(o.he, K)) : textKnown(L.he, K)));
         if (d) t.push({type: 'dialogue', did: d.id, n: 1});
       }
+      // end on an easy win (phase A, 17 Dec): the step's first word, Hebrew → meaning, not counted
+      if (ws.length) t.push({type: 'recog', fid: FORMS_OF[ws[0].id][0], mode: 'he2en', n: 0, easy: 1});
       return t;
     }
     // (3) one older word: in L1S1 a lesson-0 reading word (read-it task); later a word from an earlier step (recognition)
@@ -392,7 +394,9 @@
         if (!rs.length) continue;
         if (rs.length === FORMS_OF[w.id].length && rs.every(r => r.b >= 4 && !r.pr)) well++; else prac++;
       }
-      return {well, prac, total: well + prac, notYet: D.WORDS.length - well - prac};
+      // lesson-0 reading words the learner has read count as "Practising" toward 500 (phase A, 17 Dec); not review items
+      const read = READ_ITEMS.filter(r => r.id.startsWith('r-') && (S.readParts || []).includes(r.part)).length;
+      return {well, prac: prac + read, total: well + prac + read, notYet: D.WORDS.length - well - prac, read};
     }
     function nextStep(S) {
       if (S.read !== 'yes' && !S.skip0) for (const p of PARTS) if (!isDone(S, p)) return p;

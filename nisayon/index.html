@@ -214,6 +214,17 @@ body.dark .btn:disabled{background:#2e3552;color:#cbd2ea}
 .kb button.wide,.kb button.act{font-family:inherit!important}
 .danger{color:#b91c1c!important;border:2px solid #fca5a5!important;background:none;border-radius:14px}
 .hero{background:linear-gradient(135deg,#3a4bc0,#653d90,#9e4f7c)}
+/* phase A (17 Dec): bigger text, 48px targets, friendlier feedback */
+.muted,.tip,.sheet .msg,.lesson-sub,.ex .e,.linkbtn,.linkish,.chip,.step,.capline,.go .what,.namelab,.review-card p,.sline,.switch .sub,.choice small,.slots,.rep .linkbtn,.capsnote,.answer .ph,.hero .sub,.tip [lang=he]~*,.choice,.repbox .choice,.dialog .bub small,.wl .lvl{font-size:18px}
+.kind{font-size:15px}.tabs button{font-size:14px}
+.linkbtn,.linkish,.chip,.icon-btn,.capline button,.audio button,.btn.small,.opt,.choice,.step,.note-btn,.switch{min-height:48px}
+.capline button,.icon-btn{min-width:48px}.chips,.hint-row,.row{gap:8px}
+.sheet.no .sol [lang=he],.sheet.al .sol [lang=he]{font-size:40px}
+.sheet .sol span[dir=ltr]{display:block;font-size:20px}
+.capline{font-size:16px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
+.sheet.ok h4{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){.sheet.ok h4{animation:none}}
 /* outside review 2 (17 Dec) */
 .choice small[lang=he]{font-size:22px;color:var(--ink);line-height:1.6}
 .capsnote{text-align:center;font-size:14px;color:var(--ink);margin:4px 0 10px}
@@ -329,6 +340,7 @@ function swStart(){
 let actx=null;
 function sfx(ok){
   if(S.sfx===false||S.mute)return;
+  if(ok&&navigator.vibrate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)try{navigator.vibrate(25);}catch(e){}
   try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime;
     o.type='sine';o.frequency.setValueAtTime(ok?660:300,t);if(ok)o.frequency.setValueAtTime(880,t+.09);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);
@@ -562,7 +574,7 @@ function screenSettings(){
   ${sw('set-big','Bigger Hebrew letters',S.big,"setOpt('big',this.checked)")}
   ${sw('set-slow','Slower audio',S.slow,"setOpt('slow',this.checked)",'0.75× on every clip')}
   ${sw('set-mute','Sound off',S.mute,"setOpt('mute',this.checked)",'No sound; listening tasks are replaced by reading tasks')}
-  ${sw('set-sfx','Sound effects',S.sfx!==false,"setOpt('sfx',this.checked)",'A short tone after each answer')}
+  ${sw('set-sfx','Sound and vibration',S.sfx!==false,"setOpt('sfx',this.checked)",'A short tone (and a light buzz on phones) after each answer')}
   ${sw('set-anim','Animations',S.anim!==false&&!(S.anim===undefined&&calmMQ&&calmMQ.matches),"setOpt('anim',this.checked)")}
   <label class="switch"><span>Dark mode</span><select id="set-dark" onchange="setOpt('dark',this.value)">${[['auto','Like my phone'],['on','On'],['off','Off']].map(o=>'<option value="'+o[0]+'" '+((S.dark||'auto')===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')}</select></label>
   ${sw('set-kb',"Use my phone's own keyboard",S.ownkb,"setOpt('ownkb',this.checked)",'Instead of the Hebrew keyboard in the app')}
@@ -1124,7 +1136,7 @@ function finish(){
   }else{
     E.stepDone(S,m.id,day);if(S.half)delete S.half[m.id];
     if(S.l2day==null&&E.STEPS.slice(3).every(k=>E.isDone(S,k)))S.l2day=day; // the lesson check opens 2 days later
-    const c=E.counts(S);title='Step done!';line='Know well '+c.well+' · Practising '+c.prac+' · of '+TOTAL;
+    const c=E.counts(S);title='Step done!';line='You can now read and say:<br>'+he(E.stepWords(m.id).map(w=>w.he.split(' / ')[0]).join(' · '))+'<br><span style="font-size:16px">Know well '+c.well+' · Practising '+c.prac+' · of '+TOTAL+'</span>';
     if(m.id==='L1S3'||m.id==='L2S3'){extraShown=true;extra=`<div class="card"><div class="q" style="font-size:16px">How was lesson ${m.id[1]}?</div><div class="chips"><button class="chip" onclick="feel('easy',${m.id[1]})">Too easy</button><button class="chip" onclick="feel('ok')">Just right</button><button class="chip" onclick="feel('hard')">Too hard</button></div><div id="feelmsg" class="muted" style="text-align:center"></div></div>`;}
     else extra=extraCard(day);
   }

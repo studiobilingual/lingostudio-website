@@ -159,7 +159,8 @@ async function solve(page, plan, stopAfter, onSheet) {
     ok(await page.locator('#codecard, #a2hs, #remcard').count() === 0, 'at most one extra card per visit (none on the 2nd finish screen)');
     await page.click('#app #cont');                                          // Done for today → home
     const homeTxt = id => page.locator(id + ' b').textContent();
-    ok(await homeTxt('#st-prac') === '5' && await homeTxt('#st-well') === '0', 'home counts after the step: Practising 5 · Know well 0 · of 500');
+    const readN = await page.evaluate(() => __app.E.counts(__app.S).read);
+    ok(await homeTxt('#st-prac') === String(5 + readN) && await homeTxt('#st-well') === '0', 'home counts after the step: Practising 5 + ' + readN + ' lesson-0 words · Know well 0 · of 500');
     ok(/1 step ✓ \+ today's reviews ✓/.test(await page.locator('#daygoal').textContent()), 'day goal "1 step + today\'s reviews ✓"');
     ok(await page.locator('#week i.on').count() === 1, 'week dots: today counted');
     ok(await page.locator('#tabs:not(.hidden) button').count() === 3 && await page.locator('#gear').count() === 1, '3 tabs + gear on home');
