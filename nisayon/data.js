@@ -177,7 +177,7 @@ const WORDS = [
   // Lesson 1, step 1 (signs: ש, נ/ן, shva family, e; mini: silent final ה, ו = v)
   {id:'w101', l:1, s:1, he:'שָׁלוֹם', tr:'sha-LOM', en:'Hello / Peace', group:null, fullSpelling:'שלום', rank:null,
     ex:null, exEn:null, tip:'שָׁלוֹם = hello, goodbye and peace.'},
-  {id:'w102', l:1, s:1, he:'אֲנִי', tr:'a-NI', en:'I', group:'pr', fullSpelling:'אני', rank:null,
+  {id:'w102', l:1, s:1, he:'אֲנִי', tr:'a-NI', en:'I (me)', group:'pr', fullSpelling:'אני', rank:null,
     ex:'שָׁלוֹם! אֲנִי דָּן.', exEn:'Hello! I am Dan.', tip:'The same for a man and a woman.'},
   {id:'w103', l:1, s:1, he:'אַתָּה', tr:'a-TA', en:'You (m)', g:'m', group:'pr', fullSpelling:'אתה', rank:null,
     ex:'אַתָּה דָּן?', exEn:'Are you (m) Dan?', tip:'To a man. (To a woman you say something else: it comes in step 2.)'},
@@ -223,7 +223,7 @@ const WORDS = [
     table:[['גָּר','he lives / I (m) live'],['גָּרָה','she lives / I (f) live'],['גָּרִים','they (m) live'],['גָּרוֹת','they (f) live']], root:'ג־ו־ר',
     ex:'אֵיפֹה אַתָּה גָּר? אֵיפֹה אַתְּ גָּרָה?', exEn:'Where do you (m) live? Where do you (f) live?', tip:'A man: גָּר. A woman: גָּרָה.'},
   {id:'w203', l:2, s:1, he:'עִיר', tr:'ir', en:'City', g:'f', group:'pl', fullSpelling:'עיר', rank:null,
-    ex:'חֵיפָה הִיא עִיר.', exEn:'Haifa is a city.'},
+    ex:'חֵיפָה הִיא עִיר.', exEn:'Haifa is a city.', tip:'Here הִיא links the two, like "is": Haifa (she) = a city.'},
   {id:'w204', l:2, s:1, he:'רְחוֹב', tr:'re-KHOV', en:'Street', g:'m', group:'pl', fullSpelling:'רחוב', rank:null,
     ex:null, exEn:null}, // hidden: no natural example with taught words only (old one had דִּיזֶנְגוֹף)
   {id:'w205', l:2, s:1, he:'בַּיִת', tr:'BA-yit', en:'House / Home', g:'m', group:'pl', fullSpelling:'בית', rank:null,
@@ -233,7 +233,7 @@ const WORDS = [
     sentenceForms:['מַה'], // NIKUD? in sentences the form follows the next word (מַה / מָה / מֶה): teacher pass
     ex:'מָה? אַתְּ גָּרָה בְּחֵיפָה?', exEn:'What? You (f) live in Haifa?', tip:'In a sentence it is often written מַה. Same sound.'},
   {id:'w207', l:2, s:2, he:'מִסְפָּר', tr:'mis-PAR', en:'Number', g:'m', group:null, fullSpelling:'מספר', rank:null,
-    ex:'מַה הַמִּסְפָּר?', exEn:'What is the number?'}, // NIKUD? מַה before הַ
+    ex:'מָה הַמִּסְפָּר?', exEn:'What is the number?'}, // מָה before הַ (Academy rule; build review 1)
   // Ids follow the content sheet: אַחַת = w208b, שְׁתַּיִם = w209b. The m forms w208 אֶחָד / w209 שְׁנַיִם stay out of the pilot (T3).
   {id:'w208b', l:2, s:2, he:'אַחַת', tr:'a-KHAT', en:'One (f)', group:'n', fullSpelling:'אחת', rank:null,
     ex:'מִסְפָּר אַחַת!', exEn:'Number one!'},
@@ -284,13 +284,13 @@ const SENTENCES = [
   {id:'c-L2S1-4', l:2, s:1, pre:'תֵּל אָבִיב הִיא', post:'.', opts:['עִיר','רְחוֹב','בַּיִת'], ok:'עִיר', en:'Tel Aviv is a city.'},
   {id:'c-L2S2-1', l:2, s:2, pre:'אַחַת,', post:', שָׁלוֹשׁ', opts:['שְׁתַּיִם','מִסְפָּר','מָה'], ok:'שְׁתַּיִם', en:'One, two, three (we count with this form)'},
   {id:'c-L2S2-2', l:2, s:2, pre:'אַחַת, שְׁתַּיִם,', post:'', opts:['שָׁלוֹשׁ','אַחַת','מִסְפָּר'], ok:'שָׁלוֹשׁ', en:'One, two, three'},
-  {id:'c-L2S2-3', l:2, s:2, pre:'', post:'הַמִּסְפָּר?', opts:['מַה','מִי','שָׁלוֹשׁ'], ok:'מַה', en:'What is the number?'}, // NIKUD? מַה before הַ
+  {id:'c-L2S2-3', l:2, s:2, pre:'', post:'הַמִּסְפָּר?', opts:['מָה','מִי','שָׁלוֹשׁ'], ok:'מָה', en:'What is the number?'}, // מָה before הַ (Academy rule)
   {id:'c-L2S2-4', l:2, s:2, pre:'בַּיִת', post:'שָׁלוֹשׁ', opts:['מִסְפָּר','מָה','עִיר'], ok:'מִסְפָּר', en:'House number three'}, // NIKUD? counting form after מִסְפָּר (everyday usage)
   {id:'c-L2S3-1', l:2, s:3, pre:'שָׁלוֹשׁ,', post:', חָמֵשׁ', opts:['אַרְבַּע','שְׁתַּיִם','תּוֹדָה'], ok:'אַרְבַּע', en:'Three, four, five'},
-  {id:'c-L2S3-2', l:2, s:3, pre:'דָּן גָּר', post:'עַכְשָׁיו.', opts:['פֹּה','שָׁם','אֵיפֹה'], ok:'פֹּה', en:'Dan lives here now.'},
+  {id:'c-L2S3-2', l:2, s:3, pre:'דָּן גָּר', post:'עַכְשָׁיו.', opts:['פֹּה','אֵיפֹה','תּוֹדָה'], ok:'פֹּה', en:'Dan lives here now.'},
   {id:'c-L2S3-3', l:2, s:3, pre:'בַּיִת', post:'!', opts:['טוֹב','תּוֹדָה','חָמֵשׁ'], ok:'טוֹב', en:'A good house!'},
-  {id:'c-L2S3-4', l:2, s:3, pre:'', post:', דָּוִד!', opts:['תּוֹדָה','טוֹב','פֹּה'], ok:'תּוֹדָה', en:'Thank you, David!'},
-  {id:'c-L2S3-5', l:2, s:3, pre:'תָּמָר גָּרָה', post:', בְּחֵיפָה.', opts:['שָׁם','פֹּה','אֵיפֹה'], ok:'שָׁם', en:'Tamar lives there, in Haifa.'}
+  {id:'c-L2S3-4', l:2, s:3, pre:'', post:', דָּוִד!', opts:['תּוֹדָה','מִסְפָּר','רְחוֹב'], ok:'תּוֹדָה', en:'Thank you, David!'},
+  {id:'c-L2S3-5', l:2, s:3, pre:'תָּמָר גָּרָה', post:', בְּחֵיפָה.', opts:['שָׁם','מִסְפָּר','תּוֹדָה'], ok:'שָׁם', en:'Tamar lives there, in Haifa.'}
 ];
 
 // ---------- End-of-lesson dialogues: 3 lines; the learner picks the next line from 2-3 options ----------

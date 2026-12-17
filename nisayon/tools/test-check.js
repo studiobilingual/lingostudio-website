@@ -109,5 +109,15 @@ for (const k of E.STEPS) {
   console.log((good ? '✓ ' : '✗ ') + k + ': ' + n_ + ' counted tasks (design: ' + expect[k] + ')');
   E.stepSigns(k).forEach(id => E.addSign(St, id, 5)); E.stepDone(St, k, 5);
 }
+// build review 1 fixes
+const chk = (ok, note) => { n++; if (!ok) fail++; console.log((ok ? '✓ ' : '✗ ') + note); };
+{ const R = E.fresh(); R.read = 'yes'; [1, 2, 3].forEach(p => E.partSigns(p).filter(id => E.signObj(id).kind !== 'prefix').forEach(id => E.addSign(R, id, 0)));
+  chk(E.composeStep('L2S1', R, {day: 3}).some(t => t.sid === 'm-ha'), 'reader who skipped lesson 0 gets the הַ = the card in L2S1'); }
+{ const T = E.fresh(); const ids = Object.keys(E.FORM).slice(0, 6); ids.forEach(id => T.words[id] = {b: 1, d: 2, l: 1}); const modes = new Set(ids.map(id => E.reviewTask(T, id, 2).mode));
+  chk(modes.size === 2 && !modes.has('en2he'), 'box-1 review: Hebrew → meaning and listen, mixed per word (got ' + [...modes] + ')'); }
+{ const r = {}; chk(E.silentMark(r, 8) === 7 && E.silentMark(r, 9) === 0 && E.silentMark(r, 31) === 30 && E.silentMark(r, 33) === 0, 'silent checks: first answer on/after day 7 and day 30, once each'); }
+{ const A = E.fresh(); A.cap = 2; A.translit = false; const id = Object.keys(E.FORM)[0]; A.words[id] = {b: 2, d: 9, l: 1, miss: 5, mc: 2}; A.done.push('L1S1');
+  const B = E.fresh(); E.decodeInto(B, E.encode(A));
+  chk(B.cap === 2 && B.translit === false && B.words[id].miss === 5 && B.words[id].mc === 2, 'sync code restores missed words, steps-a-day and Latin-letters settings on a new device'); }
 console.log('\n' + (fail ? '✗ ' + fail + ' of ' + n + ' failed' : '✓ all ' + n + ' checks passed'));
 process.exit(fail ? 1 : 0);

@@ -126,8 +126,8 @@
   ];
   function realWords(items) {
     const m = new Map();
-    const add = (w, say, en) => { const k = fin(plain(w)); if (k && !m.has(k)) m.set(k, {w: plain(w), say, en}); };
-    (items || []).forEach(x => { add(x.he, x.tr, x.en); if (x.full) add(x.full, x.tr, x.en); });
+    const add = (w, say, en, x) => { const k = fin(plain(w)); if (k && !m.has(k)) m.set(k, Object.assign({w: plain(w), say, en}, x && x.word ? {word: x.word, g: x.g} : {})); };
+    (items || []).forEach(x => { add(x.he, x.tr, x.en, x); if (x.full) add(x.full, x.tr, x.en, x); });
     COMMON.forEach(c => add(c[0], c[1], c[2]));
     return m;
   }

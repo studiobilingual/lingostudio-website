@@ -86,7 +86,7 @@
     function stepSigns(k) { // in card order: by the word they come before, then "order"
       const ws = stepWords(k).map(w => w.id);
       const pos = x => x.at === 'end' ? 99 : ws.indexOf(x.at);
-      return [...D.LETTERS, ...D.VOWELS, ...D.MINI].filter(x => x.step === k && !x.part)
+      return [...D.LETTERS, ...D.VOWELS, ...D.MINI].filter(x => x.step === k && (!x.part || x.kind === 'prefix'))
         .sort((a, b) => pos(a) - pos(b) || (a.order || 0) - (b.order || 0)).map(x => x.id);
     }
     function addSign(S, id, day) {
@@ -272,8 +272,8 @@
     function lessonTest(l) { return D.WORDS.filter(w => w.l === l).map(w => ({type: 'test', test: 1, fid: w.forms ? w.forms[0].id : w.id, wid: w.id})); }
     function applyLessonTest(S, l, right, day) { // right = Set of word ids answered right
       const ws = D.WORDS.filter(w => w.l === l), score = ws.filter(w => right.has(w.id)).length, passed = score >= 14;
-      ws.forEach(w => FORMS_OF[w.id].forEach(fid => {
-        if (right.has(w.id)) { if (!S.words[fid] || S.words[fid].b < 3) S.words[fid] = {b: 3, d: day + INTERVAL[3], l: day, pr: 1, rd: [], src: 'test', intro: 1}; S.tested[w.id] = 1; }
+      ws.forEach(w => FORMS_OF[w.id].forEach((fid, fi) => {
+        if (right.has(w.id)) { if (!S.words[fid] || S.words[fid].b < 3) S.words[fid] = {b: 3, d: day + INTERVAL[3], l: day, pr: 1, rd: [], src: 'test', intro: fi ? 0 : 1}; /* 2nd form was not asked: its card shows at its first review */ S.tested[w.id] = 1; }
         else if (passed && !S.words[fid]) S.words[fid] = {b: 1, d: day + 1, l: day, src: 'test', intro: 0};  // missed: box 1, intro card at its first review
       }));
       const letters = [];
@@ -285,7 +285,7 @@
     function enterNew(S, fid, day) { if (!S.words[fid]) S.words[fid] = {b: 1, d: day + 1, l: day, src: 'step', intro: 1}; }
     function iKnow(S, fid, day) {
       const prev = S.words[fid] ? Object.assign({}, S.words[fid]) : null;
-      FORMS_OF[FORM[fid].word].forEach(id => { S.words[id] = {b: 3, d: day + INTERVAL[3], l: day, pr: 1, rd: [], src: 'know', intro: 1, prev}; });
+      FORMS_OF[FORM[fid].word].forEach((id, fi) => { S.words[id] = {b: 3, d: day + INTERVAL[3], l: day, pr: 1, rd: [], src: 'know', intro: fi ? 0 : 1, prev}; });
     }
     function undoKnow(S, wid) { FORMS_OF[wid].forEach(id => { const r = S.words[id]; if (r && r.src === 'know') { if (r.prev) S.words[id] = r.prev; else delete S.words[id]; } }); }
     function applyReview(S, fid, res, day) { // res: right | almost | hint | wrong
@@ -299,7 +299,14 @@
       } else if (res === 'wrong') { r.b = Math.max(1, r.b - 1); r.d = day + INTERVAL[r.b]; r.miss = day; r.mc = (r.mc || 0) + 1; }
       else r.d = day + 1; // almost / hint used: same box, due tomorrow
       r.last = day;
-      return {since, silent: since === 7 || since === 30};
+      const mark = silentMark(r, since);
+      return {since, silent: !!mark, mark};
+    }
+    // silent 7/30-day memory checks: the first answer on or after day 7 (and day 30) counts, once each (build review 1)
+    function silentMark(r, since) {
+      if (since >= 30 && !r.s30) { r.s30 = 1; r.s7 = 1; return 30; }
+      if (since >= 7 && since < 30 && !r.s7) { r.s7 = 1; return 7; }
+      return 0;
     }
     function dueList(S, day) {
       return Object.keys(S.words || {}).filter(id => FORM[id] && S.words[id].d <= day)
@@ -413,7 +420,7 @@
       OPT_KEYS.forEach(k => { if (S[k] !== undefined && S[k] !== null) out.push('P|o|' + k + '|' + S[k]); });
       (S.days || []).forEach(d => out.push('P|d|' + d));
       S.lk.forEach(id => out.push('P|l|' + id));
-      for (const id in S.words) { const r = S.words[id]; out.push(['P', 'w', id, r.b, r.d, r.l || 0, r.last || 0, r.pr ? 1 : 0, (r.rd || []).join(':'), r.src || '', r.intro === 0 ? 0 : 1].join('|')); }
+      for (const id in S.words) { const r = S.words[id]; out.push(['P', 'w', id, r.b, r.d, r.l || 0, r.last || 0, r.pr ? 1 : 0, (r.rd || []).join(':'), r.src || '', r.intro === 0 ? 0 : 1, r.miss || '', r.mc || 0, r.s7 ? 1 : 0, r.s30 ? 1 : 0].join('|')); }
       for (const id in S.lt) out.push('P|L|' + id + '|' + S.lt[id].b + '|' + S.lt[id].d);
       (S.readParts || []).forEach(p => out.push('P|r|' + p));
       Object.keys(S.tested || {}).forEach(id => out.push('P|t|' + id));
@@ -423,7 +430,7 @@
       return out;
     }
     function decodeInto(S, lines) { // merge: keeps the higher box, never deletes
-      let v1 = true;
+      let v1 = true; const freshDev = !S.done.length && !Object.keys(S.words || {}).length; // new device: the code's settings win
       (lines || []).forEach(e => {
         const p = String(e).split('|'); if (p[0] !== 'P') return;
         if (p[1] === 'v') v1 = false;
@@ -432,12 +439,13 @@
         const p = String(e).split('|'); if (p[0] !== 'P') return;
         const val = x => x === 'true' ? true : x === 'false' ? false : /^\d+$/.test(x) ? +x : x;
         if (p[1] === 's') { const id = p[2]; if ((PARTS.includes(id) || STEPS.includes(id)) && !S.done.includes(id)) S.done.push(id); }
-        if (p[1] === 'o') { const k = p[2]; if (v1 && k === 'skip0') { if (p[3] === 'true' && !S.read) S.read = 'yes'; } else if ((OPT_KEYS.includes(k) || (v1 && k === 'read')) && (S[k] === undefined || S[k] === null)) S[k] = val(p[3]); }
+        if (p[1] === 'o') { const k = p[2]; if (v1 && k === 'skip0') { if (p[3] === 'true' && !S.read) S.read = 'yes'; } else if ((OPT_KEYS.includes(k) || (v1 && k === 'read')) && (S[k] === undefined || S[k] === null || (freshDev && (k === 'cap' || k === 'translit')))) S[k] = val(p[3]); }
         if (p[1] === 'd' && !S.days.includes(+p[2])) S.days.push(+p[2]);
         if (p[1] === 'l' && signObj(p[2]) && !S.lk.includes(p[2])) S.lk.push(p[2]);
         if (p[1] === 'w') {
           const id = RENAME[p[2]] && v1 ? RENAME[p[2]] : p[2]; if (!FORM[id]) return;
           const r = {b: +p[3], d: +p[4], l: +(p[5] || 0) || (+p[4] - INTERVAL[+p[3]] || 0), last: +(p[6] || 0), pr: +(p[7] || 0), rd: p[8] ? p[8].split(':').map(Number) : [], src: p[9] || 'step', intro: p[10] === '0' ? 0 : 1};
+          if (p[11]) r.miss = +p[11]; if (+p[12]) r.mc = +p[12]; if (p[13] === '1') r.s7 = 1; if (p[14] === '1') r.s30 = 1;
           const cur = S.words[id]; if (!cur || r.b > cur.b) S.words[id] = r;
           const w = WORD[id]; if (v1 && w && w.forms && !S.words[w.forms[1].id]) S.words[w.forms[1].id] = Object.assign({}, r);
         }
@@ -470,7 +478,7 @@
     }
 
     return {INTERVAL, DAILY_REVIEW, STEP_MAX, STEPS, PARTS, WORD, FORM, FORMS_OF, LET, VOW, MIN, READ_BY, READ_ITEMS,
-      fresh, migrate, partSigns, stepSigns, addSign, signKind, signObj, knownSet, textKnown, composePart, partTest, soundPool,
+      fresh, migrate, silentMark, partSigns, stepSigns, addSign, signKind, signObj, knownSet, textKnown, composePart, partTest, soundPool,
       composeStep, countTasks, letterStep, skippedSigns, lessonTest, applyLessonTest, enterNew, iKnow, undoKnow, applyReview,
       dueList, todayReviews, reviewsLeft, pileLine, gate, reviewTask, reviewSet, warmupDue, warmupSet, applyLetter, counts,
       nextStep, stepsToday, capReached, stepDone, encode, decodeInto, distract, tilesFor, stepWords, shuffle, isDone, knows, canSpell,

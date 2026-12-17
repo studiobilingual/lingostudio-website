@@ -65,7 +65,7 @@ button{font-family:inherit;cursor:pointer}
 .btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(74,95,213,.3)}
 .btn.sec{background:#fff;color:var(--g1);border:2px solid var(--g1);box-shadow:none}
 .btn.ghost{background:none;color:var(--muted);box-shadow:none;font-weight:500;font-size:14px}
-.btn.small{display:inline-block;width:auto;padding:10px 16px;font-size:14px}
+.btn.small{display:inline-block;width:auto;padding:10px 16px;font-size:14px;min-height:44px}
 .btn:disabled{opacity:.45}
 .row{display:flex;gap:10px}
 .muted{color:var(--muted);font-size:13px}
@@ -114,7 +114,7 @@ input.txt:focus{outline:none;border-color:var(--g1)}
 @keyframes blink{50%{opacity:0}}
 .kb{direction:ltr;display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .kb .kr{display:flex;gap:4px;justify-content:center}
-.kb button{flex:1;max-width:44px;height:46px;border-radius:8px;border:none;background:#fff;box-shadow:0 2px 0 #cbd5e1;font-size:21px;color:var(--deep);padding:0}
+.kb button{flex:1;max-width:44px;height:48px;border-radius:8px;border:none;background:#fff;box-shadow:0 2px 0 #cbd5e1;font-size:25px;font-family:'Noto Serif Hebrew','David',serif;line-height:1;color:var(--deep);padding:0}
 .kb button.wide{max-width:none;flex:3;font-size:14px}
 .kb button.act{background:#e0e7ff;font-size:16px}
 .hint-row{display:flex;justify-content:space-between;margin-top:10px}
@@ -177,7 +177,7 @@ body.big .he-big{font-size:56px}body.big .opt[lang=he]{font-size:30px}body.big .
 .chip{border:2px solid var(--border);background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;min-height:44px}
 .chip.sel{border-color:var(--g1);background:#eef1ff;color:var(--g1);font-weight:700}
 .capline{font-size:14px;color:var(--muted);text-align:center;margin-top:10px}
-.capline button{background:none;border:none;color:var(--g1);font-weight:700;font-size:14px;padding:8px 6px;min-height:44px}
+.capline button{background:none;border:none;color:var(--g1);font-weight:700;font-size:16px;padding:8px 6px;min-height:44px;min-width:44px}
 .linkish{background:none;border:none;color:var(--g1);font-size:14px;text-decoration:underline;padding:10px;min-height:44px;width:100%}
 .namelab{font-size:12px;color:var(--muted);text-align:center;margin-top:2px}
 .clips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.clips .audio{margin:4px 0}
@@ -196,7 +196,7 @@ body.big .he-big{font-size:56px}body.big .opt[lang=he]{font-size:30px}body.big .
 .tabs button[aria-current=page]{color:var(--g1);font-weight:700}
 .opt.right::before{content:'✓ ';color:var(--ok);font-weight:800}
 .opt.wrong::before{content:'✗ ';color:#b45309;font-weight:800}
-.rep{margin:4px 0 2px}.rep .linkbtn{font-size:13px;color:var(--muted);padding:6px 0;min-height:36px;text-decoration:underline}
+.rep{margin:4px 0 2px}.rep .linkbtn{font-size:13px;color:var(--muted);padding:6px 0;min-height:44px;text-decoration:underline}
 .repbox{background:var(--card);border-radius:12px;padding:10px;margin:6px 0}
 .repbox .choice{padding:10px;margin-bottom:6px;font-size:14px}
 .repbox textarea{width:100%;min-height:60px;border:2px solid var(--border);border-radius:10px;padding:8px;font:inherit;font-size:15px;background:var(--card);color:var(--ink)}
@@ -249,7 +249,7 @@ const KEY='proto500_state';
 const SYNC_URL='https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
 const TOTAL=500;
 const E=makeEngine({LETTERS,VOWELS,MINI,PREFIXES,READ,NAMES,WORDS,SENTENCES,DIALOGUES,GRAMMAR,LOOKALIKE});
-const REAL=Check.realWords(Object.values(E.FORM).map(f=>({he:f.he,full:f.full,tr:f.tr,en:f.en})).concat(E.READ_ITEMS.map(r=>({he:r.he,tr:r.say,en:r.en}))));
+const REAL=Check.realWords(Object.values(E.FORM).map(f=>({he:f.he,full:f.full,tr:f.tr,en:f.en,word:f.word,g:f.g})).concat(E.READ_ITEMS.map(r=>({he:r.he,tr:r.say,en:r.en}))));
 function today(){const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)+(+localStorage.getItem('proto500_dayoffset')||0);}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 let S=(()=>{const raw=load();if(raw&&raw.v!==2){try{localStorage.setItem(KEY+'_v1backup',JSON.stringify(raw))}catch(e){}}return E.migrate(raw);})();
@@ -369,7 +369,7 @@ function obSet(k,v){
   if(k==='read')return v==='no'?(S.know='new',obGender()):obKnow();
   if(k==='know')return obGender();
   S.onboarded=true;
-  if(S.read==='yes')E.partSigns(1).concat(E.partSigns(2),E.partSigns(3)).forEach(id=>E.addSign(S,id,today())); // readers know the lesson-0 signs
+  if(S.read==='yes')E.partSigns(1).concat(E.partSigns(2),E.partSigns(3)).filter(id=>E.signObj(id).kind!=='prefix').forEach(id=>E.addSign(S,id,today())); // הַ = the is meaning, not reading: readers still get its card in L2S1 // readers know the lesson-0 signs
   save();
   if(S.read==='yes'&&S.know==='some')return startLessonTest(1);
   if(S.read==='yes')return startStep('L1S1');
@@ -610,6 +610,7 @@ function pickStep(k){
   if(sessOk(S.sess))return render(`<div class="card" style="margin-top:30px"><div class="q">You have an unfinished step</div><div class="muted" style="margin-bottom:14px">${esc(S.sess.label||'')}</div>
     <button class="btn" onclick="resumeSession()">Continue it</button><div style="height:10px"></div><button class="btn sec" onclick="S.sess=null;save();pickStep('${k}')">Start the new one</button></div>`);
   if(E.isDone(S,k)&&!k.startsWith('L0'))return startStep(k,{noLetters:true});
+  if(!k.startsWith('L0')&&E.gate(S,today())==='must')return startReview(true); // §5: more than 10 due = review first, also from the lesson list
   startStep(k);
 }
 function startReview(thenStep){
@@ -687,10 +688,10 @@ function result(t,res,sol,why,extra){
   if(Q.answered)return;Q.answered=true;measure(t,res);
   const id=t.fid||t.wid||t.lid||t.rid||t.cid||t.did||t.he||'x',day=today();
   if(!t.again&&!(id in Q.first))Q.first[id]=res;
-  if(Q.meta.kind==='review'&&t.review&&!t.again&&!t.counted){t.counted=1;const r=E.applyReview(S,t.fid,res,day);if(r&&r.silent)track('proto_silent_check',{item:t.fid,days:r.since,res});}
+  if(Q.meta.kind==='review'&&t.review&&!t.again&&!t.counted){t.counted=1;const r=E.applyReview(S,t.fid,res,day);if(r&&r.silent)track('proto_silent_check',{item:t.fid,days:r.since,mark:r.mark,res});}
   if(Q.meta.kind==='practice'&&res==='wrong'&&!t.again&&!t.counted){t.counted=1;E.applyReview(S,t.fid,'wrong',day);}
   if(t.lt&&!t.again&&!t.counted){t.counted=1;E.applyLetter(S,t.lt,res==='right',day);}
-  if(t.older&&t.fid&&S.words[t.fid]){const since=day-(S.words[t.fid].l||day);if(since===7||since===30)track('proto_silent_check',{item:t.fid,days:since,res});}
+  if(t.older&&t.fid&&S.words[t.fid]){const since=day-(S.words[t.fid].l||day),mk=E.silentMark(S.words[t.fid],since);if(mk)track('proto_silent_check',{item:t.fid,days:since,mark:mk,res});}
   if(Q.ear&&res==='right'&&t.fid&&E.FORM[t.fid]){S.ear=S.ear||{};S.ear[E.FORM[t.fid].word]=1;} // "Understood by ear"
   if(t.check&&res!=='right'&&!t.counted){t.counted=1;const fid=t.fid||(E.clozeForm(SENTENCES.find(x=>x.id===t.cid))||{}).id;if(fid&&S.words[fid])E.checkMiss(S,fid,day);t.missed=fid||t.cid;}
   if(t.test){if(res==='right')Q.right.push(t.wid||t.lid||t.he);}
@@ -700,6 +701,7 @@ function result(t,res,sol,why,extra){
     if(spelling(t))Q.tasks.splice(Q.i+1,0,{type:'copy',fid:t.fid,n:0});                        // spelling mistake: copy task now
     if(Q.wrong[w]===2&&t.fid&&!E.FORM[t.fid].chunk)Q.tasks.splice(Q.i+1+(spelling(t)?1:0),0,{type:'recall',fid:t.fid,mode:'enTiles',hint1:1,again:1,n:0}); // 2nd mistake: extra copy task with the first hint
   }else if(res==='almost'&&spelling(t))Q.tasks.splice(Q.i+1,0,{type:'copy',fid:t.fid,n:0});      // see the right form, retype it
+  if(S.sess&&S.sess.tasks===Q.tasks)S.sess.i=Q.i+1; // answered: a reload during feedback goes on to the next task
   save();sfx(res==='right');
   showSheet(res,sol,why,extra);
   if(t.fid&&t.type!=='read')autoplay(t.fid);
@@ -928,8 +930,7 @@ function tileTask(t,f,listen,typing){
   const kindTxt=pre(t)+(listen?'Listen and build the word':typing?'Write it in Hebrew':'Build the word');
   Q.ear=!!listen;
   render(progressHtml()+`<div class="kind">${kindTxt}</div><div class="card">${prompt}${typing?'<div class="muted" style="text-align:center">No vowel dots needed.</div>':''}</div>
-    <div class="slots" id="slots" aria-live="polite"></div>${typing?typingHtml():'<div class="answer" id="ans" aria-label="Your answer"></div><div class="tiles" id="tiles" role="group" aria-label="Letter tiles"></div>'}
-    <div class="hint-row"><button class="linkbtn" id="hint" onclick="hint()">💡 Hint</button>${typing?'<button class="linkbtn" id="usetiles" onclick="useTiles()">Use tiles instead</button>':'<button class="linkbtn" id="typeinstead" onclick="typeInstead()">⌨️ Type instead</button>'}</div>
+    <div class="slots" id="slots" aria-live="polite"></div>${typing?`<div class="hint-row"><button class="linkbtn" id="hint" onclick="hint()">💡 Hint</button>${typing?'<button class="linkbtn" id="usetiles" onclick="useTiles()">Use tiles instead</button>':'<button class="linkbtn" id="typeinstead" onclick="typeInstead()">⌨️ Type instead</button>'}</div>`+typingHtml():'<div class="answer" id="ans" aria-label="Your answer"></div><div class="tiles" id="tiles" role="group" aria-label="Letter tiles"></div>'+`<div class="hint-row"><button class="linkbtn" id="hint" onclick="hint()">💡 Hint</button>${typing?'<button class="linkbtn" id="usetiles" onclick="useTiles()">Use tiles instead</button>':'<button class="linkbtn" id="typeinstead" onclick="typeInstead()">⌨️ Type instead</button>'}</div>`}
     ${listen?cantListen():''}<div style="height:80px"></div>
     <div class="bottom"><div class="in"><button class="btn" id="chk" onclick="checkSpell()">Check</button></div></div>`);
   Q.cur={t,f,sol:he(f.he)+' = <span dir="ltr">'+esc(f.en)+'</span>'};
@@ -975,6 +976,7 @@ function checkSpell(){
   Q.lastAns=A;
   const f=Q.cur.f,r=Check.checkAnswer(A,{he:f.he,full:f.full,tr:f.tr},{audio:Q.listen,real:REAL,lookalike:LOOKALIKE});
   let res=r.res,why=r.why||'';
+  if(r.other&&r.other.word&&r.other.word===f.word&&r.other.g&&r.other.g!==f.g)why=r.other.w+' is for '+(r.other.g==='f'?'a woman':'a man')+'. Here: '+f.he+'.'; // §6: say why (gender form)
   if(res==='right'&&(Q.hintUsed||Q.hint>0))res='hint';
   if(r.rule===3){S.fullSeen=S.fullSeen||[];if(S.fullSeen.includes(f.id))why='';else S.fullSeen.push(f.id);}
   result(Q.cur.t,res,Q.cur.sol,why);
@@ -1069,7 +1071,7 @@ function finish(){
     :`<button class="btn" id="cont" onclick="screenHome()">Pilot complete</button>`)+`<button class="btn ghost" onclick="startPractice()">Practise my weak words</button>`;
   Q=null;
   render(`<div class="finish"><div class="emoji">🎉</div><h2>${title}</h2><p class="muted" style="font-size:16px">${line}</p>${capLine}${chipsHtml()}</div>${extra}
-    <div class="muted" style="text-align:center">${(m.kind==='part'||m.kind==='pskip'||m.kind==='ptest')?'Your new letters come back in a short warm-up before the next lessons.':'New words come back tomorrow, then after 2, 4, 8 and 16 days.'}</div><div style="height:170px"></div>
+    <div class="muted" style="text-align:center">${(m.kind==='part'||m.kind==='pskip'||m.kind==='ptest')?'Your new letters come back in a short warm-up before the next lessons.':'New words come back tomorrow, then after 2, 4, 8 and 16 days.'}</div><div style="height:230px"></div>
     <div class="bottom"><div class="in">${btns}</div></div>`);
 }
 function Q_LEN(m){return m.kind==='ptest'?E.partTest(m.p).length:15;}

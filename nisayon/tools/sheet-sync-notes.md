@@ -48,3 +48,9 @@ match data.js exactly (nikud text, English, transliteration): nothing to change.
 - English of w208b / w209b says "(f)", w210–w212 say "(f / counting)". Lesson 2 teaches only the counting form (T3),
   so "One (f / counting)" / "Two (f / counting)" would be consistent. Copied as written; please decide.
 - `audio/README.md` still lists the old ids (w208, w209, w206 …); regenerate the clip list from data.js before batch 3.
+
+## 17 Dec, build review 1: text changed in data.js (copy back to the content sheet)
+- w102 English: "I (me)" (a bare "I" looked like a bar on the phone).
+- w203 עִיר: new tip "Here הִיא links the two, like "is"".
+- w207 example and cloze c-L2S2-3: מָה הַמִּסְפָּר? (was מַה; Academy rule: מָה before הַ).
+- Cloze options changed so only one answer fits: c-L2S3-2 פֹּה / אֵיפֹה / תּוֹדָה; c-L2S3-4 תּוֹדָה / מִסְפָּר / רְחוֹב; c-L2S3-5 שָׁם / מִסְפָּר / תּוֹדָה.

@@ -2,7 +2,7 @@
 // App files: network first (updates arrive at once when online), cache as fallback. Audio: cache first; only clips that exist are cached.
 // Reminder (§9, opt-in): shown here on Periodic Background Sync where the browser offers it; there is no server push.
 'use strict';
-const VERSION = 'p3-2';
+const VERSION = 'p3-3';
 const APP = 'nisayon-app-' + VERSION, AUDIO = 'nisayon-audio', META = 'nisayon-meta';
 const FILES = ['./', 'index.html', 'data.js', 'check.js', 'engine.js', 'manifest.json'];
 
