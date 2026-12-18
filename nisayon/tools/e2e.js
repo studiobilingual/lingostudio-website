@@ -126,7 +126,7 @@ async function solve(page, plan, stopAfter, onSheet) {
     let firstWordAt = null;
     const seen0 = await solve(page, s => { if (s.type === 'read' && firstWordAt === null) firstWordAt = Date.now() - t0; return null; });
     ok(/real Hebrew words/.test((await peek(page)).h2), 'part 1 finish screen');
-    ok(seen0.filter(x => x.type === 'read').length === 3, 'part 1 has the 3 reading words');
+    ok(seen0.filter(x => x.type === 'read').length === 4, 'part 1 has the 4 reading words (alphabet order: א ב ג ד)');
     ok(await page.locator('#capline').count() === 1, 'first finish screen shows the inline "steps a day" choice');
     ok(await page.locator('#codecard').count() === 1, 'first finish screen: one extra card, "Save your code"');
     let S = await page.evaluate(() => __app.S);

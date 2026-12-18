@@ -21,23 +21,20 @@
 // twin = the same-sound line on the card. check = the built-in 1-tap check (lessons 1-2).
 // sound = what the learner picks in the quiz. Letters with the same sound (א/ע, ט/ת, ח/כ, ס/שׂ) are never offered together.
 const LETTERS = [
-  // Lesson 0, part 1: א ב ת + "a"
+  // Lesson 0 letters in alphabet order (Haseri 18 Dec). Part 1: א ב ג ד + "a"
   {id:'alef',  ch:'א', name:'Alef', sound:'silent', part:1, step:null, ex:null, exEn:null, mark:'א',
     shape:'Two little arms on a slanted line.',
     note:'Alef has no sound of its own. It carries the vowel: אַ = a.'},
   {id:'bet',   ch:'ב', clips:[['בּ','letter-bet','Bet (b)'],['ב','letter-vet','Vet (v)']], name:'Bet / Vet', sound:'b / v', part:1, step:null, ex:null, exEn:null, mark:'ב',
     shape:'A house with a floor that sticks out at the bottom.',
     note:'With a dot inside (בּ) = b. Without the dot (ב) = v.'},
-  {id:'tav',   ch:'ת', name:'Tav', sound:'t', part:1, step:null, ex:null, exEn:null, mark:'ת',
-    shape:'Two legs, the left one has a little foot.',
-    note:'A dot inside (תּ) changes nothing: still t.'},
-  // Lesson 0, part 2: ג ד ה + "o" (incl. וֹ)
-  {id:'gimel', ch:'ג', name:'Gimel', sound:'g', part:2, step:null, ex:null, exEn:null, mark:'ג',
+  {id:'gimel', ch:'ג', name:'Gimel', sound:'g', part:1, step:null, ex:null, exEn:null, mark:'ג',
     shape:'A neck with one foot kicking forward.',
     note:'Always a hard g, as in "go". A dot inside (גּ) changes nothing.'},
-  {id:'dalet', ch:'ד', name:'Dalet', sound:'d', part:2, step:null, ex:null, exEn:null, mark:'ד',
+  {id:'dalet', ch:'ד', name:'Dalet', sound:'d', part:1, step:null, ex:null, exEn:null, mark:'ד',
     shape:'A sharp corner at the top right, like a door frame.',
     note:'A dot inside (דּ) changes nothing.'},
+  // Lesson 0, part 2: ה + "o" (incl. וֹ)
   {id:'he',    ch:'ה', name:'Hey', sound:'h', part:2, step:null, ex:null, exEn:null, mark:'ה',
     shape:'Like ד, with a little window open at the top left.',
     note:'ה = h, as in "hello".'},
@@ -46,16 +43,19 @@ const LETTERS = [
   {id:'vav',   ch:'ו', name:'Vav', sound:'o (וֹ)', part:2, onCard:'v-o', step:null, ex:null, exEn:null, mark:'ו',
     shape:'A straight line with a small hook on top.',
     note:'With a dot on top, וֹ = o.'},
-  // Lesson 0, part 3: מ/ם ל י + "i"
-  {id:'mem',   ch:'מ', clips:[['מ','letter-mem','Mem (m)'],['ם','letter-mem-s','Final Mem (m (end))']], final:'ם', name:'Mem', sound:'m', part:3, step:null, ex:null, exEn:null, mark:'מ',
-    shape:'מ is open at the bottom left. At the end of a word it is a closed box: ם.',
-    note:'One letter, two shapes: מ, and at the end of a word ם. Both = m.'},
-  {id:'lamed', ch:'ל', name:'Lamed', sound:'l', part:3, step:null, ex:null, exEn:null, mark:'ל',
-    shape:'The tallest letter. It goes up above the line.',
-    note:'ל = l.'},
+  // Lesson 0, part 3: י ל מ/ם ת + "i"
   {id:'yod',   ch:'י', name:'Yod', sound:'y', part:3, step:null, ex:null, exEn:null, mark:'י',
     shape:'The smallest letter, a little hanging hook.',
     note:'With a vowel of its own י = y. After the "i" dot it is silent, part of "i".'},
+  {id:'lamed', ch:'ל', name:'Lamed', sound:'l', part:3, step:null, ex:null, exEn:null, mark:'ל',
+    shape:'The tallest letter. It goes up above the line.',
+    note:'ל = l.'},
+  {id:'mem',   ch:'מ', clips:[['מ','letter-mem','Mem (m)'],['ם','letter-mem-s','Final Mem (m (end))']], final:'ם', name:'Mem', sound:'m', part:3, step:null, ex:null, exEn:null, mark:'מ',
+    shape:'מ is open at the bottom left. At the end of a word it is a closed box: ם.',
+    note:'One letter, two shapes: מ, and at the end of a word ם. Both = m.'},
+  {id:'tav',   ch:'ת', name:'Tav', sound:'t', part:3, step:null, ex:null, exEn:null, mark:'ת',
+    shape:'Two legs, the left one has a little foot.',
+    note:'A dot inside (תּ) changes nothing: still t.'},
   // Lesson 1, step 1: ש (shin/sin dot), נ/ן  (+ shva family and "e" in VOWELS)
   {id:'shin',  ch:'ש', clips:[['שׁ','letter-shin','Shin (sh)'],['שׂ','letter-sin','Sin (s)']], name:'Shin / Sin', sound:'sh / s', part:0, step:'L1S1', at:'w101', ex:'שָׁלוֹם', exEn:'hello', mark:'ש',
     shape:'Three arms, like a crown.',
@@ -131,7 +131,7 @@ const VOWELS = [
 // ---------- Mini cards (not new signs: second jobs of known letters, prefixes, the dagesh note) ----------
 // Shown inline, right before the first item that needs them (at most 2 per step).
 const MINI = [
-  {id:'m-dagesh', kind:'note', part:1, he:'בּ', say:'dot inside', note:'A dot inside a letter: in בּ it makes "b". In most letters it changes nothing (תּ = t).'},
+  {id:'m-dagesh', kind:'note', part:1, he:'בּ', say:'dot inside', note:'A dot inside a letter: in בּ it makes "b". In most letters it changes nothing (דּ = d).'},
   {id:'m-y',  kind:'sign', part:3, atRead:'r-yam', he:'יָם', say:'y', note:'י with a vowel of its own = y: יָם = yam. After the "i" dot it is part of "i": מִי = mi.'},
   {id:'m-ha', kind:'prefix', part:2, atRead:'r-hadod', step:'L2S1', at:'w205', order:1, he:'הַ', say:'ha = the',
     note:'הַ at the start of a word = "the".', ex:'הַבַּיִת', exEn:'the house', exL0:'הַדּוֹד', exL0En:'the uncle'},
@@ -151,9 +151,9 @@ const PREFIXES = [
 // ---------- Lesson 0: reading words (examples of the part's letters; NOT taught words for sentences) ----------
 // Stress A-ba / I-ma as in everyday speech (D-12; content sheet 17 Dec, status ready to record).
 const READ = {
-  1:{items:[{id:'r-aba',he:'אַבָּא', say:'A-ba', en:'dad'},{id:'r-bat',he:'בַּת', say:'bat', en:'daughter'},{id:'r-ba',he:'בָּא', say:'ba', en:'comes / came (m)'}], fake:['ta','at','tab']},
-  2:{items:[{id:'r-dag',he:'דָּג', say:'dag', en:'fish'},{id:'r-gag',he:'גַּג', say:'gag', en:'roof'},{id:'r-dod',he:'דּוֹד', say:'dod', en:'uncle'},{id:'r-hadod',he:'הַדּוֹד', say:'ha-DOD', en:'the uncle'}], fake:['gad','dad','ha-DAG','dud']},
-  3:{items:[{id:'w108',he:'מִי', say:'mi', en:'who?'},{id:'r-ima',he:'אִמָּא', say:'I-ma', en:'mom'},{id:'r-yam',he:'יָם', say:'yam', en:'sea'},{id:'r-li',he:'לִי', say:'li', en:'to me'}], fake:['ma','lam','YI-ma']}
+  1:{items:[{id:'r-aba',he:'אַבָּא', say:'A-ba', en:'dad'},{id:'r-ba',he:'בָּא', say:'ba', en:'comes / came (m)'},{id:'r-dag',he:'דָּג', say:'dag', en:'fish'},{id:'r-gag',he:'גַּג', say:'gag', en:'roof'}], fake:['gad','dad','bag','ga']},
+  2:{items:[{id:'r-dod',he:'דּוֹד', say:'dod', en:'uncle'},{id:'r-hadod',he:'הַדּוֹד', say:'ha-DOD', en:'the uncle'}], fake:['dud','ha-DAG','bod','do']},
+  3:{items:[{id:'w108',he:'מִי', say:'mi', en:'who?'},{id:'r-ima',he:'אִמָּא', say:'I-ma', en:'mom'},{id:'r-yam',he:'יָם', say:'yam', en:'sea'},{id:'r-li',he:'לִי', say:'li', en:'to me'},{id:'r-bat',he:'בַּת', say:'bat', en:'daughter'}], fake:['ma','lam','YI-ma','tab']}
 };
 
 // ---------- Names (not counted as words; first time shown with their label) ----------

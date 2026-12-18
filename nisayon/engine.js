@@ -139,26 +139,26 @@
       return shuffle([...out]);
     }
     const VOWELS_UPTO = p => ['a', 'o', 'i'].slice(0, p);
-    const CONS_UPTO = p => ['b', 't', 'g', 'd', 'h', 'm', 'l'].slice(0, [0, 2, 5, 7][p]);
+    const CONS_UPTO = p => ['b', 'g', 'd', 'h', 't', 'm', 'l'].slice(0, [0, 3, 4, 7][p]);
     function letterQuiz(lid, part) { return [{type: 'pickLetter', lid, part, n: 1}, {type: 'pickSound', lid, part, n: 1}]; }
     function composePart(p) {
       const t = [], card = id => t.push({type: 'sign', sid: id, n: signKind(id) !== 'mini' ? 1 : 0});
       const read = id => t.push({type: 'read', rid: id, part: p, n: 1});
       const warm = list => list.forEach(([c, v]) => { const s = syl(c, v); t.push({type: 'readSyl', he: s.he, say: s.say, opts: sylOpts(s.say, VOWELS_UPTO(p), CONS_UPTO(p).concat([''])), n: 1}); });
-      if (p === 1) {
+      if (p === 1) { // alphabet order (Haseri 18 Dec): א ב, first word, then ג ד
         card('alef'); card('bet'); card('v-a');
-        t.push({type: 'readSyl', he: 'אַ', say: 'a', opts: shuffle(['a', 'ba', 'ta']), sign: 'alef', n: 1});   // א: read a syllable, not a sound quiz
+        t.push({type: 'readSyl', he: 'אַ', say: 'a', opts: shuffle(['a', 'ba', 'da']), sign: 'alef', n: 1});   // א: read a syllable, not a sound quiz
         read('r-aba');
-        card('tav'); card('m-dagesh');
-        t.push(...letterQuiz('bet', 1), ...letterQuiz('tav', 1));                                      // from 2 sounding letters on
-        warm([['b', 'a'], ['t', 'a']]);
-        read('r-bat'); read('r-ba');
+        card('gimel'); card('dalet'); card('m-dagesh');
+        t.push(...letterQuiz('bet', 1), ...letterQuiz('gimel', 1), ...letterQuiz('dalet', 1));        // from 2 sounding letters on
+        warm([['b', 'a'], ['g', 'a'], ['d', 'a']]);
+        read('r-ba'); read('r-dag'); read('r-gag');
       } else {
         const Ls = D.LETTERS.filter(L => L.part === p && !L.onCard);
         Ls.forEach(L => card(L.id));
         D.VOWELS.filter(V => V.part === p).forEach(V => card(V.id));
         Ls.filter(sounding).forEach(L => t.push(...letterQuiz(L.id, p)));
-        warm(p === 2 ? [['b', 'a'], ['t', 'a'], ['b', 'o']] : [['b', 'a'], ['b', 'o'], ['b', 'i']]);
+        warm(p === 2 ? [['g', 'a'], ['b', 'o'], ['h', 'o']] : [['t', 'a'], ['d', 'o'], ['b', 'i']]);
         D.READ[p].items.forEach(r => {
           D.MINI.filter(M => M.atRead === r.id).forEach(M => card(M.id));   // second-job mini card right before its word
           read(r.id);
@@ -171,7 +171,7 @@
       const t = [];
       const Ls = D.LETTERS.filter(L => L.part === p && !L.onCard);
       Ls.forEach(L => {
-        if (L.id === 'alef') t.push({type: 'readSyl', he: 'אַ', say: 'a', opts: shuffle(['a', 'ba', 'ta']), test: 1});
+        if (L.id === 'alef') t.push({type: 'readSyl', he: 'אַ', say: 'a', opts: shuffle(['a', 'ba', 'da']), test: 1});
         else t.push({type: 'pickLetter', lid: L.id, part: p, test: 1});
       });
       const vs = {1: ['b', 'a'], 2: ['d', 'o'], 3: ['l', 'i']}[p], s = syl(vs[0], vs[1]);
