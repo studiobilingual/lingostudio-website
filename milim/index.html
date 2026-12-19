@@ -775,8 +775,8 @@ footer{
       <div class="ix-logo-text">lingo<span>Studio</span></div>
     </div>
     <div class="ix-stats">
-      <div class="ix-pill xp">⭐ <span id="ix-xp">0</span></div>
-      <div class="ix-pill streak">🔥 <span id="ix-streak">0</span></div>
+      <div class="ix-pill xp" title="Words you can read · מילים שאתה יודע לקרוא">📖 <span id="ix-xp">0</span> מילים</div>
+      <div class="ix-pill streak" title="Days you learned this week · ימים שלמדת השבוע">📅 <span id="ix-streak">0</span> ימים השבוע</div>
     </div>
   </nav>
   <div class="ix-wrap">
@@ -827,12 +827,7 @@ footer{
       <div class="lesson-name" id="ex2-name">—</div>
     </div>
     <div class="topbar-right">
-      <div class="hearts">
-        <span class="heart" id="ex2-h1">❤️</span>
-        <span class="heart" id="ex2-h2">❤️</span>
-        <span class="heart" id="ex2-h3">❤️</span>
-      </div>
-      <div class="xp-badge">⭐ <span id="ex2-xp">0</span></div>
+      <span id="ex2-xp" hidden>0</span>
       <button class="home-btn" onclick="goto('index')" title="Back">⌂</button>
     </div>
   </div>
@@ -857,12 +852,7 @@ footer{
       <div class="lesson-name" id="ex3-name">—</div>
     </div>
     <div class="topbar-right">
-      <div class="hearts">
-        <span class="heart" id="ex3-h1">❤️</span>
-        <span class="heart" id="ex3-h2">❤️</span>
-        <span class="heart" id="ex3-h3">❤️</span>
-      </div>
-      <div class="xp-badge">⭐ <span id="ex3-xp">0</span></div>
+      <span id="ex3-xp" hidden>0</span>
       <button class="home-btn" onclick="goto('index')" title="Back">⌂</button>
     </div>
   </div>
@@ -13675,7 +13665,7 @@ function renderSync(){
   }
 }
 
-function markDone(id,xp){
+function markDone(id,xp){try{const _s=getState();const _d=new Date().toLocaleDateString('sv');_s.days=(_s.days||[]).filter(x=>x!==_d).concat(_d).slice(-60);saveState(_s);}catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){
     done.push(id); s.done=done; s.xp=(s.xp||0)+xp;
@@ -13793,7 +13783,7 @@ function launchConfetti(){
   setTimeout(()=>w.innerHTML='',4500);
 }
 
-function showXPPop(txt,el){
+function showXPPop(txt,el){return;
   const p=document.getElementById('xpPopup');
   const r=el.getBoundingClientRect();
   p.style.left=(r.left+r.width/2-30)+'px'; p.style.top=(r.top+window.scrollY-20)+'px';
@@ -13802,7 +13792,7 @@ function showXPPop(txt,el){
   setTimeout(()=>p.style.display='none',1100);
 }
 
-function showCombo(n){
+function showCombo(n){return;
   const b=document.getElementById('comboBadge');
   b.textContent=`🔥 רצף ${n}! Combo ×${n}!`; b.classList.add('show');
   setTimeout(()=>b.classList.remove('show'),1900);
@@ -13811,6 +13801,12 @@ function showCombo(n){
 // ═══════════════════════════════════════════════════════
 //  INDEX RENDERER
 // ═══════════════════════════════════════════════════════
+// Days with at least one finished step, Monday to today (D-32: replaces the streak, never breaks)
+function daysThisWeek(state){
+  const now=new Date(); const mon=new Date(now); mon.setHours(0,0,0,0); mon.setDate(mon.getDate()-((now.getDay()+6)%7));
+  const from=mon.toLocaleDateString('sv');
+  return (state.days||[]).filter(d=>d>=from).length;
+}
 function renderIndex(){
   const state=getState(); const done=state.done||[]; const unlocked=getUnlocked();
   const xp=state.xp||0;
@@ -13818,6 +13814,7 @@ function renderIndex(){
   function ls(n){ return{ e1:done.includes('shiur'+n+'_ex1'), e2:done.includes('shiur'+n+'_ex2'), e3:done.includes('shiur'+n+'_ex3'), complete:done.includes('shiur'+n+'_ex1')&&done.includes('shiur'+n+'_ex2')&&done.includes('shiur'+n+'_ex3') }; }
 
   const comp=LESSONS.filter(l=>ls(l.n).complete).length;
+  const words=LESSONS.filter(l=>ls(l.n).complete).reduce((a,l)=>a+(l.words||0),0);
   const pct=Math.round(comp/26*100);
 
   let nextId=null;
@@ -13831,7 +13828,8 @@ function renderIndex(){
   renderSync();
   const _sname=getState().name||'';
   if(_sname) document.getElementById('ix-xp').title='👤 '+_sname;
-  document.getElementById('ix-xp').textContent=xp;
+  document.getElementById('ix-xp').textContent=words;
+  document.getElementById('ix-streak').textContent=daysThisWeek(state);
   document.getElementById('ix-bar').style.width=pct+'%';
   document.getElementById('ix-prog-l').textContent=comp+' / 26 שיעורים';
   document.getElementById('ix-prog-r').textContent=pct+'%';
@@ -13839,7 +13837,7 @@ function renderIndex(){
   const btn=document.getElementById('ix-btn');
   if(!nextId){
     document.getElementById('ix-hero-title').textContent='🎉 סיימת! · Course Complete!';
-    document.getElementById('ix-hero-sub').textContent='26/26 שיעורים · '+xp+' XP';
+    document.getElementById('ix-hero-sub').textContent='26/26 שיעורים · '+words+' מילים · words';
     btn.textContent='🔁 חזור · Review from start'; btn.setAttribute('data-goto','shiur1_ex1');
   } else {
     const nLesson=parseInt(nextId.match(/shiur(\d+)/)[1]);
@@ -13852,7 +13850,7 @@ function renderIndex(){
       const exNames=['','Flip Cards 🔁','Vocab Quiz 🃏','Grammar ✍️'];
       const exN=parseInt(nextId.slice(-1));
       document.getElementById('ix-hero-title').textContent='Lesson '+nLesson+': '+lm.en.split(' · ')[0];
-      document.getElementById('ix-hero-sub').textContent=comp+'/26 lessons done · '+xp+' XP';
+      document.getElementById('ix-hero-sub').textContent=comp+'/26 lessons done · '+words+' words you can read';
       btn.textContent='▶ Continue — Lesson '+nLesson+' · '+exNames[exN];
     }
     btn.setAttribute('data-goto', nextId);
@@ -14078,7 +14076,7 @@ function renderEx2Q(){
       <div class="inst-row">
         <div class="inst-he">ראה את המילה בעברית — בחר את התרגום הנכון</div>
       </div>
-      <div class="inst-en">👀 Look at the Hebrew word — choose the correct English translation. You have 3 lives ❤️. <strong>You need 70%+ to pass and unlock the next exercise.</strong></div>
+      <div class="inst-en">👀 Look at the Hebrew word — choose the correct English translation. <strong>You need 70%+ to pass and unlock the next exercise.</strong></div>
     </div>
     <div class="q-card" id="ex2-qcard">
       <div class="q-hebrew">${q.he}</div>
@@ -14118,12 +14116,10 @@ function ex2Check(btn,chosen,q){
     if(E2.combo>=3)showCombo(E2.combo);
     showXPPop('+'+earned+'⭐',btn);
   } else {
-    E2.combo=0;E2.hearts--;
+    E2.combo=0; E2.qs.push(q);
     btn.classList.add('sel-wrong');
     document.getElementById('ex2-qcard').classList.add('wrong');
     ex2Feedback(false,q.hint,q.example);
-    updateHearts(2,E2.hearts);
-    if(E2.hearts<=0){setTimeout(ex2Fail,1300);return;}
   }
   document.getElementById('ex2-xp').textContent=E2.xp;
   document.getElementById('ex2-cont').classList.add('show');
@@ -14170,9 +14166,8 @@ function ex2Success(){
       <div class="result-title">כל הכבוד! · Well done!</div>
       <div class="result-sub">סיימת את הבוחן · Quiz complete — ${acc}% ✓</div>
       <div class="result-stats">
-        <div class="rstat"><div class="rstat-n">${E2.xp}⭐</div><div class="rstat-l">XP earned</div></div>
+        <div class="rstat"><div class="rstat-n">${new Set(E2.qs).size}📖</div><div class="rstat-l">Words you can read</div></div>
         <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Accuracy · דיוק</div></div>
-        <div class="rstat"><div class="rstat-n">${E2.maxCombo}🔥</div><div class="rstat-l">Best combo</div></div>
       </div>
       <div class="result-btns">
         <button class="btn-go-next" onclick="goto('${E2.data.next}')">המשך לתרגיל 3 · Next: Grammar →</button>
@@ -14223,7 +14218,7 @@ function renderEx3Q(){
   const isTypeA    = !usePrePost && q.type==='A';
 
   let instHe = 'בחר את הצורה הנכונה להשלמת המשפט';
-  let instEn = '📖 Read the English hint — choose the correct missing Hebrew word. 3 lives ❤️ · <strong>70%+ to pass.</strong>';
+  let instEn = '📖 Read the English hint — choose the correct missing Hebrew word. <strong>70%+ to pass.</strong>';
 
   // Build sentence display
   let sentenceHtml='';
@@ -14301,13 +14296,11 @@ function ex3Check(btn,q){
     if(E3.combo>=3) showCombo(E3.combo);
     showXPPop('+'+earned+'⭐', btn);
   } else {
-    E3.combo=0; E3.hearts--;
+    E3.combo=0; E3.qs.push(q);
     btn.classList.add('sel-wrong');
     document.getElementById('ex3-qcard').classList.add('wrong');
     const ruleText = q.rule || (q.feedback && q.feedback.rule) || '';
     ex3Feedback(false, ruleText);
-    updateHearts(3,E3.hearts);
-    if(E3.hearts<=0){ setTimeout(ex3Fail,900); return; }
   }
 
   const cont=document.getElementById('ex3-cont');
@@ -14355,9 +14348,8 @@ function ex3Success(){
       <div class="result-title">שיעור הושלם! · Lesson Complete!</div>
       <div class="result-sub">סיימת את כל 3 התרגילים · All 3 exercises done — ${acc}% ✓</div>
       <div class="result-stats">
-        <div class="rstat"><div class="rstat-n">${E3.xp}⭐</div><div class="rstat-l">XP</div></div>
+        <div class="rstat"><div class="rstat-n">${new Set(E3.qs).size}📖</div><div class="rstat-l">Sentences you can read</div></div>
         <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Accuracy</div></div>
-        <div class="rstat"><div class="rstat-n">${E3.maxCombo}🔥</div><div class="rstat-l">Combo</div></div>
       </div>
       <div class="result-btns">
         ${isLast

@@ -727,12 +727,7 @@ footer{
       <div class="lesson-name">שיעורים 1–5 · Lessons 1–5</div>
     </div>
     <div class="topbar-right">
-      <div class="hearts">
-        <span class="heart" id="t-h1">❤️</span>
-        <span class="heart" id="t-h2">❤️</span>
-        <span class="heart" id="t-h3">❤️</span>
-      </div>
-      <div class="xp-badge">⭐ <span id="t-xp">0</span></div>
+      <span id="t-xp" hidden>0</span>
       <a class="home-btn" href="https://lingostudio.ch/lernen/curriculum/" target="_blank" style="text-decoration:none;font-size:13px;padding:4px 10px;">📚 ←</a>
     </div>
   </div>
@@ -986,7 +981,7 @@ function saveState(s){
     fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).catch(()=>{});
   }
 }
-function markDone(id,xp){
+function markDone(id,xp){try{const _s=getState();const _d=new Date().toLocaleDateString('sv');_s.days=(_s.days||[]).filter(x=>x!==_d).concat(_d).slice(-60);saveState(_s);}catch(e){}
   try{ if(window.zaraz) zaraz.track('step_done',{lesson:id,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
@@ -1010,7 +1005,7 @@ function launchConfetti(){
   }
   setTimeout(()=>w.innerHTML='',4500);
 }
-function showXPPop(txt,el){
+function showXPPop(txt,el){return;
   const p=document.getElementById('xpPopup');
   const r=el.getBoundingClientRect();
   p.style.left=(r.left+r.width/2-30)+'px'; p.style.top=(r.top+window.scrollY-20)+'px';
@@ -1051,7 +1046,7 @@ function renderQ(){
   area.innerHTML=
     '<div class="ex-instruction">'+
     '<div class="inst-row"><div class="inst-he">בחר את התשובה הנכונה</div></div>'+
-    '<div class="inst-en">📝 Read carefully and choose the correct answer. 3 lives ❤️ · <strong>80%+ to pass.</strong></div>'+
+    '<div class="inst-en">📝 Read carefully and choose the correct answer. <strong>80%+ to pass.</strong></div>'+
     '</div>'+
     '<div class="q-card" id="t-qcard">'+
     '<div class="q-en" style="font-size:16px;line-height:1.7;margin-bottom:16px">'+q.en+'</div>'+
@@ -1081,14 +1076,12 @@ function checkQ(btn,q){
     fb.className='feedback-banner show fb-ok';
     fb.innerHTML='<div class="fb-row1">✅ כֵּן! נָכוֹן! · Correct!</div><div class="fb-rule">'+q.rule+'</div>';
   } else {
-    T.hearts--;
+    T.qs.push(q);
     btn.classList.add('sel-wrong');
     document.getElementById('t-qcard').classList.add('wrong');
-    updateHearts(T.hearts);
     const fb=document.getElementById('t-fb');
     fb.className='feedback-banner show fb-err';
     fb.innerHTML='<div class="fb-row1">❌ לֹא נָכוֹן · Incorrect</div><div class="fb-rule">'+q.rule+'</div>';
-    if(T.hearts<=0){ setTimeout(testFail,1200); return; }
   }
   updateProgress();
   document.getElementById('t-cont').classList.add('show');
@@ -1120,7 +1113,7 @@ function testSuccess(){
     '<div class="result-stats">'+
     '<div class="rstat"><div class="rstat-n">'+T.correct+'/'+T.qs.length+'</div><div class="rstat-l">Correct</div></div>'+
     '<div class="rstat"><div class="rstat-n">'+acc+'%</div><div class="rstat-l">Score</div></div>'+
-    '<div class="rstat"><div class="rstat-n">'+T.xp+'⭐</div><div class="rstat-l">XP earned</div></div>'+
+    '<div class="rstat"><div class="rstat-n">'+T.correct+'✓</div><div class="rstat-l">Correct answers</div></div>'+
     '</div><div class="result-btns">'+
 '<button class="btn-go-next" onclick="navTo(NEXT_URL)">המשך לשיעור 6 · Continue to Lesson 6 →</button>'+
 '<a href="https://www.lingostudio.ch" target="_blank" rel="noopener noreferrer" class="btn-retry" style="text-decoration:none;display:block;margin-top:10px;">🎓 Weiter mit einem echten Lehrer? →</a>'+
