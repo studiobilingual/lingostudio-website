@@ -1441,7 +1441,7 @@ function ex2Check(btn,chosen,q){
     
     showXPPop('+'+earned+'⭐',btn);
   } else {
-    E2.combo=0; E2.qs.push(q);
+    E2.combo=0; E2.qs.push(q); (E2.missed=E2.missed||new Set()).add(q);
     btn.classList.add('sel-wrong');
     document.getElementById('ex2-qcard').classList.add('wrong');
     ex2Feedback(false,q.hint,q.example);
@@ -1462,9 +1462,9 @@ function ex2Feedback(ok,hint,example){
 function ex2Next(){E2.idx++;renderEx2Q();updateProgress(2,E2.idx,E2.qs.length);}
 
 function ex2Success(){
-  const bonus=E2.correct===E2.qs.length?20:0;
+  const bonus=!(E2.missed&&E2.missed.size)?20:0;
   if(bonus)E2.xp+=bonus;
-  const acc=Math.round(E2.correct/E2.qs.length*100);
+  const acc=Math.round((new Set(E2.qs).size-(E2.missed?E2.missed.size:0))/new Set(E2.qs).size*100);
   // ── 70% gate ──
   if(acc<70){
     document.getElementById('ex2-area').innerHTML=`
@@ -1475,7 +1475,7 @@ function ex2Success(){
         <div class="result-stats">
           <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Your score</div></div>
           <div class="rstat"><div class="rstat-n">70%</div><div class="rstat-l">Needed ✓</div></div>
-          <div class="rstat"><div class="rstat-n">${E2.correct}/${E2.qs.length}</div><div class="rstat-l">Correct</div></div>
+          <div class="rstat"><div class="rstat-n">${(new Set(E2.qs).size-(E2.missed?E2.missed.size:0))}/${new Set(E2.qs).size}</div><div class="rstat-l">Correct</div></div>
         </div>
         <div class="result-btns">
           <button class="btn-go-next" onclick="initEx2(E2.data)">Try again 🔄 · נסה שוב</button>
@@ -1491,7 +1491,7 @@ function ex2Success(){
       <div class="result-title">כל הכבוד! · Well done!</div>
       <div class="result-sub">סיימת את הבוחן · Quiz complete — ${acc}% ✓</div>
       <div class="result-stats">
-        <div class="rstat"><div class="rstat-n">${new Set(E2.qs).size}📖</div><div class="rstat-l">Words you can read</div></div>
+        <div class="rstat"><div class="rstat-n">${new Set(E2.qs).size}📖</div><div class="rstat-l">Words practiced</div></div>
         <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Accuracy · דיוק</div></div>
       </div>
       <div class="result-btns">
@@ -1621,7 +1621,7 @@ function ex3Check(btn,q){
     
     showXPPop('+'+earned+'⭐', btn);
   } else {
-    E3.combo=0; E3.qs.push(q);
+    E3.combo=0; E3.qs.push(q); (E3.missed=E3.missed||new Set()).add(q);
     btn.classList.add('sel-wrong');
     document.getElementById('ex3-qcard').classList.add('wrong');
     const ruleText = q.rule || (q.feedback && q.feedback.rule) || '';
@@ -1642,9 +1642,9 @@ function ex3Feedback(ok,rule){
 function ex3Next(){E3.idx++;renderEx3Q();updateProgress(3,E3.idx,E3.qs.length);}
 
 function ex3Success(){
-  const bonus=E3.correct===E3.qs.length?20:0;
+  const bonus=!(E3.missed&&E3.missed.size)?20:0;
   if(bonus)E3.xp+=bonus;
-  const acc=Math.round(E3.correct/E3.qs.length*100);
+  const acc=Math.round((new Set(E3.qs).size-(E3.missed?E3.missed.size:0))/new Set(E3.qs).size*100);
   const nextLesson=parseInt(E3.data.id.match(/shiur(\d+)/)[1])+1;
   const isLast=nextLesson>26;
   // ── 70% gate ──
@@ -1657,7 +1657,7 @@ function ex3Success(){
         <div class="result-stats">
           <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Your score</div></div>
           <div class="rstat"><div class="rstat-n">70%</div><div class="rstat-l">Needed ✓</div></div>
-          <div class="rstat"><div class="rstat-n">${E3.correct}/${E3.qs.length}</div><div class="rstat-l">Correct</div></div>
+          <div class="rstat"><div class="rstat-n">${(new Set(E3.qs).size-(E3.missed?E3.missed.size:0))}/${new Set(E3.qs).size}</div><div class="rstat-l">Correct</div></div>
         </div>
         <div class="result-btns">
           <button class="btn-go-next" onclick="initEx3(E3.data)">Try again 🔄 · נסה שוב</button>
@@ -1673,7 +1673,7 @@ function ex3Success(){
       <div class="result-title">שיעור הושלם! · Lesson Complete!</div>
       <div class="result-sub">סיימת את כל 3 התרגילים · All 3 exercises done — ${acc}% ✓</div>
       <div class="result-stats">
-        <div class="rstat"><div class="rstat-n">${new Set(E3.qs).size}📖</div><div class="rstat-l">Sentences you can read</div></div>
+        <div class="rstat"><div class="rstat-n">${new Set(E3.qs).size}📖</div><div class="rstat-l">Sentences practiced</div></div>
         <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Accuracy</div></div>
       </div>
       <div class="result-btns">

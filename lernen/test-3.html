@@ -1047,7 +1047,7 @@ function checkQ(btn,q){
     fb.className='feedback-banner show fb-ok';
     fb.innerHTML='<div class="fb-row1">✅ כֵּן! נָכוֹן! · Correct!</div><div class="fb-rule">'+q.rule+'</div>';
   } else {
-    T.qs.push(q);
+    T.qs.push(q); (T.missed=T.missed||new Set()).add(q);
     btn.classList.add('sel-wrong');
     document.getElementById('t-qcard').classList.add('wrong');
     const fb=document.getElementById('t-fb');
@@ -1059,15 +1059,15 @@ function checkQ(btn,q){
 }
 function nextQ(){ T.idx++; updateProgress(); renderQ(); }
 function testSuccess(){
-  const acc=Math.round(T.correct/T.qs.length*100);
+  const acc=Math.round((new Set(T.qs).size-(T.missed?T.missed.size:0))/new Set(T.qs).size*100);
   document.getElementById('t-bar').style.width='100%';
   if(acc<80){
-    document.getElementById('test-area').innerHTML='<div class="result-screen show"><div class="result-icon">📖</div><div class="result-title">Almost! · עוד קצת!</div><div class="result-sub">You scored <strong>'+acc+'%</strong> — this test requires <strong>80%</strong> to pass.<br>Review lessons 11–15 and try again.</div><div class="result-stats"><div class="rstat"><div class="rstat-n">'+T.correct+'/'+T.qs.length+'</div><div class="rstat-l">Correct</div></div><div class="rstat"><div class="rstat-n">'+acc+'%</div><div class="rstat-l">Score</div></div><div class="rstat"><div class="rstat-n">80%</div><div class="rstat-l">Needed ✓</div></div></div><div class="result-btns"><button class="btn-go-next" onclick="startTest()">נסה שוב · Try again 🔄</button></div></div>';
+    document.getElementById('test-area').innerHTML='<div class="result-screen show"><div class="result-icon">📖</div><div class="result-title">Almost! · עוד קצת!</div><div class="result-sub">You scored <strong>'+acc+'%</strong> — this test requires <strong>80%</strong> to pass.<br>Review lessons 11–15 and try again.</div><div class="result-stats"><div class="rstat"><div class="rstat-n">'+(new Set(T.qs).size-(T.missed?T.missed.size:0))+'/'+new Set(T.qs).size+'</div><div class="rstat-l">Correct</div></div><div class="rstat"><div class="rstat-n">'+acc+'%</div><div class="rstat-l">Score</div></div><div class="rstat"><div class="rstat-n">80%</div><div class="rstat-l">Needed ✓</div></div></div><div class="result-btns"><button class="btn-go-next" onclick="startTest()">נסה שוב · Try again 🔄</button></div></div>';
     return;
   }
   launchConfetti();
   markDone('test3', T.xp+50);
-  document.getElementById('test-area').innerHTML='<div class="result-screen show"><div class="result-icon">🏆</div><div class="result-title">יחידה 3 הושלמה! · Unit 3 Complete!</div><div class="result-sub">עברת את המבחן! · You passed — '+acc+'% ✓</div><div class="result-stats"><div class="rstat"><div class="rstat-n">'+T.correct+'/'+T.qs.length+'</div><div class="rstat-l">Correct</div></div><div class="rstat"><div class="rstat-n">'+acc+'%</div><div class="rstat-l">Score</div></div><div class="rstat"><div class="rstat-n">'+T.correct+'✓</div><div class="rstat-l">Correct answers</div></div></div><div class="result-btns"><button class="btn-go-next" onclick="navTo(NEXT_URL)">המשך לשיעור 16 · Continue to Lesson 16 →</button><a href="https://www.lingostudio.ch" target="_blank" rel="noopener noreferrer" class="btn-retry" style="text-decoration:none;display:block;margin-top:10px;">🎓 Weiter mit einem echten Lehrer? →</a></div></div>';
+  document.getElementById('test-area').innerHTML='<div class="result-screen show"><div class="result-icon">🏆</div><div class="result-title">יחידה 3 הושלמה! · Unit 3 Complete!</div><div class="result-sub">עברת את המבחן! · You passed — '+acc+'% ✓</div><div class="result-stats"><div class="rstat"><div class="rstat-n">'+(new Set(T.qs).size-(T.missed?T.missed.size:0))+'/'+new Set(T.qs).size+'</div><div class="rstat-l">Correct</div></div><div class="rstat"><div class="rstat-n">'+acc+'%</div><div class="rstat-l">Score</div></div></div><div class="result-btns"><button class="btn-go-next" onclick="navTo(NEXT_URL)">המשך לשיעור 16 · Continue to Lesson 16 →</button><a href="https://www.lingostudio.ch" target="_blank" rel="noopener noreferrer" class="btn-retry" style="text-decoration:none;display:block;margin-top:10px;">🎓 Weiter mit einem echten Lehrer? →</a></div></div>';
 }
 function testFail(){
   document.getElementById('test-area').innerHTML='<div class="result-screen show"><div class="result-icon">💔</div><div class="result-title">נגמרו הלבבות · No more hearts!</div><div class="result-sub">חזור על החומר ונסה שוב!<br>Review lessons 11–15 and try again!</div><div class="result-btns"><button class="btn-go-next" onclick="startTest()">נסה שוב · Try again 🔄</button></div></div>';
