@@ -798,288 +798,818 @@ footer{
 <script>
 const LESSON_N = 4;
 const LESSON_DATA = {
-"shiur4_ex1":{
-    id:"shiur4_ex1",next:"shiur4_ex2",
-    name:"\u05d4\u05b7\u05db\u05b4\u05bc\u05d9\u05ea\u05b8\u05bc\u05d4 + \u05e4\u05b0\u05bc\u05e2\u05b8\u05dc\u05b4\u05d9\u05dd",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 4 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  // ── NOUNS — 6 cards ─────────────────────────
-  {
-    he: 'מוֹרֶה', translit: 'mo-REH', en: 'Teacher (m)',
-    example: 'הַמּוֹרֶה כּוֹתֵב עַל הַלּוּחַ.', exampleEn: 'The teacher writes on the board.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'מוֹרָה', translit: 'mo-RAH', en: 'Teacher (f)',
-    example: 'הַמּוֹרָה קוֹרֵאת מֵהַסֵּפֶר.', exampleEn: 'The teacher (f) reads from the book.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'תַּלְמִיד', translit: 'tal-MID', en: 'Student (m)',
-    example: 'הַתַּלְמִיד שׁוֹאֵל שְׁאֵלָה.', exampleEn: 'The student asks a question.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'תַּלְמִידָה', translit: 'tal-mi-DAH', en: 'Student (f)',
-    example: 'הַתַּלְמִידָה עוֹנָה נָכוֹן.', exampleEn: 'The student (f) answers correctly.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'לוּחַ', translit: 'LU-ach', en: 'Board / Blackboard',
-    example: 'הַמּוֹרֶה כּוֹתֵב עַל הַלּוּחַ.', exampleEn: 'The teacher writes on the board.',
-    pos: 'noun', gender: 'M', tip: null, isReview: true
-  },
-  {
-    he: 'כִּתָּה', translit: 'ki-TAH', en: 'Classroom',
-    example: 'אֲנִי לוֹמֵד בַּכִּתָּה.', exampleEn: 'I study in the classroom.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-
-  // ── 7 VERB PAIRS — 14 cards ─────────────────
-  {
-    he: 'עוֹמֵד', translit: 'o-MED', en: 'Stands (m)',
-    example: 'הַמּוֹרֶה עוֹמֵד לִפְנֵי הַלּוּחַ.', exampleEn: 'The teacher stands in front of the board.',
-    pos: 'verb', gender: 'M',
-    tip: 'בעברית, פעלים מסכימים עם מגדר הנושא.\nIn Hebrew, verbs match the subject\'s gender.\n♂ <span class="tip-he">עוֹמֵד</span> | ♀ <span class="tip-he">עוֹמֶדֶת</span>',
-    isReview: false
-  },
-  {
-    he: 'עוֹמֶדֶת', translit: 'o-MEH-det', en: 'Stands (f)',
-    example: 'הַמּוֹרָה עוֹמֶדֶת לִפְנֵי הַלּוּחַ.', exampleEn: 'The teacher (f) stands in front of the board.',
-    pos: 'verb', gender: 'F',
-    tip: 'הסיומת ת- (et) = נקבה יחידה\nThe ending ת- marks feminine singular.\n♀ עוֹמֶד<span class="tip-he" style="color:#f472b6">ֶת</span>',
-    isReview: false
-  },
-  {
-    he: 'לוֹמֵד', translit: 'lo-MED', en: 'Studies (m)',
-    example: 'הוּא לוֹמֵד עִבְרִית.', exampleEn: 'He studies Hebrew.',
-    pos: 'verb', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'לוֹמֶדֶת', translit: 'lo-MEH-det', en: 'Studies (f)',
-    example: 'הִיא לוֹמֶדֶת עִבְרִית.', exampleEn: 'She studies Hebrew.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'יוֹדֵעַ', translit: 'yo-DEH-ah', en: 'Knows (m)',
-    example: 'הוּא יוֹדֵעַ מְעַט עִבְרִית.', exampleEn: 'He knows a little Hebrew.',
-    pos: 'verb', gender: 'M',
-    tip: 'הפועל יוֹדֵעַ — שים לב לניקוד!\n<span class="tip-he">יוֹדֵעַ</span> (m) / <span class="tip-he">יוֹדַעַת</span> (f) — The vowel changes!',
-    isReview: false
-  },
-  {
-    he: 'יוֹדַעַת', translit: 'yo-DAH-at', en: 'Knows (f)',
-    example: 'הִיא יוֹדַעַת אֶת הַתְּשׁוּבָה.', exampleEn: 'She knows the answer.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'שׁוֹאֵל', translit: 'sho-EL', en: 'Asks (m)',
-    example: 'הַתַּלְמִיד שׁוֹאֵל אֶת הַמּוֹרֶה.', exampleEn: 'The student asks the teacher.',
-    pos: 'verb', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'שׁוֹאֶלֶת', translit: 'sho-EH-let', en: 'Asks (f)',
-    example: 'הַתַּלְמִידָה שׁוֹאֶלֶת מְעַט.', exampleEn: 'The student (f) asks a little.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'עוֹנֶה', translit: 'o-NEH', en: 'Answers (m)',
-    example: 'הוּא עוֹנֶה בְּעִבְרִית.', exampleEn: 'He answers in Hebrew.',
-    pos: 'verb', gender: 'M',
-    tip: 'שים לב לשינוי התנועה בנקבה!\nVowel changes between genders:\n♂ עוֹנֶ<span class="tip-he" style="color:#60a5fa">ה</span> (patach) | ♀ עוֹנָ<span class="tip-he" style="color:#f472b6">ה</span> (kamatz)',
-    isReview: false
-  },
-  {
-    he: 'עוֹנָה', translit: 'o-NAH', en: 'Answers (f)',
-    example: 'הִיא עוֹנָה נָכוֹן.', exampleEn: 'She answers correctly.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'מְדַבֵּר', translit: 'me-da-BER', en: 'Speaks (m)',
-    example: 'הוּא מְדַבֵּר עִבְרִית טוֹב.', exampleEn: 'He speaks Hebrew well.',
-    pos: 'verb', gender: 'M',
-    tip: 'מְדַבֵּר — בניין פִּיעֵל · Pi\'el binyan\nNote the dagesh (dot) in ב.\n♂ מְדַבֵּר | ♀ מְדַבֶּרֶת',
-    isReview: false
-  },
-  {
-    he: 'מְדַבֶּרֶת', translit: 'me-da-BEH-ret', en: 'Speaks (f)',
-    example: 'הִיא מְדַבֶּרֶת עִם הַמּוֹרָה.', exampleEn: 'She speaks with the teacher.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-]
-  },
-  "shiur4_ex2":{
-    id:"shiur4_ex2",next:"shiur4_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 4 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  // מוסחים: יוֹשֵׁב, כּוֹתֵב, גָּר, אוֹמֵר — כולם משיעור 3 ✓
-  {
-    he: 'עוֹמֵד', translit: 'o-MED',
-    correct: 'Stands (m)',
-    options: ['Stands (m)', 'Sits (m)', 'Lives (m)', 'Writes (m)'],
-    example: 'הַמּוֹרֶה עוֹמֵד לִפְנֵי הַלּוּחַ.',
-    hint: '♂ עוֹמֵד / ♀ עוֹמֶדֶת — פועל בהווה זכר'
-  },
-  {
-    he: 'לוֹמֶדֶת', translit: 'lo-MEH-det',
-    correct: 'Studies (f)',
-    options: ['Studies (f)', 'Sits (f)', 'Says (f)', 'Lives (f)'],
-    example: 'הִיא לוֹמֶדֶת עִבְרִית בַּכִּתָּה.',
-    hint: 'הסיומת ת- = נקבה · The ending ת- = feminine'
-  },
-  {
-    he: 'שׁוֹאֵל', translit: 'sho-EL',
-    correct: 'Asks (m)',
-    options: ['Asks (m)', 'Answers (m)', 'Speaks (m)', 'Writes (m)'],
-    example: 'הַתַּלְמִיד שׁוֹאֵל אֶת הַמּוֹרֶה.',
-    hint: '♂ שׁוֹאֵל / ♀ שׁוֹאֶלֶת'
-  },
-  {
-    he: 'מְדַבֶּרֶת', translit: 'me-da-BEH-ret',
-    correct: 'Speaks (f)',
-    options: ['Speaks (f)', 'Writes (f)', 'Sits (f)', 'Says (f)'],
-    example: 'הִיא מְדַבֶּרֶת עִם הַמּוֹרָה.',
-    hint: '♂ מְדַבֵּר / ♀ מְדַבֶּרֶת — Pi\'el binyan'
-  },
-  {
-    he: 'מוֹרֶה', translit: 'mo-REH',
-    correct: 'Teacher (m)',
-    options: ['Teacher (m)', 'Student (m)', 'Board', 'Chair'],
-    example: 'הַמּוֹרֶה כּוֹתֵב עַל הַלּוּחַ.',
-    hint: 'מוֹרֶה (m) / מוֹרָה (f)'
-  },
-  {
-    he: 'יוֹדֵעַ', translit: 'yo-DEH-ah',
-    correct: 'Knows (m)',
-    options: ['Knows (m)', 'Sits (m)', 'Writes (m)', 'Stands (m)'],
-    example: 'הוּא יוֹדֵעַ מְעַט עִבְרִית.',
-    hint: '♂ יוֹדֵעַ / ♀ יוֹדַעַת — שים לב לניקוד!'
-  },
-  {
-    he: 'עוֹנָה', translit: 'o-NAH',
-    correct: 'Answers (f)',
-    options: ['Answers (f)', 'Sits (f)', 'Says (f)', 'Lives (f)'],
-    example: 'הִיא עוֹנָה נָכוֹן.',
-    hint: '♂ עוֹנֶה / ♀ עוֹנָה — שינוי תנועה בנקבה'
-  },
-  {
-    he: 'תַּלְמִידָה', translit: 'tal-mi-DAH',
-    correct: 'Student (f)',
-    options: ['Student (f)', 'Teacher (f)', 'Woman', 'Notebook'],
-    example: 'הַתַּלְמִידָה עוֹנָה נָכוֹן.',
-    hint: 'תַּלְמִיד (m) / תַּלְמִידָה (f)'
-  },
-  {
-    he: 'אֶת', translit: 'et',
-    correct: 'Direct object marker',
-    options: ['Direct object marker', 'From', 'To / For', 'On'],
-    example: 'הַמּוֹרֶה שׁוֹאֵל אֶת הַתַּלְמִיד.',
-    hint: 'אֶת marks a SPECIFIC direct object — no English translation!'
-  },
-  {
-    he: 'מְעַט', translit: 'me-AT',
-    correct: 'A little',
-    options: ['A little', 'Also', 'Yes', 'Good'],
-    example: 'אֲנִי יוֹדֵעַ מְעַט עִבְרִית.',
-    hint: 'מְעַט = a little / a bit'
-  },
-]
-  },
-  "shiur4_ex3":{
-    id:"shiur4_ex3",next:"next_lesson",
-    name:"\u05d9\u05b7\u05d9\u05b4\u05bc\u05e9\u05b5\u05c1\u05dd \u2014 \u05d3\u05b4\u05bc\u05e7\u05b0\u05d3\u05bc\u05d5\u05bc\u05e7",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 4 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-
-  // ── TYPE A: M/F present tense ──────────────────
-  {
-    type: 'A',
-    en: 'The teacher (m) <strong class="tested-word">stands</strong> in front of the board.',
-    blank: 'הַמּוֹרֶה _______ לִפְנֵי הַלּוּחַ.',
-    correct: 'עוֹמֵד',
-    options: ['עוֹמֵד', 'עוֹמֶדֶת', 'לוֹמֵד', 'קוֹרֵא'],
-    rule: '♂ subject → ♂ verb form.<br><span class="rule-he">הַמּוֹרֶה</span> is masculine → <span class="rule-he">עוֹמֵד</span> (not עוֹמֶדֶת)',
-  },
-  {
-    type: 'A',
-    en: 'She <strong class="tested-word">studies</strong> Hebrew.',
-    blank: 'הִיא _______ עִבְרִית.',
-    correct: 'לוֹמֶדֶת',
-    options: ['לוֹמֶדֶת', 'לוֹמֵד', 'קוֹרֵאת', 'עוֹמֶדֶת'],
-    rule: '♀ subject → ♀ verb form.<br><span class="rule-he">הִיא</span> = she → <span class="rule-he">לוֹמֶדֶת</span> (feminine ending ת-)',
-  },
-  {
-    type: 'A',
-    en: 'He (m) <strong class="tested-word">asks</strong> the teacher.',
-    blank: 'הוּא _______ אֶת הַמּוֹרֶה.',
-    correct: 'שׁוֹאֵל',
-    options: ['שׁוֹאֵל', 'שׁוֹאֶלֶת', 'עוֹנֶה', 'מְדַבֵּר'],
-    rule: '♂ subject → ♂ verb.<br><span class="rule-he">הוּא</span> = he → <span class="rule-he">שׁוֹאֵל</span>',
-  },
-  {
-    type: 'A',
-    en: 'She <strong class="tested-word">knows</strong> a little Hebrew.',
-    blank: 'הִיא _______ מְעַט עִבְרִית.',
-    correct: 'יוֹדַעַת',
-    options: ['יוֹדַעַת', 'יוֹדֵעַ', 'מְדַבֶּרֶת', 'עוֹנָה'],
-    rule: 'Irregular pair — notice the vowel difference!<br>♂ <span class="rule-he">יוֹדֵעַ</span> | ♀ <span class="rule-he">יוֹדַעַת</span>',
-  },
-  {
-    type: 'A',
-    en: 'He (m) <strong class="tested-word">speaks</strong> Hebrew well.',
-    blank: 'הוּא _______ עִבְרִית טוֹב.',
-    correct: 'מְדַבֵּר',
-    options: ['מְדַבֵּר', 'מְדַבֶּרֶת', 'שׁוֹאֵל', 'לוֹמֵד'],
-    rule: 'Pi\'el verb — note the dagesh in ב.<br>♂ <span class="rule-he">מְדַבֵּר</span> | ♀ <span class="rule-he">מְדַבֶּרֶת</span>',
-  },
-  {
-    type: 'A',
-    en: 'She <strong class="tested-word">answers</strong> correctly.',
-    blank: 'הִיא _______ נָכוֹן.',
-    correct: 'עוֹנָה',
-    options: ['עוֹנָה', 'עוֹנֶה', 'שׁוֹאֶלֶת', 'קוֹרֵאת'],
-    rule: 'Vowel changes between genders!<br>♂ <span class="rule-he">עוֹנֶ<strong>ה</strong></span> (patach) | ♀ <span class="rule-he">עוֹנָ<strong>ה</strong></span> (kamatz)',
-  },
-
-  // ── TYPE B: Prepositions אֶת / לְ / מֵ ──────────
-  {
-    type: 'B',
-    en: 'The teacher (m) asks <strong class="tested-word">the student</strong> [direct object].',
-    correct: 'הַמּוֹרֶה שׁוֹאֵל <span class="opt-key">אֶת</span> הַתַּלְמִיד.',
-    options: [
-      { text: 'הַמּוֹרֶה שׁוֹאֵל <span class="opt-key">אֶת</span> הַתַּלְמִיד.', key: 'אֶת', isCorrect: true },
-      { text: 'הַמּוֹרֶה שׁוֹאֵל <span class="opt-key">לְ</span>הַתַּלְמִיד.',   key: 'לְ',  isCorrect: false },
-      { text: 'הַמּוֹרֶה שׁוֹאֵל <span class="opt-key">מֵ</span>הַתַּלְמִיד.',  key: 'מֵ',  isCorrect: false },
-      { text: 'הַמּוֹרֶה שׁוֹאֵל <span class="opt-key">עַל</span> הַתַּלְמִיד.',key: 'עַל', isCorrect: false },
+ "shiur4_ex1": {
+  "id": "shiur4_ex1",
+  "next": "shiur4_ex2",
+  "name": "הַמּוֹרֶה וְהַתַּלְמִיד",
+  "pill": "שיעור 4 · תרגיל 1",
+  "cards": [
+   {
+    "he": "אוּלְפָּן",
+    "translit": "ul-PAN",
+    "en": "Ulpan (Hebrew school)",
+    "example": "זֶה אוּלְפָּן טוֹב.",
+    "exampleEn": "This is a good ulpan.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מוֹרֶה",
+    "translit": "mo-RE",
+    "en": "Teacher (m)",
+    "example": "דָּן מוֹרֶה.",
+    "exampleEn": "Dan is a teacher.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ מוֹרֶה · ♀ מוֹרָה",
+    "isReview": false
+   },
+   {
+    "he": "תַּלְמִיד",
+    "translit": "tal-MID",
+    "en": "Student / Pupil (m)",
+    "example": "אֲנִי תַּלְמִיד.",
+    "exampleEn": "I am a student.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ תַּלְמִיד · ♀ תַּלְמִידָה",
+    "isReview": false
+   },
+   {
+    "he": "כִּיתָּה",
+    "translit": "ki-TA",
+    "en": "Class / Classroom",
+    "example": "זֹאת כִּיתָּה יָפָה.",
+    "exampleEn": "This is a nice classroom.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לוּחַ",
+    "translit": "LU-akh",
+    "en": "Board",
+    "example": "זֶה לוּחַ, וְזֶה שׁוּלְחָן.",
+    "exampleEn": "This is a board, and this is a table.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סֵפֶר",
+    "translit": "SE-fer",
+    "en": "Book",
+    "example": "הִנֵּה סֵפֶר.",
+    "exampleEn": "Here is a book.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "קוֹרֵא",
+    "translit": "ko-RE",
+    "en": "Reads (m)",
+    "example": "הוּא קוֹרֵא סֵפֶר.",
+    "exampleEn": "He reads a book.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ קוֹרֵא · ♀ קוֹרֵאת",
+    "isReview": false
+   },
+   {
+    "he": "לוֹמֵד",
+    "translit": "lo-MED",
+    "en": "Learns / Studies (m)",
+    "example": "אֲנִי לוֹמֵד עִבְרִית.",
+    "exampleEn": "I am learning Hebrew.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ לוֹמֵד · ♀ לוֹמֶדֶת",
+    "isReview": false
+   },
+   {
+    "he": "יוֹדֵעַ",
+    "translit": "yo-DE-a",
+    "en": "Knows (m)",
+    "example": "אֲנִי לֹא יוֹדֵעַ.",
+    "exampleEn": "I don't know.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ יוֹדֵעַ · ♀ יוֹדַעַת",
+    "isReview": false
+   },
+   {
+    "he": "שׁוֹאֵל",
+    "translit": "sho-EL",
+    "en": "Asks (m)",
+    "example": "הַתַּלְמִיד שׁוֹאֵל.",
+    "exampleEn": "The student asks.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ שׁוֹאֵל · ♀ שׁוֹאֶלֶת",
+    "isReview": false
+   },
+   {
+    "he": "עוֹנֶה",
+    "translit": "o-NE",
+    "en": "Answers (m)",
+    "example": "הַמּוֹרֶה עוֹנֶה.",
+    "exampleEn": "The teacher answers.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ עוֹנֶה · ♀ עוֹנָה",
+    "isReview": false
+   },
+   {
+    "he": "מְדַבֵּר",
+    "translit": "me-da-BER",
+    "en": "Speaks (m)",
+    "example": "אַתָּה מְדַבֵּר עִבְרִית?",
+    "exampleEn": "Do you (m) speak Hebrew?",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מְדַבֵּר · ♀ מְדַבֶּרֶת",
+    "isReview": false
+   },
+   {
+    "he": "מְעַט",
+    "translit": "me-AT",
+    "en": "A little",
+    "example": "אֲנִי מְדַבֵּר מְעַט עִבְרִית.",
+    "exampleEn": "I speak a little Hebrew.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עוֹמֵד",
+    "translit": "o-MED",
+    "en": "Stands (m)",
+    "example": "הַמּוֹרֶה עוֹמֵד עַל יַד הַלּוּחַ.",
+    "exampleEn": "The teacher stands next to the board.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ עוֹמֵד · ♀ עוֹמֶדֶת",
+    "isReview": false
+   },
+   {
+    "he": "תְּמוּנָה",
+    "translit": "tmu-NA",
+    "en": "Picture",
+    "example": "זֹאת תְּמוּנָה יָפָה.",
+    "exampleEn": "This is a beautiful picture.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חָבֵר",
+    "translit": "kha-VER",
+    "en": "Friend (m)",
+    "example": "דָּן חָבֵר טוֹב.",
+    "exampleEn": "Dan is a good friend.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ חָבֵר · ♀ חֲבֵרָה",
+    "isReview": false
+   },
+   {
+    "he": "אִישׁ",
+    "translit": "ish",
+    "en": "Man / Person",
+    "example": "הוּא אִישׁ טוֹב.",
+    "exampleEn": "He is a good man.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רְבִיעִי",
+    "translit": "re-vi-I",
+    "en": "Fourth (m)",
+    "example": "שִׁיעוּר רְבִיעִי.",
+    "exampleEn": "Fourth lesson.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רְבִיעִי · ♀ רְבִיעִית",
+    "isReview": false
+   },
+   {
+    "he": "אֶת",
+    "translit": "et",
+    "en": "(marks a definite object)",
+    "example": "אֲנִי קוֹרֵא אֶת הַסֵּפֶר.",
+    "exampleEn": "I am reading the book.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "אֶת comes before a definite object:\nקוֹרֵא סֵפֶר = reads a book\nקוֹרֵא אֶת הַסֵּפֶר = reads the book",
+    "isReview": false
+   },
+   {
+    "he": "לְ-",
+    "translit": "le-",
+    "en": "To / For",
+    "example": "אֲנִי אוֹמֵר לְדָן שָׁלוֹם.",
+    "exampleEn": "I say hello to Dan.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "לְ- is attached to the next word",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur4_ex2": {
+  "id": "shiur4_ex2",
+  "next": "shiur4_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 4 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "אוּלְפָּן",
+    "translit": "ul-PAN",
+    "correct": "Ulpan (Hebrew school)",
+    "options": [
+     "Ulpan (Hebrew school)",
+     "Man / Person",
+     "Board",
+     "Student / Pupil (m)"
     ],
-    rule: '<strong>אֶת</strong> marks a SPECIFIC direct object.<br>"asks <em>the</em> student" (specific) → <span class="rule-he">אֶת</span><br>No equivalent in English — must learn!',
-  },
-  {
-    type: 'B',
-    en: 'I (m) say hello <strong class="tested-word">to</strong> Chana.',
-    correct: 'אֲנִי אוֹמֵר שָׁלוֹם <span class="opt-key">לְ</span>חַנָּה.',
-    options: [
-      { text: 'אֲנִי אוֹמֵר שָׁלוֹם <span class="opt-key">לְ</span>חַנָּה.',  key: 'לְ',  isCorrect: true },
-      { text: 'אֲנִי אוֹמֵר שָׁלוֹם <span class="opt-key">אֶת</span> חַנָּה.',key: 'אֶת', isCorrect: false },
-      { text: 'אֲנִי אוֹמֵר שָׁלוֹם <span class="opt-key">מֵ</span>חַנָּה.',  key: 'מֵ',  isCorrect: false },
-      { text: 'אֲנִי אוֹמֵר שָׁלוֹם <span class="opt-key">בְּ</span>חַנָּה.', key: 'בְּ', isCorrect: false },
+    "example": "זֶה אוּלְפָּן טוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "מוֹרֶה",
+    "translit": "mo-RE",
+    "correct": "Teacher (m)",
+    "options": [
+     "Teacher (m)",
+     "Picture",
+     "Class / Classroom",
+     "Book"
     ],
-    rule: '<strong>לְ-</strong> = to / for. Attaches directly to the next word.<br>לְ + חַנָּה = <span class="rule-he">לְחַנָּה</span>',
-  },
-  {
-    type: 'B',
-    en: 'He (m) studies <strong class="tested-word">from</strong> the teacher.',
-    correct: 'הוּא לוֹמֵד <span class="opt-key">מֵהַ</span>מּוֹרֶה.',
-    options: [
-      { text: 'הוּא לוֹמֵד <span class="opt-key">מֵהַ</span>מּוֹרֶה.',  key: 'מֵהַ',isCorrect: true },
-      { text: 'הוּא לוֹמֵד <span class="opt-key">אֶת</span> הַמּוֹרֶה.',key: 'אֶת', isCorrect: false },
-      { text: 'הוּא לוֹמֵד <span class="opt-key">לְ</span>הַמּוֹרֶה.',  key: 'לְ',  isCorrect: false },
-      { text: 'הוּא לוֹמֵד <span class="opt-key">עַל</span> הַמּוֹרֶה.',key: 'עַל', isCorrect: false },
+    "example": "דָּן מוֹרֶה.",
+    "hint": "♂ מוֹרֶה · ♀ מוֹרָה"
+   },
+   {
+    "he": "תַּלְמִיד",
+    "translit": "tal-MID",
+    "correct": "Student / Pupil (m)",
+    "options": [
+     "Student / Pupil (m)",
+     "Teacher (m)",
+     "Ulpan (Hebrew school)",
+     "Board"
     ],
-    rule: '<strong>מִ-/מֵ-</strong> = from. Before הַ it becomes <strong>מֵהַ</strong>.<br>מִ + הַמּוֹרֶה = <span class="rule-he">מֵהַמּוֹרֶה</span>',
-  },
-]
-  }
+    "example": "אֲנִי תַּלְמִיד.",
+    "hint": "♂ תַּלְמִיד · ♀ תַּלְמִידָה"
+   },
+   {
+    "he": "כִּיתָּה",
+    "translit": "ki-TA",
+    "correct": "Class / Classroom",
+    "options": [
+     "Class / Classroom",
+     "Book",
+     "Ulpan (Hebrew school)",
+     "Student / Pupil (m)"
+    ],
+    "example": "זֹאת כִּיתָּה יָפָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "לוּחַ",
+    "translit": "LU-akh",
+    "correct": "Board",
+    "options": [
+     "Board",
+     "Picture",
+     "Teacher (m)",
+     "Ulpan (Hebrew school)"
+    ],
+    "example": "זֶה לוּחַ, וְזֶה שׁוּלְחָן.",
+    "hint": "noun"
+   },
+   {
+    "he": "סֵפֶר",
+    "translit": "SE-fer",
+    "correct": "Book",
+    "options": [
+     "Book",
+     "Student / Pupil (m)",
+     "Picture",
+     "Ulpan (Hebrew school)"
+    ],
+    "example": "הִנֵּה סֵפֶר.",
+    "hint": "noun"
+   },
+   {
+    "he": "קוֹרֵא",
+    "translit": "ko-RE",
+    "correct": "Reads (m)",
+    "options": [
+     "Reads (m)",
+     "Learns / Studies (m)",
+     "Stands (m)",
+     "Answers (m)"
+    ],
+    "example": "הוּא קוֹרֵא סֵפֶר.",
+    "hint": "♂ קוֹרֵא · ♀ קוֹרֵאת"
+   },
+   {
+    "he": "לוֹמֵד",
+    "translit": "lo-MED",
+    "correct": "Learns / Studies (m)",
+    "options": [
+     "Learns / Studies (m)",
+     "Answers (m)",
+     "Speaks (m)",
+     "Stands (m)"
+    ],
+    "example": "אֲנִי לוֹמֵד עִבְרִית.",
+    "hint": "♂ לוֹמֵד · ♀ לוֹמֶדֶת"
+   },
+   {
+    "he": "יוֹדֵעַ",
+    "translit": "yo-DE-a",
+    "correct": "Knows (m)",
+    "options": [
+     "Knows (m)",
+     "Stands (m)",
+     "Answers (m)",
+     "Learns / Studies (m)"
+    ],
+    "example": "אֲנִי לֹא יוֹדֵעַ.",
+    "hint": "♂ יוֹדֵעַ · ♀ יוֹדַעַת"
+   },
+   {
+    "he": "שׁוֹאֵל",
+    "translit": "sho-EL",
+    "correct": "Asks (m)",
+    "options": [
+     "Asks (m)",
+     "Stands (m)",
+     "Speaks (m)",
+     "Learns / Studies (m)"
+    ],
+    "example": "הַתַּלְמִיד שׁוֹאֵל.",
+    "hint": "♂ שׁוֹאֵל · ♀ שׁוֹאֶלֶת"
+   },
+   {
+    "he": "עוֹנֶה",
+    "translit": "o-NE",
+    "correct": "Answers (m)",
+    "options": [
+     "Answers (m)",
+     "Speaks (m)",
+     "Learns / Studies (m)",
+     "Reads (m)"
+    ],
+    "example": "הַמּוֹרֶה עוֹנֶה.",
+    "hint": "♂ עוֹנֶה · ♀ עוֹנָה"
+   },
+   {
+    "he": "מְדַבֵּר",
+    "translit": "me-da-BER",
+    "correct": "Speaks (m)",
+    "options": [
+     "Speaks (m)",
+     "Asks (m)",
+     "Stands (m)",
+     "Knows (m)"
+    ],
+    "example": "אַתָּה מְדַבֵּר עִבְרִית?",
+    "hint": "♂ מְדַבֵּר · ♀ מְדַבֶּרֶת"
+   },
+   {
+    "he": "מְעַט",
+    "translit": "me-AT",
+    "correct": "A little",
+    "options": [
+     "A little",
+     "Here",
+     "From where?",
+     "There"
+    ],
+    "example": "אֲנִי מְדַבֵּר מְעַט עִבְרִית.",
+    "hint": "adv"
+   },
+   {
+    "he": "עוֹמֵד",
+    "translit": "o-MED",
+    "correct": "Stands (m)",
+    "options": [
+     "Stands (m)",
+     "Knows (m)",
+     "Asks (m)",
+     "Learns / Studies (m)"
+    ],
+    "example": "הַמּוֹרֶה עוֹמֵד עַל יַד הַלּוּחַ.",
+    "hint": "♂ עוֹמֵד · ♀ עוֹמֶדֶת"
+   },
+   {
+    "he": "תְּמוּנָה",
+    "translit": "tmu-NA",
+    "correct": "Picture",
+    "options": [
+     "Picture",
+     "Book",
+     "Teacher (m)",
+     "Man / Person"
+    ],
+    "example": "זֹאת תְּמוּנָה יָפָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "חָבֵר",
+    "translit": "kha-VER",
+    "correct": "Friend (m)",
+    "options": [
+     "Friend (m)",
+     "Board",
+     "Book",
+     "Teacher (m)"
+    ],
+    "example": "דָּן חָבֵר טוֹב.",
+    "hint": "♂ חָבֵר · ♀ חֲבֵרָה"
+   },
+   {
+    "he": "אִישׁ",
+    "translit": "ish",
+    "correct": "Man / Person",
+    "options": [
+     "Man / Person",
+     "Teacher (m)",
+     "Ulpan (Hebrew school)",
+     "Board"
+    ],
+    "example": "הוּא אִישׁ טוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "רְבִיעִי",
+    "translit": "re-vi-I",
+    "correct": "Fourth (m)",
+    "options": [
+     "Fourth (m)",
+     "First (m)",
+     "Second (m)",
+     "Beautiful / Nice (m)"
+    ],
+    "example": "שִׁיעוּר רְבִיעִי.",
+    "hint": "♂ רְבִיעִי · ♀ רְבִיעִית"
+   },
+   {
+    "he": "אֶת",
+    "translit": "et",
+    "correct": "(marks a definite object)",
+    "options": [
+     "(marks a definite object)",
+     "Here is / Here are",
+     "Yes",
+     "No / Not"
+    ],
+    "example": "אֲנִי קוֹרֵא אֶת הַסֵּפֶר.",
+    "hint": "אֶת comes before a definite object:"
+   },
+   {
+    "he": "לְ-",
+    "translit": "le-",
+    "correct": "To / For",
+    "options": [
+     "To / For",
+     "From",
+     "In / At",
+     "On / About"
+    ],
+    "example": "אֲנִי אוֹמֵר לְדָן שָׁלוֹם.",
+    "hint": "לְ- is attached to the next word"
+   }
+  ]
+ },
+ "shiur4_ex3": {
+  "id": "shiur4_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 4 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a good ulpan. <em>(Ulpan (Hebrew school))</em>",
+    "pre": "זֶה",
+    "post": "טוֹב.",
+    "options": [
+     "מוֹרֶה",
+     "סֵפֶר",
+     "אוּלְפָּן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Ulpan (Hebrew school)</strong>",
+    "feedback": {
+     "rule": "<strong>אוּלְפָּן</strong> = Ulpan (Hebrew school)",
+     "sentence": "זֶה אוּלְפָּן טוֹב."
+    }
+   },
+   {
+    "en": "Dan is a teacher. <em>(Teacher (m))</em>",
+    "pre": "דָּן",
+    "post": ".",
+    "options": [
+     "מוֹרֶה",
+     "חָבֵר",
+     "לוּחַ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Teacher (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מוֹרֶה</strong> = Teacher (m)<br>♂ מוֹרֶה · ♀ מוֹרָה",
+     "sentence": "דָּן מוֹרֶה."
+    }
+   },
+   {
+    "en": "I am a student. <em>(Student / Pupil (m))</em>",
+    "pre": "אֲנִי",
+    "post": ".",
+    "options": [
+     "לוּחַ",
+     "סֵפֶר",
+     "תַּלְמִיד"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Student / Pupil (m)</strong>",
+    "feedback": {
+     "rule": "<strong>תַּלְמִיד</strong> = Student / Pupil (m)<br>♂ תַּלְמִיד · ♀ תַּלְמִידָה",
+     "sentence": "אֲנִי תַּלְמִיד."
+    }
+   },
+   {
+    "en": "This is a nice classroom. <em>(Class / Classroom)</em>",
+    "pre": "זֹאת",
+    "post": "יָפָה.",
+    "options": [
+     "כִּיתָּה",
+     "תְּמוּנָה",
+     "חָבֵר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Class / Classroom</strong>",
+    "feedback": {
+     "rule": "<strong>כִּיתָּה</strong> = Class / Classroom",
+     "sentence": "זֹאת כִּיתָּה יָפָה."
+    }
+   },
+   {
+    "en": "This is a board, and this is a table. <em>(Board)</em>",
+    "pre": "זֶה",
+    "post": ", וְזֶה שׁוּלְחָן.",
+    "options": [
+     "אוּלְפָּן",
+     "אִישׁ",
+     "לוּחַ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Board</strong>",
+    "feedback": {
+     "rule": "<strong>לוּחַ</strong> = Board",
+     "sentence": "זֶה לוּחַ, וְזֶה שׁוּלְחָן."
+    }
+   },
+   {
+    "en": "Here is a book. <em>(Book)</em>",
+    "pre": "הִנֵּה",
+    "post": ".",
+    "options": [
+     "מוֹרֶה",
+     "סֵפֶר",
+     "אוּלְפָּן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Book</strong>",
+    "feedback": {
+     "rule": "<strong>סֵפֶר</strong> = Book",
+     "sentence": "הִנֵּה סֵפֶר."
+    }
+   },
+   {
+    "en": "He reads a book. <em>(Reads (m))</em>",
+    "pre": "הוּא",
+    "post": "סֵפֶר.",
+    "options": [
+     "עוֹמֵד",
+     "יוֹדֵעַ",
+     "קוֹרֵא"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Reads (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קוֹרֵא</strong> = Reads (m)<br>♂ קוֹרֵא · ♀ קוֹרֵאת",
+     "sentence": "הוּא קוֹרֵא סֵפֶר."
+    }
+   },
+   {
+    "en": "I am learning Hebrew. <em>(Learns / Studies (m))</em>",
+    "pre": "אֲנִי",
+    "post": "עִבְרִית.",
+    "options": [
+     "לוֹמֵד",
+     "עוֹמֵד",
+     "קוֹרֵא"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Learns / Studies (m)</strong>",
+    "feedback": {
+     "rule": "<strong>לוֹמֵד</strong> = Learns / Studies (m)<br>♂ לוֹמֵד · ♀ לוֹמֶדֶת",
+     "sentence": "אֲנִי לוֹמֵד עִבְרִית."
+    }
+   },
+   {
+    "en": "I don't know. <em>(Knows (m))</em>",
+    "pre": "אֲנִי לֹא",
+    "post": ".",
+    "options": [
+     "קוֹרֵא",
+     "לוֹמֵד",
+     "יוֹדֵעַ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Knows (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יוֹדֵעַ</strong> = Knows (m)<br>♂ יוֹדֵעַ · ♀ יוֹדַעַת",
+     "sentence": "אֲנִי לֹא יוֹדֵעַ."
+    }
+   },
+   {
+    "en": "The student asks. <em>(Asks (m))</em>",
+    "pre": "הַתַּלְמִיד",
+    "post": ".",
+    "options": [
+     "לוֹמֵד",
+     "שׁוֹאֵל",
+     "עוֹמֵד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Asks (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שׁוֹאֵל</strong> = Asks (m)<br>♂ שׁוֹאֵל · ♀ שׁוֹאֶלֶת",
+     "sentence": "הַתַּלְמִיד שׁוֹאֵל."
+    }
+   },
+   {
+    "en": "The teacher answers. <em>(Answers (m))</em>",
+    "pre": "הַמּוֹרֶה",
+    "post": ".",
+    "options": [
+     "יוֹדֵעַ",
+     "שׁוֹאֵל",
+     "עוֹנֶה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Answers (m)</strong>",
+    "feedback": {
+     "rule": "<strong>עוֹנֶה</strong> = Answers (m)<br>♂ עוֹנֶה · ♀ עוֹנָה",
+     "sentence": "הַמּוֹרֶה עוֹנֶה."
+    }
+   },
+   {
+    "en": "Do you (m) speak Hebrew? <em>(Speaks (m))</em>",
+    "pre": "אַתָּה",
+    "post": "עִבְרִית?",
+    "options": [
+     "מְדַבֵּר",
+     "עוֹנֶה",
+     "לוֹמֵד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Speaks (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְדַבֵּר</strong> = Speaks (m)<br>♂ מְדַבֵּר · ♀ מְדַבֶּרֶת",
+     "sentence": "אַתָּה מְדַבֵּר עִבְרִית?"
+    }
+   },
+   {
+    "en": "I speak a little Hebrew. <em>(A little)</em>",
+    "pre": "אֲנִי מְדַבֵּר",
+    "post": "עִבְרִית.",
+    "options": [
+     "עוֹנֶה",
+     "קוֹרֵא",
+     "מְעַט"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>A little</strong>",
+    "feedback": {
+     "rule": "<strong>מְעַט</strong> = A little",
+     "sentence": "אֲנִי מְדַבֵּר מְעַט עִבְרִית."
+    }
+   },
+   {
+    "en": "The teacher stands next to the board. <em>(Stands (m))</em>",
+    "pre": "הַמּוֹרֶה",
+    "post": "עַל יַד הַלּוּחַ.",
+    "options": [
+     "יוֹדֵעַ",
+     "עוֹמֵד",
+     "שׁוֹאֵל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Stands (m)</strong>",
+    "feedback": {
+     "rule": "<strong>עוֹמֵד</strong> = Stands (m)<br>♂ עוֹמֵד · ♀ עוֹמֶדֶת",
+     "sentence": "הַמּוֹרֶה עוֹמֵד עַל יַד הַלּוּחַ."
+    }
+   },
+   {
+    "en": "This is a beautiful picture. <em>(Picture)</em>",
+    "pre": "זֹאת",
+    "post": "יָפָה.",
+    "options": [
+     "אִישׁ",
+     "תְּמוּנָה",
+     "לוּחַ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Picture</strong>",
+    "feedback": {
+     "rule": "<strong>תְּמוּנָה</strong> = Picture",
+     "sentence": "זֹאת תְּמוּנָה יָפָה."
+    }
+   },
+   {
+    "en": "Dan is a good friend. <em>(Friend (m))</em>",
+    "pre": "דָּן",
+    "post": "טוֹב.",
+    "options": [
+     "חָבֵר",
+     "לוּחַ",
+     "סֵפֶר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Friend (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חָבֵר</strong> = Friend (m)<br>♂ חָבֵר · ♀ חֲבֵרָה",
+     "sentence": "דָּן חָבֵר טוֹב."
+    }
+   },
+   {
+    "en": "He is a good man. <em>(Man / Person)</em>",
+    "pre": "הוּא",
+    "post": "טוֹב.",
+    "options": [
+     "תְּמוּנָה",
+     "סֵפֶר",
+     "אִישׁ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Man / Person</strong>",
+    "feedback": {
+     "rule": "<strong>אִישׁ</strong> = Man / Person",
+     "sentence": "הוּא אִישׁ טוֹב."
+    }
+   },
+   {
+    "en": "Fourth lesson. <em>(Fourth (m))</em>",
+    "pre": "שִׁיעוּר",
+    "post": ".",
+    "options": [
+     "אוּלְפָּן",
+     "מְדַבֵּר",
+     "רְבִיעִי"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Fourth (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רְבִיעִי</strong> = Fourth (m)<br>♂ רְבִיעִי · ♀ רְבִיעִית",
+     "sentence": "שִׁיעוּר רְבִיעִי."
+    }
+   },
+   {
+    "en": "I am reading the book. <em>((marks a definite object))</em>",
+    "pre": "אֲנִי קוֹרֵא",
+    "post": "הַסֵּפֶר.",
+    "options": [
+     "חָבֵר",
+     "מְעַט",
+     "אֶת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>(marks a definite object)</strong>",
+    "feedback": {
+     "rule": "<strong>אֶת</strong> = (marks a definite object)<br>אֶת comes before a definite object:<br>קוֹרֵא סֵפֶר = reads a book<br>קוֹרֵא אֶת הַסֵּפֶר = reads the book",
+     "sentence": "אֲנִי קוֹרֵא אֶת הַסֵּפֶר."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1190,7 +1720,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1433,7 +1963,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

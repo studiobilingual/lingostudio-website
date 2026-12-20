@@ -798,401 +798,834 @@ footer{
 <script>
 const LESSON_N = 21;
 const LESSON_DATA = {
-"shiur21_ex1":{
-    id:"shiur21_ex1",next:"shiur21_ex2",
-    name:"\u05d0\u05b6\u05db\u05b0\u05ea\u05b9\u05bc\u05d1",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 21 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'אֶכְתּוֹב',
-    translit: 'ekh-TOV',
-    en: 'I will write',
-    example: 'אֶכְתּוֹב מִכְתָּב לְמִשְׁפַּחְתִּי מָחָר.',
-    exampleEn: 'I will write a letter to my family tomorrow.',
-    pos: 'verb',
-    gender: null,
-    tip: 'Future tense (זְמַן עָתִיד) introduced!\nPa\'al future of כתב:\nאֲנִי אֶכְתּוֹב (I will write)\nהוּא יִכְתּוֹב (he will write)\nהִיא/אַתָּה תִּכְתּוֹב (she/you m will write)\nKey: אֶ- prefix = I, יִ- = he, תִּ- = she/you',
-    isReview: false
-  },
-  {
-    he: 'יִכְתּוֹב',
-    translit: 'yikh-TOV',
-    en: 'He will write',
-    example: 'דָּן יִכְתּוֹב לְתָמָר כָּל שָׁבוּעַ.',
-    exampleEn: 'Dan will write to Tamar every week.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'יִ- prefix = he (third person m future)\nCompare past/present/future:\nכָּתַב / כּוֹתֵב / יִכְתּוֹב\nSame root כתב, three tenses!',
-    isReview: false
-  },
-  {
-    he: 'תִּכְתּוֹב',
-    translit: 'tikh-TOV',
-    en: 'She / You (m) will write',
-    example: 'תָּמָר תִּכְתּוֹב לְדָן מִכְתָּב אָרוֹךְ.',
-    exampleEn: 'Tamar will write Dan a long letter.',
-    pos: 'verb',
-    gender: 'F',
-    tip: 'תִּ- prefix = she (3rd F) OR you (2nd M)\nContext decides:\nהִיא תִּכְתּוֹב = she will write\nאַתָּה תִּכְתּוֹב = you (m) will write\nSame form - two meanings!',
-    isReview: false
-  },
-  {
-    he: 'אֶשְׁלַח',
-    translit: 'esh-LAKH',
-    en: 'I will send',
-    example: 'אֶשְׁלַח אֶת הַמִּכְתָּב מָחָר.',
-    exampleEn: 'I will send the letter tomorrow.',
-    pos: 'verb',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אֶקְרָא',
-    translit: 'ek-RA',
-    en: 'I will read',
-    example: 'אֶקְרָא אֶת הַסֵּפֶר שֶׁל דָּן.',
-    exampleEn: 'I will read Dan\'s book.',
-    pos: 'verb',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אֶפְתַּח',
-    translit: 'ef-TAKH',
-    en: 'I will open',
-    example: 'אֶפְתַּח אֶת הַמַּעֲטָפָה עַכְשָׁיו.',
-    exampleEn: 'I will open the envelope now.',
-    pos: 'verb',
-    gender: null,
-    tip: 'Future tense pattern (Pa\'al, I):\nאֶ + root voweled\nאֶכְתּוֹב / אֶשְׁלַח / אֶקְרָא / אֶפְתַּח\nAll share the אֶ- prefix = I will',
-    isReview: false
-  },
-  {
-    he: 'מִכְתָּב',
-    translit: 'mikh-TAV',
-    en: 'Letter',
-    example: 'דָּן כּוֹתֵב מִכְתָּב לְהוֹרָיו בְּגֶרְמַנְיָה.',
-    exampleEn: 'Dan writes a letter to his parents in Germany.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מִכְתָּב = letter (M)\nFrom root כתב = to write\nמִכְתַּב אֲוִויר = airmail\nמִכְתַּב אֲהָבָה = love letter',
-    isReview: false
-  },
-  {
-    he: 'מַעֲטָפָה',
-    translit: 'ma-a-ta-FA',
-    en: 'Envelope',
-    example: 'תָּמָר שָׂמָה אֶת הַמִּכְתָּב בְּמַעֲטָפָה.',
-    exampleEn: 'Tamar puts the letter in an envelope.',
-    pos: 'noun',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'בּוּל',
-    translit: 'bul',
-    en: 'Stamp',
-    example: 'דָּן קוֹנֶה בּוּל בַּדּוֹאַר.',
-    exampleEn: 'Dan buys a stamp at the post office.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'כְּתוֹבֶת',
-    translit: 'ke-TO-vet',
-    en: 'Address',
-    example: 'דָּן כּוֹתֵב אֶת הַכְּתוֹבֶת עַל הַמַּעֲטָפָה.',
-    exampleEn: 'Dan writes the address on the envelope.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'כְּתוֹבֶת = address\nFrom root כתב = to write\nכְּתוֹבֶת אֶלֶקְטְרוֹנִית = email address\nמַה הַכְּתוֹבֶת שֶׁלְּךָ? = What is your address?',
-    isReview: false
-  },
-  {
-    he: 'אָסוּר',
-    translit: 'a-SUR',
-    en: 'Forbidden / Not allowed',
-    example: 'אָסוּר לַעֲשֵׁן כָּאן!',
-    exampleEn: 'Smoking is not allowed here!',
-    pos: 'particle',
-    gender: null,
-    tip: 'אָסוּר = forbidden (impersonal)\nמוּתָּר = allowed (opposite)\nאָסוּר לַעֲשֵׁן = smoking forbidden\nPair: אָסוּר / מוּתָּר = forbidden / allowed',
-    isReview: false
-  },
-  {
-    he: 'מוּתָּר',
-    translit: 'mu-TAR',
-    en: 'Allowed / Permitted',
-    example: 'מוּתָּר לְצַלֵּם כָּאן?',
-    exampleEn: 'Is it allowed to take photos here?',
-    pos: 'particle',
-    gender: null,
-    tip: 'מוּתָּר = allowed (impersonal)\nOpposite: אָסוּר = forbidden\nCompare: אֶפְשָׁר = possible (neutral)\nמוּתָּר = permitted (by rules/authority)',
-    isReview: false
-  },
-  {
-    he: 'שָׁנָה',
-    translit: 'sha-NA',
-    en: 'Year',
-    example: 'דָּן בְּיִשְׂרָאֵל שָׁנָה.',
-    exampleEn: 'Dan has been in Israel for a year.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'שָׁנָה = year (F)\nשָׁנָה טוֹבָה! = Happy New Year!\nהַשָּׁנָה = this year\nשָׁנָה שֶׁעָבְרָה = last year\nשָׁנָה הַבָּאָה = next year',
-    isReview: false
-  },
-  {
-    he: 'בִּרְכּוֹת',
-    translit: 'bir-KOT',
-    en: 'Greetings / Blessings',
-    example: 'בִּרְכּוֹת וְחַג שָׂמֵחַ!',
-    exampleEn: 'Greetings and happy holiday!',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'בִּרְכּוֹת = greetings/blessings (plural)\nבְּרָכָה = blessing (singular)\nUsed to close letters:\nבִּרְכּוֹת / בְּאַהֲבָה / בְּכָבוֹד רַב',
-    isReview: false
-  },
-  {
-    he: 'בְּאַהֲבָה',
-    translit: 'be-a-ha-VA',
-    en: 'With love',
-    example: 'בְּאַהֲבָה, דָּן',
-    exampleEn: 'With love, Dan',
-    pos: 'expression',
-    gender: null,
-    tip: 'Letter closing\nבְּאַהֲבָה = with love (personal)\nבְּכָבוֹד רַב = with great respect (formal)\nלְהִתְרָאוֹת = see you (informal close)',
-    isReview: false
-  },
-  {
-    he: 'חוֹדֶשׁ',
-    translit: 'KHO-desh',
-    en: 'Month',
-    example: 'דָּן יִהְיֶה בְּיִשְׂרָאֵל עוֹד חוֹדֶשׁ.',
-    exampleEn: 'Dan will be in Israel for another month.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'חוֹדֶשׁ = month (M)\nחֳדָשִׁים = months (pl)\nחוֹדֶשׁ also = Jewish month / moon\nחוֹדֶשׁ טוֹב! = Good month! (said at month start)',
-    isReview: false
-  },
-  {
-    he: 'תַּאֲרִיךְ',
-    translit: 'ta-a-RIKH',
-    en: 'Date',
-    example: 'מַה הַתַּאֲרִיךְ הַיּוֹם?',
-    exampleEn: 'What is today\'s date?',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  }
-]
-  },
-  "shiur21_ex2":{
-    id:"shiur21_ex2",next:"shiur21_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 21 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'אֶכְתּוֹב',
-    translit: 'ekh-TOV',
-    correct: 'I will write',
-    options: ['I will write', 'He will write', 'I wrote', 'I write'],
-    example: 'אֶכְתּוֹב מָחָר.',
-    hint: 'אֶ- prefix = I, future tense'
-  },
-  {
-    he: 'יִכְתּוֹב',
-    translit: 'yikh-TOV',
-    correct: 'He will write',
-    options: ['He will write', 'I will write', 'She will write', 'He wrote'],
-    example: 'דָּן יִכְתּוֹב.',
-    hint: 'יִ- prefix = he, future'
-  },
-  {
-    he: 'תִּכְתּוֹב',
-    translit: 'tikh-TOV',
-    correct: 'She / You (m) will write',
-    options: ['She / You (m) will write', 'I will write', 'We will write', 'They will write'],
-    example: 'תָּמָר תִּכְתּוֹב.',
-    hint: 'תִּ- = she (3F) OR you (2M) - context decides'
-  },
-  {
-    he: 'אָסוּר',
-    translit: 'a-SUR',
-    correct: 'Forbidden',
-    options: ['Forbidden', 'Allowed', 'Possible', 'Necessary'],
-    example: 'אָסוּר לַעֲשֵׁן פֹּה.',
-    hint: 'Pair: אָסוּר/מוּתָּר = forbidden/allowed'
-  },
-  {
-    he: 'מוּתָּר',
-    translit: 'mu-TAR',
-    correct: 'Allowed',
-    options: ['Allowed', 'Forbidden', 'Possible', 'Required'],
-    example: 'מוּתָּר לְצַלֵּם?',
-    hint: 'Opposite: אָסוּר / compare: אֶפְשָׁר'
-  },
-  {
-    he: 'מַעֲטָפָה',
-    translit: 'ma-a-ta-FA',
-    correct: 'Envelope',
-    options: ['Envelope', 'Letter', 'Stamp', 'Address'],
-    example: 'הַמִּכְתָּב בַּמַּעֲטָפָה.',
-    hint: 'F noun / contains the letter'
-  },
-  {
-    he: 'בּוּל',
-    translit: 'bul',
-    correct: 'Stamp',
-    options: ['Stamp', 'Letter', 'Envelope', 'Address'],
-    example: 'דָּן קוֹנֶה בּוּל.',
-    hint: 'Needed on every envelope!'
-  },
-  {
-    he: 'שָׁנָה טוֹבָה',
-    translit: 'sha-NA to-VA',
-    correct: 'Happy New Year',
-    options: ['Happy New Year', 'Happy birthday', 'Good month', 'Happy holiday'],
-    example: 'שָׁנָה טוֹבָה לְכוּלָּם!',
-    hint: 'שָׁנָה = year / The classic Rosh Hashana greeting'
-  },
-  {
-    he: 'בְּאַהֲבָה',
-    translit: 'be-a-ha-VA',
-    correct: 'With love',
-    options: ['With love', 'With respect', 'Sincerely', 'Best wishes'],
-    example: 'בְּאַהֲבָה, דָּן.',
-    hint: 'Informal letter closing'
-  },
-  {
-    he: 'אֶשְׁלַח',
-    translit: 'esh-LAKH',
-    correct: 'I will send',
-    options: ['I will send', 'I sent', 'I send', 'He will send'],
-    example: 'אֶשְׁלַח אֶת הַמִּכְתָּב.',
-    hint: 'אֶ- prefix = I, future'
-  }
-]
-  },
-  "shiur21_ex3":{
-    id:"shiur21_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 21 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan says: "Tomorrow <em>I will write</em> a letter."',
-    pre: 'דָּן אוֹמֵר: מָחָר',
-    post: 'מִכְתָּב.',
-    options: ['כָּתַבְתִּי', 'כּוֹתֵב', 'אֶכְתּוֹב'],
-    correct: 2,
-    hint: 'I + future = <strong>אֶכְתּוֹב</strong> (אֶ- prefix)',
-    feedback: {
-      rule: 'מָחָר <strong>אֶכְתּוֹב</strong> מִכְתָּב.<br>Future I (Pa\'al): אֶ + root = אֶכְתּוֹב<br>כָּתַבְתִּי = I wrote (past) / כּוֹתֵב = I write (present)',
-      sentence: 'מָחָר אֶכְתּוֹב מִכְתָּב.'
+ "shiur21_ex1": {
+  "id": "shiur21_ex1",
+  "next": "shiur21_ex2",
+  "name": "הַמִּכְתָּב",
+  "pill": "שיעור 21 · תרגיל 1",
+  "cards": [
+   {
+    "he": "מִלְחָמָה",
+    "translit": "mil-kha-MA",
+    "en": "War",
+    "example": "זֹאת הָיְתָה מִלְחָמָה קָשָׁה.",
+    "exampleEn": "It was a hard war.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַסְפִּיק",
+    "translit": "mas-PIK",
+    "en": "Enough",
+    "example": "זֶה מַסְפִּיק, תּוֹדָה.",
+    "exampleEn": "That's enough, thank you.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "הוֹרִיד",
+    "translit": "ho-RID",
+    "en": "Took down / Lowered (m)",
+    "example": "הוּא הוֹרִיד אֶת הַתִּיק.",
+    "exampleEn": "He took down the bag.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ הוֹרִיד · ♀ הוֹרִידָה",
+    "isReview": false
+   },
+   {
+    "he": "בּוּל",
+    "translit": "bul",
+    "en": "(Postage) stamp",
+    "example": "צָרִיךְ בּוּל עַל הַמִּכְתָּב.",
+    "exampleEn": "The letter needs a stamp.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִכְתָּב",
+    "translit": "mikh-TAV",
+    "en": "Letter",
+    "example": "הוּא כּוֹתֵב מִכְתָּב.",
+    "exampleEn": "He writes a letter.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַעֲטָפָה",
+    "translit": "ma-a-ta-FA",
+    "en": "Envelope",
+    "example": "זֹאת מַעֲטָפָה גְּדוֹלָה.",
+    "exampleEn": "This is a big envelope.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "In the book list together with מִכְתָּב (#414)",
+    "isReview": false
+   },
+   {
+    "he": "חוֹף",
+    "translit": "khof",
+    "en": "Beach / Shore",
+    "example": "חוֹף הַיָּם.",
+    "exampleEn": "The seashore.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מָצָא",
+    "translit": "ma-TSA",
+    "en": "Found (m)",
+    "example": "הוּא מָצָא כֶּסֶף.",
+    "exampleEn": "He found money.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ מָצָא · ♀ מָצְאָה",
+    "isReview": false
+   },
+   {
+    "he": "כְּדַאי",
+    "translit": "ke-DAI",
+    "en": "Worthwhile / It's worth it",
+    "example": "כְּדַאי לִלְמוֹד עִבְרִית.",
+    "exampleEn": "It's worth learning Hebrew.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְהַנְדֵּס",
+    "translit": "me-han-DES",
+    "en": "Engineer (m)",
+    "example": "הוּא מְהַנְדֵּס.",
+    "exampleEn": "He is an engineer.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ מְהַנְדֵּס · ♀ מְהַנְדֶּסֶת",
+    "isReview": false
+   },
+   {
+    "he": "שְׁגִיאָה",
+    "translit": "sgi-A",
+    "en": "Mistake / Error",
+    "example": "יֵשׁ שְׁגִיאָה בַּמִּכְתָּב.",
+    "exampleEn": "There is a mistake in the letter.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חָזַר",
+    "translit": "kha-ZAR",
+    "en": "Returned / Came back (m)",
+    "example": "הוּא חָזַר הַבַּיְתָה.",
+    "exampleEn": "He came back home.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ חָזַר · ♀ חָזְרָה",
+    "isReview": false
+   },
+   {
+    "he": "אֶלָּא",
+    "translit": "E-la",
+    "en": "But rather",
+    "example": "זֶה לֹא דָּן, אֶלָּא דָּוִד.",
+    "exampleEn": "It is not Dan, but David.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "לֹא... אֶלָּא = not... but rather",
+    "isReview": false
+   },
+   {
+    "he": "כְּתוֹבֶת",
+    "translit": "kto-VET",
+    "en": "Address",
+    "example": "כְּתוֹבֶת חֲדָשָׁה.",
+    "exampleEn": "A new address.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "קַל",
+    "translit": "kal",
+    "en": "Easy / Light (m)",
+    "example": "זֶה קַל!",
+    "exampleEn": "It's easy!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ קַל · ♀ קַלָּה",
+    "isReview": false
+   },
+   {
+    "he": "אוֹנִיָּה",
+    "translit": "o-ni-YA",
+    "en": "Ship",
+    "example": "זֹאת אוֹנִיָּה גְּדוֹלָה.",
+    "exampleEn": "This is a big ship.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׁכַח",
+    "translit": "sha-KHAKH",
+    "en": "Forgot (m)",
+    "example": "הוּא שָׁכַח אֶת הַכְּתוֹבֶת.",
+    "exampleEn": "He forgot the address.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ שָׁכַח · ♀ שָׁכְחָה",
+    "isReview": false
+   },
+   {
+    "he": "כִּמְעַט",
+    "translit": "kim-AT",
+    "en": "Almost",
+    "example": "הַשָּׁעָה כִּמְעַט שְׁמוֹנֶה.",
+    "exampleEn": "It is almost eight o'clock.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אָסוּר / מוּתָּר",
+    "translit": "a-SUR / mu-TAR",
+    "en": "Forbidden / Allowed",
+    "example": "אָסוּר לְעַשֵּׁן.",
+    "exampleEn": "Smoking is forbidden.",
+    "pos": "adj",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "דְּרִישַׁת־שָׁלוֹם (ד\"ש)",
+    "translit": "dri-SHAT sha-LOM (dash)",
+    "en": "Regards",
+    "example": "דְּרִישַׁת־שָׁלוֹם לְאִמָּא!",
+    "exampleEn": "Regards to Mom!",
+    "pos": "expression",
+    "gender": null,
+    "tip": "ד\"ש is the short form, pronounced \"dash\"\nFrom the book list of lesson 21",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur21_ex2": {
+  "id": "shiur21_ex2",
+  "next": "shiur21_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 21 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "מִלְחָמָה",
+    "translit": "mil-kha-MA",
+    "correct": "War",
+    "options": [
+     "War",
+     "Envelope",
+     "Engineer (m)",
+     "Mistake / Error"
+    ],
+    "example": "זֹאת הָיְתָה מִלְחָמָה קָשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "מַסְפִּיק",
+    "translit": "mas-PIK",
+    "correct": "Enough",
+    "options": [
+     "Enough",
+     "Worthwhile / It's worth it",
+     "Almost",
+     "So / Like this"
+    ],
+    "example": "זֶה מַסְפִּיק, תּוֹדָה.",
+    "hint": "adv"
+   },
+   {
+    "he": "הוֹרִיד",
+    "translit": "ho-RID",
+    "correct": "Took down / Lowered (m)",
+    "options": [
+     "Took down / Lowered (m)",
+     "Returned / Came back (m)",
+     "Found (m)",
+     "Forgot (m)"
+    ],
+    "example": "הוּא הוֹרִיד אֶת הַתִּיק.",
+    "hint": "Past tense · ♂ הוֹרִיד · ♀ הוֹרִידָה"
+   },
+   {
+    "he": "בּוּל",
+    "translit": "bul",
+    "correct": "(Postage) stamp",
+    "options": [
+     "(Postage) stamp",
+     "Engineer (m)",
+     "Mistake / Error",
+     "Envelope"
+    ],
+    "example": "צָרִיךְ בּוּל עַל הַמִּכְתָּב.",
+    "hint": "noun"
+   },
+   {
+    "he": "מִכְתָּב",
+    "translit": "mikh-TAV",
+    "correct": "Letter",
+    "options": [
+     "Letter",
+     "Mistake / Error",
+     "(Postage) stamp",
+     "Beach / Shore"
+    ],
+    "example": "הוּא כּוֹתֵב מִכְתָּב.",
+    "hint": "noun"
+   },
+   {
+    "he": "מַעֲטָפָה",
+    "translit": "ma-a-ta-FA",
+    "correct": "Envelope",
+    "options": [
+     "Envelope",
+     "Beach / Shore",
+     "Engineer (m)",
+     "Letter"
+    ],
+    "example": "זֹאת מַעֲטָפָה גְּדוֹלָה.",
+    "hint": "In the book list together with מִכְתָּב (#414)"
+   },
+   {
+    "he": "חוֹף",
+    "translit": "khof",
+    "correct": "Beach / Shore",
+    "options": [
+     "Beach / Shore",
+     "Ship",
+     "Mistake / Error",
+     "Engineer (m)"
+    ],
+    "example": "חוֹף הַיָּם.",
+    "hint": "noun"
+   },
+   {
+    "he": "מָצָא",
+    "translit": "ma-TSA",
+    "correct": "Found (m)",
+    "options": [
+     "Found (m)",
+     "Took down / Lowered (m)",
+     "Forgot (m)",
+     "Returned / Came back (m)"
+    ],
+    "example": "הוּא מָצָא כֶּסֶף.",
+    "hint": "Past tense · ♂ מָצָא · ♀ מָצְאָה"
+   },
+   {
+    "he": "כְּדַאי",
+    "translit": "ke-DAI",
+    "correct": "Worthwhile / It's worth it",
+    "options": [
+     "Worthwhile / It's worth it",
+     "Enough",
+     "Almost",
+     "Why?"
+    ],
+    "example": "כְּדַאי לִלְמוֹד עִבְרִית.",
+    "hint": "adv"
+   },
+   {
+    "he": "מְהַנְדֵּס",
+    "translit": "me-han-DES",
+    "correct": "Engineer (m)",
+    "options": [
+     "Engineer (m)",
+     "Beach / Shore",
+     "Ship",
+     "Mistake / Error"
+    ],
+    "example": "הוּא מְהַנְדֵּס.",
+    "hint": "♂ מְהַנְדֵּס · ♀ מְהַנְדֶּסֶת"
+   },
+   {
+    "he": "שְׁגִיאָה",
+    "translit": "sgi-A",
+    "correct": "Mistake / Error",
+    "options": [
+     "Mistake / Error",
+     "Engineer (m)",
+     "Letter",
+     "Address"
+    ],
+    "example": "יֵשׁ שְׁגִיאָה בַּמִּכְתָּב.",
+    "hint": "noun"
+   },
+   {
+    "he": "חָזַר",
+    "translit": "kha-ZAR",
+    "correct": "Returned / Came back (m)",
+    "options": [
+     "Returned / Came back (m)",
+     "Forgot (m)",
+     "Found (m)",
+     "Took down / Lowered (m)"
+    ],
+    "example": "הוּא חָזַר הַבַּיְתָה.",
+    "hint": "Past tense · ♂ חָזַר · ♀ חָזְרָה"
+   },
+   {
+    "he": "אֶלָּא",
+    "translit": "E-la",
+    "correct": "But rather",
+    "options": [
+     "But rather",
+     "No / Not",
+     "The",
+     "That / Who / Which"
+    ],
+    "example": "זֶה לֹא דָּן, אֶלָּא דָּוִד.",
+    "hint": "לֹא... אֶלָּא = not... but rather"
+   },
+   {
+    "he": "כְּתוֹבֶת",
+    "translit": "kto-VET",
+    "correct": "Address",
+    "options": [
+     "Address",
+     "(Postage) stamp",
+     "War",
+     "Mistake / Error"
+    ],
+    "example": "כְּתוֹבֶת חֲדָשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "קַל",
+    "translit": "kal",
+    "correct": "Easy / Light (m)",
+    "options": [
+     "Easy / Light (m)",
+     "Forbidden / Allowed",
+     "Fourth (m)",
+     "Hard / Difficult (m)"
+    ],
+    "example": "זֶה קַל!",
+    "hint": "♂ קַל · ♀ קַלָּה"
+   },
+   {
+    "he": "אוֹנִיָּה",
+    "translit": "o-ni-YA",
+    "correct": "Ship",
+    "options": [
+     "Ship",
+     "Beach / Shore",
+     "Envelope",
+     "Mistake / Error"
+    ],
+    "example": "זֹאת אוֹנִיָּה גְּדוֹלָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "שָׁכַח",
+    "translit": "sha-KHAKH",
+    "correct": "Forgot (m)",
+    "options": [
+     "Forgot (m)",
+     "Took down / Lowered (m)",
+     "Found (m)",
+     "Returned / Came back (m)"
+    ],
+    "example": "הוּא שָׁכַח אֶת הַכְּתוֹבֶת.",
+    "hint": "Past tense · ♂ שָׁכַח · ♀ שָׁכְחָה"
+   },
+   {
+    "he": "כִּמְעַט",
+    "translit": "kim-AT",
+    "correct": "Almost",
+    "options": [
+     "Almost",
+     "Enough",
+     "Worthwhile / It's worth it",
+     "(To) here"
+    ],
+    "example": "הַשָּׁעָה כִּמְעַט שְׁמוֹנֶה.",
+    "hint": "adv"
+   },
+   {
+    "he": "אָסוּר / מוּתָּר",
+    "translit": "a-SUR / mu-TAR",
+    "correct": "Forbidden / Allowed",
+    "options": [
+     "Forbidden / Allowed",
+     "Easy / Light (m)",
+     "Small (m)",
+     "Red (m)"
+    ],
+    "example": "אָסוּר לְעַשֵּׁן.",
+    "hint": "adj"
+   },
+   {
+    "he": "דְּרִישַׁת־שָׁלוֹם (ד\"ש)",
+    "translit": "dri-SHAT sha-LOM (dash)",
+    "correct": "Regards",
+    "options": [
+     "Regards",
+     "Thank God (lit. blessed is the Name)",
+     "Thank you",
+     "It doesn't matter"
+    ],
+    "example": "דְּרִישַׁת־שָׁלוֹם לְאִמָּא!",
+    "hint": "ד\"ש is the short form, pronounced \"dash\""
+   }
+  ]
+ },
+ "shiur21_ex3": {
+  "id": "shiur21_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 21 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "It was a hard war. <em>(War)</em>",
+    "pre": "זֹאת הָיְתָה",
+    "post": "קָשָׁה.",
+    "options": [
+     "כְּתוֹבֶת",
+     "מִלְחָמָה",
+     "מַעֲטָפָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>War</strong>",
+    "feedback": {
+     "rule": "<strong>מִלְחָמָה</strong> = War",
+     "sentence": "זֹאת הָיְתָה מִלְחָמָה קָשָׁה."
     }
-  },
-  {
-    en: 'Dan <em>will write</em> to Tamar every week.',
-    pre: 'דָּן',
-    post: 'לְתָמָר כָּל שָׁבוּעַ.',
-    options: ['אֶכְתּוֹב', 'כָּתַב', 'יִכְתּוֹב'],
-    correct: 2,
-    hint: 'He (Dan) + future = <strong>יִכְתּוֹב</strong> (יִ- prefix)',
-    feedback: {
-      rule: 'דָּן <strong>יִכְתּוֹב</strong> לְתָמָר = Dan will write to Tamar.<br>Future he (Pa\'al): יִ + root = יִכְתּוֹב<br>I = אֶכְתּוֹב / He = יִכְתּוֹב',
-      sentence: 'דָּן יִכְתּוֹב לְתָמָר כָּל שָׁבוּעַ.'
+   },
+   {
+    "en": "That's enough, thank you. <em>(Enough)</em>",
+    "pre": "זֶה",
+    "post": ", תּוֹדָה.",
+    "options": [
+     "כִּמְעַט",
+     "מַסְפִּיק",
+     "כְּדַאי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Enough</strong>",
+    "feedback": {
+     "rule": "<strong>מַסְפִּיק</strong> = Enough",
+     "sentence": "זֶה מַסְפִּיק, תּוֹדָה."
     }
-  },
-  {
-    en: 'Tamar <em>will write</em> Dan a long letter.',
-    pre: 'תָּמָר',
-    post: 'לְדָן מִכְתָּב אָרוֹךְ.',
-    options: ['יִכְתּוֹב', 'כָּתְבָה', 'תִּכְתּוֹב'],
-    correct: 2,
-    hint: 'She (Tamar) + future = <strong>תִּכְתּוֹב</strong> (תִּ- prefix)',
-    feedback: {
-      rule: 'תָּמָר <strong>תִּכְתּוֹב</strong> מִכְתָּב = Tamar will write a letter.<br>Future she (Pa\'al): תִּ + root = תִּכְתּוֹב<br>Also: אַתָּה תִּכְתּוֹב = you (m) will write - same form!',
-      sentence: 'תָּמָר תִּכְתּוֹב לְדָן מִכְתָּב אָרוֹךְ.'
+   },
+   {
+    "en": "He took down the bag. <em>(Took down / Lowered (m))</em>",
+    "pre": "הוּא",
+    "post": "אֶת הַתִּיק.",
+    "options": [
+     "חָזַר",
+     "שָׁכַח",
+     "הוֹרִיד"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Took down / Lowered (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הוֹרִיד</strong> = Took down / Lowered (m)<br>Past tense · ♂ הוֹרִיד · ♀ הוֹרִידָה",
+     "sentence": "הוּא הוֹרִיד אֶת הַתִּיק."
     }
-  },
-  {
-    en: '<em>I will send</em> the letter tomorrow.',
-    pre: '',
-    post: 'אֶת הַמִּכְתָּב מָחָר.',
-    options: ['שָׁלַחְתִּי', 'שׁוֹלֵחַ', 'אֶשְׁלַח'],
-    correct: 2,
-    hint: 'I + future = אֶ- prefix = <strong>אֶשְׁלַח</strong>',
-    feedback: {
-      rule: '<strong>אֶשְׁלַח</strong> אֶת הַמִּכְתָּב מָחָר.<br>All Pa\'al I-future forms start with אֶ-:<br>אֶכְתּוֹב / אֶשְׁלַח / אֶקְרָא / אֶפְתַּח',
-      sentence: 'אֶשְׁלַח אֶת הַמִּכְתָּב מָחָר.'
+   },
+   {
+    "en": "The letter needs a stamp. <em>((Postage) stamp)</em>",
+    "pre": "צָרִיךְ",
+    "post": "עַל הַמִּכְתָּב.",
+    "options": [
+     "מַעֲטָפָה",
+     "מִכְתָּב",
+     "בּוּל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>(Postage) stamp</strong>",
+    "feedback": {
+     "rule": "<strong>בּוּל</strong> = (Postage) stamp",
+     "sentence": "צָרִיךְ בּוּל עַל הַמִּכְתָּב."
     }
-  },
-  {
-    en: 'Smoking is <em>not allowed</em> here.',
-    pre: '',
-    post: 'לַעֲשֵׁן כָּאן.',
-    options: ['אֶפְשָׁר', 'מוּתָּר', 'אָסוּר'],
-    correct: 2,
-    hint: 'forbidden = <strong>אָסוּר</strong>',
-    feedback: {
-      rule: '<strong>אָסוּר</strong> לַעֲשֵׁן = Smoking is forbidden.<br>אָסוּר = forbidden / מוּתָּר = allowed / אֶפְשָׁר = possible<br>אָסוּר + לְ + infinitive = it is forbidden to...',
-      sentence: 'אָסוּר לַעֲשֵׁן כָּאן.'
+   },
+   {
+    "en": "He writes a letter. <em>(Letter)</em>",
+    "pre": "הוּא כּוֹתֵב",
+    "post": ".",
+    "options": [
+     "מִכְתָּב",
+     "שְׁגִיאָה",
+     "מְהַנְדֵּס"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Letter</strong>",
+    "feedback": {
+     "rule": "<strong>מִכְתָּב</strong> = Letter",
+     "sentence": "הוּא כּוֹתֵב מִכְתָּב."
     }
-  },
-  {
-    en: 'Is it <em>permitted by the rules</em> to take photos here?',
-    pre: '',
-    post: 'לְצַלֵּם כָּאן?',
-    options: ['אָסוּר', 'אֶפְשָׁר', 'מוּתָּר'],
-    correct: 2,
-    hint: 'permitted by rules = <strong>מוּתָּר</strong>',
-    feedback: {
-      rule: '<strong>מוּתָּר</strong> לְצַלֵּם כָּאן? = Is it allowed to take photos?<br>מוּתָּר = permitted (by authority/rules)<br>Opposite: אָסוּר = forbidden',
-      sentence: 'מוּתָּר לְצַלֵּם כָּאן?'
+   },
+   {
+    "en": "This is a big envelope. <em>(Envelope)</em>",
+    "pre": "זֹאת",
+    "post": "גְּדוֹלָה.",
+    "options": [
+     "חוֹף",
+     "מְהַנְדֵּס",
+     "מַעֲטָפָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Envelope</strong>",
+    "feedback": {
+     "rule": "<strong>מַעֲטָפָה</strong> = Envelope<br>In the book list together with מִכְתָּב (#414)",
+     "sentence": "זֹאת מַעֲטָפָה גְּדוֹלָה."
     }
-  },
-  {
-    en: 'Dan plans: next year <em>I will read</em> the whole Bible in Hebrew.',
-    pre: 'דָּן מְתַכְנֵן: בַּשָּׁנָה הַבָּאָה',
-    post: 'אֶת כָּל הַתַּנָּךְ בְּעִבְרִית.',
-    options: ['קָרָאתִי', 'קוֹרֵא', 'אֶקְרָא'],
-    correct: 2,
-    hint: 'I + future = <strong>אֶקְרָא</strong>',
-    feedback: {
-      rule: 'בַּשָּׁנָה הַבָּאָה <strong>אֶקְרָא</strong> אֶת הַתַּנָּךְ.<br>Future: אֶקְרָא / Past: קָרָאתִי / Present: קוֹרֵא<br>שָׁנָה הַבָּאָה = next year (signals future)',
-      sentence: 'בַּשָּׁנָה הַבָּאָה אֶקְרָא אֶת כָּל הַתַּנָּךְ.'
+   },
+   {
+    "en": "The seashore. <em>(Beach / Shore)</em>",
+    "pre": "",
+    "post": "הַיָּם.",
+    "options": [
+     "מִכְתָּב",
+     "חוֹף",
+     "שְׁגִיאָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Beach / Shore</strong>",
+    "feedback": {
+     "rule": "<strong>חוֹף</strong> = Beach / Shore",
+     "sentence": "חוֹף הַיָּם."
     }
-  },
-  {
-    en: 'Tamar to Dan: "<em>You will write</em> the letter, and I will send it."',
-    pre: 'תָּמָר: אַתָּה',
-    post: 'אֶת הַמִּכְתָּב, וַאֲנִי אֶשְׁלַח.',
-    options: ['יִכְתּוֹב', 'כָּתַבְתָּ', 'תִּכְתּוֹב'],
-    correct: 2,
-    hint: 'You (m) + future = <strong>תִּכְתּוֹב</strong> (same as she)',
-    feedback: {
-      rule: 'אַתָּה <strong>תִּכְתּוֹב</strong>, וַאֲנִי אֶשְׁלַח.<br>תִּ- = both she (3F) and you-m (2M) in Pa\'al future!<br>Context tells you which: אַתָּה תִּכְתּוֹב = you will write',
-      sentence: 'אַתָּה תִּכְתּוֹב אֶת הַמִּכְתָּב, וַאֲנִי אֶשְׁלַח.'
+   },
+   {
+    "en": "He found money. <em>(Found (m))</em>",
+    "pre": "הוּא",
+    "post": "כֶּסֶף.",
+    "options": [
+     "שָׁכַח",
+     "חָזַר",
+     "מָצָא"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Found (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מָצָא</strong> = Found (m)<br>Past tense · ♂ מָצָא · ♀ מָצְאָה",
+     "sentence": "הוּא מָצָא כֶּסֶף."
     }
-  },
-  {
-    en: 'Dan writes: "With love, Dan" at the end of the letter.',
-    pre: 'דָּן כּוֹתֵב בְּסוֹף הַמִּכְתָּב:',
-    post: ', דָּן.',
-    options: ['בְּכָבוֹד רַב', 'בְּאַהֲבָה', 'בִּרְכּוֹת'],
-    correct: 1,
-    hint: 'informal loving close = <strong>בְּאַהֲבָה</strong>',
-    feedback: {
-      rule: 'דָּן כּוֹתֵב: <strong>בְּאַהֲבָה</strong>, דָּן.<br>Letter closings:<br>בְּאַהֲבָה = with love (personal)<br>בְּכָבוֹד רַב = with great respect (formal)<br>בִּרְכּוֹת = greetings (neutral)',
-      sentence: 'דָּן כּוֹתֵב בְּסוֹף הַמִּכְתָּב: בְּאַהֲבָה, דָּן.'
+   },
+   {
+    "en": "It's worth learning Hebrew. <em>(Worthwhile / It's worth it)</em>",
+    "pre": "",
+    "post": "לִלְמוֹד עִבְרִית.",
+    "options": [
+     "כִּמְעַט",
+     "כְּדַאי",
+     "מַסְפִּיק"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Worthwhile / It's worth it</strong>",
+    "feedback": {
+     "rule": "<strong>כְּדַאי</strong> = Worthwhile / It's worth it",
+     "sentence": "כְּדַאי לִלְמוֹד עִבְרִית."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "He is an engineer. <em>(Engineer (m))</em>",
+    "pre": "הוּא",
+    "post": ".",
+    "options": [
+     "מְהַנְדֵּס",
+     "אוֹנִיָּה",
+     "חוֹף"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Engineer (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְהַנְדֵּס</strong> = Engineer (m)<br>♂ מְהַנְדֵּס · ♀ מְהַנְדֶּסֶת",
+     "sentence": "הוּא מְהַנְדֵּס."
+    }
+   },
+   {
+    "en": "There is a mistake in the letter. <em>(Mistake / Error)</em>",
+    "pre": "יֵשׁ",
+    "post": "בַּמִּכְתָּב.",
+    "options": [
+     "שְׁגִיאָה",
+     "מַעֲטָפָה",
+     "מְהַנְדֵּס"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Mistake / Error</strong>",
+    "feedback": {
+     "rule": "<strong>שְׁגִיאָה</strong> = Mistake / Error",
+     "sentence": "יֵשׁ שְׁגִיאָה בַּמִּכְתָּב."
+    }
+   },
+   {
+    "en": "He came back home. <em>(Returned / Came back (m))</em>",
+    "pre": "הוּא",
+    "post": "הַבַּיְתָה.",
+    "options": [
+     "הוֹרִיד",
+     "חָזַר",
+     "מָצָא"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Returned / Came back (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חָזַר</strong> = Returned / Came back (m)<br>Past tense · ♂ חָזַר · ♀ חָזְרָה",
+     "sentence": "הוּא חָזַר הַבַּיְתָה."
+    }
+   },
+   {
+    "en": "It is not Dan, but David. <em>(But rather)</em>",
+    "pre": "זֶה לֹא דָּן,",
+    "post": "דָּוִד.",
+    "options": [
+     "מַסְפִּיק",
+     "כִּמְעַט",
+     "אֶלָּא"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>But rather</strong>",
+    "feedback": {
+     "rule": "<strong>אֶלָּא</strong> = But rather<br>לֹא... אֶלָּא = not... but rather",
+     "sentence": "זֶה לֹא דָּן, אֶלָּא דָּוִד."
+    }
+   },
+   {
+    "en": "A new address. <em>(Address)</em>",
+    "pre": "",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "בּוּל",
+     "כְּתוֹבֶת",
+     "אוֹנִיָּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Address</strong>",
+    "feedback": {
+     "rule": "<strong>כְּתוֹבֶת</strong> = Address",
+     "sentence": "כְּתוֹבֶת חֲדָשָׁה."
+    }
+   },
+   {
+    "en": "It's easy! <em>(Easy / Light (m))</em>",
+    "pre": "זֶה",
+    "post": "!",
+    "options": [
+     "אָסוּר",
+     "קַל",
+     "מְהַנְדֵּס"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Easy / Light (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קַל</strong> = Easy / Light (m)<br>♂ קַל · ♀ קַלָּה",
+     "sentence": "זֶה קַל!"
+    }
+   },
+   {
+    "en": "This is a big ship. <em>(Ship)</em>",
+    "pre": "זֹאת",
+    "post": "גְּדוֹלָה.",
+    "options": [
+     "אוֹנִיָּה",
+     "חוֹף",
+     "בּוּל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Ship</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹנִיָּה</strong> = Ship",
+     "sentence": "זֹאת אוֹנִיָּה גְּדוֹלָה."
+    }
+   },
+   {
+    "en": "He forgot the address. <em>(Forgot (m))</em>",
+    "pre": "הוּא",
+    "post": "אֶת הַכְּתוֹבֶת.",
+    "options": [
+     "הוֹרִיד",
+     "חָזַר",
+     "שָׁכַח"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Forgot (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁכַח</strong> = Forgot (m)<br>Past tense · ♂ שָׁכַח · ♀ שָׁכְחָה",
+     "sentence": "הוּא שָׁכַח אֶת הַכְּתוֹבֶת."
+    }
+   },
+   {
+    "en": "It is almost eight o'clock. <em>(Almost)</em>",
+    "pre": "הַשָּׁעָה",
+    "post": "שְׁמוֹנֶה.",
+    "options": [
+     "כִּמְעַט",
+     "מַסְפִּיק",
+     "כְּדַאי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Almost</strong>",
+    "feedback": {
+     "rule": "<strong>כִּמְעַט</strong> = Almost",
+     "sentence": "הַשָּׁעָה כִּמְעַט שְׁמוֹנֶה."
+    }
+   },
+   {
+    "en": "Smoking is forbidden. <em>(Forbidden / Allowed)</em>",
+    "pre": "",
+    "post": "לְעַשֵּׁן.",
+    "options": [
+     "אָסוּר",
+     "קַל",
+     "כִּמְעַט"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Forbidden / Allowed</strong>",
+    "feedback": {
+     "rule": "<strong>אָסוּר</strong> = Forbidden / Allowed",
+     "sentence": "אָסוּר לְעַשֵּׁן."
+    }
+   },
+   {
+    "en": "Regards to Mom! <em>(Regards)</em>",
+    "pre": "",
+    "post": "לְאִמָּא!",
+    "options": [
+     "דְּרִישַׁת־שָׁלוֹם",
+     "שְׁגִיאָה",
+     "חָזַר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Regards</strong>",
+    "feedback": {
+     "rule": "<strong>דְּרִישַׁת־שָׁלוֹם</strong> = Regards<br>ד\"ש is the short form, pronounced \"dash\"<br>From the book list of lesson 21",
+     "sentence": "דְּרִישַׁת־שָׁלוֹם לְאִמָּא!"
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1301,7 +1734,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1545,7 +1978,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

@@ -221,57 +221,850 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
 <script>
 const LESSON_N = 1;
 const LESSON_DATA = {
-"shiur1_ex1":{
-    id:"shiur1_ex1",next:"shiur1_ex2",
-    name:"\u05e9\u05b8\u05c1\u05dc\u05d5\u05b9\u05dd",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 1 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {he:'שָׁלוֹם',translit:'sha-LOM',en:'Hello / Peace',example:'שָׁלוֹם! אֲנִי דָּן.',exampleEn:'Hello! I am Dan.',pos:'expression',gender:null,tip:'שָׁלוֹם = hello AND goodbye AND peace!\nUse it always — morning, evening, on the phone\nResponse: שָׁלוֹם שָׁלוֹם!',isReview:false},
-  {he:'אֲנִי',translit:'a-NI',en:'I',example:'אֲנִי גָּר בְּתֵל אָבִיב.',exampleEn:'I live in Tel Aviv.',pos:'pronoun',gender:null,tip:'אֲנִי = I (same for M and F!)\nNo verb "to be" needed in Hebrew!\nאֲנִי דָּן = I am Dan (no "am"!)',isReview:false},
-  {he:'אַתָּה',translit:'a-TA',en:'You (m)',example:'אַתָּה יִשְׂרְאֵלִי?',exampleEn:'Are you (m) Israeli?',pos:'pronoun',gender:'M',tip:'M: אַתָּה / F: אַתְּ\nTwo different words for "you"!\nNo verb "to be" in present tense:\nאַתָּה יִשְׂרְאֵלִי? = You Israeli? (= Are you Israeli?)',isReview:false},
-  {he:'אַתְּ',translit:'at',en:'You (f)',example:'אַתְּ יִשְׂרְאֵלִית?',exampleEn:'Are you (f) Israeli?',pos:'pronoun',gender:'F',tip:'F: אַתְּ (ends with שווא — silent)\nPronounced just "at" not "ateh"\nPair: אַתָּה (M) / אַתְּ (F)',isReview:false},
-  {he:'הוּא',translit:'hu',en:'He',example:'הוּא סְטוּדֶנְט.',exampleEn:'He is a student.',pos:'pronoun',gender:'M',tip:null,isReview:false},
-  {he:'הִיא',translit:'hi',en:'She',example:'הִיא מוֹרָה.',exampleEn:'She is a teacher.',pos:'pronoun',gender:'F',tip:null,isReview:false},
-  {he:'אֲנַחְנוּ',translit:'a-NAKH-nu',en:'We',example:'אֲנַחְנוּ עוֹלִים חֲדָשִׁים.',exampleEn:'We are new immigrants.',pos:'pronoun',gender:null,tip:'אֲנַחְנוּ = we\nSame for M and F groups!\nHebrew has no "it" — use הוּא/הִיא based on noun gender',isReview:false},
-  {he:'מִי',translit:'mi',en:'Who?',example:'מִי אַתָּה?',exampleEn:'Who are you (m)?',pos:'pronoun',gender:null,tip:'מִי = who?\nמִי אַתָּה? = Who are you (m)?\nמִי אַתְּ? = Who are you (f)?\nמִי הוּא? = Who is he?',isReview:false},
-  {he:'שֵׁם',translit:'shem',en:'Name',example:'מַה שִּׁמְךָ? שְׁמִי דָּן.',exampleEn:'What is your name? My name is Dan.',pos:'noun',gender:'M',tip:'שֵׁם = name (M)\nשְׁמִי = my name\nשִׁמְךָ = your (m) name\nמַה שִּׁמְךָ? = What is your name?',isReview:false},
-  {he:'כֵּן / לֹא',translit:'ken / lo',en:'Yes / No',example:'אַתָּה מֵגֶרְמַנְיָה? כֵּן!',exampleEn:'Are you from Germany? Yes!',pos:'particle',gender:null,tip:'כֵּן = yes / לֹא = no\nSimple but essential!\nלֹא also means "not" in sentences:\nאֲנִי לֹא יִשְׂרְאֵלִי = I am not Israeli',isReview:false},
-  {he:'גַּם',translit:'gam',en:'Also / Too',example:'אֲנִי גַּם עוֹלֶה חָדָשׁ.',exampleEn:'I am also a new immigrant.',pos:'adv',gender:null,tip:'גַּם = also/too\nUsually placed before the word it modifies:\nגַּם אֲנִי = me too\nגַּם הוּא = he too',isReview:false},
-  {he:'מֵאֵיפֹה',translit:'me-e-FO',en:'From where?',example:'מֵאֵיפֹה אַתָּה?',exampleEn:'Where are you (m) from?',pos:'adv',gender:null,tip:'מֵאֵיפֹה = from where?\nמֵ = from + אֵיפֹה = where\nAnswer: אֲנִי מִגֶּרְמַנְיָה = I am from Germany',isReview:false},
-  {he:'עַכְשָׁיו',translit:'akh-SHAV',en:'Now',example:'עַכְשָׁיו אֲנִי בְּיִשְׂרָאֵל!',exampleEn:'Now I am in Israel!',pos:'adv',gender:null,tip:null,isReview:false},
-  {he:'נָעִים מְאוֹד',translit:'na-IM me-OD',en:'Nice to meet you',example:'שְׁמִי דָּן. נָעִים מְאוֹד!',exampleEn:'My name is Dan. Nice to meet you!',pos:'expression',gender:null,tip:'נָעִים מְאוֹד = nice to meet you (lit. very pleasant)\nUse after introduction\nResponse: נָעִים מְאוֹד גַּם לִי = nice to meet you too',isReview:false},
-  {he:'מִשְׁפָּחָה',translit:'mish-pa-KHA',en:'Family',example:'הַמִּשְׁפָּחָה שֶׁלִּי בְּגֶרְמַנְיָה.',exampleEn:'My family is in Germany.',pos:'noun',gender:'F',tip:'מִשְׁפָּחָה = family (F)\nהַמִּשְׁפָּחָה שֶׁלִּי = my family\nAlso: שֵׁם מִשְׁפָּחָה = last name (family name)',isReview:false}
-]},
-"shiur1_ex2":{
-    id:"shiur1_ex2",next:"shiur1_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 1 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {he:'אֲנִי',translit:'a-NI',correct:'I',options:['I','You (m)','He','We'],example:'אֲנִי דָּן.',hint:'Same for M and F! No "am" needed'},
-  {he:'אַתָּה',translit:'a-TA',correct:'You (m)',options:['You (m)','You (f)','He','I'],example:'אַתָּה יִשְׂרְאֵלִי?',hint:'M form / F: אַתְּ'},
-  {he:'אַתְּ',translit:'at',correct:'You (f)',options:['You (f)','You (m)','She','I'],example:'אַתְּ יִשְׂרְאֵלִית?',hint:'F form / ends with silent shva'},
-  {he:'הוּא / הִיא',translit:'hu / hi',correct:'He / She',options:['He / She','I / You','We / They','You (m) / You (f)'],example:'הוּא מוֹרֶה. הִיא מוֹרָה.',hint:'Third person: הוּא=he / הִיא=she'},
-  {he:'אֲנַחְנוּ',translit:'a-NAKH-nu',correct:'We',options:['We','They','You (pl)','I'],example:'אֲנַחְנוּ עוֹלִים.',hint:'Same for M and F groups'},
-  {he:'מִי',translit:'mi',correct:'Who?',options:['Who?','What?','Where?','When?'],example:'מִי אַתָּה?',hint:'Question word for person'},
-  {he:'שָׁלוֹם',translit:'sha-LOM',correct:'Hello / Peace',options:['Hello / Peace','Goodbye only','Good morning','Thank you'],example:'שָׁלוֹם לְכֻלָּם!',hint:'Used for hello AND goodbye AND peace!'},
-  {he:'כֵּן',translit:'ken',correct:'Yes',options:['Yes','No','Maybe','Also'],example:'אַתָּה מֵגֶרְמַנְיָה? כֵּן!',hint:'Opposite: לֹא = no'},
-  {he:'נָעִים מְאוֹד',translit:'na-IM me-OD',correct:'Nice to meet you',options:['Nice to meet you','Good morning','Thank you','Goodbye'],example:'נָעִים מְאוֹד!',hint:'Lit. "very pleasant" — said after introductions'},
-  {he:'מֵאֵיפֹה',translit:'me-e-FO',correct:'From where?',options:['From where?','Where?','To where?','When?'],example:'מֵאֵיפֹה אַתָּה?',hint:'מֵ = from + אֵיפֹה = where'}
-]},
-"shiur1_ex3":{
-    id:"shiur1_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 1 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {en:'<em>I</em> am Dan.',pre:'',post:'דָּן.',options:['אַתָּה','הוּא','אֲנִי'],correct:2,hint:'First person = <strong>אֲנִי</strong>',feedback:{rule:'<strong>אֲנִי</strong> דָּן = I am Dan.<br>No verb \'to be\' needed in Hebrew present tense!<br>אֲנִי = I (M and F same form)',sentence:'אֲנִי דָּן.'}},
-  {en:'Are <em>you (m)</em> Israeli?',pre:'',post:'יִשְׂרְאֵלִי?',options:['אַתְּ','הוּא','אַתָּה'],correct:2,hint:'Addressing a male = <strong>אַתָּה</strong> (M)',feedback:{rule:'<strong>אַתָּה</strong> יִשְׂרְאֵלִי? = Are you (m) Israeli?<br>M: אַתָּה / F: אַתְּ — two different words!<br>Hebrew has gender even in \'you\'',sentence:'אַתָּה יִשְׂרְאֵלִי?'}},
-  {en:'Are <em>you (f)</em> Israeli?',pre:'',post:'יִשְׂרְאֵלִית?',options:['אַתָּה','הִיא','אַתְּ'],correct:2,hint:'Addressing a female = <strong>אַתְּ</strong> (F)',feedback:{rule:'<strong>אַתְּ</strong> יִשְׂרְאֵלִית? = Are you (f) Israeli?<br>F: אַתְּ / M: אַתָּה<br>Note: the adjective also changes: יִשְׂרְאֵלִי(M) / יִשְׂרְאֵלִית(F)',sentence:'אַתְּ יִשְׂרְאֵלִית?'}},
-  {en:'<em>He</em> is a student.',pre:'',post:'סְטוּדֶנְט.',options:['הִיא','אַתָּה','הוּא'],correct:2,hint:'Third person male = <strong>הוּא</strong>',feedback:{rule:'<strong>הוּא</strong> סְטוּדֶנְט = He is a student.<br>הוּא = he / הִיא = she<br>Again — no \'is\' needed!',sentence:'הוּא סְטוּדֶנְט.'}},
-  {en:'<em>She</em> is a teacher.',pre:'',post:'מוֹרָה.',options:['הוּא','אַתְּ','הִיא'],correct:2,hint:'Third person female = <strong>הִיא</strong>',feedback:{rule:'<strong>הִיא</strong> מוֹרָה = She is a teacher.<br>הִיא = she / הוּא = he<br>מוֹרָה = teacher (F) / מוֹרֶה = teacher (M)',sentence:'הִיא מוֹרָה.'}},
-  {en:'<em>We</em> are new immigrants.',pre:'',post:'עוֹלִים חֲדָשִׁים.',options:['אֲנִי','הֵם','אֲנַחְנוּ'],correct:2,hint:'First person plural = <strong>אֲנַחְנוּ</strong>',feedback:{rule:'<strong>אֲנַחְנוּ</strong> עוֹלִים = We are immigrants.<br>אֲנַחְנוּ = we (same for M and F groups!)',sentence:'אֲנַחְנוּ עוֹלִים חֲדָשִׁים.'}},
-  {en:'<em>Who</em> are you (m)?',pre:'',post:'אַתָּה?',options:['מַה','אֵיפֹה','מִי'],correct:2,hint:'Question about a person = <strong>מִי</strong>',feedback:{rule:'<strong>מִי</strong> אַתָּה? = Who are you?<br>מִי = who (person) / מַה = what (thing)<br>מִי אַתָּה? / מַה זֶה? — know the difference!',sentence:'מִי אַתָּה?'}},
-  {en:'Where are <em>you (m)</em> from?',pre:'מֵאֵיפֹה',post:'?',options:['הוּא','אַתְּ','אַתָּה'],correct:2,hint:'Addressing a male = <strong>אַתָּה</strong>',feedback:{rule:'מֵאֵיפֹה <strong>אַתָּה</strong>? = Where are you (m) from?<br>מֵאֵיפֹה = from where (מֵ=from + אֵיפֹה=where)',sentence:'מֵאֵיפֹה אַתָּה?'}},
-  {en:'I am <em>also</em> a new immigrant.',pre:'אֲנִי',post:'עוֹלֶה חָדָשׁ.',options:['לֹא','כֵּן','גַּם'],correct:2,hint:'also/too = <strong>גַּם</strong>',feedback:{rule:'אֲנִי <strong>גַּם</strong> עוֹלֶה חָדָשׁ = I am also a new immigrant.<br>גַּם = also / too<br>גַּם אֲנִי! = Me too!',sentence:'אֲנִי גַּם עוֹלֶה חָדָשׁ.'}}
-]}
+ "shiur1_ex1": {
+  "id": "shiur1_ex1",
+  "next": "shiur1_ex2",
+  "name": "שָׁלוֹם / מֵאֵיפֹה אַתָּה בָּא?",
+  "pill": "שיעור 1 · תרגיל 1",
+  "cards": [
+   {
+    "he": "שָׁלוֹם",
+    "translit": "sha-LOM",
+    "en": "Hello / Peace",
+    "example": "שָׁלוֹם! אֲנִי דָּן.",
+    "exampleEn": "Hello! I am Dan.",
+    "pos": "expression",
+    "gender": null,
+    "tip": "שָׁלוֹם = hello, goodbye AND peace\nUse it any time of day",
+    "isReview": false
+   },
+   {
+    "he": "שִׁיעוּר",
+    "translit": "shi-UR",
+    "en": "Lesson",
+    "example": "שִׁיעוּר עִבְרִית.",
+    "exampleEn": "A Hebrew lesson.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "שִׁיעוּר (m) · plural: שִׁיעוּרִים",
+    "isReview": false
+   },
+   {
+    "he": "רִאשׁוֹן",
+    "translit": "ri-SHON",
+    "en": "First (m)",
+    "example": "שִׁיעוּר רִאשׁוֹן.",
+    "exampleEn": "First lesson.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רִאשׁוֹן · ♀ רִאשׁוֹנָה\nThe adjective comes after the noun\nהַשִּׁיעוּר הָרִאשׁוֹן = the first lesson",
+    "isReview": false
+   },
+   {
+    "he": "אֲנִי",
+    "translit": "a-NI",
+    "en": "I",
+    "example": "אֲנִי דָּן.",
+    "exampleEn": "I am Dan.",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": "אֲנִי = I (same for m and f)\nNo verb \"to be\" in the present: אֲנִי דָּן = I (am) Dan",
+    "isReview": false
+   },
+   {
+    "he": "אַתָּה",
+    "translit": "a-TA",
+    "en": "You (m)",
+    "example": "אַתָּה יִשְׂרְאֵלִי?",
+    "exampleEn": "Are you (m) Israeli?",
+    "pos": "pronoun",
+    "gender": "M",
+    "tip": "♂ אַתָּה · ♀ אַתְּ",
+    "isReview": false
+   },
+   {
+    "he": "הוּא",
+    "translit": "hu",
+    "en": "He",
+    "example": "הוּא יְהוּדִי.",
+    "exampleEn": "He is Jewish.",
+    "pos": "pronoun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גַּם",
+    "translit": "gam",
+    "en": "Also / Too",
+    "example": "גַּם אֲנִי יִשְׂרְאֵלִי.",
+    "exampleEn": "I am Israeli too.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "גַּם אֲנִי = me too",
+    "isReview": false
+   },
+   {
+    "he": "אַתְּ",
+    "translit": "at",
+    "en": "You (f)",
+    "example": "אַתְּ יִשְׂרְאֵלִית?",
+    "exampleEn": "Are you (f) Israeli?",
+    "pos": "pronoun",
+    "gender": "F",
+    "tip": "♀ אַתְּ · ♂ אַתָּה\nPronounced just \"at\"",
+    "isReview": false
+   },
+   {
+    "he": "הִיא",
+    "translit": "hi",
+    "en": "She",
+    "example": "הִיא יְהוּדִיָּה.",
+    "exampleEn": "She is Jewish.",
+    "pos": "pronoun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִי",
+    "translit": "mi",
+    "en": "Who?",
+    "example": "מִי אַתָּה?",
+    "exampleEn": "Who are you (m)?",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": "מִי = who · מָה = what",
+    "isReview": false
+   },
+   {
+    "he": "שֵׁם",
+    "translit": "shem",
+    "en": "Name",
+    "example": "שֵׁם: דָּן כֹּהֵן.",
+    "exampleEn": "Name: Dan Cohen.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "שֵׁם מִשְׁפָּחָה = last name (family name)",
+    "isReview": false
+   },
+   {
+    "he": "מִשְׁפָּחָה",
+    "translit": "mish-pa-KHA",
+    "en": "Family",
+    "example": "שֵׁם מִשְׁפָּחָה: כֹּהֵן.",
+    "exampleEn": "Last name: Cohen.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "שֵׁם מִשְׁפָּחָה = last name",
+    "isReview": false
+   },
+   {
+    "he": "יִשְׂרְאֵלִי",
+    "translit": "yis-re-e-LI",
+    "en": "Israeli (m)",
+    "example": "הוּא יִשְׂרְאֵלִי.",
+    "exampleEn": "He is Israeli.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ יִשְׂרְאֵלִי · ♀ יִשְׂרְאֵלִית",
+    "isReview": false
+   },
+   {
+    "he": "יְהוּדִי",
+    "translit": "ye-hu-DI",
+    "en": "Jewish / a Jew (m)",
+    "example": "אֲנִי יְהוּדִי.",
+    "exampleEn": "I am Jewish.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ יְהוּדִי · ♀ יְהוּדִיָּה",
+    "isReview": false
+   },
+   {
+    "he": "כֵּן",
+    "translit": "ken",
+    "en": "Yes",
+    "example": "אַתָּה יִשְׂרְאֵלִי? כֵּן.",
+    "exampleEn": "Are you Israeli? Yes.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "כֵּן = yes · לֹא = no",
+    "isReview": false
+   },
+   {
+    "he": "לֹא",
+    "translit": "lo",
+    "en": "No / Not",
+    "example": "לֹא, אֲנִי לֹא יִשְׂרְאֵלִי.",
+    "exampleEn": "No, I am not Israeli.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "לֹא = no, and also \"not\" before a word",
+    "isReview": false
+   },
+   {
+    "he": "מֵאַיִן? / מֵאֵיפֹה?",
+    "translit": "me-A-yin / me-e-FO",
+    "en": "From where?",
+    "example": "מֵאַיִן אַתָּה?",
+    "exampleEn": "Where are you (m) from?",
+    "pos": "adv",
+    "gender": null,
+    "tip": "Both mean the same\nמֵאַיִן is more formal, מֵאֵיפֹה is everyday Hebrew",
+    "isReview": false
+   },
+   {
+    "he": "מִן / מ-",
+    "translit": "min / mi-",
+    "en": "From",
+    "example": "אֲנִי מִגֶּרְמַנְיָה.",
+    "exampleEn": "I am from Germany.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "מִן is usually shortened to מִ- and attached to the word:\nמִגֶּרְמַנְיָה = from Germany",
+    "isReview": false
+   },
+   {
+    "he": "וְ-",
+    "translit": "ve-",
+    "en": "And",
+    "example": "דָּן וְרוּת.",
+    "exampleEn": "Dan and Ruth.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "וְ- is attached to the next word",
+    "isReview": false
+   },
+   {
+    "he": "עַכְשָׁיו",
+    "translit": "akh-SHAV",
+    "en": "Now",
+    "example": "עַכְשָׁיו אֲנִי בְּיִשְׂרָאֵל.",
+    "exampleEn": "Now I am in Israel.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בְּ-",
+    "translit": "be-",
+    "en": "In / At",
+    "example": "אֲנִי בִּירוּשָׁלַיִם.",
+    "exampleEn": "I am in Jerusalem.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "בְּ- is attached to the next word\nAlso in the book list: שֵׁם מִשְׁפָּחָה = last name",
+    "isReview": false
+   },
+   {
+    "he": "תּוֹדָה לָאֵל",
+    "translit": "to-DA la-EL",
+    "en": "Thank God",
+    "example": "אֲנִי בְּיִשְׂרָאֵל, תּוֹדָה לָאֵל!",
+    "exampleEn": "I am in Israel, thank God!",
+    "pos": "expression",
+    "gender": null,
+    "tip": "From the book list of lesson 1",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur1_ex2": {
+  "id": "shiur1_ex2",
+  "next": "shiur1_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 1 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "שָׁלוֹם",
+    "translit": "sha-LOM",
+    "correct": "Hello / Peace",
+    "options": [
+     "Hello / Peace",
+     "Thank God",
+     "Israeli (m)",
+     "In / At"
+    ],
+    "example": "שָׁלוֹם! אֲנִי דָּן.",
+    "hint": "שָׁלוֹם = hello, goodbye AND peace"
+   },
+   {
+    "he": "שִׁיעוּר",
+    "translit": "shi-UR",
+    "correct": "Lesson",
+    "options": [
+     "Lesson",
+     "Name",
+     "Family",
+     "From"
+    ],
+    "example": "שִׁיעוּר עִבְרִית.",
+    "hint": "שִׁיעוּר (m) · plural: שִׁיעוּרִים"
+   },
+   {
+    "he": "רִאשׁוֹן",
+    "translit": "ri-SHON",
+    "correct": "First (m)",
+    "options": [
+     "First (m)",
+     "Jewish / a Jew (m)",
+     "Israeli (m)",
+     "You (m)"
+    ],
+    "example": "שִׁיעוּר רִאשׁוֹן.",
+    "hint": "♂ רִאשׁוֹן · ♀ רִאשׁוֹנָה"
+   },
+   {
+    "he": "אֲנִי",
+    "translit": "a-NI",
+    "correct": "I",
+    "options": [
+     "I",
+     "She",
+     "You (m)",
+     "He"
+    ],
+    "example": "אֲנִי דָּן.",
+    "hint": "אֲנִי = I (same for m and f)"
+   },
+   {
+    "he": "אַתָּה",
+    "translit": "a-TA",
+    "correct": "You (m)",
+    "options": [
+     "You (m)",
+     "Who?",
+     "He",
+     "I"
+    ],
+    "example": "אַתָּה יִשְׂרְאֵלִי?",
+    "hint": "♂ אַתָּה · ♀ אַתְּ"
+   },
+   {
+    "he": "הוּא",
+    "translit": "hu",
+    "correct": "He",
+    "options": [
+     "He",
+     "You (m)",
+     "I",
+     "Who?"
+    ],
+    "example": "הוּא יְהוּדִי.",
+    "hint": "pronoun"
+   },
+   {
+    "he": "גַּם",
+    "translit": "gam",
+    "correct": "Also / Too",
+    "options": [
+     "Also / Too",
+     "Now",
+     "From where?",
+     "Who?"
+    ],
+    "example": "גַּם אֲנִי יִשְׂרְאֵלִי.",
+    "hint": "גַּם אֲנִי = me too"
+   },
+   {
+    "he": "אַתְּ",
+    "translit": "at",
+    "correct": "You (f)",
+    "options": [
+     "You (f)",
+     "He",
+     "I",
+     "She"
+    ],
+    "example": "אַתְּ יִשְׂרְאֵלִית?",
+    "hint": "♀ אַתְּ · ♂ אַתָּה"
+   },
+   {
+    "he": "הִיא",
+    "translit": "hi",
+    "correct": "She",
+    "options": [
+     "She",
+     "Who?",
+     "He",
+     "You (m)"
+    ],
+    "example": "הִיא יְהוּדִיָּה.",
+    "hint": "pronoun"
+   },
+   {
+    "he": "מִי",
+    "translit": "mi",
+    "correct": "Who?",
+    "options": [
+     "Who?",
+     "He",
+     "You (m)",
+     "I"
+    ],
+    "example": "מִי אַתָּה?",
+    "hint": "מִי = who · מָה = what"
+   },
+   {
+    "he": "שֵׁם",
+    "translit": "shem",
+    "correct": "Name",
+    "options": [
+     "Name",
+     "Lesson",
+     "Family",
+     "In / At"
+    ],
+    "example": "שֵׁם: דָּן כֹּהֵן.",
+    "hint": "שֵׁם מִשְׁפָּחָה = last name (family name)"
+   },
+   {
+    "he": "מִשְׁפָּחָה",
+    "translit": "mish-pa-KHA",
+    "correct": "Family",
+    "options": [
+     "Family",
+     "Lesson",
+     "Name",
+     "Israeli (m)"
+    ],
+    "example": "שֵׁם מִשְׁפָּחָה: כֹּהֵן.",
+    "hint": "שֵׁם מִשְׁפָּחָה = last name"
+   },
+   {
+    "he": "יִשְׂרְאֵלִי",
+    "translit": "yis-re-e-LI",
+    "correct": "Israeli (m)",
+    "options": [
+     "Israeli (m)",
+     "First (m)",
+     "Jewish / a Jew (m)",
+     "From"
+    ],
+    "example": "הוּא יִשְׂרְאֵלִי.",
+    "hint": "♂ יִשְׂרְאֵלִי · ♀ יִשְׂרְאֵלִית"
+   },
+   {
+    "he": "יְהוּדִי",
+    "translit": "ye-hu-DI",
+    "correct": "Jewish / a Jew (m)",
+    "options": [
+     "Jewish / a Jew (m)",
+     "Israeli (m)",
+     "First (m)",
+     "Name"
+    ],
+    "example": "אֲנִי יְהוּדִי.",
+    "hint": "♂ יְהוּדִי · ♀ יְהוּדִיָּה"
+   },
+   {
+    "he": "כֵּן",
+    "translit": "ken",
+    "correct": "Yes",
+    "options": [
+     "Yes",
+     "No / Not",
+     "And",
+     "Lesson"
+    ],
+    "example": "אַתָּה יִשְׂרְאֵלִי? כֵּן.",
+    "hint": "כֵּן = yes · לֹא = no"
+   },
+   {
+    "he": "לֹא",
+    "translit": "lo",
+    "correct": "No / Not",
+    "options": [
+     "No / Not",
+     "Yes",
+     "And",
+     "Thank God"
+    ],
+    "example": "לֹא, אֲנִי לֹא יִשְׂרְאֵלִי.",
+    "hint": "לֹא = no, and also \"not\" before a word"
+   },
+   {
+    "he": "מֵאַיִן? / מֵאֵיפֹה?",
+    "translit": "me-A-yin / me-e-FO",
+    "correct": "From where?",
+    "options": [
+     "From where?",
+     "Also / Too",
+     "Now",
+     "Yes"
+    ],
+    "example": "מֵאַיִן אַתָּה?",
+    "hint": "Both mean the same"
+   },
+   {
+    "he": "מִן / מ-",
+    "translit": "min / mi-",
+    "correct": "From",
+    "options": [
+     "From",
+     "In / At",
+     "Name",
+     "Now"
+    ],
+    "example": "אֲנִי מִגֶּרְמַנְיָה.",
+    "hint": "מִן is usually shortened to מִ- and attached to the word:"
+   },
+   {
+    "he": "וְ-",
+    "translit": "ve-",
+    "correct": "And",
+    "options": [
+     "And",
+     "No / Not",
+     "Yes",
+     "You (m)"
+    ],
+    "example": "דָּן וְרוּת.",
+    "hint": "וְ- is attached to the next word"
+   },
+   {
+    "he": "עַכְשָׁיו",
+    "translit": "akh-SHAV",
+    "correct": "Now",
+    "options": [
+     "Now",
+     "Also / Too",
+     "From where?",
+     "In / At"
+    ],
+    "example": "עַכְשָׁיו אֲנִי בְּיִשְׂרָאֵל.",
+    "hint": "adv"
+   },
+   {
+    "he": "בְּ-",
+    "translit": "be-",
+    "correct": "In / At",
+    "options": [
+     "In / At",
+     "From",
+     "You (f)",
+     "Now"
+    ],
+    "example": "אֲנִי בִּירוּשָׁלַיִם.",
+    "hint": "בְּ- is attached to the next word"
+   },
+   {
+    "he": "תּוֹדָה לָאֵל",
+    "translit": "to-DA la-EL",
+    "correct": "Thank God",
+    "options": [
+     "Thank God",
+     "Hello / Peace",
+     "And",
+     "Jewish / a Jew (m)"
+    ],
+    "example": "אֲנִי בְּיִשְׂרָאֵל, תּוֹדָה לָאֵל!",
+    "hint": "From the book list of lesson 1"
+   }
+  ]
+ },
+ "shiur1_ex3": {
+  "id": "shiur1_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 1 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "Hello! I am Dan. <em>(Hello / Peace)</em>",
+    "pre": "",
+    "post": "! אֲנִי דָּן.",
+    "options": [
+     "תּוֹדָה לָאֵל",
+     "שָׁלוֹם",
+     "יִשְׂרְאֵלִי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Hello / Peace</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁלוֹם</strong> = Hello / Peace<br>שָׁלוֹם = hello, goodbye AND peace<br>Use it any time of day",
+     "sentence": "שָׁלוֹם! אֲנִי דָּן."
+    }
+   },
+   {
+    "en": "A Hebrew lesson. <em>(Lesson)</em>",
+    "pre": "",
+    "post": "עִבְרִית.",
+    "options": [
+     "מִשְׁפָּחָה",
+     "שִׁיעוּר",
+     "שֵׁם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Lesson</strong>",
+    "feedback": {
+     "rule": "<strong>שִׁיעוּר</strong> = Lesson<br>שִׁיעוּר (m) · plural: שִׁיעוּרִים",
+     "sentence": "שִׁיעוּר עִבְרִית."
+    }
+   },
+   {
+    "en": "First lesson. <em>(First (m))</em>",
+    "pre": "שִׁיעוּר",
+    "post": ".",
+    "options": [
+     "רִאשׁוֹן",
+     "יְהוּדִי",
+     "יִשְׂרְאֵלִי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>First (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רִאשׁוֹן</strong> = First (m)<br>♂ רִאשׁוֹן · ♀ רִאשׁוֹנָה<br>The adjective comes after the noun<br>הַשִּׁיעוּר הָרִאשׁוֹן = the first lesson",
+     "sentence": "שִׁיעוּר רִאשׁוֹן."
+    }
+   },
+   {
+    "en": "I am Dan. <em>(I)</em>",
+    "pre": "",
+    "post": "דָּן.",
+    "options": [
+     "הִיא",
+     "אֲנִי",
+     "מִי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>I</strong>",
+    "feedback": {
+     "rule": "<strong>אֲנִי</strong> = I<br>אֲנִי = I (same for m and f)<br>No verb \"to be\" in the present: אֲנִי דָּן = I (am) Dan",
+     "sentence": "אֲנִי דָּן."
+    }
+   },
+   {
+    "en": "Are you (m) Israeli? <em>(You (m))</em>",
+    "pre": "",
+    "post": "יִשְׂרְאֵלִי?",
+    "options": [
+     "אַתָּה",
+     "אַתְּ",
+     "מִי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>You (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אַתָּה</strong> = You (m)<br>♂ אַתָּה · ♀ אַתְּ",
+     "sentence": "אַתָּה יִשְׂרְאֵלִי?"
+    }
+   },
+   {
+    "en": "He is Jewish. <em>(He)</em>",
+    "pre": "",
+    "post": "יְהוּדִי.",
+    "options": [
+     "הִיא",
+     "הוּא",
+     "אַתָּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>He</strong>",
+    "feedback": {
+     "rule": "<strong>הוּא</strong> = He",
+     "sentence": "הוּא יְהוּדִי."
+    }
+   },
+   {
+    "en": "I am Israeli too. <em>(Also / Too)</em>",
+    "pre": "",
+    "post": "אֲנִי יִשְׂרְאֵלִי.",
+    "options": [
+     "עַכְשָׁיו",
+     "מֵאַיִן",
+     "גַּם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Also / Too</strong>",
+    "feedback": {
+     "rule": "<strong>גַּם</strong> = Also / Too<br>גַּם אֲנִי = me too",
+     "sentence": "גַּם אֲנִי יִשְׂרְאֵלִי."
+    }
+   },
+   {
+    "en": "Are you (f) Israeli? <em>(You (f))</em>",
+    "pre": "",
+    "post": "יִשְׂרְאֵלִית?",
+    "options": [
+     "אֲנִי",
+     "אַתָּה",
+     "אַתְּ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>You (f)</strong>",
+    "feedback": {
+     "rule": "<strong>אַתְּ</strong> = You (f)<br>♀ אַתְּ · ♂ אַתָּה<br>Pronounced just \"at\"",
+     "sentence": "אַתְּ יִשְׂרְאֵלִית?"
+    }
+   },
+   {
+    "en": "She is Jewish. <em>(She)</em>",
+    "pre": "",
+    "post": "יְהוּדִיָּה.",
+    "options": [
+     "מִי",
+     "הִיא",
+     "הוּא"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>She</strong>",
+    "feedback": {
+     "rule": "<strong>הִיא</strong> = She",
+     "sentence": "הִיא יְהוּדִיָּה."
+    }
+   },
+   {
+    "en": "Who are you (m)? <em>(Who?)</em>",
+    "pre": "",
+    "post": "אַתָּה?",
+    "options": [
+     "הִיא",
+     "מִי",
+     "הוּא"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Who?</strong>",
+    "feedback": {
+     "rule": "<strong>מִי</strong> = Who?<br>מִי = who · מָה = what",
+     "sentence": "מִי אַתָּה?"
+    }
+   },
+   {
+    "en": "Name: Dan Cohen. <em>(Name)</em>",
+    "pre": "",
+    "post": ": דָּן כֹּהֵן.",
+    "options": [
+     "מִשְׁפָּחָה",
+     "שֵׁם",
+     "שִׁיעוּר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Name</strong>",
+    "feedback": {
+     "rule": "<strong>שֵׁם</strong> = Name<br>שֵׁם מִשְׁפָּחָה = last name (family name)",
+     "sentence": "שֵׁם: דָּן כֹּהֵן."
+    }
+   },
+   {
+    "en": "Last name: Cohen. <em>(Family)</em>",
+    "pre": "שֵׁם",
+    "post": ": כֹּהֵן.",
+    "options": [
+     "שִׁיעוּר",
+     "מִשְׁפָּחָה",
+     "שֵׁם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Family</strong>",
+    "feedback": {
+     "rule": "<strong>מִשְׁפָּחָה</strong> = Family<br>שֵׁם מִשְׁפָּחָה = last name",
+     "sentence": "שֵׁם מִשְׁפָּחָה: כֹּהֵן."
+    }
+   },
+   {
+    "en": "He is Israeli. <em>(Israeli (m))</em>",
+    "pre": "הוּא",
+    "post": ".",
+    "options": [
+     "רִאשׁוֹן",
+     "יִשְׂרְאֵלִי",
+     "יְהוּדִי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Israeli (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יִשְׂרְאֵלִי</strong> = Israeli (m)<br>♂ יִשְׂרְאֵלִי · ♀ יִשְׂרְאֵלִית",
+     "sentence": "הוּא יִשְׂרְאֵלִי."
+    }
+   },
+   {
+    "en": "I am Jewish. <em>(Jewish / a Jew (m))</em>",
+    "pre": "אֲנִי",
+    "post": ".",
+    "options": [
+     "יִשְׂרְאֵלִי",
+     "יְהוּדִי",
+     "רִאשׁוֹן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Jewish / a Jew (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יְהוּדִי</strong> = Jewish / a Jew (m)<br>♂ יְהוּדִי · ♀ יְהוּדִיָּה",
+     "sentence": "אֲנִי יְהוּדִי."
+    }
+   },
+   {
+    "en": "Are you Israeli? Yes. <em>(Yes)</em>",
+    "pre": "אַתָּה יִשְׂרְאֵלִי?",
+    "post": ".",
+    "options": [
+     "כֵּן",
+     "לֹא",
+     "עַכְשָׁיו"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Yes</strong>",
+    "feedback": {
+     "rule": "<strong>כֵּן</strong> = Yes<br>כֵּן = yes · לֹא = no",
+     "sentence": "אַתָּה יִשְׂרְאֵלִי? כֵּן."
+    }
+   },
+   {
+    "en": "Where are you (m) from? <em>(From where?)</em>",
+    "pre": "",
+    "post": "אַתָּה?",
+    "options": [
+     "מֵאַיִן",
+     "גַּם",
+     "עַכְשָׁיו"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>From where?</strong>",
+    "feedback": {
+     "rule": "<strong>מֵאַיִן</strong> = From where?<br>Both mean the same<br>מֵאַיִן is more formal, מֵאֵיפֹה is everyday Hebrew",
+     "sentence": "מֵאַיִן אַתָּה?"
+    }
+   },
+   {
+    "en": "Now I am in Israel. <em>(Now)</em>",
+    "pre": "",
+    "post": "אֲנִי בְּיִשְׂרָאֵל.",
+    "options": [
+     "מֵאַיִן",
+     "עַכְשָׁיו",
+     "גַּם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Now</strong>",
+    "feedback": {
+     "rule": "<strong>עַכְשָׁיו</strong> = Now",
+     "sentence": "עַכְשָׁיו אֲנִי בְּיִשְׂרָאֵל."
+    }
+   },
+   {
+    "en": "I am in Israel, thank God! <em>(Thank God)</em>",
+    "pre": "אֲנִי בְּיִשְׂרָאֵל,",
+    "post": "!",
+    "options": [
+     "תּוֹדָה לָאֵל",
+     "שָׁלוֹם",
+     "הִיא"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Thank God</strong>",
+    "feedback": {
+     "rule": "<strong>תּוֹדָה לָאֵל</strong> = Thank God<br>From the book list of lesson 1",
+     "sentence": "אֲנִי בְּיִשְׂרָאֵל, תּוֹדָה לָאֵל!"
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL='https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -301,7 +1094,7 @@ function showXPPop(txt,el){return;const p=document.getElementById('xpPopup');con
 
 let E1={data:null,idx:0,flipped:false};
 function initEx1(data){E1={data,idx:0,flipped:false};const _ln1=(data.id.match(/shiur(\d+)/)||['','?'])[1];document.getElementById('ex1-pill').textContent='שיעור '+_ln1+' · Lesson '+_ln1;document.getElementById('ex1-name').textContent=(data.name?data.name+' · ':'')+'Exercise 1 of 3: Flip Cards 🔁';renderEx1();}
-function renderEx1(){const area=document.getElementById('ex1-area');const{data,idx}=E1;const cards=data.cards;const pct=Math.round(((idx+1)/cards.length)*100);document.getElementById('ex1-bar').style.width=pct+'%';document.getElementById('ex1-prog-label').textContent=(idx+1)+' / '+cards.length+' כרטיסים · cards';document.getElementById('ex1-prog-pct').textContent=pct+'%';const c=cards[idx];const isLast=idx===cards.length-1;const tagClass=c.isReview?'tag-particle':c.pos==='verb'?'tag-verb':c.pos==='noun'?'tag-noun':'tag-particle';const tagText=c.isReview?'🔄 חזרה · Review':c.pos==='verb'?'🔵 פועל · Verb':c.pos==='noun'?'⬤ שם עצם · Noun':'🟡 מילית · Particle';const genderText=c.gender==='M'?'♂':c.gender==='F'?'♀':'';let tipHtml='';if(c.tip){tipHtml='<div class="grammar-tip" id="gramTip"><strong>💡 Grammar · דקדוק</strong><br>'+c.tip.split('\n').join('<br>')+'</div>';}let pairHtml='';if(c.pos==='verb'){pairHtml='<div class="pair-indicator"><div class="pair-dot male '+(c.gender==='M'?'active':'')+'"></div><span style="font-size:11px">'+(c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine')+'</span><div class="pair-dot female '+(c.gender==='F'?'active':'')+'"></div></div>';}area.innerHTML='<div class="ex1-instruction"><div class="inst-he">לחץ על הכרטיס כדי לגלות את התרגום</div><div class="inst-en">👆 Tap each card to reveal the translation, then click <strong>Next</strong>. Be honest — learning works best when you are!</div></div><div class="card-counter" dir="ltr">'+(idx+1)+' / '+cards.length+'</div>'+pairHtml+'<div class="flip-scene" id="flipScene" tabindex="0" role="button" aria-label="Flip card"><div class="flip-card" id="flipCard"><div class="flip-face flip-front"><div class="card-tag '+tagClass+'">'+tagText+'</div><div class="gender-badge">'+genderText+'</div><div class="card-he">'+c.he+'</div><div class="card-translit">'+c.translit+'</div><div class="tap-hint">👆 הפוך · Flip</div></div><div class="flip-face flip-back"><div class="card-he" style="font-size:clamp(22px,5vw,30px);font-weight:800;margin-bottom:10px">'+c.en+'</div><div class="card-example">'+c.example+'</div><div class="card-example-en">'+(c.exampleEn||'')+'</div></div></div></div>'+tipHtml+'<div class="card-nav"><button class="btn-card-nav btn-prev" id="btnPrev" '+(idx===0?'disabled':'')+' onclick="ex1Prev()">→ הקודם</button><button class="btn-card-nav btn-next" onclick="ex1Next()">'+(isLast?'סיים ✓ Finish':'הבא ← Next')+'</button></div>';const scene=document.getElementById('flipScene');const card=document.getElementById('flipCard');scene.addEventListener('click',()=>ex1Flip(card,c));scene.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();ex1Flip(card,c);}});}
+function renderEx1(){const area=document.getElementById('ex1-area');const{data,idx}=E1;const cards=data.cards;const pct=Math.round(((idx+1)/cards.length)*100);document.getElementById('ex1-bar').style.width=pct+'%';document.getElementById('ex1-prog-label').textContent=(idx+1)+' / '+cards.length+' כרטיסים · cards';document.getElementById('ex1-prog-pct').textContent=pct+'%';const c=cards[idx];const isLast=idx===cards.length-1;const tagClass=c.isReview?'tag-particle':c.pos==='verb'?'tag-verb':c.pos==='noun'?'tag-noun':'tag-particle';const tagText=c.isReview?'🔄 חזרה · Review':c.pos==='verb'?'🔵 פועל · Verb':c.pos==='noun'?'⬤ שם עצם · Noun':'🟡 מילית · Particle';const genderText=c.gender==='M'?'♂':c.gender==='F'?'♀':'';let tipHtml='';if(c.tip){tipHtml='<div class="grammar-tip" id="gramTip"><strong>💡 Grammar · דקדוק</strong><br>'+c.tip.split('\n').join('<br>')+'</div>';}let pairHtml='';if(c.pos==='verb'&&c.gender){pairHtml='<div class="pair-indicator"><div class="pair-dot male '+(c.gender==='M'?'active':'')+'"></div><span style="font-size:11px">'+(c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine')+'</span><div class="pair-dot female '+(c.gender==='F'?'active':'')+'"></div></div>';}area.innerHTML='<div class="ex1-instruction"><div class="inst-he">לחץ על הכרטיס כדי לגלות את התרגום</div><div class="inst-en">👆 Tap each card to reveal the translation, then click <strong>Next</strong>. Be honest — learning works best when you are!</div></div><div class="card-counter" dir="ltr">'+(idx+1)+' / '+cards.length+'</div>'+pairHtml+'<div class="flip-scene" id="flipScene" tabindex="0" role="button" aria-label="Flip card"><div class="flip-card" id="flipCard"><div class="flip-face flip-front"><div class="card-tag '+tagClass+'">'+tagText+'</div><div class="gender-badge">'+genderText+'</div><div class="card-he">'+c.he+'</div><div class="card-translit">'+c.translit+'</div><div class="tap-hint">👆 הפוך · Flip</div></div><div class="flip-face flip-back"><div class="card-he" style="font-size:clamp(22px,5vw,30px);font-weight:800;margin-bottom:10px">'+c.en+'</div><div class="card-example">'+c.example+'</div><div class="card-example-en">'+(c.exampleEn||'')+'</div></div></div></div>'+tipHtml+'<div class="card-nav"><button class="btn-card-nav btn-prev" id="btnPrev" '+(idx===0?'disabled':'')+' onclick="ex1Prev()">→ הקודם</button><button class="btn-card-nav btn-next" onclick="ex1Next()">'+(isLast?'סיים ✓ Finish':'הבא ← Next')+'</button></div>';const scene=document.getElementById('flipScene');const card=document.getElementById('flipCard');scene.addEventListener('click',()=>ex1Flip(card,c));scene.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();ex1Flip(card,c);}});}
 function ex1Flip(card,c){E1.flipped=!E1.flipped;card.classList.toggle('flipped',E1.flipped);if(E1.flipped&&c.tip){const tip=document.getElementById('gramTip');if(tip)tip.style.display='block';}}
 function ex1Next(){if(E1.idx>=E1.data.cards.length-1){ex1Finish();return;}E1.idx++;E1.flipped=false;renderEx1();}
 function ex1Prev(){if(E1.idx<=0)return;E1.idx--;E1.flipped=false;renderEx1();}
@@ -319,7 +1112,7 @@ function ex2Success(){const bonus=!(E2.missed&&E2.missed.size)?20:0;if(bonus)E2.
 function ex2Fail(){document.getElementById('ex2-area').innerHTML='<div class="result-screen show"><div class="result-icon">💔</div><div class="result-title">נגמרו הלבבות · No more hearts!</div><div class="result-sub">לא נורא — נסה שוב! · Don\'t worry — try again!</div><div class="result-btns"><button class="btn-go-next" onclick="initEx2(E2.data)">נסה שוב · Try again 🔄</button><button class="btn-retry" onclick="goto(\''+E2.data.id.replace('_ex2','_ex1')+'\')">חזור לכרטיסים · Back to cards</button></div></div>';}
 
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
-function initEx3(data){E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';document.getElementById('ex3-xp').textContent='0';updateHearts(3,3);updateProgress(3,0,E3.qs.length);renderEx3Q();}
+function initEx3(data){E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';document.getElementById('ex3-xp').textContent='0';updateHearts(3,3);updateProgress(3,0,E3.qs.length);renderEx3Q();}
 function renderEx3Q(){const area=document.getElementById('ex3-area');if(E3.idx>=E3.qs.length){ex3Success();return;}E3.answered=false;const q=E3.qs[E3.idx];const usePrePost=q.pre!==undefined;const isTypeA=!usePrePost&&q.type==='A';let sentenceHtml='';if(usePrePost){const preText=q.pre?'<span class="q-pre">'+q.pre+'</span> ':'';const postText=q.post?' <span class="q-post">'+q.post+'</span>':'';sentenceHtml='<div class="q-sentence" dir="rtl">'+preText+'<span class="blank-slot">_______</span>'+postText+'</div>';}else if(isTypeA){sentenceHtml='<div class="q-sentence" dir="rtl">'+q.blank.replace('_______','<span class="blank-slot">_______</span>')+'</div>';}const opts=shuffle([...q.options]);const isTypeB=opts.length>0&&typeof opts[0]==='object'&&opts[0]!==null;const optsHtml=isTypeB?'<div class="opts-1col" id="ex3-opts">'+opts.map(o=>'<button class="opt-btn" dir="rtl" data-val="'+o.text.replace(/"/g,'&quot;')+'">'+o.text+'</button>').join('')+'</div>':'<div class="opts-2col" id="ex3-opts">'+opts.map(o=>'<button class="opt-btn" data-val="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('')+'</div>';area.innerHTML='<div class="ex-instruction"><div class="inst-row"><div class="inst-he">בחר את הצורה הנכונה להשלמת המשפט</div></div><div class="inst-en">📖 Read the English hint — choose the correct missing Hebrew word. <strong>70%+ to pass.</strong></div></div><div class="q-card" id="ex3-qcard"><div class="q-en">'+(q.en||'')+'</div>'+sentenceHtml+optsHtml+'</div><div class="feedback-banner" id="ex3-fb"></div><button class="continue-btn" id="ex3-cont">המשך · Continue →</button>';document.querySelectorAll('#ex3-opts .opt-btn').forEach(btn=>{btn.addEventListener('click',()=>ex3Check(btn,q));});document.getElementById('ex3-cont').addEventListener('click',()=>ex3Next());}
 function ex3Check(btn,q){if(E3.answered)return;E3.answered=true;const chosen=btn.dataset.val;let correctStr;if(q.pre!==undefined){correctStr=q.options[q.correct];}else{correctStr=q.correct;}const ok=chosen===correctStr;document.querySelectorAll('#ex3-opts .opt-btn').forEach(b=>{b.disabled=true;if(b.dataset.val===correctStr)b.classList.add('show-answer');});if(ok){E3.correct++;E3.combo++;if(E3.combo>E3.maxCombo)E3.maxCombo=E3.combo;const earned=XP_C+(E3.combo>=3?XP_COMBO:0);E3.xp+=earned;document.getElementById('ex3-xp').textContent=E3.xp;btn.classList.add('sel-correct');document.getElementById('ex3-qcard').classList.add('correct');const ruleText=q.rule||(q.feedback&&q.feedback.rule)||'';ex3Feedback(true,ruleText);showXPPop('+'+earned+'⭐',btn);}else{E3.combo=0; E3.qs.push(q); (E3.missed=E3.missed||new Set()).add(q);btn.classList.add('sel-wrong');document.getElementById('ex3-qcard').classList.add('wrong');const ruleText=q.rule||(q.feedback&&q.feedback.rule)||'';ex3Feedback(false,ruleText);}const cont=document.getElementById('ex3-cont');if(cont)cont.classList.add('show');}
 function ex3Feedback(ok,rule){const fb=document.getElementById('ex3-fb');fb.className='feedback-banner show '+(ok?'fb-ok':'fb-err');fb.innerHTML='<div class="fb-row1">'+(ok?'✅':'❌')+' '+(ok?'כֵּן! נָכוֹן! · Correct!':'לֹא נָכוֹן · Not quite')+'</div>'+(rule?'<div class="fb-rule">'+rule+'</div>':'');}

@@ -798,379 +798,898 @@ footer{
 <script>
 const LESSON_N = 19;
 const LESSON_DATA = {
-"shiur19_ex1":{
-    id:"shiur19_ex1",next:"shiur19_ex2",
-    name:"\u05d1\u05b9\u05bc\u05e7\u05b6\u05e8 \u05d8\u05d5\u05b9\u05d1",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 19 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'מִתְעוֹרֵר',
-    translit: 'mit-o-RER',
-    en: 'Wakes up (m)',
-    example: 'דָּן מִתְעוֹרֵר בְּשֶׁבַע בַּבּוֹקֶר.',
-    exampleEn: 'Dan wakes up at seven in the morning.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מִתְעוֹרֵר / F: מִתְעוֹרֶרֶת\nHitpa\'el binyan: מִתְ + root\nAll daily routine verbs = Hitpa\'el:\nלְהִתְעוֹרֵר = to wake up',
-    isReview: false
-  },
-  {
-    he: 'מִתְרַחֵץ',
-    translit: 'mit-ra-KHETZ',
-    en: 'Showers / Washes (m)',
-    example: 'דָּן מִתְרַחֵץ אַחֲרֵי הַסִּיּוּר בַּחַוָּה.',
-    exampleEn: 'Dan showers after the tour of the farm.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מִתְרַחֵץ / F: מִתְרַחֶצֶת\nלְהִתְרַחֵץ = to shower/wash oneself\nHitpa\'el: action done to oneself',
-    isReview: false
-  },
-  {
-    he: 'מִתְלַבֵּשׁ',
-    translit: 'mit-la-BESH',
-    en: 'Gets dressed (m)',
-    example: 'דָּן מִתְלַבֵּשׁ מַהֵר וְיוֹצֵא.',
-    exampleEn: 'Dan gets dressed quickly and goes out.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מִתְלַבֵּשׁ / F: מִתְלַבֶּשֶׁת\nלְהִתְלַבֵּשׁ = to get dressed\nOpposite: לְהִתְפַּשֵּׁט = to undress',
-    isReview: false
-  },
-  {
-    he: 'מִתְכּוֹנֵן',
-    translit: 'mit-ko-NEN',
-    en: 'Prepares himself (m)',
-    example: 'דָּן מִתְכּוֹנֵן לַשִּׁעוּר.',
-    exampleEn: 'Dan prepares himself for the lesson.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מִתְכּוֹנֵן / F: מִתְכּוֹנֶנֶת\nלְהִתְכּוֹנֵן = to prepare oneself\nRoot: כון (the same as מֵכִין = prepares others)',
-    isReview: false
-  },
-  {
-    he: 'קוּם!',
-    translit: 'kum',
-    en: 'Get up! (m)',
-    example: 'תָּמָר אוֹמֶרֶת לְדָן: קוּם! כְּבָר שֶׁבַע!',
-    exampleEn: 'Tamar tells Dan: Get up! It is already seven!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: קוּם / F: קוּמִי\nImperative = command form\nNote: M imperative is often just the root voweled\nלָקוּם = to get up (infinitive)',
-    isReview: false
-  },
-  {
-    he: 'בּוֹא!',
-    translit: 'bo',
-    en: 'Come! (m)',
-    example: 'תָּמָר: בּוֹא, דָּן - הָאוֹכֶל מוּכָן!',
-    exampleEn: 'Tamar: Come, Dan - the food is ready!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: בּוֹא / F: בּוֹאִי\nVery common Israeli command\nבּוֹא נֵלֵךְ = let\'s go (lit. come, let us go)',
-    isReview: false
-  },
-  {
-    he: 'לֵךְ!',
-    translit: 'lekh',
-    en: 'Go! (m)',
-    example: 'לֵךְ לִישׁוֹן! כְּבָר מְאוּחָר.',
-    exampleEn: 'Go to sleep! It is already late.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: לֵךְ / F: לְכִי\nIrregular - from root הלך\nלֵךְ לְשָׁלוֹם = goodbye (lit. go in peace)',
-    isReview: false
-  },
-  {
-    he: 'שֵׁב!',
-    translit: 'shev',
-    en: 'Sit! (m)',
-    example: 'שֵׁב, דָּן - יֵשׁ לָנוּ זְמַן.',
-    exampleEn: 'Sit, Dan - we have time.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: שֵׁב / F: שְׁבִי\nFrom root ישב\nשֵׁב טוֹב! = Sit nicely! (said to children)',
-    isReview: false
-  },
-  {
-    he: 'דַּבֵּר!',
-    translit: 'da-BER',
-    en: 'Speak! (m)',
-    example: 'דַּבֵּר עִבְרִית, דָּן!',
-    exampleEn: 'Speak Hebrew, Dan!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: דַּבֵּר / F: דַּבְּרִי\nPi\'el imperative\nדַּבֵּר אֵלַי = speak to me\nאַל תְּדַבֵּר = don\'t speak',
-    isReview: false
-  },
-  {
-    he: 'שְׁמַע!',
-    translit: 'shma',
-    en: 'Listen! / Hear! (m)',
-    example: 'שְׁמַע, דָּן - יֵשׁ לִי חֲדָשׁוֹת!',
-    exampleEn: 'Listen, Dan - I have news!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: שְׁמַע / F: שִׁמְעִי\nשְׁמַע יִשְׂרָאֵל = Hear O Israel (prayer)\nVery common as attention-getter: שְׁמַע! = Hey, listen!',
-    isReview: false
-  },
-  {
-    he: 'כְּתוֹב!',
-    translit: 'ke-TOV',
-    en: 'Write! (m)',
-    example: 'כְּתוֹב אֶת הַמִּלִּים הַחֲדָשׁוֹת, דָּן!',
-    exampleEn: 'Write the new words, Dan!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: כְּתוֹב / F: כִּתְבִי\nFrom root כתב',
-    isReview: false
-  },
-  {
-    he: 'תֵּן!',
-    translit: 'ten',
-    en: 'Give! (m)',
-    example: 'תֵּן לִי אֶת הַסֵּפֶר, בְּבַקָּשָׁה!',
-    exampleEn: 'Give me the book, please!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: תֵּן / F: תְּנִי\nIrregular - from root נתן\nPast: נָתַן / Present: נוֹתֵן / Imperative: תֵּן',
-    isReview: false
-  },
-  {
-    he: 'קוּמִי! / בּוֹאִי!',
-    translit: 'ku-MI / bo-I',
-    en: 'Get up! / Come! (f)',
-    example: 'תָּמָר, קוּמִי! בּוֹאִי לֶאֱכוֹל!',
-    exampleEn: 'Tamar, get up! Come to eat!',
-    pos: 'verb',
-    gender: 'F',
-    tip: 'F imperatives add יִ suffix:\nM: קוּם → F: קוּמִי\nM: בּוֹא → F: בּוֹאִי\nM: לֵךְ → F: לְכִי\nM: שֵׁב → F: שְׁבִי',
-    isReview: false
-  },
-  {
-    he: 'בְּעֵרֶךְ',
-    translit: 'be-E-rekh',
-    en: 'Approximately / About',
-    example: 'דָּן מְדַבֵּר עִבְרִית בְּעֵרֶךְ חֲצִי שָׁנָה.',
-    exampleEn: 'Dan has been speaking Hebrew for about half a year.',
-    pos: 'adv',
-    gender: null,
-    tip: 'בְּעֵרֶךְ = approximately/about\nהַשְּׁעָה בְּעֵרֶךְ שֶׁבַע = it is about seven\nעֲשָׂרָה בְּעֵרֶךְ = about ten',
-    isReview: false
-  },
-  {
-    he: 'פְּתַח!',
-    translit: 'pe-TAKH',
-    en: 'Open! (m)',
-    example: 'פְּתַח אֶת הַסֵּפֶר, דָּן!',
-    exampleEn: 'Open the book, Dan!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: פְּתַח / F: פִּתְחִי\nFrom root פתח\nPast: פָּתַח / Present: פּוֹתֵחַ / Imperative: פְּתַח',
-    isReview: false
-  }
-]
-  },
-  "shiur19_ex2":{
-    id:"shiur19_ex2",next:"shiur19_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 19 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'קוּם',
-    translit: 'kum',
-    correct: 'Get up! (m)',
-    options: ['Get up! (m)', 'Get up! (f)', 'Go! (m)', 'Come! (m)'],
-    example: 'קוּם, דָּן!',
-    hint: 'M imperative / F: קוּמִי'
-  },
-  {
-    he: 'בּוֹא',
-    translit: 'bo',
-    correct: 'Come! (m)',
-    options: ['Come! (m)', 'Go! (m)', 'Come! (f)', 'Sit! (m)'],
-    example: 'בּוֹא לֶאֱכוֹל!',
-    hint: 'M: בּוֹא / F: בּוֹאִי'
-  },
-  {
-    he: 'מִתְלַבֵּשׁ',
-    translit: 'mit-la-BESH',
-    correct: 'Gets dressed (m)',
-    options: ['Gets dressed (m)', 'Gets undressed (m)', 'Gets dressed (f)', 'Washes (m)'],
-    example: 'דָּן מִתְלַבֵּשׁ מַהֵר.',
-    hint: 'Hitpa\'el: מִתְ + root / F: מִתְלַבֶּשֶׁת'
-  },
-  {
-    he: 'שְׁמַע',
-    translit: 'shma',
-    correct: 'Listen! (m)',
-    options: ['Listen! (m)', 'See! (m)', 'Listen! (f)', 'Speak! (m)'],
-    example: 'שְׁמַע יִשְׂרָאֵל!',
-    hint: 'M: שְׁמַע / F: שִׁמְעִי - famous prayer opener'
-  },
-  {
-    he: 'מִתְעוֹרֵר',
-    translit: 'mit-o-RER',
-    correct: 'Wakes up (m)',
-    options: ['Wakes up (m)', 'Gets up (m)', 'Wakes up (f)', 'Sleeps (m)'],
-    example: 'דָּן מִתְעוֹרֵר בְּשֶׁבַע.',
-    hint: 'Hitpa\'el reflexive / F: מִתְעוֹרֶרֶת'
-  },
-  {
-    he: 'תֵּן',
-    translit: 'ten',
-    correct: 'Give! (m)',
-    options: ['Give! (m)', 'Take! (m)', 'Give! (f)', 'Put! (m)'],
-    example: 'תֵּן לִי אֶת הַסֵּפֶר!',
-    hint: 'Irregular from נתן / F: תְּנִי'
-  },
-  {
-    he: 'דַּבֵּר',
-    translit: 'da-BER',
-    correct: 'Speak! (m)',
-    options: ['Speak! (m)', 'Write! (m)', 'Listen! (m)', 'Speak! (f)'],
-    example: 'דַּבֵּר עִבְרִית!',
-    hint: 'Pi\'el imperative / F: דַּבְּרִי'
-  },
-  {
-    he: 'בְּעֵרֶךְ',
-    translit: 'be-E-rekh',
-    correct: 'Approximately',
-    options: ['Approximately', 'Exactly', 'At least', 'Already'],
-    example: 'דָּן כָּאן בְּעֵרֶךְ שָׁנָה.',
-    hint: 'Used for approximate numbers and times'
-  },
-  {
-    he: 'מִתְכּוֹנֵן',
-    translit: 'mit-ko-NEN',
-    correct: 'Prepares himself (m)',
-    options: ['Prepares himself (m)', 'Prepares others (m)', 'Gets ready (f)', 'Plans (m)'],
-    example: 'דָּן מִתְכּוֹנֵן לַשִּׁעוּר.',
-    hint: 'Hitpa\'el: reflexive preparation'
-  },
-  {
-    he: 'לֵךְ',
-    translit: 'lekh',
-    correct: 'Go! (m)',
-    options: ['Go! (m)', 'Come! (m)', 'Go! (f)', 'Run! (m)'],
-    example: 'לֵךְ לִישׁוֹן!',
-    hint: 'M: לֵךְ / F: לְכִי - irregular from הלך'
-  }
-]
-  },
-  "shiur19_ex3":{
-    id:"shiur19_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 19 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Tamar says to Dan (m): "<em>Get up!</em>"',
-    pre: 'תָּמָר אוֹמֶרֶת:',
-    post: '! דָּן!',
-    options: ['קוּמִי', 'לֵךְ', 'קוּם'],
-    correct: 2,
-    hint: 'Addressing a male = M imperative = <strong>קוּם</strong>',
-    feedback: {
-      rule: 'תָּמָר אוֹמֶרֶת: <strong>קוּם</strong>! = Get up! (to a male)<br>M imperative: קוּם / F imperative: קוּמִי<br>Rule: when speaking TO a male, use M form',
-      sentence: 'קוּם, דָּן!'
+ "shiur19_ex1": {
+  "id": "shiur19_ex1",
+  "next": "shiur19_ex2",
+  "name": "בַּמּוֹשָׁב",
+  "pill": "שיעור 19 · תרגיל 1",
+  "cards": [
+   {
+    "he": "שָׂדֶה",
+    "translit": "sa-DE",
+    "en": "Field",
+    "example": "זֶה שָׂדֶה גָּדוֹל.",
+    "exampleEn": "This is a big field.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַחְסָן",
+    "translit": "makh-SAN",
+    "en": "Storeroom / Warehouse",
+    "example": "יֵשׁ מַחְסָן עַל יַד הַבַּיִת.",
+    "exampleEn": "There is a storeroom next to the house.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַכּוֹלֶת",
+    "translit": "ma-KO-let",
+    "en": "Grocery (store)",
+    "example": "אֲנִי הוֹלֵךְ לַמַּכּוֹלֶת.",
+    "exampleEn": "I am going to the grocery store.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "Short for חֲנוּת מַכּוֹלֶת (lesson 11)",
+    "isReview": false
+   },
+   {
+    "he": "תּוֹצֶרֶת",
+    "translit": "to-TSE-ret",
+    "en": "Produce / Products",
+    "example": "תּוֹצֶרֶת הָאָרֶץ.",
+    "exampleEn": "Local produce (made in Israel).",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שׁוּק",
+    "translit": "shuk",
+    "en": "Market",
+    "example": "שׁוּק הַכַּרְמֶל.",
+    "exampleEn": "The Carmel Market.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בִּנְיָין",
+    "translit": "bin-YAN",
+    "en": "Building",
+    "example": "בִּנְיָין חָדָשׁ.",
+    "exampleEn": "A new building.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "In grammar, בִּנְיָין is also a verb pattern",
+    "isReview": false
+   },
+   {
+    "he": "גֶּבֶר",
+    "translit": "GE-ver",
+    "en": "Man",
+    "example": "הוּא גֶּבֶר צָעִיר.",
+    "exampleEn": "He is a young man.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שׁוּרָה",
+    "translit": "shu-RA",
+    "en": "Row / Line",
+    "example": "שׁוּרָה רִאשׁוֹנָה.",
+    "exampleEn": "First row.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בֵּיצָה",
+    "translit": "bei-TSA",
+    "en": "Egg",
+    "example": "אֲנִי אוֹכֵל בֵּיצָה בַּבּוֹקֶר.",
+    "exampleEn": "I eat an egg in the morning.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "plural: בֵּיצִים",
+    "isReview": false
+   },
+   {
+    "he": "לוֹקֵחַ",
+    "translit": "lo-KE-akh",
+    "en": "Takes (m)",
+    "example": "הוּא לוֹקֵחַ בֵּיצִים.",
+    "exampleEn": "He takes eggs.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ לוֹקֵחַ · ♀ לוֹקַחַת",
+    "isReview": false
+   },
+   {
+    "he": "נוֹתֵן (לָתֵת)",
+    "translit": "no-TEN (la-TET)",
+    "en": "Gives (to give)",
+    "example": "אֲנִי רוֹצֶה לָתֵת לְךָ בֵּיצִים.",
+    "exampleEn": "I want to give you (m) eggs.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "נוֹתֵן = gives (already in lesson 6, the book lists it again)\nNew here: לָתֵת = to give (infinitive)",
+    "isReview": false
+   },
+   {
+    "he": "חֵלֶק",
+    "translit": "KHE-lek",
+    "en": "Part / Share",
+    "example": "חֵלֶק מִן הַתּוֹצֶרֶת.",
+    "exampleEn": "Part of the produce.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "הִתְלַבֵּשׁ",
+    "translit": "hit-la-BESH",
+    "en": "Got dressed (m)",
+    "example": "הוּא הִתְלַבֵּשׁ מַהֵר.",
+    "exampleEn": "He got dressed quickly.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ הִתְלַבֵּשׁ · ♀ הִתְלַבְּשָׁה\nPresent: מִתְלַבֵּשׁ",
+    "isReview": false
+   },
+   {
+    "he": "בְּעַצְמִי",
+    "translit": "be-ats-MI",
+    "en": "By myself",
+    "example": "אֲנִי עוֹשֶׂה אֶת זֶה בְּעַצְמִי.",
+    "exampleEn": "I do it by myself.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "בְּעַצְמִי = by myself · בְּעַצְמוֹ = by himself",
+    "isReview": false
+   },
+   {
+    "he": "הִתְרַחֵץ",
+    "translit": "hit-ra-KHETS",
+    "en": "Washed (himself) (m)",
+    "example": "הַיֶּלֶד הִתְרַחֵץ.",
+    "exampleEn": "The child washed.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ הִתְרַחֵץ · ♀ הִתְרַחֲצָה",
+    "isReview": false
+   },
+   {
+    "he": "הִתְקַלֵּחַ",
+    "translit": "hit-ka-LE-akh",
+    "en": "Showered (m)",
+    "example": "הוּא הִתְקַלֵּחַ בַּבּוֹקֶר.",
+    "exampleEn": "He showered in the morning.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ הִתְקַלֵּחַ · ♀ הִתְקַלְּחָה",
+    "isReview": false
+   },
+   {
+    "he": "שׁוֹלֵחַ",
+    "translit": "sho-LE-akh",
+    "en": "Sends (m)",
+    "example": "הוּא שׁוֹלֵחַ אֶת הַתּוֹצֶרֶת לַשּׁוּק.",
+    "exampleEn": "He sends the produce to the market.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ שׁוֹלֵחַ · ♀ שׁוֹלַחַת",
+    "isReview": false
+   },
+   {
+    "he": "שֶׁקֶט",
+    "translit": "SHE-ket",
+    "en": "Quiet / Silence",
+    "example": "שֶׁקֶט, בְּבַקָּשָׁה!",
+    "exampleEn": "Quiet, please!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בְּעֵרֶךְ",
+    "translit": "be-E-rekh",
+    "en": "About / Approximately",
+    "example": "בְּעֵרֶךְ מֵאָה שְׁקָלִים.",
+    "exampleEn": "About a hundred shekels.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תִּיק",
+    "translit": "tik",
+    "en": "Bag",
+    "example": "זֶה תִּיק גָּדוֹל.",
+    "exampleEn": "This is a big bag.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גִּינָּה",
+    "translit": "gi-NA",
+    "en": "Garden",
+    "example": "יֵשׁ לָנוּ גִּינָּה קְטַנָּה.",
+    "exampleEn": "We have a small garden.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְזוּמָּן / אַשְׁרַאי",
+    "translit": "me-zu-MAN / ash-RAI",
+    "en": "Cash / Credit",
+    "example": "מְזוּמָּן אוֹ אַשְׁרַאי?",
+    "exampleEn": "Cash or credit?",
+    "pos": "noun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   }
+  ]
+ },
+ "shiur19_ex2": {
+  "id": "shiur19_ex2",
+  "next": "shiur19_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 19 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "שָׂדֶה",
+    "translit": "sa-DE",
+    "correct": "Field",
+    "options": [
+     "Field",
+     "Produce / Products",
+     "Grocery (store)",
+     "Man"
+    ],
+    "example": "זֶה שָׂדֶה גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "מַחְסָן",
+    "translit": "makh-SAN",
+    "correct": "Storeroom / Warehouse",
+    "options": [
+     "Storeroom / Warehouse",
+     "Man",
+     "Garden",
+     "Row / Line"
+    ],
+    "example": "יֵשׁ מַחְסָן עַל יַד הַבַּיִת.",
+    "hint": "noun"
+   },
+   {
+    "he": "מַכּוֹלֶת",
+    "translit": "ma-KO-let",
+    "correct": "Grocery (store)",
+    "options": [
+     "Grocery (store)",
+     "Produce / Products",
+     "Market",
+     "Row / Line"
+    ],
+    "example": "אֲנִי הוֹלֵךְ לַמַּכּוֹלֶת.",
+    "hint": "Short for חֲנוּת מַכּוֹלֶת (lesson 11)"
+   },
+   {
+    "he": "תּוֹצֶרֶת",
+    "translit": "to-TSE-ret",
+    "correct": "Produce / Products",
+    "options": [
+     "Produce / Products",
+     "Garden",
+     "Building",
+     "Storeroom / Warehouse"
+    ],
+    "example": "תּוֹצֶרֶת הָאָרֶץ.",
+    "hint": "noun"
+   },
+   {
+    "he": "שׁוּק",
+    "translit": "shuk",
+    "correct": "Market",
+    "options": [
+     "Market",
+     "Building",
+     "Field",
+     "Cash / Credit"
+    ],
+    "example": "שׁוּק הַכַּרְמֶל.",
+    "hint": "noun"
+   },
+   {
+    "he": "בִּנְיָין",
+    "translit": "bin-YAN",
+    "correct": "Building",
+    "options": [
+     "Building",
+     "Man",
+     "Egg",
+     "Bag"
+    ],
+    "example": "בִּנְיָין חָדָשׁ.",
+    "hint": "In grammar, בִּנְיָין is also a verb pattern"
+   },
+   {
+    "he": "גֶּבֶר",
+    "translit": "GE-ver",
+    "correct": "Man",
+    "options": [
+     "Man",
+     "Grocery (store)",
+     "Cash / Credit",
+     "Produce / Products"
+    ],
+    "example": "הוּא גֶּבֶר צָעִיר.",
+    "hint": "noun"
+   },
+   {
+    "he": "שׁוּרָה",
+    "translit": "shu-RA",
+    "correct": "Row / Line",
+    "options": [
+     "Row / Line",
+     "Bag",
+     "Garden",
+     "Market"
+    ],
+    "example": "שׁוּרָה רִאשׁוֹנָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "בֵּיצָה",
+    "translit": "bei-TSA",
+    "correct": "Egg",
+    "options": [
+     "Egg",
+     "Man",
+     "Quiet / Silence",
+     "Building"
+    ],
+    "example": "אֲנִי אוֹכֵל בֵּיצָה בַּבּוֹקֶר.",
+    "hint": "plural: בֵּיצִים"
+   },
+   {
+    "he": "לוֹקֵחַ",
+    "translit": "lo-KE-akh",
+    "correct": "Takes (m)",
+    "options": [
+     "Takes (m)",
+     "Sends (m)",
+     "Washed (himself) (m)",
+     "Showered (m)"
+    ],
+    "example": "הוּא לוֹקֵחַ בֵּיצִים.",
+    "hint": "♂ לוֹקֵחַ · ♀ לוֹקַחַת"
+   },
+   {
+    "he": "נוֹתֵן (לָתֵת)",
+    "translit": "no-TEN (la-TET)",
+    "correct": "Gives (to give)",
+    "options": [
+     "Gives (to give)",
+     "Sends (m)",
+     "Got dressed (m)",
+     "Washed (himself) (m)"
+    ],
+    "example": "אֲנִי רוֹצֶה לָתֵת לְךָ בֵּיצִים.",
+    "hint": "נוֹתֵן = gives (already in lesson 6, the book lists it again)"
+   },
+   {
+    "he": "חֵלֶק",
+    "translit": "KHE-lek",
+    "correct": "Part / Share",
+    "options": [
+     "Part / Share",
+     "Man",
+     "Building",
+     "Market"
+    ],
+    "example": "חֵלֶק מִן הַתּוֹצֶרֶת.",
+    "hint": "noun"
+   },
+   {
+    "he": "הִתְלַבֵּשׁ",
+    "translit": "hit-la-BESH",
+    "correct": "Got dressed (m)",
+    "options": [
+     "Got dressed (m)",
+     "Takes (m)",
+     "Showered (m)",
+     "Sends (m)"
+    ],
+    "example": "הוּא הִתְלַבֵּשׁ מַהֵר.",
+    "hint": "Past tense · ♂ הִתְלַבֵּשׁ · ♀ הִתְלַבְּשָׁה"
+   },
+   {
+    "he": "בְּעַצְמִי",
+    "translit": "be-ats-MI",
+    "correct": "By myself",
+    "options": [
+     "By myself",
+     "About / Approximately",
+     "So / Like this",
+     "Together"
+    ],
+    "example": "אֲנִי עוֹשֶׂה אֶת זֶה בְּעַצְמִי.",
+    "hint": "בְּעַצְמִי = by myself · בְּעַצְמוֹ = by himself"
+   },
+   {
+    "he": "הִתְרַחֵץ",
+    "translit": "hit-ra-KHETS",
+    "correct": "Washed (himself) (m)",
+    "options": [
+     "Washed (himself) (m)",
+     "Gives (to give)",
+     "Showered (m)",
+     "Got dressed (m)"
+    ],
+    "example": "הַיֶּלֶד הִתְרַחֵץ.",
+    "hint": "Past tense · ♂ הִתְרַחֵץ · ♀ הִתְרַחֲצָה"
+   },
+   {
+    "he": "הִתְקַלֵּחַ",
+    "translit": "hit-ka-LE-akh",
+    "correct": "Showered (m)",
+    "options": [
+     "Showered (m)",
+     "Washed (himself) (m)",
+     "Sends (m)",
+     "Got dressed (m)"
+    ],
+    "example": "הוּא הִתְקַלֵּחַ בַּבּוֹקֶר.",
+    "hint": "Past tense · ♂ הִתְקַלֵּחַ · ♀ הִתְקַלְּחָה"
+   },
+   {
+    "he": "שׁוֹלֵחַ",
+    "translit": "sho-LE-akh",
+    "correct": "Sends (m)",
+    "options": [
+     "Sends (m)",
+     "Washed (himself) (m)",
+     "Takes (m)",
+     "Showered (m)"
+    ],
+    "example": "הוּא שׁוֹלֵחַ אֶת הַתּוֹצֶרֶת לַשּׁוּק.",
+    "hint": "♂ שׁוֹלֵחַ · ♀ שׁוֹלַחַת"
+   },
+   {
+    "he": "שֶׁקֶט",
+    "translit": "SHE-ket",
+    "correct": "Quiet / Silence",
+    "options": [
+     "Quiet / Silence",
+     "Row / Line",
+     "Part / Share",
+     "Building"
+    ],
+    "example": "שֶׁקֶט, בְּבַקָּשָׁה!",
+    "hint": "noun"
+   },
+   {
+    "he": "בְּעֵרֶךְ",
+    "translit": "be-E-rekh",
+    "correct": "About / Approximately",
+    "options": [
+     "About / Approximately",
+     "By myself",
+     "More / Still / Another",
+     "Only"
+    ],
+    "example": "בְּעֵרֶךְ מֵאָה שְׁקָלִים.",
+    "hint": "adv"
+   },
+   {
+    "he": "תִּיק",
+    "translit": "tik",
+    "correct": "Bag",
+    "options": [
+     "Bag",
+     "Part / Share",
+     "Garden",
+     "Field"
+    ],
+    "example": "זֶה תִּיק גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "גִּינָּה",
+    "translit": "gi-NA",
+    "correct": "Garden",
+    "options": [
+     "Garden",
+     "Man",
+     "Cash / Credit",
+     "Bag"
+    ],
+    "example": "יֵשׁ לָנוּ גִּינָּה קְטַנָּה.",
+    "hint": "noun"
+   },
+   {
+    "he": "מְזוּמָּן / אַשְׁרַאי",
+    "translit": "me-zu-MAN / ash-RAI",
+    "correct": "Cash / Credit",
+    "options": [
+     "Cash / Credit",
+     "Building",
+     "Storeroom / Warehouse",
+     "Produce / Products"
+    ],
+    "example": "מְזוּמָּן אוֹ אַשְׁרַאי?",
+    "hint": "noun"
+   }
+  ]
+ },
+ "shiur19_ex3": {
+  "id": "shiur19_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 19 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a big field. <em>(Field)</em>",
+    "pre": "זֶה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "שֶׁקֶט",
+     "גֶּבֶר",
+     "שָׂדֶה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Field</strong>",
+    "feedback": {
+     "rule": "<strong>שָׂדֶה</strong> = Field",
+     "sentence": "זֶה שָׂדֶה גָּדוֹל."
     }
-  },
-  {
-    en: 'Dan says to Tamar (f): "<em>Come!</em>"',
-    pre: 'דָּן אוֹמֵר לְתָמָר:',
-    post: '!',
-    options: ['בּוֹא', 'לְכִי', 'בּוֹאִי'],
-    correct: 2,
-    hint: 'Addressing a female = F imperative = <strong>בּוֹאִי</strong>',
-    feedback: {
-      rule: 'דָּן אוֹמֵר לְתָמָר: <strong>בּוֹאִי</strong>! = Come! (to a female)<br>M: בּוֹא / F: בּוֹאִי<br>F imperatives add יִ',
-      sentence: 'בּוֹאִי, תָּמָר!'
+   },
+   {
+    "en": "There is a storeroom next to the house. <em>(Storeroom / Warehouse)</em>",
+    "pre": "יֵשׁ",
+    "post": "עַל יַד הַבַּיִת.",
+    "options": [
+     "שׁוּרָה",
+     "מְזוּמָּן",
+     "מַחְסָן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Storeroom / Warehouse</strong>",
+    "feedback": {
+     "rule": "<strong>מַחְסָן</strong> = Storeroom / Warehouse",
+     "sentence": "יֵשׁ מַחְסָן עַל יַד הַבַּיִת."
     }
-  },
-  {
-    en: 'The teacher to the class: "<em>Write</em> the new words!"',
-    pre: 'הַמּוֹרָה:',
-    post: 'אֶת הַמִּלִּים הַחֲדָשׁוֹת!',
-    options: ['כְּתוֹב', 'כִּתְבִי', 'כּוֹתֵב'],
-    correct: 0,
-    hint: 'Mixed class (m.pl or general) = M imperative = <strong>כְּתוֹב</strong>',
-    feedback: {
-      rule: '<strong>כְּתוֹב</strong> אֶת הַמִּלִּים! = Write the words!<br>M: כְּתוֹב / F: כִּתְבִי<br>כּוֹתֵב = writes (present, not command)',
-      sentence: 'כְּתוֹב אֶת הַמִּלִּים הַחֲדָשׁוֹת!'
+   },
+   {
+    "en": "Local produce (made in Israel). <em>(Produce / Products)</em>",
+    "pre": "",
+    "post": "הָאָרֶץ.",
+    "options": [
+     "תּוֹצֶרֶת",
+     "בִּנְיָין",
+     "שֶׁקֶט"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Produce / Products</strong>",
+    "feedback": {
+     "rule": "<strong>תּוֹצֶרֶת</strong> = Produce / Products",
+     "sentence": "תּוֹצֶרֶת הָאָרֶץ."
     }
-  },
-  {
-    en: 'Tamar to Dan: "<em>Listen</em>! I have news!"',
-    pre: 'תָּמָר:',
-    post: '! יֵשׁ לִי חֲדָשׁוֹת!',
-    options: ['שָׁמַע', 'שִׁמְעִי', 'שְׁמַע'],
-    correct: 2,
-    hint: 'To a male = M = <strong>שְׁמַע</strong>',
-    feedback: {
-      rule: '<strong>שְׁמַע</strong>! = Listen! (to a male)<br>M: שְׁמַע / F: שִׁמְעִי<br>שָׁמַע = he heard (past - not the same!)',
-      sentence: 'שְׁמַע! יֵשׁ לִי חֲדָשׁוֹת!'
+   },
+   {
+    "en": "The Carmel Market. <em>(Market)</em>",
+    "pre": "",
+    "post": "הַכַּרְמֶל.",
+    "options": [
+     "שָׂדֶה",
+     "שׁוּק",
+     "גֶּבֶר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Market</strong>",
+    "feedback": {
+     "rule": "<strong>שׁוּק</strong> = Market",
+     "sentence": "שׁוּק הַכַּרְמֶל."
     }
-  },
-  {
-    en: 'Dan wakes up and <em>showers</em> every morning.',
-    pre: 'דָּן מִתְעוֹרֵר וּ',
-    post: 'כָּל בּוֹקֶר.',
-    options: ['מִתְרַחֶצֶת', 'מִתְרַחֵץ', 'הִתְרַחֵץ'],
-    correct: 1,
-    hint: 'Dan = male, present = <strong>מִתְרַחֵץ</strong>',
-    feedback: {
-      rule: 'דָּן <strong>מִתְרַחֵץ</strong> כָּל בּוֹקֶר.<br>M present Hitpa\'el: מִתְרַחֵץ / F: מִתְרַחֶצֶת<br>Daily routine = Hitpa\'el binyan',
-      sentence: 'דָּן מִתְעוֹרֵר וּמִתְרַחֵץ כָּל בּוֹקֶר.'
+   },
+   {
+    "en": "A new building. <em>(Building)</em>",
+    "pre": "",
+    "post": "חָדָשׁ.",
+    "options": [
+     "בֵּיצָה",
+     "בִּנְיָין",
+     "חֵלֶק"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Building</strong>",
+    "feedback": {
+     "rule": "<strong>בִּנְיָין</strong> = Building<br>In grammar, בִּנְיָין is also a verb pattern",
+     "sentence": "בִּנְיָין חָדָשׁ."
     }
-  },
-  {
-    en: 'Dan: "<em>Give</em> me the book, please!"',
-    pre: 'דָּן:',
-    post: 'לִי אֶת הַסֵּפֶר, בְּבַקָּשָׁה!',
-    options: ['נָתַן', 'תְּנִי', 'תֵּן'],
-    correct: 2,
-    hint: 'Dan speaking (gender of speaker does not matter) / addressing a person = <strong>תֵּן</strong>',
-    feedback: {
-      rule: 'דָּן: <strong>תֵּן</strong> לִי אֶת הַסֵּפֶר!<br>M imperative of נתן: תֵּן (irregular)<br>Past: נָתַן / Present: נוֹתֵן / Command: תֵּן',
-      sentence: 'תֵּן לִי אֶת הַסֵּפֶר, בְּבַקָּשָׁה!'
+   },
+   {
+    "en": "He is a young man. <em>(Man)</em>",
+    "pre": "הוּא",
+    "post": "צָעִיר.",
+    "options": [
+     "גֶּבֶר",
+     "תּוֹצֶרֶת",
+     "גִּינָּה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Man</strong>",
+    "feedback": {
+     "rule": "<strong>גֶּבֶר</strong> = Man",
+     "sentence": "הוּא גֶּבֶר צָעִיר."
     }
-  },
-  {
-    en: 'Tamar <em>gets dressed</em> quickly and goes out.',
-    pre: 'תָּמָר',
-    post: 'מַהֵר וְיוֹצֵאת.',
-    options: ['מִתְלַבֵּשׁ', 'מִתְלַבֶּשֶׁת', 'הִתְלַבְּשָׁה'],
-    correct: 1,
-    hint: 'Tamar = female, present = <strong>מִתְלַבֶּשֶׁת</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>מִתְלַבֶּשֶׁת</strong> מַהֵר.<br>F present Hitpa\'el: מִתְלַבֶּשֶׁת / M: מִתְלַבֵּשׁ',
-      sentence: 'תָּמָר מִתְלַבֶּשֶׁת מַהֵר וְיוֹצֵאת.'
+   },
+   {
+    "en": "First row. <em>(Row / Line)</em>",
+    "pre": "",
+    "post": "רִאשׁוֹנָה.",
+    "options": [
+     "מַחְסָן",
+     "שָׂדֶה",
+     "שׁוּרָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Row / Line</strong>",
+    "feedback": {
+     "rule": "<strong>שׁוּרָה</strong> = Row / Line",
+     "sentence": "שׁוּרָה רִאשׁוֹנָה."
     }
-  },
-  {
-    en: '"<em>Sit</em> down, Dan! We have time." (to a male)',
-    pre: '',
-    post: 'דָּן, יֵשׁ לָנוּ זְמַן.',
-    options: ['שִׁבִי', 'שֵׁב', 'שׁוֹשֵׁב'],
-    correct: 1,
-    hint: 'To a male = M imperative = <strong>שֵׁב</strong>',
-    feedback: {
-      rule: '<strong>שֵׁב</strong> דָּן! = Sit, Dan!<br>M: שֵׁב / F: שְׁבִי<br>שׁוֹשֵׁב = sitting (not a verb form)',
-      sentence: 'שֵׁב, דָּן! יֵשׁ לָנוּ זְמַן.'
+   },
+   {
+    "en": "I eat an egg in the morning. <em>(Egg)</em>",
+    "pre": "אֲנִי אוֹכֵל",
+    "post": "בַּבּוֹקֶר.",
+    "options": [
+     "שׁוּק",
+     "בֵּיצָה",
+     "מַחְסָן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Egg</strong>",
+    "feedback": {
+     "rule": "<strong>בֵּיצָה</strong> = Egg<br>plural: בֵּיצִים",
+     "sentence": "אֲנִי אוֹכֵל בֵּיצָה בַּבּוֹקֶר."
     }
-  },
-  {
-    en: 'Dan prepares himself for the lesson - it takes <em>about</em> ten minutes.',
-    pre: 'דָּן מִתְכּוֹנֵן לַשִּׁעוּר -',
-    post: 'עֶשֶׂר דַּקּוֹת.',
-    options: ['לְפָחוֹת', 'כְּבָר', 'בְּעֵרֶךְ'],
-    correct: 2,
-    hint: 'approximately = <strong>בְּעֵרֶךְ</strong>',
-    feedback: {
-      rule: 'לוֹקֵחַ <strong>בְּעֵרֶךְ</strong> עֶשֶׂר דַּקּוֹת = takes about ten minutes.<br>בְּעֵרֶךְ = approximately/about',
-      sentence: 'דָּן מִתְכּוֹנֵן לַשִּׁעוּר - בְּעֵרֶךְ עֶשֶׂר דַּקּוֹת.'
+   },
+   {
+    "en": "He takes eggs. <em>(Takes (m))</em>",
+    "pre": "הוּא",
+    "post": "בֵּיצִים.",
+    "options": [
+     "הִתְלַבֵּשׁ",
+     "לוֹקֵחַ",
+     "לָתֵת"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Takes (m)</strong>",
+    "feedback": {
+     "rule": "<strong>לוֹקֵחַ</strong> = Takes (m)<br>♂ לוֹקֵחַ · ♀ לוֹקַחַת",
+     "sentence": "הוּא לוֹקֵחַ בֵּיצִים."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "I want to give you (m) eggs. <em>(Gives (to give))</em>",
+    "pre": "אֲנִי רוֹצֶה",
+    "post": "לְךָ בֵּיצִים.",
+    "options": [
+     "לָתֵת",
+     "הִתְקַלֵּחַ",
+     "הִתְלַבֵּשׁ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Gives (to give)</strong>",
+    "feedback": {
+     "rule": "<strong>לָתֵת</strong> = Gives (to give)<br>נוֹתֵן = gives (already in lesson 6, the book lists it again)<br>New here: לָתֵת = to give (infinitive)",
+     "sentence": "אֲנִי רוֹצֶה לָתֵת לְךָ בֵּיצִים."
+    }
+   },
+   {
+    "en": "Part of the produce. <em>(Part / Share)</em>",
+    "pre": "",
+    "post": "מִן הַתּוֹצֶרֶת.",
+    "options": [
+     "גִּינָּה",
+     "בֵּיצָה",
+     "חֵלֶק"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Part / Share</strong>",
+    "feedback": {
+     "rule": "<strong>חֵלֶק</strong> = Part / Share",
+     "sentence": "חֵלֶק מִן הַתּוֹצֶרֶת."
+    }
+   },
+   {
+    "en": "He got dressed quickly. <em>(Got dressed (m))</em>",
+    "pre": "הוּא",
+    "post": "מַהֵר.",
+    "options": [
+     "לָתֵת",
+     "הִתְלַבֵּשׁ",
+     "שׁוֹלֵחַ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Got dressed (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הִתְלַבֵּשׁ</strong> = Got dressed (m)<br>Past tense · ♂ הִתְלַבֵּשׁ · ♀ הִתְלַבְּשָׁה<br>Present: מִתְלַבֵּשׁ",
+     "sentence": "הוּא הִתְלַבֵּשׁ מַהֵר."
+    }
+   },
+   {
+    "en": "I do it by myself. <em>(By myself)</em>",
+    "pre": "אֲנִי עוֹשֶׂה אֶת זֶה",
+    "post": ".",
+    "options": [
+     "בְּעַצְמִי",
+     "בְּעֵרֶךְ",
+     "לוֹקֵחַ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>By myself</strong>",
+    "feedback": {
+     "rule": "<strong>בְּעַצְמִי</strong> = By myself<br>בְּעַצְמִי = by myself · בְּעַצְמוֹ = by himself",
+     "sentence": "אֲנִי עוֹשֶׂה אֶת זֶה בְּעַצְמִי."
+    }
+   },
+   {
+    "en": "The child washed. <em>(Washed (himself) (m))</em>",
+    "pre": "הַיֶּלֶד",
+    "post": ".",
+    "options": [
+     "לוֹקֵחַ",
+     "הִתְרַחֵץ",
+     "לָתֵת"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Washed (himself) (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הִתְרַחֵץ</strong> = Washed (himself) (m)<br>Past tense · ♂ הִתְרַחֵץ · ♀ הִתְרַחֲצָה",
+     "sentence": "הַיֶּלֶד הִתְרַחֵץ."
+    }
+   },
+   {
+    "en": "He showered in the morning. <em>(Showered (m))</em>",
+    "pre": "הוּא",
+    "post": "בַּבּוֹקֶר.",
+    "options": [
+     "הִתְלַבֵּשׁ",
+     "הִתְקַלֵּחַ",
+     "לָתֵת"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Showered (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הִתְקַלֵּחַ</strong> = Showered (m)<br>Past tense · ♂ הִתְקַלֵּחַ · ♀ הִתְקַלְּחָה",
+     "sentence": "הוּא הִתְקַלֵּחַ בַּבּוֹקֶר."
+    }
+   },
+   {
+    "en": "He sends the produce to the market. <em>(Sends (m))</em>",
+    "pre": "הוּא",
+    "post": "אֶת הַתּוֹצֶרֶת לַשּׁוּק.",
+    "options": [
+     "לָתֵת",
+     "הִתְלַבֵּשׁ",
+     "שׁוֹלֵחַ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Sends (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שׁוֹלֵחַ</strong> = Sends (m)<br>♂ שׁוֹלֵחַ · ♀ שׁוֹלַחַת",
+     "sentence": "הוּא שׁוֹלֵחַ אֶת הַתּוֹצֶרֶת לַשּׁוּק."
+    }
+   },
+   {
+    "en": "Quiet, please! <em>(Quiet / Silence)</em>",
+    "pre": "",
+    "post": ", בְּבַקָּשָׁה!",
+    "options": [
+     "שֶׁקֶט",
+     "גֶּבֶר",
+     "תּוֹצֶרֶת"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Quiet / Silence</strong>",
+    "feedback": {
+     "rule": "<strong>שֶׁקֶט</strong> = Quiet / Silence",
+     "sentence": "שֶׁקֶט, בְּבַקָּשָׁה!"
+    }
+   },
+   {
+    "en": "About a hundred shekels. <em>(About / Approximately)</em>",
+    "pre": "",
+    "post": "מֵאָה שְׁקָלִים.",
+    "options": [
+     "בְּעַצְמִי",
+     "בְּעֵרֶךְ",
+     "שָׂדֶה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>About / Approximately</strong>",
+    "feedback": {
+     "rule": "<strong>בְּעֵרֶךְ</strong> = About / Approximately",
+     "sentence": "בְּעֵרֶךְ מֵאָה שְׁקָלִים."
+    }
+   },
+   {
+    "en": "This is a big bag. <em>(Bag)</em>",
+    "pre": "זֶה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "תִּיק",
+     "חֵלֶק",
+     "מַחְסָן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Bag</strong>",
+    "feedback": {
+     "rule": "<strong>תִּיק</strong> = Bag",
+     "sentence": "זֶה תִּיק גָּדוֹל."
+    }
+   },
+   {
+    "en": "We have a small garden. <em>(Garden)</em>",
+    "pre": "יֵשׁ לָנוּ",
+    "post": "קְטַנָּה.",
+    "options": [
+     "שׁוּרָה",
+     "מְזוּמָּן",
+     "גִּינָּה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Garden</strong>",
+    "feedback": {
+     "rule": "<strong>גִּינָּה</strong> = Garden",
+     "sentence": "יֵשׁ לָנוּ גִּינָּה קְטַנָּה."
+    }
+   },
+   {
+    "en": "Cash or credit? <em>(Cash / Credit)</em>",
+    "pre": "",
+    "post": "אוֹ אַשְׁרַאי?",
+    "options": [
+     "בֵּיצָה",
+     "שׁוּק",
+     "מְזוּמָּן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Cash / Credit</strong>",
+    "feedback": {
+     "rule": "<strong>מְזוּמָּן</strong> = Cash / Credit",
+     "sentence": "מְזוּמָּן אוֹ אַשְׁרַאי?"
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1279,7 +1798,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1523,7 +2042,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

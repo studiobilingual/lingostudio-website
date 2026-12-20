@@ -798,412 +798,978 @@ footer{
 <script>
 const LESSON_N = 13;
 const LESSON_DATA = {
-"shiur13_ex1":{
-    id:"shiur13_ex1",next:"shiur13_ex2",
-    name:"\u05d1\u05b8\u05bc\u05e2\u05b4\u05d9\u05e8 \u05d5\u05bc\u05d1\u05b7\u05db\u05b0\u05bc\u05e4\u05b8\u05e8",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 13 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'קִיבּוּץ',
-    translit: 'ki-BUTZ',
-    en: 'Kibbutz (communal settlement)',
-    example: 'דָּן מְבַקֵּר בְּקִיבּוּץ קָרוֹב לְתֵל אָבִיב.',
-    exampleEn: 'Dan visits a kibbutz near Tel Aviv.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'קִיבּוּץ = communal farm/village (collective ownership)\nמוֹשָׁב = cooperative village (private homes)\nכְּפָר = village (general)\nAll three are typically outside the city',
-    isReview: false
-  },
-  {
-    he: 'מוֹשָׁב',
-    translit: 'mo-SHAV',
-    en: 'Moshav (cooperative village)',
-    example: 'תָּמָר גָּדְלָה בְּמוֹשָׁב בַּגָּלִיל.',
-    exampleEn: 'Tamar grew up in a moshav in the Galilee.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'כְּפָר',
-    translit: 'ke-FAR',
-    en: 'Village',
-    example: 'בַּכְּפָר הַכֹּל שָׁקֵט וְיָפֶה.',
-    exampleEn: 'In the village everything is quiet and beautiful.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'שָׂדֶה',
-    translit: 'sa-DE',
-    en: 'Field',
-    example: 'דָּן רָץ בַּשָּׂדֶה בַּבּוֹקֶר.',
-    exampleEn: 'Dan ran in the field in the morning.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'בַּשָּׂדֶה = in the field\nשְׂדֵה תְּעוּפָה = airport (lit. field of flight)\nשָׂדֶה has unusual plural: שָׂדוֹת',
-    isReview: false
-  },
-  {
-    he: 'גַּן',
-    translit: 'gan',
-    en: 'Garden / Kindergarten',
-    example: 'יֵשׁ גַּן יָפֶה לְיַד הַבַּיִת שֶׁל תָּמָר.',
-    exampleEn: 'There is a beautiful garden near Tamar\'s house.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'גַּן = garden\nגַּן יְלָדִים / גַּן = kindergarten\nגַּן עֵדֶן = Garden of Eden\nגַּן חַיּוֹת = zoo (garden of animals)',
-    isReview: false
-  },
-  {
-    he: 'אֶתְמוֹל',
-    translit: 'et-MOL',
-    en: 'Yesterday',
-    example: 'אֶתְמוֹל דָּן נָסַע לְקִיבּוּץ.',
-    exampleEn: 'Yesterday Dan traveled to the kibbutz.',
-    pos: 'adv',
-    gender: null,
-    tip: 'אֶתְמוֹל = yesterday\nהַיּוֹם = today\nמָחָר = tomorrow\nWith past tense: אֶתְמוֹל הוּא נָסַע = yesterday he traveled',
-    isReview: false
-  },
-  {
-    he: 'תָּמִיד',
-    translit: 'ta-MID',
-    en: 'Always',
-    example: 'תָּמָר תָּמִיד עוֹזֶרֶת לְדָן.',
-    exampleEn: 'Tamar always helps Dan.',
-    pos: 'adv',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'קוֹדֶם',
-    translit: 'KO-dem',
-    en: 'First / Before (in time)',
-    example: 'קוֹדֶם אוֹכְלִים, אַחַר כָּךְ הוֹלְכִים.',
-    exampleEn: 'First we eat, then we go.',
-    pos: 'adv',
-    gender: null,
-    tip: 'קוֹדֶם = first/before (time sequence)\nאַחַר כָּךְ = afterwards\nCommon pair: קוֹדֶם... אַחַר כָּךְ... = first... then...',
-    isReview: false
-  },
-  {
-    he: 'אַחַר כָּךְ',
-    translit: 'a-KHAR KAKH',
-    en: 'Afterwards / Then',
-    example: 'דָּן אָכַל, וְאַחַר כָּךְ יָצָא לַגַּן.',
-    exampleEn: 'Dan ate, and afterwards he went out to the garden.',
-    pos: 'adv',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'מַהֵר',
-    translit: 'ma-HER',
-    en: 'Quickly / Hurry!',
-    example: 'מַהֵר! הָאוֹטוֹבּוּס נוֹסֵעַ!',
-    exampleEn: 'Hurry! The bus is leaving!',
-    pos: 'adv',
-    gender: null,
-    tip: 'מַהֵר = quickly (adverb)\nמַהֵר! = Hurry! (command)\nלְמַהֵר = to hurry (infinitive)\nOpposite: לְאַט = slowly',
-    isReview: false
-  },
-  {
-    he: 'יָצָא',
-    translit: 'ya-TZA',
-    en: 'Went out / Left (m)',
-    example: 'דָּן יָצָא מֵהַבַּיִת בְּשֶׁבַע.',
-    exampleEn: 'Dan left the house at seven.',
-    pos: 'verb',
-    gender: 'M',
-    tip: '♂ יָצָא · ♀ יָצְאָה\nRoot יצא — irregular: present הוּא יוֹצֵא\nPast pattern: קָמַץ under first letter + regular ending\nלָצֵאת = to go out (infinitive)',
-    isReview: false
-  },
-  {
-    he: 'יָצְאָה',
-    translit: 'yatz-A',
-    en: 'Went out / Left (f)',
-    example: 'תָּמָר יָצְאָה מֵהַמִּסְעָדָה מְאוּשֶּׁרֶת.',
-    exampleEn: 'Tamar left the restaurant happy.',
-    pos: 'verb',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'נָסַע',
-    translit: 'na-SA',
-    en: 'Traveled / Drove (m)',
-    example: 'אֶתְמוֹל דָּן נָסַע לְתֵל אָבִיב בְּאוֹטוֹבּוּס.',
-    exampleEn: 'Yesterday Dan traveled to Tel Aviv by bus.',
-    pos: 'verb',
-    gender: 'M',
-    tip: '♂ נָסַע · ♀ נָסְעָה\nלִנְסוֹעַ = to travel (infinitive)\nנוֹסֵעַ = travels (present m)\nUsed for any mode of transport',
-    isReview: false
-  },
-  {
-    he: 'נָסְעָה',
-    translit: 'nas-A',
-    en: 'Traveled / Drove (f)',
-    example: 'תָּמָר נָסְעָה לַמּוֹשָׁב לִרְאוֹת אֶת הַמִּשְׁפָּחָה.',
-    exampleEn: 'Tamar traveled to the moshav to see her family.',
-    pos: 'verb',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'רָאָה',
-    translit: 'ra-A',
-    en: 'Saw (m)',
-    example: 'דָּן רָאָה חָמוֹר בַּשָּׂדֶה וְצָחַק.',
-    exampleEn: 'Dan saw a donkey in the field and laughed.',
-    pos: 'verb',
-    gender: 'M',
-    tip: '♂ רָאָה · ♀ רָאֲתָה\nRoot ראה (irregular — ends in ה)\nPresent: רוֹאֶה (m) · רוֹאָה (f)\nלִרְאוֹת = to see',
-    isReview: false
-  },
-  {
-    he: 'רָאֲתָה',
-    translit: 'ra-a-TA',
-    en: 'Saw (f)',
-    example: 'תָּמָר רָאֲתָה אֶת דָּן וְחִיְּכָה.',
-    exampleEn: 'Tamar saw Dan and smiled.',
-    pos: 'verb',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'הַרְבֵּה',
-    translit: 'har-BE',
-    en: 'A lot / Many',
-    example: 'בַּקִּיבּוּץ יֵשׁ הַרְבֵּה עֲצִים וּפְרָחִים.',
-    exampleEn: 'In the kibbutz there are many trees and flowers.',
-    pos: 'adv',
-    gender: null,
-    tip: 'הַרְבֵּה = a lot / many (invariable — no M/F)\nהַרְבֵּה אֲנָשִׁים = many people\nהַרְבֵּה מַיִם = a lot of water\nOpposite: מְעַט = a little/few',
-    isReview: false
-  },
-  {
-    he: 'פְּגִישָׁה',
-    translit: 'pe-gi-SHA',
-    en: 'Meeting',
-    example: 'יֵשׁ לְדָן פְּגִישָׁה חֲשׁוּבָה הַיּוֹם.',
-    exampleEn: 'Dan has an important meeting today.',
-    pos: 'noun',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  }
-]
-  },
-  "shiur13_ex2":{
-    id:"shiur13_ex2",next:"shiur13_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 13 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'יָצָא',
-    translit: 'ya-TZA',
-    correct: 'Went out (m)',
-    options: ['Went out (m)', 'Went out (f)', 'Traveled (m)', 'Ran (m)'],
-    example: 'דָּן יָצָא מֵהַבַּיִת בְּשֶׁבַע.',
-    hint: '♂ יָצָא · ♀ יָצְאָה — past tense'
-  },
-  {
-    he: 'נָסְעָה',
-    translit: 'nas-A',
-    correct: 'Traveled (f)',
-    options: ['Traveled (f)', 'Traveled (m)', 'Went out (f)', 'Ran (f)'],
-    example: 'תָּמָר נָסְעָה לַמּוֹשָׁב.',
-    hint: '♀ past tense of נָסַע — note the ָה ending'
-  },
-  {
-    he: 'אֶתְמוֹל',
-    translit: 'et-MOL',
-    correct: 'Yesterday',
-    options: ['Yesterday', 'Today', 'Tomorrow', 'Before'],
-    example: 'אֶתְמוֹל הָיָה יוֹם טוֹב.',
-    hint: 'אֶתְמוֹל · הַיּוֹם · מָחָר = yesterday · today · tomorrow'
-  },
-  {
-    he: 'קִיבּוּץ',
-    translit: 'ki-BUTZ',
-    correct: 'Kibbutz',
-    options: ['Kibbutz', 'Moshav', 'Village', 'Field'],
-    example: 'דָּן בִּיקֵּר בְּקִיבּוּץ.',
-    hint: 'Communal settlement — collective ownership'
-  },
-  {
-    he: 'רָאָה',
-    translit: 'ra-A',
-    correct: 'Saw (m)',
-    options: ['Saw (m)', 'Saw (f)', 'Looked at (m)', 'Watched (m)'],
-    example: 'דָּן רָאָה חָמוֹר בַּשָּׂדֶה.',
-    hint: 'Irregular root ראה · ♀ רָאֲתָה'
-  },
-  {
-    he: 'קוֹדֶם',
-    translit: 'KO-dem',
-    correct: 'First / Before',
-    options: ['First / Before', 'Afterwards', 'Always', 'Quickly'],
-    example: 'קוֹדֶם לֶחֶם, אַחַר כָּךְ קָפֶה.',
-    hint: 'Pair: קוֹדֶם... אַחַר כָּךְ = first... then...'
-  },
-  {
-    he: 'מַהֵר',
-    translit: 'ma-HER',
-    correct: 'Quickly / Hurry!',
-    options: ['Quickly / Hurry!', 'Slowly', 'Always', 'First'],
-    example: 'מַהֵר! הָאוֹטוֹבּוּס בָּא!',
-    hint: 'Opposite: לְאַט = slowly'
-  },
-  {
-    he: 'הַרְבֵּה',
-    translit: 'har-BE',
-    correct: 'A lot / Many',
-    options: ['A lot / Many', 'A little', 'All', 'Some'],
-    example: 'יֵשׁ הַרְבֵּה אֲנָשִׁים בַּשּׁוּק.',
-    hint: 'No M/F — invariable. Opposite: מְעַט = few/little'
-  },
-  {
-    he: 'רָאֲתָה',
-    translit: 'ra-a-TA',
-    correct: 'Saw (f)',
-    options: ['Saw (f)', 'Saw (m)', 'She sees', 'She looked'],
-    example: 'תָּמָר רָאֲתָה אֶת דָּן.',
-    hint: '♀ past of רָאָה — irregular: רָאֲתָה (not רָאָה + ה)'
-  },
-  {
-    he: 'פְּגִישָׁה',
-    translit: 'pe-gi-SHA',
-    correct: 'Meeting',
-    options: ['Meeting', 'Visit', 'Conversation', 'Party'],
-    example: 'יֵשׁ לְדָן פְּגִישָׁה בְּתֵל אָבִיב.',
-    hint: 'From the root פגש = to meet'
-  }
-]
-  },
-  "shiur13_ex3":{
-    id:"shiur13_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 13 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan <em>went out</em> of the house at seven.',
-    pre: 'דָּן',
-    post: 'מֵהַבַּיִת בְּשֶׁבַע.',
-    options: ['יוֹצֵא', 'יָצְאָה', 'יָצָא'],
-    correct: 2,
-    hint: 'Dan = male, past → <strong>יָצָא</strong>',
-    feedback: {
-      rule: 'דָּן <strong>יָצָא</strong> מֵהַבַּיִת = Dan went out of the house.<br>♂ past: יָצָא · ♀ past: יָצְאָה · ♂ present: יוֹצֵא<br>Past tense pattern: קָמַץ under first root letter',
-      sentence: 'דָּן יָצָא מֵהַבַּיִת בְּשֶׁבַע.'
+ "shiur13_ex1": {
+  "id": "shiur13_ex1",
+  "next": "shiur13_ex2",
+  "name": "בַּתַּחֲנָה הַמֶּרְכָּזִית / הַפְּגִישָׁה",
+  "pill": "שיעור 13 · תרגיל 1",
+  "cards": [
+   {
+    "he": "תַּחֲנָה",
+    "translit": "ta-kha-NA",
+    "en": "Station / Stop",
+    "example": "זֹאת תַּחֲנָה מֶרְכָּזִית.",
+    "exampleEn": "This is a central station.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אוֹטוֹבּוּס",
+    "translit": "o-to-BUS",
+    "en": "Bus",
+    "example": "אוֹטוֹבּוּס מִסְפָּר חָמֵשׁ.",
+    "exampleEn": "Bus number five.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רַעַשׁ",
+    "translit": "RA-ash",
+    "en": "Noise",
+    "example": "יֵשׁ פֹּה רַעַשׁ.",
+    "exampleEn": "It is noisy here.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "קוּפָּה",
+    "translit": "ku-PA",
+    "en": "Ticket office / Cash desk",
+    "example": "אֵיפֹה יֵשׁ קוּפָּה?",
+    "exampleEn": "Where is there a ticket office?",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כַּרְטִיס",
+    "translit": "kar-TIS",
+    "en": "Ticket / Card",
+    "example": "כַּרְטִיס אֶחָד לִירוּשָׁלַיִם.",
+    "exampleEn": "One ticket to Jerusalem.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תּוֹר",
+    "translit": "tor",
+    "en": "Line / Queue / Turn",
+    "example": "יֵשׁ תּוֹר גָּדוֹל.",
+    "exampleEn": "There is a long line.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אֶמְצַע",
+    "translit": "em-TSA",
+    "en": "Middle",
+    "example": "הַתַּחֲנָה בְּאֶמְצַע הָעִיר.",
+    "exampleEn": "The station is in the middle of the city.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סוֹף",
+    "translit": "sof",
+    "en": "End",
+    "example": "סוֹף הַשָּׁבוּעַ.",
+    "exampleEn": "The end of the week (the weekend).",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "פְּגִישָׁה",
+    "translit": "pgi-SHA",
+    "en": "Meeting / Appointment",
+    "example": "יֵשׁ לִי פְּגִישָׁה.",
+    "exampleEn": "I have a meeting.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בָּחוּר",
+    "translit": "ba-KHUR",
+    "en": "Young man / Guy",
+    "example": "הוּא בָּחוּר טוֹב.",
+    "exampleEn": "He is a good guy.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ בָּחוּר · ♀ בַּחוּרָה",
+    "isReview": false
+   },
+   {
+    "he": "מֶרְכָּזִי",
+    "translit": "mer-ka-ZI",
+    "en": "Central (m)",
+    "example": "רְחוֹב מֶרְכָּזִי.",
+    "exampleEn": "A central street.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ מֶרְכָּזִי · ♀ מֶרְכָּזִית\nהַתַּחֲנָה הַמֶּרְכָּזִית = the central bus station",
+    "isReview": false
+   },
+   {
+    "he": "הַרְבֵּה",
+    "translit": "har-BE",
+    "en": "A lot / Many",
+    "example": "יֵשׁ הַרְבֵּה אֲנָשִׁים בַּתַּחֲנָה.",
+    "exampleEn": "There are a lot of people at the station.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "Already learned in lesson 7. The book lists it again here.",
+    "isReview": true
+   },
+   {
+    "he": "יָצָא",
+    "translit": "ya-TSA",
+    "en": "Went out / Left (m)",
+    "example": "הוּא יָצָא מִן הַבַּיִת.",
+    "exampleEn": "He left the house.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ יָצָא · ♀ יָצְאָה",
+    "isReview": false
+   },
+   {
+    "he": "יָרַד",
+    "translit": "ya-RAD",
+    "en": "Went down / Got off (m)",
+    "example": "הוּא יָרַד מִן הָאוֹטוֹבּוּס.",
+    "exampleEn": "He got off the bus.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ יָרַד · ♀ יָרְדָה",
+    "isReview": false
+   },
+   {
+    "he": "רָץ",
+    "translit": "rats",
+    "en": "Runs / Ran (m)",
+    "example": "הוּא רָץ לָאוֹטוֹבּוּס.",
+    "exampleEn": "He runs to the bus.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ רָץ · ♀ רָצָה",
+    "isReview": false
+   },
+   {
+    "he": "צָחַק",
+    "translit": "tsa-KHAK",
+    "en": "Laughed (m)",
+    "example": "הַבָּחוּר צָחַק.",
+    "exampleEn": "The guy laughed.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ צָחַק · ♀ צָחֲקָה",
+    "isReview": false
+   },
+   {
+    "he": "נָסַע",
+    "translit": "na-SA",
+    "en": "Traveled / Rode (m)",
+    "example": "אֶתְמוֹל הוּא נָסַע לְחֵיפָה.",
+    "exampleEn": "Yesterday he traveled to Haifa.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ נָסַע · ♀ נָסְעָה",
+    "isReview": false
+   },
+   {
+    "he": "רָאָה",
+    "translit": "ra-A",
+    "en": "Saw (m)",
+    "example": "הוּא רָאָה אֶת הָאוֹטוֹבּוּס.",
+    "exampleEn": "He saw the bus.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ רָאָה · ♀ רָאֲתָה",
+    "isReview": false
+   },
+   {
+    "he": "מַהֵר",
+    "translit": "ma-HER",
+    "en": "Quickly",
+    "example": "הוּא רָץ מַהֵר.",
+    "exampleEn": "He runs quickly.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "קוֹדֶם",
+    "translit": "KO-dem",
+    "en": "First / Before",
+    "example": "קוֹדֶם כַּרְטִיס, אַחַר כָּךְ אוֹטוֹבּוּס.",
+    "exampleEn": "First a ticket, then the bus.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תָּמִיד",
+    "translit": "ta-MID",
+    "en": "Always",
+    "example": "יֵשׁ תָּמִיד תּוֹר.",
+    "exampleEn": "There is always a line.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אוֹתִי",
+    "translit": "o-TI",
+    "en": "Me (object)",
+    "example": "הוּא רָאָה אוֹתִי.",
+    "exampleEn": "He saw me.",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": "אוֹתִי = me · אוֹתְךָ = you (m) · אוֹתוֹ = him",
+    "isReview": false
+   },
+   {
+    "he": "מָה שְׁלוֹמְךָ?",
+    "translit": "ma shlom-KHA",
+    "en": "How are you? (to m)",
+    "example": "שָׁלוֹם דָּן, מָה שְׁלוֹמְךָ?",
+    "exampleEn": "Hi Dan, how are you?",
+    "pos": "expression",
+    "gender": null,
+    "tip": "♂ מָה שְׁלוֹמְךָ? · ♀ מָה שְׁלוֹמֵךְ?\nFrom the book list of lesson 13",
+    "isReview": false
+   },
+   {
+    "he": "מְכוֹנִית",
+    "translit": "me-kho-NIT",
+    "en": "Car",
+    "example": "זֹאת מְכוֹנִית חֲדָשָׁה.",
+    "exampleEn": "This is a new car.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "From the book list of lesson 13",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur13_ex2": {
+  "id": "shiur13_ex2",
+  "next": "shiur13_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 13 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "תַּחֲנָה",
+    "translit": "ta-kha-NA",
+    "correct": "Station / Stop",
+    "options": [
+     "Station / Stop",
+     "Young man / Guy",
+     "Middle",
+     "Bus"
+    ],
+    "example": "זֹאת תַּחֲנָה מֶרְכָּזִית.",
+    "hint": "noun"
+   },
+   {
+    "he": "אוֹטוֹבּוּס",
+    "translit": "o-to-BUS",
+    "correct": "Bus",
+    "options": [
+     "Bus",
+     "Meeting / Appointment",
+     "Ticket / Card",
+     "Car"
+    ],
+    "example": "אוֹטוֹבּוּס מִסְפָּר חָמֵשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "רַעַשׁ",
+    "translit": "RA-ash",
+    "correct": "Noise",
+    "options": [
+     "Noise",
+     "Meeting / Appointment",
+     "Line / Queue / Turn",
+     "Car"
+    ],
+    "example": "יֵשׁ פֹּה רַעַשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "קוּפָּה",
+    "translit": "ku-PA",
+    "correct": "Ticket office / Cash desk",
+    "options": [
+     "Ticket office / Cash desk",
+     "End",
+     "Car",
+     "Station / Stop"
+    ],
+    "example": "אֵיפֹה יֵשׁ קוּפָּה?",
+    "hint": "noun"
+   },
+   {
+    "he": "כַּרְטִיס",
+    "translit": "kar-TIS",
+    "correct": "Ticket / Card",
+    "options": [
+     "Ticket / Card",
+     "End",
+     "Ticket office / Cash desk",
+     "Station / Stop"
+    ],
+    "example": "כַּרְטִיס אֶחָד לִירוּשָׁלַיִם.",
+    "hint": "noun"
+   },
+   {
+    "he": "תּוֹר",
+    "translit": "tor",
+    "correct": "Line / Queue / Turn",
+    "options": [
+     "Line / Queue / Turn",
+     "Car",
+     "Station / Stop",
+     "Ticket office / Cash desk"
+    ],
+    "example": "יֵשׁ תּוֹר גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "אֶמְצַע",
+    "translit": "em-TSA",
+    "correct": "Middle",
+    "options": [
+     "Middle",
+     "End",
+     "Young man / Guy",
+     "Bus"
+    ],
+    "example": "הַתַּחֲנָה בְּאֶמְצַע הָעִיר.",
+    "hint": "noun"
+   },
+   {
+    "he": "סוֹף",
+    "translit": "sof",
+    "correct": "End",
+    "options": [
+     "End",
+     "Noise",
+     "Middle",
+     "Bus"
+    ],
+    "example": "סוֹף הַשָּׁבוּעַ.",
+    "hint": "noun"
+   },
+   {
+    "he": "פְּגִישָׁה",
+    "translit": "pgi-SHA",
+    "correct": "Meeting / Appointment",
+    "options": [
+     "Meeting / Appointment",
+     "Middle",
+     "End",
+     "Station / Stop"
+    ],
+    "example": "יֵשׁ לִי פְּגִישָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "בָּחוּר",
+    "translit": "ba-KHUR",
+    "correct": "Young man / Guy",
+    "options": [
+     "Young man / Guy",
+     "Bus",
+     "Middle",
+     "Line / Queue / Turn"
+    ],
+    "example": "הוּא בָּחוּר טוֹב.",
+    "hint": "♂ בָּחוּר · ♀ בַּחוּרָה"
+   },
+   {
+    "he": "מֶרְכָּזִי",
+    "translit": "mer-ka-ZI",
+    "correct": "Central (m)",
+    "options": [
+     "Central (m)",
+     "Second (m)",
+     "Right / Correct (m)",
+     "Beautiful / Nice (m)"
+    ],
+    "example": "רְחוֹב מֶרְכָּזִי.",
+    "hint": "♂ מֶרְכָּזִי · ♀ מֶרְכָּזִית"
+   },
+   {
+    "he": "הַרְבֵּה",
+    "translit": "har-BE",
+    "correct": "A lot / Many",
+    "options": [
+     "A lot / Many",
+     "Quickly",
+     "First / Before",
+     "Always"
+    ],
+    "example": "יֵשׁ הַרְבֵּה אֲנָשִׁים בַּתַּחֲנָה.",
+    "hint": "Already learned in lesson 7. The book lists it again here."
+   },
+   {
+    "he": "יָצָא",
+    "translit": "ya-TSA",
+    "correct": "Went out / Left (m)",
+    "options": [
+     "Went out / Left (m)",
+     "Saw (m)",
+     "Runs / Ran (m)",
+     "Went down / Got off (m)"
+    ],
+    "example": "הוּא יָצָא מִן הַבַּיִת.",
+    "hint": "Past tense · ♂ יָצָא · ♀ יָצְאָה"
+   },
+   {
+    "he": "יָרַד",
+    "translit": "ya-RAD",
+    "correct": "Went down / Got off (m)",
+    "options": [
+     "Went down / Got off (m)",
+     "Went out / Left (m)",
+     "Traveled / Rode (m)",
+     "Laughed (m)"
+    ],
+    "example": "הוּא יָרַד מִן הָאוֹטוֹבּוּס.",
+    "hint": "Past tense · ♂ יָרַד · ♀ יָרְדָה"
+   },
+   {
+    "he": "רָץ",
+    "translit": "rats",
+    "correct": "Runs / Ran (m)",
+    "options": [
+     "Runs / Ran (m)",
+     "Saw (m)",
+     "Laughed (m)",
+     "Went down / Got off (m)"
+    ],
+    "example": "הוּא רָץ לָאוֹטוֹבּוּס.",
+    "hint": "♂ רָץ · ♀ רָצָה"
+   },
+   {
+    "he": "צָחַק",
+    "translit": "tsa-KHAK",
+    "correct": "Laughed (m)",
+    "options": [
+     "Laughed (m)",
+     "Saw (m)",
+     "Went out / Left (m)",
+     "Went down / Got off (m)"
+    ],
+    "example": "הַבָּחוּר צָחַק.",
+    "hint": "Past tense · ♂ צָחַק · ♀ צָחֲקָה"
+   },
+   {
+    "he": "נָסַע",
+    "translit": "na-SA",
+    "correct": "Traveled / Rode (m)",
+    "options": [
+     "Traveled / Rode (m)",
+     "Runs / Ran (m)",
+     "Saw (m)",
+     "Laughed (m)"
+    ],
+    "example": "אֶתְמוֹל הוּא נָסַע לְחֵיפָה.",
+    "hint": "Past tense · ♂ נָסַע · ♀ נָסְעָה"
+   },
+   {
+    "he": "רָאָה",
+    "translit": "ra-A",
+    "correct": "Saw (m)",
+    "options": [
+     "Saw (m)",
+     "Went down / Got off (m)",
+     "Runs / Ran (m)",
+     "Went out / Left (m)"
+    ],
+    "example": "הוּא רָאָה אֶת הָאוֹטוֹבּוּס.",
+    "hint": "Past tense · ♂ רָאָה · ♀ רָאֲתָה"
+   },
+   {
+    "he": "מַהֵר",
+    "translit": "ma-HER",
+    "correct": "Quickly",
+    "options": [
+     "Quickly",
+     "A lot / Many",
+     "Always",
+     "First / Before"
+    ],
+    "example": "הוּא רָץ מַהֵר.",
+    "hint": "adv"
+   },
+   {
+    "he": "קוֹדֶם",
+    "translit": "KO-dem",
+    "correct": "First / Before",
+    "options": [
+     "First / Before",
+     "Always",
+     "Quickly",
+     "A lot / Many"
+    ],
+    "example": "קוֹדֶם כַּרְטִיס, אַחַר כָּךְ אוֹטוֹבּוּס.",
+    "hint": "adv"
+   },
+   {
+    "he": "תָּמִיד",
+    "translit": "ta-MID",
+    "correct": "Always",
+    "options": [
+     "Always",
+     "A lot / Many",
+     "Quickly",
+     "First / Before"
+    ],
+    "example": "יֵשׁ תָּמִיד תּוֹר.",
+    "hint": "adv"
+   },
+   {
+    "he": "אוֹתִי",
+    "translit": "o-TI",
+    "correct": "Me (object)",
+    "options": [
+     "Me (object)",
+     "Which? (m)",
+     "They (m)",
+     "She"
+    ],
+    "example": "הוּא רָאָה אוֹתִי.",
+    "hint": "אוֹתִי = me · אוֹתְךָ = you (m) · אוֹתוֹ = him"
+   },
+   {
+    "he": "מָה שְׁלוֹמְךָ?",
+    "translit": "ma shlom-KHA",
+    "correct": "How are you? (to m)",
+    "options": [
+     "How are you? (to m)",
+     "Please / You're welcome",
+     "Thank God",
+     "Hello / Peace"
+    ],
+    "example": "שָׁלוֹם דָּן, מָה שְׁלוֹמְךָ?",
+    "hint": "♂ מָה שְׁלוֹמְךָ? · ♀ מָה שְׁלוֹמֵךְ?"
+   },
+   {
+    "he": "מְכוֹנִית",
+    "translit": "me-kho-NIT",
+    "correct": "Car",
+    "options": [
+     "Car",
+     "Meeting / Appointment",
+     "Ticket office / Cash desk",
+     "Station / Stop"
+    ],
+    "example": "זֹאת מְכוֹנִית חֲדָשָׁה.",
+    "hint": "From the book list of lesson 13"
+   }
+  ]
+ },
+ "shiur13_ex3": {
+  "id": "shiur13_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 13 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a central station. <em>(Station / Stop)</em>",
+    "pre": "זֹאת",
+    "post": "מֶרְכָּזִית.",
+    "options": [
+     "בָּחוּר",
+     "אוֹטוֹבּוּס",
+     "תַּחֲנָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Station / Stop</strong>",
+    "feedback": {
+     "rule": "<strong>תַּחֲנָה</strong> = Station / Stop",
+     "sentence": "זֹאת תַּחֲנָה מֶרְכָּזִית."
     }
-  },
-  {
-    en: 'Tamar <em>went out</em> happy.',
-    pre: 'תָּמָר',
-    post: 'מְאוּשֶּׁרֶת.',
-    options: ['יָצָא', 'יָצְאָה', 'יוֹצֵאת'],
-    correct: 1,
-    hint: 'Tamar = female, past → <strong>יָצְאָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>יָצְאָה</strong> מְאוּשֶּׁרֶת = Tamar left happy.<br>♀ past tense: יָצְאָה<br>Pattern: male form + ָה suffix → female past',
-      sentence: 'תָּמָר יָצְאָה מְאוּשֶּׁרֶת.'
+   },
+   {
+    "en": "Bus number five. <em>(Bus)</em>",
+    "pre": "",
+    "post": "מִסְפָּר חָמֵשׁ.",
+    "options": [
+     "פְּגִישָׁה",
+     "אוֹטוֹבּוּס",
+     "מְכוֹנִית"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Bus</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹטוֹבּוּס</strong> = Bus",
+     "sentence": "אוֹטוֹבּוּס מִסְפָּר חָמֵשׁ."
     }
-  },
-  {
-    en: 'Yesterday Dan <em>traveled</em> to Tel Aviv.',
-    pre: 'אֶתְמוֹל דָּן',
-    post: 'לְתֵל אָבִיב.',
-    options: ['נוֹסֵעַ', 'נָסְעָה', 'נָסַע'],
-    correct: 2,
-    hint: 'Dan = male, past → <strong>נָסַע</strong>',
-    feedback: {
-      rule: 'אֶתְמוֹל דָּן <strong>נָסַע</strong> לְתֵל אָבִיב.<br>♂ נָסַע · ♀ נָסְעָה · present נוֹסֵעַ<br>אֶתְמוֹל = yesterday — signals past tense!',
-      sentence: 'אֶתְמוֹל דָּן נָסַע לְתֵל אָבִיב.'
+   },
+   {
+    "en": "It is noisy here. <em>(Noise)</em>",
+    "pre": "יֵשׁ פֹּה",
+    "post": ".",
+    "options": [
+     "כַּרְטִיס",
+     "סוֹף",
+     "רַעַשׁ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Noise</strong>",
+    "feedback": {
+     "rule": "<strong>רַעַשׁ</strong> = Noise",
+     "sentence": "יֵשׁ פֹּה רַעַשׁ."
     }
-  },
-  {
-    en: 'Tamar <em>traveled</em> to the moshav.',
-    pre: 'תָּמָר',
-    post: 'לַמּוֹשָׁב.',
-    options: ['נָסְעָה', 'נָסַע', 'נוֹסַעַת'],
-    correct: 0,
-    hint: 'Tamar = female, past → <strong>נָסְעָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>נָסְעָה</strong> לַמּוֹשָׁב = Tamar traveled to the moshav.<br>♀ past = ♂ form but vowel shifts: נָסַע → נָסְעָה<br>The ָה ending is the feminine past marker',
-      sentence: 'תָּמָר נָסְעָה לַמּוֹשָׁב.'
+   },
+   {
+    "en": "Where is there a ticket office? <em>(Ticket office / Cash desk)</em>",
+    "pre": "אֵיפֹה יֵשׁ",
+    "post": "?",
+    "options": [
+     "אוֹטוֹבּוּס",
+     "קוּפָּה",
+     "פְּגִישָׁה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Ticket office / Cash desk</strong>",
+    "feedback": {
+     "rule": "<strong>קוּפָּה</strong> = Ticket office / Cash desk",
+     "sentence": "אֵיפֹה יֵשׁ קוּפָּה?"
     }
-  },
-  {
-    en: 'Dan <em>saw</em> a donkey in the field.',
-    pre: 'דָּן',
-    post: 'חָמוֹר בַּשָּׂדֶה.',
-    options: ['רוֹאֶה', 'רָאֲתָה', 'רָאָה'],
-    correct: 2,
-    hint: 'Dan = male, past → <strong>רָאָה</strong>',
-    feedback: {
-      rule: 'דָּן <strong>רָאָה</strong> חָמוֹר בַּשָּׂדֶה = Dan saw a donkey in the field.<br>♂ רָאָה · ♀ רָאֲתָה (irregular — not רָאְתָה)<br>Root ראה is irregular — ends in ה',
-      sentence: 'דָּן רָאָה חָמוֹר בַּשָּׂדֶה.'
+   },
+   {
+    "en": "One ticket to Jerusalem. <em>(Ticket / Card)</em>",
+    "pre": "",
+    "post": "אֶחָד לִירוּשָׁלַיִם.",
+    "options": [
+     "תּוֹר",
+     "רַעַשׁ",
+     "כַּרְטִיס"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Ticket / Card</strong>",
+    "feedback": {
+     "rule": "<strong>כַּרְטִיס</strong> = Ticket / Card",
+     "sentence": "כַּרְטִיס אֶחָד לִירוּשָׁלַיִם."
     }
-  },
-  {
-    en: 'Tamar <em>saw</em> Dan and smiled.',
-    pre: 'תָּמָר',
-    post: 'אֶת דָּן וְחִיְּכָה.',
-    options: ['רָאָה', 'רָאֲתָה', 'רוֹאָה'],
-    correct: 1,
-    hint: 'Tamar = female, past → <strong>רָאֲתָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>רָאֲתָה</strong> אֶת דָּן = Tamar saw Dan.<br>⚠️ Irregular feminine past: רָאֲתָה (not רָאְתָה)<br>The extra שְׁוָא marks the irregular root ראה',
-      sentence: 'תָּמָר רָאֲתָה אֶת דָּן וְחִיְּכָה.'
+   },
+   {
+    "en": "There is a long line. <em>(Line / Queue / Turn)</em>",
+    "pre": "יֵשׁ",
+    "post": "גָּדוֹל.",
+    "options": [
+     "סוֹף",
+     "רַעַשׁ",
+     "תּוֹר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Line / Queue / Turn</strong>",
+    "feedback": {
+     "rule": "<strong>תּוֹר</strong> = Line / Queue / Turn",
+     "sentence": "יֵשׁ תּוֹר גָּדוֹל."
     }
-  },
-  {
-    en: '<em>First</em> Dan ate, then he went out.',
-    pre: '',
-    post: 'דָּן אָכַל, וְאַחַר כָּךְ יָצָא.',
-    options: ['אַחַר כָּךְ', 'תָּמִיד', 'קוֹדֶם'],
-    correct: 2,
-    hint: 'First... then → <strong>קוֹדֶם</strong>... אַחַר כָּךְ',
-    feedback: {
-      rule: '<strong>קוֹדֶם</strong> אָכַל, וְאַחַר כָּךְ יָצָא = First he ate, then he went out.<br>קוֹדֶם = first/before · אַחַר כָּךְ = afterwards<br>Classic pair for narrating sequence of events',
-      sentence: 'קוֹדֶם דָּן אָכַל, וְאַחַר כָּךְ יָצָא.'
+   },
+   {
+    "en": "The end of the week (the weekend). <em>(End)</em>",
+    "pre": "",
+    "post": "הַשָּׁבוּעַ.",
+    "options": [
+     "סוֹף",
+     "כַּרְטִיס",
+     "תַּחֲנָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>End</strong>",
+    "feedback": {
+     "rule": "<strong>סוֹף</strong> = End",
+     "sentence": "סוֹף הַשָּׁבוּעַ."
     }
-  },
-  {
-    en: 'Yesterday Tamar <em>went out</em> to the field.',
-    pre: 'אֶתְמוֹל תָּמָר',
-    post: 'לַשָּׂדֶה.',
-    options: ['יָצָא', 'יָצְאָה', 'יְצָאָה'],
-    correct: 1,
-    hint: 'Tamar = female, past → <strong>יָצְאָה</strong> (not יָצָא!)',
-    feedback: {
-      rule: 'אֶתְמוֹל תָּמָר <strong>יָצְאָה</strong> לַשָּׂדֶה = Yesterday Tamar went out to the field.<br>Common error: using יָצָא for female subject.<br>Rule: past tense MUST agree with subject gender.',
-      sentence: 'אֶתְמוֹל תָּמָר יָצְאָה לַשָּׂדֶה.'
+   },
+   {
+    "en": "I have a meeting. <em>(Meeting / Appointment)</em>",
+    "pre": "יֵשׁ לִי",
+    "post": ".",
+    "options": [
+     "סוֹף",
+     "קוּפָּה",
+     "פְּגִישָׁה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Meeting / Appointment</strong>",
+    "feedback": {
+     "rule": "<strong>פְּגִישָׁה</strong> = Meeting / Appointment",
+     "sentence": "יֵשׁ לִי פְּגִישָׁה."
     }
-  },
-  {
-    en: 'Dan <em>traveled</em> to the kibbutz and <em>saw</em> many things.',
-    pre: 'דָּן',
-    post: 'לַקִּיבּוּץ וְ___ הַרְבֵּה דְּבָרִים.',
-    options: ['נָסְעָה · רָאָה', 'נָסַע · רָאָה', 'נָסַע · רָאֲתָה'],
-    correct: 1,
-    hint: 'Dan = male both times → <strong>נָסַע · רָאָה</strong>',
-    feedback: {
-      rule: 'דָּן <strong>נָסַע</strong> לַקִּיבּוּץ וְ<strong>רָאָה</strong> הַרְבֵּה דְּבָרִים.<br>Both verbs must agree with דָּן (male) throughout the sentence.<br>Mini-story pattern: past1 + ו + past2 = he did X and did Y',
-      sentence: 'דָּן נָסַע לַקִּיבּוּץ וְרָאָה הַרְבֵּה דְּבָרִים.'
+   },
+   {
+    "en": "He is a good guy. <em>(Young man / Guy)</em>",
+    "pre": "הוּא",
+    "post": "טוֹב.",
+    "options": [
+     "אוֹטוֹבּוּס",
+     "קוּפָּה",
+     "בָּחוּר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Young man / Guy</strong>",
+    "feedback": {
+     "rule": "<strong>בָּחוּר</strong> = Young man / Guy<br>♂ בָּחוּר · ♀ בַּחוּרָה",
+     "sentence": "הוּא בָּחוּר טוֹב."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "A central street. <em>(Central (m))</em>",
+    "pre": "רְחוֹב",
+    "post": ".",
+    "options": [
+     "מַהֵר",
+     "פְּגִישָׁה",
+     "מֶרְכָּזִי"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Central (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מֶרְכָּזִי</strong> = Central (m)<br>♂ מֶרְכָּזִי · ♀ מֶרְכָּזִית<br>הַתַּחֲנָה הַמֶּרְכָּזִית = the central bus station",
+     "sentence": "רְחוֹב מֶרְכָּזִי."
+    }
+   },
+   {
+    "en": "There are a lot of people at the station. <em>(A lot / Many)</em>",
+    "pre": "יֵשׁ",
+    "post": "אֲנָשִׁים בַּתַּחֲנָה.",
+    "options": [
+     "מַהֵר",
+     "תָּמִיד",
+     "הַרְבֵּה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>A lot / Many</strong>",
+    "feedback": {
+     "rule": "<strong>הַרְבֵּה</strong> = A lot / Many<br>Already learned in lesson 7. The book lists it again here.",
+     "sentence": "יֵשׁ הַרְבֵּה אֲנָשִׁים בַּתַּחֲנָה."
+    }
+   },
+   {
+    "en": "He left the house. <em>(Went out / Left (m))</em>",
+    "pre": "הוּא",
+    "post": "מִן הַבַּיִת.",
+    "options": [
+     "יָצָא",
+     "רָץ",
+     "נָסַע"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Went out / Left (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָצָא</strong> = Went out / Left (m)<br>Past tense · ♂ יָצָא · ♀ יָצְאָה",
+     "sentence": "הוּא יָצָא מִן הַבַּיִת."
+    }
+   },
+   {
+    "en": "He got off the bus. <em>(Went down / Got off (m))</em>",
+    "pre": "הוּא",
+    "post": "מִן הָאוֹטוֹבּוּס.",
+    "options": [
+     "צָחַק",
+     "יָרַד",
+     "רָץ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Went down / Got off (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָרַד</strong> = Went down / Got off (m)<br>Past tense · ♂ יָרַד · ♀ יָרְדָה",
+     "sentence": "הוּא יָרַד מִן הָאוֹטוֹבּוּס."
+    }
+   },
+   {
+    "en": "He runs to the bus. <em>(Runs / Ran (m))</em>",
+    "pre": "הוּא",
+    "post": "לָאוֹטוֹבּוּס.",
+    "options": [
+     "יָצָא",
+     "נָסַע",
+     "רָץ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Runs / Ran (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רָץ</strong> = Runs / Ran (m)<br>♂ רָץ · ♀ רָצָה",
+     "sentence": "הוּא רָץ לָאוֹטוֹבּוּס."
+    }
+   },
+   {
+    "en": "The guy laughed. <em>(Laughed (m))</em>",
+    "pre": "הַבָּחוּר",
+    "post": ".",
+    "options": [
+     "יָצָא",
+     "צָחַק",
+     "רָץ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Laughed (m)</strong>",
+    "feedback": {
+     "rule": "<strong>צָחַק</strong> = Laughed (m)<br>Past tense · ♂ צָחַק · ♀ צָחֲקָה",
+     "sentence": "הַבָּחוּר צָחַק."
+    }
+   },
+   {
+    "en": "Yesterday he traveled to Haifa. <em>(Traveled / Rode (m))</em>",
+    "pre": "אֶתְמוֹל הוּא",
+    "post": "לְחֵיפָה.",
+    "options": [
+     "רָאָה",
+     "רָץ",
+     "נָסַע"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Traveled / Rode (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נָסַע</strong> = Traveled / Rode (m)<br>Past tense · ♂ נָסַע · ♀ נָסְעָה",
+     "sentence": "אֶתְמוֹל הוּא נָסַע לְחֵיפָה."
+    }
+   },
+   {
+    "en": "He saw the bus. <em>(Saw (m))</em>",
+    "pre": "הוּא",
+    "post": "אֶת הָאוֹטוֹבּוּס.",
+    "options": [
+     "יָצָא",
+     "רָץ",
+     "רָאָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Saw (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רָאָה</strong> = Saw (m)<br>Past tense · ♂ רָאָה · ♀ רָאֲתָה",
+     "sentence": "הוּא רָאָה אֶת הָאוֹטוֹבּוּס."
+    }
+   },
+   {
+    "en": "He runs quickly. <em>(Quickly)</em>",
+    "pre": "הוּא רָץ",
+    "post": ".",
+    "options": [
+     "מַהֵר",
+     "תָּמִיד",
+     "הַרְבֵּה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Quickly</strong>",
+    "feedback": {
+     "rule": "<strong>מַהֵר</strong> = Quickly",
+     "sentence": "הוּא רָץ מַהֵר."
+    }
+   },
+   {
+    "en": "First a ticket, then the bus. <em>(First / Before)</em>",
+    "pre": "",
+    "post": "כַּרְטִיס, אַחַר כָּךְ אוֹטוֹבּוּס.",
+    "options": [
+     "תָּמִיד",
+     "מַהֵר",
+     "קוֹדֶם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>First / Before</strong>",
+    "feedback": {
+     "rule": "<strong>קוֹדֶם</strong> = First / Before",
+     "sentence": "קוֹדֶם כַּרְטִיס, אַחַר כָּךְ אוֹטוֹבּוּס."
+    }
+   },
+   {
+    "en": "There is always a line. <em>(Always)</em>",
+    "pre": "יֵשׁ",
+    "post": "תּוֹר.",
+    "options": [
+     "תָּמִיד",
+     "הַרְבֵּה",
+     "קוֹדֶם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Always</strong>",
+    "feedback": {
+     "rule": "<strong>תָּמִיד</strong> = Always",
+     "sentence": "יֵשׁ תָּמִיד תּוֹר."
+    }
+   },
+   {
+    "en": "He saw me. <em>(Me (object))</em>",
+    "pre": "הוּא רָאָה",
+    "post": ".",
+    "options": [
+     "אוֹתִי",
+     "צָחַק",
+     "מֶרְכָּזִי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Me (object)</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹתִי</strong> = Me (object)<br>אוֹתִי = me · אוֹתְךָ = you (m) · אוֹתוֹ = him",
+     "sentence": "הוּא רָאָה אוֹתִי."
+    }
+   },
+   {
+    "en": "Hi Dan, how are you? <em>(How are you? (to m))</em>",
+    "pre": "שָׁלוֹם דָּן,",
+    "post": "?",
+    "options": [
+     "מַהֵר",
+     "כַּרְטִיס",
+     "מָה שְׁלוֹמְךָ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>How are you? (to m)</strong>",
+    "feedback": {
+     "rule": "<strong>מָה שְׁלוֹמְךָ</strong> = How are you? (to m)<br>♂ מָה שְׁלוֹמְךָ? · ♀ מָה שְׁלוֹמֵךְ?<br>From the book list of lesson 13",
+     "sentence": "שָׁלוֹם דָּן, מָה שְׁלוֹמְךָ?"
+    }
+   },
+   {
+    "en": "This is a new car. <em>(Car)</em>",
+    "pre": "זֹאת",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "רַעַשׁ",
+     "מְכוֹנִית",
+     "כַּרְטִיס"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Car</strong>",
+    "feedback": {
+     "rule": "<strong>מְכוֹנִית</strong> = Car<br>From the book list of lesson 13",
+     "sentence": "זֹאת מְכוֹנִית חֲדָשָׁה."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1312,7 +1878,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1556,7 +2122,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

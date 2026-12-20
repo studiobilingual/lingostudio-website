@@ -798,412 +798,1018 @@ footer{
 <script>
 const LESSON_N = 14;
 const LESSON_DATA = {
-"shiur14_ex1":{
-    id:"shiur14_ex1",next:"shiur14_ex2",
-    name:"\u05d4\u05b7\u05d1\u05b7\u05bc\u05d9\u05b4\u05ea \u05d4\u05b6\u05d7\u05b8\u05d3\u05b8\u05e9\u05c1",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 14 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'דֶּלֶת',
-    translit: 'DE-let',
-    en: 'Door',
-    example: 'דָּן דּוֹפֵק עַל הַדֶּלֶת שֶׁל תָּמָר.',
-    exampleEn: 'Dan knocks on Tamar\'s door.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'דֶּלֶת (f) - to open: לִפְתּוֹחַ אֶת הַדֶּלֶת\nto close: לִסְגּוֹר אֶת הַדֶּלֶת',
-    isReview: false
-  },
-  {
-    he: 'חַלּוֹן',
-    translit: 'kha-LON',
-    en: 'Window',
-    example: 'תָּמָר פּוֹתַחַת אֶת הַחַלּוֹן - הָאֲוִויר טוֹב.',
-    exampleEn: 'Tamar opens the window - the air is good.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'וִילוֹן',
-    translit: 'vi-LON',
-    en: 'Curtain',
-    example: 'דָּן סָגַר אֶת הַוִּילוֹן כִּי הַשֶּׁמֶשׁ חֲזָקָה.',
-    exampleEn: 'Dan closed the curtain because the sun was strong.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אֲוִויר',
-    translit: 'a-VIR',
-    en: 'Air',
-    example: 'הָאֲוִויר בְּיִשְׂרָאֵל יָבֵשׁ בַּקַּיִץ.',
-    exampleEn: 'The air in Israel is dry in summer.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'אֲוִויר = air (still)\nרוּחַ = wind (moving)\nמַזְגָּן = air conditioner',
-    isReview: false
-  },
-  {
-    he: 'שֶׁמֶשׁ',
-    translit: 'SHE-mesh',
-    en: 'Sun',
-    example: 'הַשֶּׁמֶשׁ שׁוֹקַעַת בְּשֵׁשׁ בָּעֶרֶב.',
-    exampleEn: 'The sun sets at six in the evening.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'שֶׁמֶשׁ = sun (feminine)\nשָׁמַיִם = sky\nיֵשׁ שֶׁמֶשׁ = it is sunny',
-    isReview: false
-  },
-  {
-    he: 'אוֹר',
-    translit: 'or',
-    en: 'Light',
-    example: 'תָּמָר אָמְרָה לְדָן: תַּדְלִיק אֶת הָאוֹר!',
-    exampleEn: 'Tamar told Dan: Turn on the light!',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'לְהַדְלִיק אֶת הָאוֹר = to turn on the light\nלְכַבּוֹת אֶת הָאוֹר = to turn off the light',
-    isReview: false
-  },
-  {
-    he: 'רֶגַע',
-    translit: 'RE-ga',
-    en: 'Moment / Just a moment',
-    example: 'רֶגַע! אֲנִי בָּא!',
-    exampleEn: 'Just a moment! I am coming!',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'רֶגַע! = Just a moment! (very common)\nרֶגַע אֶחָד = one moment\nEssential for daily life in Israel!',
-    isReview: false
-  },
-  {
-    he: 'שְׂמֹאל / יָמִין',
-    translit: 'smo-L / ya-MIN',
-    en: 'Left / Right',
-    example: 'פְּנֵה יָמִינָה, אַחַר כָּךְ שְׂמֹאלָה - זֶה הַבַּיִת שֶׁל דָּן.',
-    exampleEn: 'Turn right, then left - that is Dan\'s house.',
-    pos: 'noun',
-    gender: 'both',
-    tip: 'יָמִין = right / שְׂמֹאל = left\nיָמִינָה = to the right (movement)\nשְׂמֹאלָה = to the left (movement)\nThe -ָה suffix marks direction',
-    isReview: false
-  },
-  {
-    he: 'מָקוֹם',
-    translit: 'ma-KOM',
-    en: 'Place',
-    example: 'זֶה מָקוֹם יָפֶה לָגוּר בּוֹ.',
-    exampleEn: 'This is a beautiful place to live.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מָקוֹם = place\nאֵין מָקוֹם = no space / no room\nבְּמָקוֹם = instead of',
-    isReview: false
-  },
-  {
-    he: 'שָׁכֵן',
-    translit: 'sha-KHEN',
-    en: 'Neighbor (m)',
-    example: 'תָּמָר הִיא הַשְּׁכֵנָה הַטּוֹבָה שֶׁל דָּן.',
-    exampleEn: 'Tamar is Dan\'s good neighbor.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'M: שָׁכֵן / F: שְׁכֵנָה / pl: שְׁכֵנִים\nשְׁכוּנָה = neighborhood (same root)',
-    isReview: false
-  },
-  {
-    he: 'סָגַר',
-    translit: 'sa-GAR',
-    en: 'Closed (m)',
-    example: 'דָּן סָגַר אֶת הַדֶּלֶת וְהָלַךְ לִישׁוֹן.',
-    exampleEn: 'Dan closed the door and went to sleep.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: סָגַר / F: סָגְרָה\nPresent: סוֹגֵר (m) / סוֹגֶרֶת (f)\nOpposite: פָּתַח = opened',
-    isReview: false
-  },
-  {
-    he: 'פָּתַח',
-    translit: 'pa-TAKH',
-    en: 'Opened (m)',
-    example: 'תָּמָר פָּתְחָה אֶת הַחַלּוֹן לִפְנֵי הַשֵּׁנָה.',
-    exampleEn: 'Tamar opened the window before sleep.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: פָּתַח / F: פָּתְחָה\nלִפְתּוֹחַ = to open (infinitive)\nOpposite: סָגַר = closed',
-    isReview: false
-  },
-  {
-    he: 'יָשַׁן',
-    translit: 'ya-SHAN',
-    en: 'Slept (m)',
-    example: 'דָּן יָשַׁן טוֹב הַלַּיְלָה.',
-    exampleEn: 'Dan slept well last night.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: יָשַׁן / F: יָשְׁנָה\nPresent: יָשֵׁן (m) - note: past vs present differ by one vowel!\nלִישׁוֹן = to sleep',
-    isReview: false
-  },
-  {
-    he: 'מַכִּיר',
-    translit: 'ma-KIR',
-    en: 'Knows / Recognizes (m)',
-    example: 'דָּן כְּבָר מַכִּיר אֶת הַשְּׁכֵנִים.',
-    exampleEn: 'Dan already knows the neighbors.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מַכִּיר / F: מַכִּירָה\nPersonal knowledge (people/places)\nCompare: יוֹדֵעַ = knows a fact',
-    isReview: false
-  },
-  {
-    he: 'קְצָת',
-    translit: 'ke-TZAT',
-    en: 'A little / Somewhat',
-    example: 'דָּן מֵבִין קְצָת עִבְרִית.',
-    exampleEn: 'Dan understands a little Hebrew.',
-    pos: 'adv',
-    gender: null,
-    tip: 'Invariable - no M/F\nקְצָת עִבְרִית = a little Hebrew\nOpposite: הַרְבֵּה = a lot',
-    isReview: false
-  },
-  {
-    he: 'כְּבָר',
-    translit: 'ke-VAR',
-    en: 'Already',
-    example: 'דָּן כְּבָר גָּר בָּאָרֶץ שָׁנָה.',
-    exampleEn: 'Dan already lives in the country for a year.',
-    pos: 'adv',
-    gender: null,
-    tip: 'כְּבָר = already\nכְּבָר לֹא = no longer\nOpposite: עֲדַיִן = still',
-    isReview: false
-  },
-  {
-    he: 'רוּחַ',
-    translit: 'RU-akh',
-    en: 'Wind',
-    example: 'יֵשׁ רוּחַ חֲזָקָה הַיּוֹם.',
-    exampleEn: 'There is a strong wind today.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'רוּחַ = wind (moving air)\nאֲוִויר = air (still)\nרוּחַ also means spirit/soul in Hebrew',
-    isReview: false
-  },
-  {
-    he: 'קְצָת עָיֵף',
-    translit: 'ke-TZAT a-YEF',
-    en: 'A little tired',
-    example: 'דָּן קְצָת עָיֵף אַחֲרֵי הַיּוֹם הָרִאשׁוֹן.',
-    exampleEn: 'Dan is a little tired after the first day.',
-    pos: 'expression',
-    gender: null,
-    tip: 'קְצָת + adjective = somewhat + adjective\nקְצָת עָיֵף = a little tired\nקְצָת רָעֵב = a little hungry\nקְצָת קַר = a little cold',
-    isReview: false
-  }
-]
-  },
-  "shiur14_ex2":{
-    id:"shiur14_ex2",next:"shiur14_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 14 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'סָגַר',
-    translit: 'sa-GAR',
-    correct: 'Closed (m)',
-    options: ['Closed (m)', 'Opened (m)', 'Closed (f)', 'Locks (m)'],
-    example: 'דָּן סָגַר אֶת הַדֶּלֶת.',
-    hint: 'M past / opposite: פָּתַח'
-  },
-  {
-    he: 'פָּתַח',
-    translit: 'pa-TAKH',
-    correct: 'Opened (m)',
-    options: ['Opened (m)', 'Closed (m)', 'Opened (f)', 'Opens (m)'],
-    example: 'דָּן פָּתַח אֶת הַחַלּוֹן.',
-    hint: 'M past / opposite: סָגַר / F: פָּתְחָה'
-  },
-  {
-    he: 'רֶגַע',
-    translit: 'RE-ga',
-    correct: 'Moment',
-    options: ['Moment', 'Second', 'Time', 'Hour'],
-    example: 'רֶגַע! אֲנִי בָּא!',
-    hint: 'Very common Israeli exclamation - "just a sec!"'
-  },
-  {
-    he: 'מַכִּיר',
-    translit: 'ma-KIR',
-    correct: 'Knows / Recognizes (m)',
-    options: ['Knows / Recognizes (m)', 'Understands (m)', 'Sees (m)', 'Meets (m)'],
-    example: 'דָּן מַכִּיר אֶת תָּמָר.',
-    hint: 'Personal knowledge of people/places / F: מַכִּירָה'
-  },
-  {
-    he: 'כְּבָר',
-    translit: 'ke-VAR',
-    correct: 'Already',
-    options: ['Already', 'Still', 'Yet', 'Again'],
-    example: 'כְּבָר שָׁעָה עֶשֶׂר! דָּן עֲדַיִן יָשֵׁן.',
-    hint: 'Opposite: עֲדַיִן = still'
-  },
-  {
-    he: 'שְׂמֹאל',
-    translit: 'smo-L',
-    correct: 'Left',
-    options: ['Left', 'Right', 'Straight', 'Back'],
-    example: 'פְּנֵה שְׂמֹאלָה אַחַר כָּךְ.',
-    hint: 'שְׂמֹאל / יָמִין - -ָה suffix = direction of movement'
-  },
-  {
-    he: 'יָשַׁן',
-    translit: 'ya-SHAN',
-    correct: 'Slept (m)',
-    options: ['Slept (m)', 'Slept (f)', 'Sleeps (m)', 'Rested (m)'],
-    example: 'דָּן יָשַׁן עַד תֵּשַׁע.',
-    hint: 'Past: יָשַׁן / Present: יָשֵׁן - one vowel apart!'
-  },
-  {
-    he: 'קְצָת',
-    translit: 'ke-TZAT',
-    correct: 'A little / Somewhat',
-    options: ['A little / Somewhat', 'A lot', 'Very', 'Nothing'],
-    example: 'דָּן עָיֵף קְצָת.',
-    hint: 'Invariable - no M/F / opposite: הַרְבֵּה'
-  },
-  {
-    he: 'אֲוִויר',
-    translit: 'a-VIR',
-    correct: 'Air',
-    options: ['Air', 'Wind', 'Light', 'Breath'],
-    example: 'הָאֲוִויר בַּחוּץ נָעִים.',
-    hint: 'אֲוִויר = still air / רוּחַ = moving wind'
-  },
-  {
-    he: 'שָׁכֵן',
-    translit: 'sha-KHEN',
-    correct: 'Neighbor (m)',
-    options: ['Neighbor (m)', 'Friend (m)', 'Roommate', 'Visitor'],
-    example: 'הַשָּׁכֵן שֶׁלִּי נָחְמָד.',
-    hint: 'M: שָׁכֵן / F: שְׁכֵנָה / neighborhood: שְׁכוּנָה'
-  }
-]
-  },
-  "shiur14_ex3":{
-    id:"shiur14_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 14 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan <em>closed</em> the door.',
-    pre: 'דָּן',
-    post: 'אֶת הַדֶּלֶת.',
-    options: ['סוֹגֵר', 'סָגְרָה', 'סָגַר'],
-    correct: 2,
-    hint: 'Male, past tense',
-    feedback: {
-      rule: 'דָּן <strong>סָגַר</strong> אֶת הַדֶּלֶת<br>M past: סָגַר / F past: סָגְרָה / M present: סוֹגֵר',
-      sentence: 'דָּן סָגַר אֶת הַדֶּלֶת.'
+ "shiur14_ex1": {
+  "id": "shiur14_ex1",
+  "next": "shiur14_ex2",
+  "name": "מָקוֹם טוֹב לְאִשְׁתִּי!",
+  "pill": "שיעור 14 · תרגיל 1",
+  "cards": [
+   {
+    "he": "מָקוֹם",
+    "translit": "ma-KOM",
+    "en": "Place / Seat",
+    "example": "יֵשׁ פֹּה מָקוֹם?",
+    "exampleEn": "Is there a seat here?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כְּבָר",
+    "translit": "kvar",
+    "en": "Already",
+    "example": "הוּא כְּבָר פֹּה.",
+    "exampleEn": "He is already here.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שְׂמֹאל / יָמִין",
+    "translit": "smol / ya-MIN",
+    "en": "Left / Right",
+    "example": "שְׂמֹאל אוֹ יָמִין?",
+    "exampleEn": "Left or right?",
+    "pos": "noun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְבַקֵּשׁ",
+    "translit": "me-va-KESH",
+    "en": "Asks for / Requests (m)",
+    "example": "הוּא מְבַקֵּשׁ מָקוֹם.",
+    "exampleEn": "He asks for a seat.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מְבַקֵּשׁ · ♀ מְבַקֶּשֶׁת\nמְבַקֵּשׁ = asks for something · שׁוֹאֵל = asks a question",
+    "isReview": false
+   },
+   {
+    "he": "חַלּוֹן",
+    "translit": "kha-LON",
+    "en": "Window",
+    "example": "זֶה חַלּוֹן גָּדוֹל.",
+    "exampleEn": "This is a big window.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "וִילוֹן",
+    "translit": "vi-LON",
+    "en": "Curtain",
+    "example": "יֵשׁ וִילוֹן עַל הַחַלּוֹן.",
+    "exampleEn": "There is a curtain on the window.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אֲוִויר",
+    "translit": "a-VIR",
+    "en": "Air",
+    "example": "אֲנִי צָרִיךְ אֲוִויר.",
+    "exampleEn": "I need air.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רוּחַ",
+    "translit": "RU-akh",
+    "en": "Wind / Spirit",
+    "example": "יֵשׁ רוּחַ קָרָה.",
+    "exampleEn": "There is a cold wind.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "רוּחַ is feminine",
+    "isReview": false
+   },
+   {
+    "he": "שֶׁמֶשׁ",
+    "translit": "SHE-mesh",
+    "en": "Sun",
+    "example": "יֵשׁ שֶׁמֶשׁ!",
+    "exampleEn": "It is sunny!",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אוֹר",
+    "translit": "or",
+    "en": "Light",
+    "example": "אוֹר הַשֶּׁמֶשׁ.",
+    "exampleEn": "Sunlight.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׁכֵן",
+    "translit": "sha-KHEN",
+    "en": "Neighbor (m)",
+    "example": "דָּן שָׁכֵן טוֹב.",
+    "exampleEn": "Dan is a good neighbor.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ שָׁכֵן · ♀ שְׁכֵנָה",
+    "isReview": false
+   },
+   {
+    "he": "נֶהָג",
+    "translit": "ne-HAG",
+    "en": "Driver (m)",
+    "example": "הוּא נֶהָג אוֹטוֹבּוּס.",
+    "exampleEn": "He is a bus driver.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ נֶהָג · ♀ נַהֶגֶת",
+    "isReview": false
+   },
+   {
+    "he": "רֶגַע",
+    "translit": "RE-ga",
+    "en": "Moment",
+    "example": "רַק רֶגַע!",
+    "exampleEn": "Just a moment!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סָגַר",
+    "translit": "sa-GAR",
+    "en": "Closed (m)",
+    "example": "הוּא סָגַר אֶת הַחַלּוֹן.",
+    "exampleEn": "He closed the window.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ סָגַר · ♀ סָגְרָה",
+    "isReview": false
+   },
+   {
+    "he": "פָּתַח",
+    "translit": "pa-TAKH",
+    "en": "Opened (m)",
+    "example": "הַנֶּהָג פָּתַח אֶת הַדֶּלֶת.",
+    "exampleEn": "The driver opened the door.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ פָּתַח · ♀ פָּתְחָה",
+    "isReview": false
+   },
+   {
+    "he": "יָשֵׁן",
+    "translit": "ya-SHEN",
+    "en": "Sleeps (m)",
+    "example": "הַיֶּלֶד יָשֵׁן.",
+    "exampleEn": "The child is sleeping.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ יָשֵׁן · ♀ יְשֵׁנָה\n⚠️ יָשֵׁן = sleeps · יָשָׁן = old (things)",
+    "isReview": false
+   },
+   {
+    "he": "מְעַשֵּׁן",
+    "translit": "me-a-SHEN",
+    "en": "Smokes (m)",
+    "example": "הוּא לֹא מְעַשֵּׁן.",
+    "exampleEn": "He does not smoke.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מְעַשֵּׁן · ♀ מְעַשֶּׁנֶת",
+    "isReview": false
+   },
+   {
+    "he": "דֶּלֶת",
+    "translit": "DE-let",
+    "en": "Door",
+    "example": "זֹאת דֶּלֶת חֲדָשָׁה.",
+    "exampleEn": "This is a new door.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כְּנִיסָה / יְצִיאָה",
+    "translit": "kni-SA / ye-tsi-A",
+    "en": "Entrance / Exit",
+    "example": "פֹּה כְּנִיסָה, שָׁם יְצִיאָה.",
+    "exampleEn": "Here is the entrance, there is the exit.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "In the book list together with דֶּלֶת (#284)",
+    "isReview": false
+   },
+   {
+    "he": "מַכִּיר",
+    "translit": "ma-KIR",
+    "en": "Knows (a person) (m)",
+    "example": "אַתָּה מַכִּיר אֶת דָּן?",
+    "exampleEn": "Do you (m) know Dan?",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מַכִּיר · ♀ מַכִּירָה\nמַכִּיר = know a person/place · יוֹדֵעַ = know a fact",
+    "isReview": false
+   },
+   {
+    "he": "מַבִּיט",
+    "translit": "ma-BIT",
+    "en": "Looks (m)",
+    "example": "הוּא מַבִּיט בַּתְּמוּנָה.",
+    "exampleEn": "He looks at the picture.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מַבִּיט · ♀ מַבִּיטָה",
+    "isReview": false
+   },
+   {
+    "he": "רַע",
+    "translit": "ra",
+    "en": "Bad (m)",
+    "example": "זֶה לֹא רַע!",
+    "exampleEn": "That's not bad!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רַע · ♀ רָעָה",
+    "isReview": false
+   },
+   {
+    "he": "קְצָת",
+    "translit": "ktsat",
+    "en": "A bit / A little",
+    "example": "אֲנִי מְדַבֵּר קְצָת עִבְרִית.",
+    "exampleEn": "I speak a little Hebrew.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "קְצָת = מְעַט (lesson 4)",
+    "isReview": false
+   },
+   {
+    "he": "שֶׁ-",
+    "translit": "she-",
+    "en": "That / Who / Which",
+    "example": "אֲנִי יוֹדֵעַ שֶׁהוּא פֹּה.",
+    "exampleEn": "I know that he is here.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "שֶׁ- is attached to the next word",
+    "isReview": false
+   },
+   {
+    "he": "צַד",
+    "translit": "tsad",
+    "en": "Side",
+    "example": "צַד יָמִין.",
+    "exampleEn": "The right side.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "Also in the book list: אֶמְצַע = middle (lesson 13)",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur14_ex2": {
+  "id": "shiur14_ex2",
+  "next": "shiur14_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 14 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "מָקוֹם",
+    "translit": "ma-KOM",
+    "correct": "Place / Seat",
+    "options": [
+     "Place / Seat",
+     "Air",
+     "Sun",
+     "Moment"
+    ],
+    "example": "יֵשׁ פֹּה מָקוֹם?",
+    "hint": "noun"
+   },
+   {
+    "he": "כְּבָר",
+    "translit": "kvar",
+    "correct": "Already",
+    "options": [
+     "Already",
+     "A bit / A little",
+     "Where to?",
+     "Only"
+    ],
+    "example": "הוּא כְּבָר פֹּה.",
+    "hint": "adv"
+   },
+   {
+    "he": "שְׂמֹאל / יָמִין",
+    "translit": "smol / ya-MIN",
+    "correct": "Left / Right",
+    "options": [
+     "Left / Right",
+     "Side",
+     "Entrance / Exit",
+     "Window"
+    ],
+    "example": "שְׂמֹאל אוֹ יָמִין?",
+    "hint": "noun"
+   },
+   {
+    "he": "מְבַקֵּשׁ",
+    "translit": "me-va-KESH",
+    "correct": "Asks for / Requests (m)",
+    "options": [
+     "Asks for / Requests (m)",
+     "Sleeps (m)",
+     "Looks (m)",
+     "Opened (m)"
+    ],
+    "example": "הוּא מְבַקֵּשׁ מָקוֹם.",
+    "hint": "♂ מְבַקֵּשׁ · ♀ מְבַקֶּשֶׁת"
+   },
+   {
+    "he": "חַלּוֹן",
+    "translit": "kha-LON",
+    "correct": "Window",
+    "options": [
+     "Window",
+     "Neighbor (m)",
+     "Entrance / Exit",
+     "Light"
+    ],
+    "example": "זֶה חַלּוֹן גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "וִילוֹן",
+    "translit": "vi-LON",
+    "correct": "Curtain",
+    "options": [
+     "Curtain",
+     "Sun",
+     "Moment",
+     "Entrance / Exit"
+    ],
+    "example": "יֵשׁ וִילוֹן עַל הַחַלּוֹן.",
+    "hint": "noun"
+   },
+   {
+    "he": "אֲוִויר",
+    "translit": "a-VIR",
+    "correct": "Air",
+    "options": [
+     "Air",
+     "Sun",
+     "Entrance / Exit",
+     "Curtain"
+    ],
+    "example": "אֲנִי צָרִיךְ אֲוִויר.",
+    "hint": "noun"
+   },
+   {
+    "he": "רוּחַ",
+    "translit": "RU-akh",
+    "correct": "Wind / Spirit",
+    "options": [
+     "Wind / Spirit",
+     "Curtain",
+     "Entrance / Exit",
+     "Light"
+    ],
+    "example": "יֵשׁ רוּחַ קָרָה.",
+    "hint": "רוּחַ is feminine"
+   },
+   {
+    "he": "שֶׁמֶשׁ",
+    "translit": "SHE-mesh",
+    "correct": "Sun",
+    "options": [
+     "Sun",
+     "Curtain",
+     "Door",
+     "Moment"
+    ],
+    "example": "יֵשׁ שֶׁמֶשׁ!",
+    "hint": "noun"
+   },
+   {
+    "he": "אוֹר",
+    "translit": "or",
+    "correct": "Light",
+    "options": [
+     "Light",
+     "Wind / Spirit",
+     "Entrance / Exit",
+     "Door"
+    ],
+    "example": "אוֹר הַשֶּׁמֶשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "שָׁכֵן",
+    "translit": "sha-KHEN",
+    "correct": "Neighbor (m)",
+    "options": [
+     "Neighbor (m)",
+     "Door",
+     "Side",
+     "Moment"
+    ],
+    "example": "דָּן שָׁכֵן טוֹב.",
+    "hint": "♂ שָׁכֵן · ♀ שְׁכֵנָה"
+   },
+   {
+    "he": "נֶהָג",
+    "translit": "ne-HAG",
+    "correct": "Driver (m)",
+    "options": [
+     "Driver (m)",
+     "Neighbor (m)",
+     "Place / Seat",
+     "Window"
+    ],
+    "example": "הוּא נֶהָג אוֹטוֹבּוּס.",
+    "hint": "♂ נֶהָג · ♀ נַהֶגֶת"
+   },
+   {
+    "he": "רֶגַע",
+    "translit": "RE-ga",
+    "correct": "Moment",
+    "options": [
+     "Moment",
+     "Entrance / Exit",
+     "Side",
+     "Light"
+    ],
+    "example": "רַק רֶגַע!",
+    "hint": "noun"
+   },
+   {
+    "he": "סָגַר",
+    "translit": "sa-GAR",
+    "correct": "Closed (m)",
+    "options": [
+     "Closed (m)",
+     "Opened (m)",
+     "Smokes (m)",
+     "Sleeps (m)"
+    ],
+    "example": "הוּא סָגַר אֶת הַחַלּוֹן.",
+    "hint": "Past tense · ♂ סָגַר · ♀ סָגְרָה"
+   },
+   {
+    "he": "פָּתַח",
+    "translit": "pa-TAKH",
+    "correct": "Opened (m)",
+    "options": [
+     "Opened (m)",
+     "Asks for / Requests (m)",
+     "Smokes (m)",
+     "Looks (m)"
+    ],
+    "example": "הַנֶּהָג פָּתַח אֶת הַדֶּלֶת.",
+    "hint": "Past tense · ♂ פָּתַח · ♀ פָּתְחָה"
+   },
+   {
+    "he": "יָשֵׁן",
+    "translit": "ya-SHEN",
+    "correct": "Sleeps (m)",
+    "options": [
+     "Sleeps (m)",
+     "Knows (a person) (m)",
+     "Asks for / Requests (m)",
+     "Opened (m)"
+    ],
+    "example": "הַיֶּלֶד יָשֵׁן.",
+    "hint": "♂ יָשֵׁן · ♀ יְשֵׁנָה"
+   },
+   {
+    "he": "מְעַשֵּׁן",
+    "translit": "me-a-SHEN",
+    "correct": "Smokes (m)",
+    "options": [
+     "Smokes (m)",
+     "Opened (m)",
+     "Looks (m)",
+     "Sleeps (m)"
+    ],
+    "example": "הוּא לֹא מְעַשֵּׁן.",
+    "hint": "♂ מְעַשֵּׁן · ♀ מְעַשֶּׁנֶת"
+   },
+   {
+    "he": "דֶּלֶת",
+    "translit": "DE-let",
+    "correct": "Door",
+    "options": [
+     "Door",
+     "Curtain",
+     "Wind / Spirit",
+     "Air"
+    ],
+    "example": "זֹאת דֶּלֶת חֲדָשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "כְּנִיסָה / יְצִיאָה",
+    "translit": "kni-SA / ye-tsi-A",
+    "correct": "Entrance / Exit",
+    "options": [
+     "Entrance / Exit",
+     "Door",
+     "Wind / Spirit",
+     "Place / Seat"
+    ],
+    "example": "פֹּה כְּנִיסָה, שָׁם יְצִיאָה.",
+    "hint": "In the book list together with דֶּלֶת (#284)"
+   },
+   {
+    "he": "מַכִּיר",
+    "translit": "ma-KIR",
+    "correct": "Knows (a person) (m)",
+    "options": [
+     "Knows (a person) (m)",
+     "Sleeps (m)",
+     "Closed (m)",
+     "Asks for / Requests (m)"
+    ],
+    "example": "אַתָּה מַכִּיר אֶת דָּן?",
+    "hint": "♂ מַכִּיר · ♀ מַכִּירָה"
+   },
+   {
+    "he": "מַבִּיט",
+    "translit": "ma-BIT",
+    "correct": "Looks (m)",
+    "options": [
+     "Looks (m)",
+     "Smokes (m)",
+     "Closed (m)",
+     "Asks for / Requests (m)"
+    ],
+    "example": "הוּא מַבִּיט בַּתְּמוּנָה.",
+    "hint": "♂ מַבִּיט · ♀ מַבִּיטָה"
+   },
+   {
+    "he": "רַע",
+    "translit": "ra",
+    "correct": "Bad (m)",
+    "options": [
+     "Bad (m)",
+     "Hard / Difficult (m)",
+     "Right / Correct (m)",
+     "Big (m)"
+    ],
+    "example": "זֶה לֹא רַע!",
+    "hint": "♂ רַע · ♀ רָעָה"
+   },
+   {
+    "he": "קְצָת",
+    "translit": "ktsat",
+    "correct": "A bit / A little",
+    "options": [
+     "A bit / A little",
+     "Already",
+     "Now",
+     "Only"
+    ],
+    "example": "אֲנִי מְדַבֵּר קְצָת עִבְרִית.",
+    "hint": "קְצָת = מְעַט (lesson 4)"
+   },
+   {
+    "he": "שֶׁ-",
+    "translit": "she-",
+    "correct": "That / Who / Which",
+    "options": [
+     "That / Who / Which",
+     "Here is / Here are",
+     "All / Every",
+     "Yes"
+    ],
+    "example": "אֲנִי יוֹדֵעַ שֶׁהוּא פֹּה.",
+    "hint": "שֶׁ- is attached to the next word"
+   },
+   {
+    "he": "צַד",
+    "translit": "tsad",
+    "correct": "Side",
+    "options": [
+     "Side",
+     "Curtain",
+     "Place / Seat",
+     "Left / Right"
+    ],
+    "example": "צַד יָמִין.",
+    "hint": "Also in the book list: אֶמְצַע = middle (lesson 13)"
+   }
+  ]
+ },
+ "shiur14_ex3": {
+  "id": "shiur14_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 14 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "Is there a seat here? <em>(Place / Seat)</em>",
+    "pre": "יֵשׁ פֹּה",
+    "post": "?",
+    "options": [
+     "שְׂמֹאל",
+     "דֶּלֶת",
+     "מָקוֹם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Place / Seat</strong>",
+    "feedback": {
+     "rule": "<strong>מָקוֹם</strong> = Place / Seat",
+     "sentence": "יֵשׁ פֹּה מָקוֹם?"
     }
-  },
-  {
-    en: 'Tamar <em>opened</em> the window.',
-    pre: 'תָּמָר',
-    post: 'אֶת הַחַלּוֹן.',
-    options: ['פָּתַח', 'פּוֹתַחַת', 'פָּתְחָה'],
-    correct: 2,
-    hint: 'Female, past tense',
-    feedback: {
-      rule: 'תָּמָר <strong>פָּתְחָה</strong> אֶת הַחַלּוֹן<br>F past pattern: M form + vowel shift + ָה',
-      sentence: 'תָּמָר פָּתְחָה אֶת הַחַלּוֹן.'
+   },
+   {
+    "en": "He is already here. <em>(Already)</em>",
+    "pre": "הוּא",
+    "post": "פֹּה.",
+    "options": [
+     "קְצָת",
+     "רַע",
+     "כְּבָר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Already</strong>",
+    "feedback": {
+     "rule": "<strong>כְּבָר</strong> = Already",
+     "sentence": "הוּא כְּבָר פֹּה."
     }
-  },
-  {
-    en: 'Dan <em>slept</em> well last night.',
-    pre: 'דָּן',
-    post: 'טוֹב הַלַּיְלָה.',
-    options: ['יָשְׁנָה', 'יָשֵׁן', 'יָשַׁן'],
-    correct: 2,
-    hint: 'Male, past - not present יָשֵׁן!',
-    feedback: {
-      rule: 'דָּן <strong>יָשַׁן</strong> טוֹב<br>Past: יָשַׁן / Present: יָשֵׁן - one vowel difference!',
-      sentence: 'דָּן יָשַׁן טוֹב הַלַּיְלָה.'
+   },
+   {
+    "en": "Left or right? <em>(Left / Right)</em>",
+    "pre": "",
+    "post": "אוֹ יָמִין?",
+    "options": [
+     "שָׁכֵן",
+     "שְׂמֹאל",
+     "חַלּוֹן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Left / Right</strong>",
+    "feedback": {
+     "rule": "<strong>שְׂמֹאל</strong> = Left / Right",
+     "sentence": "שְׂמֹאל אוֹ יָמִין?"
     }
-  },
-  {
-    en: 'Dan <em>already</em> knows all the neighbors.',
-    pre: 'דָּן',
-    post: 'מַכִּיר אֶת כָּל הַשְּׁכֵנִים.',
-    options: ['עֲדַיִן', 'עוֹד', 'כְּבָר'],
-    correct: 2,
-    hint: '"already" = כְּבָר',
-    feedback: {
-      rule: 'דָּן <strong>כְּבָר</strong> מַכִּיר אֶת הַשְּׁכֵנִים<br>כְּבָר = already / עֲדַיִן = still',
-      sentence: 'דָּן כְּבָר מַכִּיר אֶת כָּל הַשְּׁכֵנִים.'
+   },
+   {
+    "en": "He asks for a seat. <em>(Asks for / Requests (m))</em>",
+    "pre": "הוּא",
+    "post": "מָקוֹם.",
+    "options": [
+     "מְבַקֵּשׁ",
+     "מְעַשֵּׁן",
+     "פָּתַח"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Asks for / Requests (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְבַקֵּשׁ</strong> = Asks for / Requests (m)<br>♂ מְבַקֵּשׁ · ♀ מְבַקֶּשֶׁת<br>מְבַקֵּשׁ = asks for something · שׁוֹאֵל = asks a question",
+     "sentence": "הוּא מְבַקֵּשׁ מָקוֹם."
     }
-  },
-  {
-    en: 'The sun is <em>strong</em> today.',
-    pre: 'הַשֶּׁמֶשׁ',
-    post: 'הַיּוֹם.',
-    options: ['חָזָק', 'חֲזָקָה', 'חֲזָקִים'],
-    correct: 1,
-    hint: 'שֶׁמֶשׁ = feminine',
-    feedback: {
-      rule: 'הַשֶּׁמֶשׁ <strong>חֲזָקָה</strong> = The sun is strong<br>שֶׁמֶשׁ is feminine - adjective must be feminine: חֲזָקָה',
-      sentence: 'הַשֶּׁמֶשׁ חֲזָקָה הַיּוֹם.'
+   },
+   {
+    "en": "This is a big window. <em>(Window)</em>",
+    "pre": "זֶה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "אוֹר",
+     "חַלּוֹן",
+     "רוּחַ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Window</strong>",
+    "feedback": {
+     "rule": "<strong>חַלּוֹן</strong> = Window",
+     "sentence": "זֶה חַלּוֹן גָּדוֹל."
     }
-  },
-  {
-    en: 'Dan <em>already</em> lives here for a year.',
-    pre: 'דָּן',
-    post: 'גָּר פֹּה שָׁנָה.',
-    options: ['עֲדַיִן', 'עוֹד', 'כְּבָר'],
-    correct: 2,
-    hint: '"already" for completed time = כְּבָר',
-    feedback: {
-      rule: 'דָּן <strong>כְּבָר</strong> גָּר פֹּה שָׁנָה<br>כְּבָר = already (done/reached a point)<br>עֲדַיִן = still (ongoing, not yet finished)',
-      sentence: 'דָּן כְּבָר גָּר פֹּה שָׁנָה.'
+   },
+   {
+    "en": "There is a curtain on the window. <em>(Curtain)</em>",
+    "pre": "יֵשׁ",
+    "post": "עַל הַחַלּוֹן.",
+    "options": [
+     "וִילוֹן",
+     "אוֹר",
+     "רֶגַע"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Curtain</strong>",
+    "feedback": {
+     "rule": "<strong>וִילוֹן</strong> = Curtain",
+     "sentence": "יֵשׁ וִילוֹן עַל הַחַלּוֹן."
     }
-  },
-  {
-    en: 'Dan closed the curtain, Tamar opened the door.',
-    pre: 'דָּן',
-    post: 'אֶת הַוִּילוֹן, תָּמָר פָּתְחָה אֶת הַדֶּלֶת.',
-    options: ['סָגְרָה', 'סוֹגֵר', 'סָגַר'],
-    correct: 2,
-    hint: 'M subject = M verb',
-    feedback: {
-      rule: 'דָּן <strong>סָגַר</strong> - תָּמָר פָּתְחָה<br>Each verb agrees with its own subject',
-      sentence: 'דָּן סָגַר אֶת הַוִּילוֹן, תָּמָר פָּתְחָה אֶת הַדֶּלֶת.'
+   },
+   {
+    "en": "I need air. <em>(Air)</em>",
+    "pre": "אֲנִי צָרִיךְ",
+    "post": ".",
+    "options": [
+     "אֲוִויר",
+     "שָׁכֵן",
+     "וִילוֹן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Air</strong>",
+    "feedback": {
+     "rule": "<strong>אֲוִויר</strong> = Air",
+     "sentence": "אֲנִי צָרִיךְ אֲוִויר."
     }
-  },
-  {
-    en: 'Just a <em>moment</em>! Dan is coming!',
-    pre: '',
-    post: '! דָּן בָּא!',
-    options: ['זְמַן', 'שָׁנִיָּה', 'רֶגַע'],
-    correct: 2,
-    hint: 'The Israeli "just a sec!"',
-    feedback: {
-      rule: '<strong>רֶגַע</strong>! = Just a moment!<br>One of the most common words you will hear in Israel.',
-      sentence: 'רֶגַע! דָּן בָּא!'
+   },
+   {
+    "en": "There is a cold wind. <em>(Wind / Spirit)</em>",
+    "pre": "יֵשׁ",
+    "post": "קָרָה.",
+    "options": [
+     "אֲוִויר",
+     "רוּחַ",
+     "דֶּלֶת"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Wind / Spirit</strong>",
+    "feedback": {
+     "rule": "<strong>רוּחַ</strong> = Wind / Spirit<br>רוּחַ is feminine",
+     "sentence": "יֵשׁ רוּחַ קָרָה."
     }
-  },
-  {
-    en: 'Tamar <em>already</em> knows Dan\'s neighbor.',
-    pre: 'תָּמָר',
-    post: 'מַכִּירָה אֶת הַשָּׁכֵן שֶׁל דָּן.',
-    options: ['עֲדַיִן', 'עוֹד', 'כְּבָר'],
-    correct: 2,
-    hint: '"already" = כְּבָר',
-    feedback: {
-      rule: 'תָּמָר <strong>כְּבָר</strong> מַכִּירָה אֶת הַשָּׁכֵן<br>כְּבָר = already / F verb: מַכִּירָה',
-      sentence: 'תָּמָר כְּבָר מַכִּירָה אֶת הַשָּׁכֵן שֶׁל דָּן.'
+   },
+   {
+    "en": "It is sunny! <em>(Sun)</em>",
+    "pre": "יֵשׁ",
+    "post": "!",
+    "options": [
+     "צַד",
+     "שֶׁמֶשׁ",
+     "אֲוִויר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Sun</strong>",
+    "feedback": {
+     "rule": "<strong>שֶׁמֶשׁ</strong> = Sun",
+     "sentence": "יֵשׁ שֶׁמֶשׁ!"
     }
-  }
-]
-  }
+   },
+   {
+    "en": "Sunlight. <em>(Light)</em>",
+    "pre": "",
+    "post": "הַשֶּׁמֶשׁ.",
+    "options": [
+     "כְּנִיסָה",
+     "אוֹר",
+     "וִילוֹן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Light</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹר</strong> = Light",
+     "sentence": "אוֹר הַשֶּׁמֶשׁ."
+    }
+   },
+   {
+    "en": "Dan is a good neighbor. <em>(Neighbor (m))</em>",
+    "pre": "דָּן",
+    "post": "טוֹב.",
+    "options": [
+     "צַד",
+     "שָׁכֵן",
+     "מָקוֹם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Neighbor (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁכֵן</strong> = Neighbor (m)<br>♂ שָׁכֵן · ♀ שְׁכֵנָה",
+     "sentence": "דָּן שָׁכֵן טוֹב."
+    }
+   },
+   {
+    "en": "He is a bus driver. <em>(Driver (m))</em>",
+    "pre": "הוּא",
+    "post": "אוֹטוֹבּוּס.",
+    "options": [
+     "נֶהָג",
+     "רֶגַע",
+     "אוֹר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Driver (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נֶהָג</strong> = Driver (m)<br>♂ נֶהָג · ♀ נַהֶגֶת",
+     "sentence": "הוּא נֶהָג אוֹטוֹבּוּס."
+    }
+   },
+   {
+    "en": "Just a moment! <em>(Moment)</em>",
+    "pre": "רַק",
+    "post": "!",
+    "options": [
+     "רֶגַע",
+     "כְּנִיסָה",
+     "וִילוֹן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Moment</strong>",
+    "feedback": {
+     "rule": "<strong>רֶגַע</strong> = Moment",
+     "sentence": "רַק רֶגַע!"
+    }
+   },
+   {
+    "en": "He closed the window. <em>(Closed (m))</em>",
+    "pre": "הוּא",
+    "post": "אֶת הַחַלּוֹן.",
+    "options": [
+     "סָגַר",
+     "מַבִּיט",
+     "יָשֵׁן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Closed (m)</strong>",
+    "feedback": {
+     "rule": "<strong>סָגַר</strong> = Closed (m)<br>Past tense · ♂ סָגַר · ♀ סָגְרָה",
+     "sentence": "הוּא סָגַר אֶת הַחַלּוֹן."
+    }
+   },
+   {
+    "en": "The driver opened the door. <em>(Opened (m))</em>",
+    "pre": "הַנֶּהָג",
+    "post": "אֶת הַדֶּלֶת.",
+    "options": [
+     "פָּתַח",
+     "מַבִּיט",
+     "יָשֵׁן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Opened (m)</strong>",
+    "feedback": {
+     "rule": "<strong>פָּתַח</strong> = Opened (m)<br>Past tense · ♂ פָּתַח · ♀ פָּתְחָה",
+     "sentence": "הַנֶּהָג פָּתַח אֶת הַדֶּלֶת."
+    }
+   },
+   {
+    "en": "The child is sleeping. <em>(Sleeps (m))</em>",
+    "pre": "הַיֶּלֶד",
+    "post": ".",
+    "options": [
+     "יָשֵׁן",
+     "מְבַקֵּשׁ",
+     "מְעַשֵּׁן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Sleeps (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָשֵׁן</strong> = Sleeps (m)<br>♂ יָשֵׁן · ♀ יְשֵׁנָה<br>⚠️ יָשֵׁן = sleeps · יָשָׁן = old (things)",
+     "sentence": "הַיֶּלֶד יָשֵׁן."
+    }
+   },
+   {
+    "en": "He does not smoke. <em>(Smokes (m))</em>",
+    "pre": "הוּא לֹא",
+    "post": ".",
+    "options": [
+     "פָּתַח",
+     "מְעַשֵּׁן",
+     "יָשֵׁן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Smokes (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְעַשֵּׁן</strong> = Smokes (m)<br>♂ מְעַשֵּׁן · ♀ מְעַשֶּׁנֶת",
+     "sentence": "הוּא לֹא מְעַשֵּׁן."
+    }
+   },
+   {
+    "en": "This is a new door. <em>(Door)</em>",
+    "pre": "זֹאת",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "אוֹר",
+     "נֶהָג",
+     "דֶּלֶת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Door</strong>",
+    "feedback": {
+     "rule": "<strong>דֶּלֶת</strong> = Door",
+     "sentence": "זֹאת דֶּלֶת חֲדָשָׁה."
+    }
+   },
+   {
+    "en": "Here is the entrance, there is the exit. <em>(Entrance / Exit)</em>",
+    "pre": "פֹּה",
+    "post": ", שָׁם יְצִיאָה.",
+    "options": [
+     "רֶגַע",
+     "וִילוֹן",
+     "כְּנִיסָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Entrance / Exit</strong>",
+    "feedback": {
+     "rule": "<strong>כְּנִיסָה</strong> = Entrance / Exit<br>In the book list together with דֶּלֶת (#284)",
+     "sentence": "פֹּה כְּנִיסָה, שָׁם יְצִיאָה."
+    }
+   },
+   {
+    "en": "Do you (m) know Dan? <em>(Knows (a person) (m))</em>",
+    "pre": "אַתָּה",
+    "post": "אֶת דָּן?",
+    "options": [
+     "מַכִּיר",
+     "מַבִּיט",
+     "סָגַר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Knows (a person) (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מַכִּיר</strong> = Knows (a person) (m)<br>♂ מַכִּיר · ♀ מַכִּירָה<br>מַכִּיר = know a person/place · יוֹדֵעַ = know a fact",
+     "sentence": "אַתָּה מַכִּיר אֶת דָּן?"
+    }
+   },
+   {
+    "en": "He looks at the picture. <em>(Looks (m))</em>",
+    "pre": "הוּא",
+    "post": "בַּתְּמוּנָה.",
+    "options": [
+     "יָשֵׁן",
+     "מְעַשֵּׁן",
+     "מַבִּיט"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Looks (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מַבִּיט</strong> = Looks (m)<br>♂ מַבִּיט · ♀ מַבִּיטָה",
+     "sentence": "הוּא מַבִּיט בַּתְּמוּנָה."
+    }
+   },
+   {
+    "en": "That's not bad! <em>(Bad (m))</em>",
+    "pre": "זֶה לֹא",
+    "post": "!",
+    "options": [
+     "פָּתַח",
+     "רוּחַ",
+     "רַע"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Bad (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רַע</strong> = Bad (m)<br>♂ רַע · ♀ רָעָה",
+     "sentence": "זֶה לֹא רַע!"
+    }
+   },
+   {
+    "en": "I speak a little Hebrew. <em>(A bit / A little)</em>",
+    "pre": "אֲנִי מְדַבֵּר",
+    "post": "עִבְרִית.",
+    "options": [
+     "כְּבָר",
+     "רַע",
+     "קְצָת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>A bit / A little</strong>",
+    "feedback": {
+     "rule": "<strong>קְצָת</strong> = A bit / A little<br>קְצָת = מְעַט (lesson 4)",
+     "sentence": "אֲנִי מְדַבֵּר קְצָת עִבְרִית."
+    }
+   },
+   {
+    "en": "The right side. <em>(Side)</em>",
+    "pre": "",
+    "post": "יָמִין.",
+    "options": [
+     "שָׁכֵן",
+     "רוּחַ",
+     "צַד"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Side</strong>",
+    "feedback": {
+     "rule": "<strong>צַד</strong> = Side<br>Also in the book list: אֶמְצַע = middle (lesson 13)",
+     "sentence": "צַד יָמִין."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1312,7 +1918,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1556,7 +2162,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

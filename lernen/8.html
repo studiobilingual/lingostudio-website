@@ -798,362 +798,818 @@ footer{
 <script>
 const LESSON_N = 8;
 const LESSON_DATA = {
-"shiur8_ex1":{
-    id:"shiur8_ex1",next:"shiur8_ex2",
-    name:"\u05d1\u05b7\u05bc\u05de\u05b4\u05bc\u05e1\u05b0\u05e2\u05b8\u05d3\u05b8\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 8 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-
-  // ── RESTAURANT NOUNS — 6 cards ────────────────────────────────────
-  {
-    he: 'מִסְעָדָה', translit: 'mis-a-DA', en: 'Restaurant',
-    example: 'הֵם הוֹלְכִים לְמִסְעָדָה טוֹבָה.', exampleEn: 'They go to a good restaurant.',
-    pos: 'noun', gender: 'F',
-    tip: 'שם הפועל: לֶאֱכוֹל = to eat\nבַּמִּסְעָדָה = at the restaurant (בְּ + הַ + מִסְעָדָה)',
-    isReview: false
-  },
-  {
-    he: 'מָנָה', translit: 'ma-NA', en: 'Dish / Portion',
-    example: 'הִיא מַזְמִינָה מָנָה רִאשׁוֹנָה.', exampleEn: 'She orders a first course.',
-    pos: 'noun', gender: 'F',
-    tip: 'מָנָה רִאשׁוֹנָה = starter\nמָנָה עִיקָרִית = main course\nמָנָה אַחֲרוֹנָה = dessert',
-    isReview: false
-  },
-  {
-    he: 'מָרָק', translit: 'ma-RAK', en: 'Soup',
-    example: 'יֵשׁ מָרָק עוֹף הַיּוֹם.', exampleEn: 'There is chicken soup today.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'דָּג', translit: 'dag', en: 'Fish',
-    example: 'הוּא מַזְמִין דָּג עִם סָלָט.', exampleEn: 'He orders fish with salad.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'עוּגָה', translit: 'u-GA', en: 'Cake',
-    example: 'הִיא רוֹצָה עוּגָה עִם קָפֶה.', exampleEn: 'She wants cake with coffee.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'חֶשְׁבּוֹן', translit: 'khesh-BON', en: 'Bill (restaurant)',
-    example: 'הַחֶשְׁבּוֹן, בְּבַקָּשָׁה!', exampleEn: 'The bill, please!',
-    pos: 'noun', gender: 'M',
-    tip: 'חֶשְׁבּוֹן = bill in a restaurant\nAlso: bank account, calculation\nהַחֶשְׁבּוֹן בְּבַקָּשָׁה = Can we have the bill?',
-    isReview: false
-  },
-
-  // ── יֵשׁ / אֵין — 2 cards ──────────────────────────────────────────
-  {
-    he: 'יֵשׁ', translit: 'yesh', en: 'There is / There are',
-    example: 'יֵשׁ מָרָק הַיּוֹם? כֵּן, יֵשׁ!', exampleEn: 'Is there soup today? Yes, there is!',
-    pos: 'particle', gender: null,
-    tip: '⚠️ יֵשׁ וְאֵין — לא משתנים!\n<span class="tip-he">יֵשׁ מָרָק</span> ✓ (m)\n<span class="tip-he">יֵשׁ עוּגָה</span> ✓ (f)\n<span class="tip-he">יֵשׁ פֵּרוֹת</span> ✓ (pl)\nSame form always — no gender, no number!',
-    isReview: false
-  },
-  {
-    he: 'אֵין', translit: 'ein', en: 'There is no / There are no',
-    example: 'אֵין לֶחֶם הַיּוֹם.', exampleEn: 'There is no bread today.',
-    pos: 'particle', gender: null,
-    tip: '⚠️ אֵין — לא משתנה לעולם!\n<span class="tip-he">אֵין דָּג</span> ✓ (m singular)\n<span class="tip-he">אֵין עוּגָה</span> ✓ (f singular)\n<span class="tip-he">אֵין פֵּרוֹת</span> ✓ (plural)\nNever: ✗ אֵינָה or ✗ אֵינִים',
-    isReview: false
-  },
-
-  // ── VERBS — 3 M/F pairs = 6 cards ────────────────────────────────
-  {
-    he: 'רוֹצֶה', translit: 'ro-TZE', en: 'Wants (m)',
-    example: 'הוּא רוֹצֶה מָנָה רִאשׁוֹנָה.', exampleEn: 'He wants a starter.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">רוֹצֶה</span> · ♀ <span class="tip-he">רוֹצָה</span>\n⚠️ Both end in ה but vowel changes:\n♂ רוֹצֶ<strong>ה</strong> (tsere) · ♀ רוֹצָ<strong>ה</strong> (kamatz)',
-    isReview: false
-  },
-  {
-    he: 'רוֹצָה', translit: 'ro-TZA', en: 'Wants (f)',
-    example: 'הִיא רוֹצָה קָפֶה וְעוּגָה.', exampleEn: 'She wants coffee and cake.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'מַזְמִין', translit: 'maz-MIN', en: 'Orders (m)',
-    example: 'הוּא מַזְמִין דָּג וְסָלָט.', exampleEn: 'He orders fish and salad.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">מַזְמִין</span> · ♀ <span class="tip-he">מַזְמִינָה</span>\nשם הפועל: לְהַזְמִין = to order',
-    isReview: false
-  },
-  {
-    he: 'מַזְמִינָה', translit: 'maz-mi-NA', en: 'Orders (f)',
-    example: 'הִיא מַזְמִינָה מָרָק וְלֶחֶם.', exampleEn: 'She orders soup and bread.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'מְבַשֵּׁל', translit: 'me-va-SHEL', en: 'Cooks (m)',
-    example: 'הַטַּבָּח מְבַשֵּׁל מָרָק טוֹב.', exampleEn: 'The chef cooks good soup.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">מְבַשֵּׁל</span> · ♀ <span class="tip-he">מְבַשֶּׁלֶת</span>\nPi\'el binyan — note the dagesh in שּׁ',
-    isReview: false
-  },
-  {
-    he: 'מְבַשֶּׁלֶת', translit: 'me-va-SHE-let', en: 'Cooks (f)',
-    example: 'הִיא מְבַשֶּׁלֶת אֲרוּחַת בּוֹקֶר.', exampleEn: 'She cooks breakfast.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-
-  // ── DRINKS — 2 cards ────────────────────────────────────────────────
-  {
-    he: 'מַיִם', translit: 'MA-yim', en: 'Water',
-    example: 'בְּבַקָּשָׁה, מַיִם וְיַיִן לַשּׁוּלְחָן.', exampleEn: 'Water and wine for the table, please.',
-    pos: 'noun', gender: 'M',
-    tip: '<span class="tip-he">מַיִם</span> is grammatically plural but means water (uncountable).\nAlways use plural verbs with it:\nהַמַּיִם קָרִים = The water is cold (lit. cold-pl)',
-    isReview: false
-  },
-  {
-    he: 'יַיִן', translit: 'YA-yin', en: 'Wine',
-    example: 'הִיא מַזְמִינָה יַיִן אָדוֹם.', exampleEn: 'She orders red wine.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-
-  // ── EXPRESSIONS + ADJECTIVES — 4 cards ───────────────────────────────
-  {
-    he: 'בְּבַקָּשָׁה', translit: 'be-va-ka-SHA', en: 'Please / Here you go',
-    example: 'מָרָק, בְּבַקָּשָׁה!', exampleEn: 'Soup, please!',
-    pos: 'expression', gender: null,
-    tip: '2 meanings:\n1. <span class="tip-he">בְּבַקָּשָׁה</span> = please (when asking)\n2. <span class="tip-he">בְּבַקָּשָׁה</span> = here you go (when giving)',
-    isReview: false
-  },
-  {
-    he: 'טָעִים', translit: 'ta-IM', en: 'Tasty (m)',
-    example: 'הַמָּרָק טָעִים מְאוֹד!', exampleEn: 'The soup is very tasty!',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">טָעִים</span> · ♀ <span class="tip-he">טְעִימָה</span>\nהַמָּנָה טְעִימָה = the dish is tasty (f)',
-    isReview: false
-  },
-  {
-    he: 'אֲרוּחַת בּוֹקֶר', translit: 'a-ru-KHAT BO-ker', en: 'Breakfast',
-    example: 'הוּא אוֹכֵל אֲרוּחַת בּוֹקֶר בַּמָּלוֹן.', exampleEn: 'He eats breakfast at the hotel.',
-    pos: 'noun', gender: 'F',
-    tip: 'אֲרוּחַת בּוֹקֶר = breakfast (morning meal)\nאֲרוּחַת צָהֳרַיִם = lunch\nאֲרוּחַת עֶרֶב = dinner',
-    isReview: false
-  },
-  {
-    he: 'לֹא כָּל כָּךְ', translit: 'lo kol kakh', en: 'Not so much / Not really',
-    example: 'הָאוֹכֶל טָעִים? לֹא כָּל כָּךְ.', exampleEn: 'Is the food tasty? Not really.',
-    pos: 'expression', gender: null,
-    tip: '<span class="tip-he">לֹא כָּל כָּךְ</span> = not so much / not that great\nA polite way to say something is not good.\nMore polite than <span class="tip-he">לֹא טוֹב</span>.',
-    isReview: false
-  },
-
-]
-  },
-  "shiur8_ex2":{
-    id:"shiur8_ex2",next:"shiur8_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 8 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  // מוסחים משיעורים 1–7 בלבד ✓ — מוסחים קרובים בקטגוריה
-
-  {
-    he: 'מָרָק', translit: 'ma-RAK',
-    correct: 'Soup',
-    options: ['Soup', 'Salad', 'Fish', 'Bread'],
-    example: 'יֵשׁ מָרָק עוֹף הַיּוֹם?',
-    hint: 'food noun · masculine · found on every Israeli table'
-  },
-  {
-    he: 'רוֹצָה', translit: 'ro-TZA',
-    correct: 'Wants (f)',
-    options: ['Wants (f)', 'Wants (m)', 'Orders (f)', 'Cooks (f)'],
-    example: 'הִיא רוֹצָה קָפֶה וְעוּגָה.',
-    hint: '⚠️ ♂ רוֹצֶה (tsere) · ♀ רוֹצָה (kamatz) — vowel under צ changes!'
-  },
-  {
-    he: 'יֵשׁ', translit: 'yesh',
-    correct: 'There is / There are',
-    options: ['There is / There are', 'There is no', 'Has', 'Exists (m)'],
-    example: 'יֵשׁ עוּגָה הַיּוֹם.',
-    hint: '⚠️ does NOT change by gender or number — always יֵשׁ'
-  },
-  {
-    he: 'מַזְמִינָה', translit: 'maz-mi-NA',
-    correct: 'Orders (f)',
-    options: ['Orders (f)', 'Orders (m)', 'Wants (f)', 'Cooks (f)'],
-    example: 'הִיא מַזְמִינָה מָרָק וְלֶחֶם.',
-    hint: '♂ מַזְמִין · ♀ מַזְמִינָה — Hif\'il binyan'
-  },
-  {
-    he: 'אֵין', translit: 'ein',
-    correct: 'There is no',
-    options: ['There is no', 'There is', 'Nothing', 'Not'],
-    example: 'אֵין דָּג הַיּוֹם.',
-    hint: '⚠️ same as יֵשׁ — never changes form, regardless of gender or number'
-  },
-  {
-    he: 'חֶשְׁבּוֹן', translit: 'khesh-BON',
-    correct: 'Bill (restaurant)',
-    options: ['Bill (restaurant)', 'Meal', 'Portion', 'Account number'],
-    example: 'הַחֶשְׁבּוֹן, בְּבַקָּשָׁה!',
-    hint: 'הַחֶשְׁבּוֹן בְּבַקָּשָׁה = Can we have the bill, please?'
-  },
-  {
-    he: 'טָעִים', translit: 'ta-IM',
-    correct: 'Tasty (m)',
-    options: ['Tasty (m)', 'Good (m)', 'Big (m)', 'Fresh (m)'],
-    example: 'הַמָּרָק טָעִים מְאוֹד!',
-    hint: '♂ טָעִים · ♀ טְעִימָה — agree with the noun'
-  },
-  {
-    he: 'מְבַשֶּׁלֶת', translit: 'me-va-SHE-let',
-    correct: 'Cooks (f)',
-    options: ['Cooks (f)', 'Cooks (m)', 'Orders (f)', 'Eats (f)'],
-    example: 'הִיא מְבַשֶּׁלֶת אֲרוּחַת בּוֹקֶר.',
-    hint: '♂ מְבַשֵּׁל · ♀ מְבַשֶּׁלֶת — Pi\'el binyan'
-  },
-  {
-    he: 'אֲרוּחַת בּוֹקֶר', translit: 'a-ru-KHAT BO-ker',
-    correct: 'Breakfast',
-    options: ['Breakfast', 'Lunch', 'Dinner', 'Morning meal at work'],
-    example: 'הוּא אוֹכֵל אֲרוּחַת בּוֹקֶר בַּמָּלוֹן.',
-    hint: 'אֲרוּחָה = meal · בּוֹקֶר = morning → breakfast'
-  },
-  {
-    he: 'לֹא כָּל כָּךְ', translit: 'lo kol kakh',
-    correct: 'Not so much / Not really',
-    options: ['Not so much / Not really', 'Not at all', 'A little', 'Never mind'],
-    example: 'הָאוֹכֶל טָעִים? לֹא כָּל כָּךְ.',
-    hint: 'polite way to say something is not great — more subtle than לֹא טוֹב'
-  },
-]
-  },
-  "shiur8_ex3":{
-    id:"shiur8_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 8 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-
-  // 1 — יֵשׁ does not change (m noun)
-  {
-    en:      'Is there <em>soup</em> today? Yes, there is!',
-    pre:     '',
-    post:    'מָרָק הַיּוֹם? כֵּן,',
-    options: ['אֵין', 'יֵשׁ', 'יֵשְׁנוֹ'],
-    correct: 1,
-    hint: '<strong>יֵשׁ</strong> never changes — same for masculine, feminine, plural',
-    feedback: {
-      rule: '<strong>יֵשׁ</strong> מָרָק הַיּוֹם? — יֵשׁ does NOT change by gender or number.<br>♂ noun: יֵשׁ מָרָק ✓ · ♀ noun: יֵשׁ עוּגָה ✓ · plural: יֵשׁ פֵּרוֹת ✓<br>Always the same form!',
-      sentence: 'יֵשׁ מָרָק הַיּוֹם? כֵּן, יֵשׁ!'
+ "shiur8_ex1": {
+  "id": "shiur8_ex1",
+  "next": "shiur8_ex2",
+  "name": "הַמִּשְׁפָּחָה",
+  "pill": "שיעור 8 · תרגיל 1",
+  "cards": [
+   {
+    "he": "אֶרֶץ",
+    "translit": "E-rets",
+    "en": "Land / Country",
+    "example": "אֶרֶץ יִשְׂרָאֵל.",
+    "exampleEn": "The Land of Israel.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "בָּאָרֶץ = in Israel (everyday Hebrew)",
+    "isReview": false
+   },
+   {
+    "he": "צָבָא",
+    "translit": "tsa-VA",
+    "en": "Army",
+    "example": "הוּא חַיָּיל, הוּא בַּצָּבָא.",
+    "exampleEn": "He is a soldier, he is in the army.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אַבָּא (אָב)",
+    "translit": "A-ba (av)",
+    "en": "Dad (Father)",
+    "example": "אַבָּא עוֹבֵד בַּמִּשְׂרָד.",
+    "exampleEn": "Dad works at the office.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "אַבָּא = dad · אָב = father (formal)",
+    "isReview": false
+   },
+   {
+    "he": "אִמָּא (אֵם)",
+    "translit": "I-ma (em)",
+    "en": "Mom (Mother)",
+    "example": "אִמָּא מוֹרָה.",
+    "exampleEn": "Mom is a teacher.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "אִמָּא = mom · אֵם = mother (formal)",
+    "isReview": false
+   },
+   {
+    "he": "הוֹרִים",
+    "translit": "ho-RIM",
+    "en": "Parents",
+    "example": "הוֹרִים וִילָדִים.",
+    "exampleEn": "Parents and children.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גְּבֶרֶת",
+    "translit": "g'VE-ret",
+    "en": "Lady / Mrs.",
+    "example": "גְּבֶרֶת כֹּהֵן מוֹרָה.",
+    "exampleEn": "Mrs. Cohen is a teacher.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "אָדוֹן = Mr. · גְּבֶרֶת = Mrs.",
+    "isReview": false
+   },
+   {
+    "he": "אָח / אָחוֹת",
+    "translit": "akh / a-KHOT",
+    "en": "Brother / Sister",
+    "example": "דָּן וְרוּת: אָח וְאָחוֹת.",
+    "exampleEn": "Dan and Ruth: brother and sister.",
+    "pos": "noun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סַבָּא / סָבְתָא",
+    "translit": "SA-ba / SAV-ta",
+    "en": "Grandpa / Grandma",
+    "example": "סַבָּא גָּר בִּירוּשָׁלַיִם.",
+    "exampleEn": "Grandpa lives in Jerusalem.",
+    "pos": "noun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "דּוֹד / דּוֹדָה",
+    "translit": "dod / do-DA",
+    "en": "Uncle / Aunt",
+    "example": "דּוֹד מֹשֶׁה גָּר בְּחֵיפָה.",
+    "exampleEn": "Uncle Moshe lives in Haifa.",
+    "pos": "noun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "צָעִיר",
+    "translit": "tsa-IR",
+    "en": "Young (m)",
+    "example": "הוּא אִישׁ צָעִיר.",
+    "exampleEn": "He is a young man.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ צָעִיר · ♀ צְעִירָה",
+    "isReview": false
+   },
+   {
+    "he": "בֵּן / בַּת",
+    "translit": "ben / bat",
+    "en": "Son / Daughter",
+    "example": "דָּן בֵּן, רוּת בַּת.",
+    "exampleEn": "Dan is a son, Ruth is a daughter.",
+    "pos": "noun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גַּן יְלָדִים",
+    "translit": "gan ye-la-DIM",
+    "en": "Kindergarten",
+    "example": "זֶה גַּן יְלָדִים.",
+    "exampleEn": "This is a kindergarten.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שִׂמְחָה",
+    "translit": "sim-KHA",
+    "en": "Joy / Celebration",
+    "example": "זֹאת שִׂמְחָה גְּדוֹלָה!",
+    "exampleEn": "This is a great joy!",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חָדָשׁ",
+    "translit": "kha-DASH",
+    "en": "New (m)",
+    "example": "הוּא עוֹלֶה חָדָשׁ.",
+    "exampleEn": "He is a new immigrant.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ חָדָשׁ · ♀ חֲדָשָׁה",
+    "isReview": false
+   },
+   {
+    "he": "וָתִיק",
+    "translit": "va-TIK",
+    "en": "Veteran / Long-time (m)",
+    "example": "הוּא לֹא עוֹלֶה חָדָשׁ, הוּא וָתִיק.",
+    "exampleEn": "He is not a new immigrant, he is a veteran.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ וָתִיק · ♀ וָתִיקָה\nOpposite: חָדָשׁ",
+    "isReview": false
+   },
+   {
+    "he": "נֶכֶד / נֶכְדָּה",
+    "translit": "NE-khed / nekh-DA",
+    "en": "Grandson / Granddaughter",
+    "example": "דָּן נֶכֶד, רוּת נֶכְדָּה.",
+    "exampleEn": "Dan is a grandson, Ruth is a granddaughter.",
+    "pos": "noun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "זָקֵן",
+    "translit": "za-KEN",
+    "en": "Old (m, people)",
+    "example": "סַבָּא זָקֵן.",
+    "exampleEn": "Grandpa is old.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ זָקֵן · ♀ זְקֵנָה\nFor things use יָשָׁן",
+    "isReview": false
+   },
+   {
+    "he": "נָכוֹן",
+    "translit": "na-KHON",
+    "en": "Right / Correct (m)",
+    "example": "נָכוֹן!",
+    "exampleEn": "That's right!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ נָכוֹן · ♀ נְכוֹנָה\nלֹא נָכוֹן = not true",
+    "isReview": false
+   },
+   {
+    "he": "כַּמָּה",
+    "translit": "KA-ma",
+    "en": "How many / How much",
+    "example": "כַּמָּה יְלָדִים?",
+    "exampleEn": "How many children?",
+    "pos": "adv",
+    "gender": null,
+    "tip": "בֶּן כַּמָּה אַתָּה? = How old are you (m)?",
+    "isReview": false
+   },
+   {
+    "he": "מְנוּחָה",
+    "translit": "me-nu-KHA",
+    "en": "Rest",
+    "example": "אַחֲרֵי הָעֲבוֹדָה, מְנוּחָה.",
+    "exampleEn": "After work, rest.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "From the book list of lesson 8",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur8_ex2": {
+  "id": "shiur8_ex2",
+  "next": "shiur8_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 8 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "אֶרֶץ",
+    "translit": "E-rets",
+    "correct": "Land / Country",
+    "options": [
+     "Land / Country",
+     "Son / Daughter",
+     "Rest",
+     "Lady / Mrs."
+    ],
+    "example": "אֶרֶץ יִשְׂרָאֵל.",
+    "hint": "בָּאָרֶץ = in Israel (everyday Hebrew)"
+   },
+   {
+    "he": "צָבָא",
+    "translit": "tsa-VA",
+    "correct": "Army",
+    "options": [
+     "Army",
+     "Dad (Father)",
+     "Lady / Mrs.",
+     "Parents"
+    ],
+    "example": "הוּא חַיָּיל, הוּא בַּצָּבָא.",
+    "hint": "noun"
+   },
+   {
+    "he": "אַבָּא (אָב)",
+    "translit": "A-ba (av)",
+    "correct": "Dad (Father)",
+    "options": [
+     "Dad (Father)",
+     "Land / Country",
+     "Rest",
+     "Grandson / Granddaughter"
+    ],
+    "example": "אַבָּא עוֹבֵד בַּמִּשְׂרָד.",
+    "hint": "אַבָּא = dad · אָב = father (formal)"
+   },
+   {
+    "he": "אִמָּא (אֵם)",
+    "translit": "I-ma (em)",
+    "correct": "Mom (Mother)",
+    "options": [
+     "Mom (Mother)",
+     "Son / Daughter",
+     "Land / Country",
+     "Dad (Father)"
+    ],
+    "example": "אִמָּא מוֹרָה.",
+    "hint": "אִמָּא = mom · אֵם = mother (formal)"
+   },
+   {
+    "he": "הוֹרִים",
+    "translit": "ho-RIM",
+    "correct": "Parents",
+    "options": [
+     "Parents",
+     "Brother / Sister",
+     "Army",
+     "Mom (Mother)"
+    ],
+    "example": "הוֹרִים וִילָדִים.",
+    "hint": "noun"
+   },
+   {
+    "he": "גְּבֶרֶת",
+    "translit": "g'VE-ret",
+    "correct": "Lady / Mrs.",
+    "options": [
+     "Lady / Mrs.",
+     "Brother / Sister",
+     "Son / Daughter",
+     "Army"
+    ],
+    "example": "גְּבֶרֶת כֹּהֵן מוֹרָה.",
+    "hint": "אָדוֹן = Mr. · גְּבֶרֶת = Mrs."
+   },
+   {
+    "he": "אָח / אָחוֹת",
+    "translit": "akh / a-KHOT",
+    "correct": "Brother / Sister",
+    "options": [
+     "Brother / Sister",
+     "Dad (Father)",
+     "Lady / Mrs.",
+     "Joy / Celebration"
+    ],
+    "example": "דָּן וְרוּת: אָח וְאָחוֹת.",
+    "hint": "noun"
+   },
+   {
+    "he": "סַבָּא / סָבְתָא",
+    "translit": "SA-ba / SAV-ta",
+    "correct": "Grandpa / Grandma",
+    "options": [
+     "Grandpa / Grandma",
+     "Rest",
+     "Dad (Father)",
+     "Land / Country"
+    ],
+    "example": "סַבָּא גָּר בִּירוּשָׁלַיִם.",
+    "hint": "noun"
+   },
+   {
+    "he": "דּוֹד / דּוֹדָה",
+    "translit": "dod / do-DA",
+    "correct": "Uncle / Aunt",
+    "options": [
+     "Uncle / Aunt",
+     "Dad (Father)",
+     "Mom (Mother)",
+     "Army"
+    ],
+    "example": "דּוֹד מֹשֶׁה גָּר בְּחֵיפָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "צָעִיר",
+    "translit": "tsa-IR",
+    "correct": "Young (m)",
+    "options": [
+     "Young (m)",
+     "New (m)",
+     "Veteran / Long-time (m)",
+     "Old (m, people)"
+    ],
+    "example": "הוּא אִישׁ צָעִיר.",
+    "hint": "♂ צָעִיר · ♀ צְעִירָה"
+   },
+   {
+    "he": "בֵּן / בַּת",
+    "translit": "ben / bat",
+    "correct": "Son / Daughter",
+    "options": [
+     "Son / Daughter",
+     "Lady / Mrs.",
+     "Mom (Mother)",
+     "Dad (Father)"
+    ],
+    "example": "דָּן בֵּן, רוּת בַּת.",
+    "hint": "noun"
+   },
+   {
+    "he": "גַּן יְלָדִים",
+    "translit": "gan ye-la-DIM",
+    "correct": "Kindergarten",
+    "options": [
+     "Kindergarten",
+     "Lady / Mrs.",
+     "Parents",
+     "Grandpa / Grandma"
+    ],
+    "example": "זֶה גַּן יְלָדִים.",
+    "hint": "noun"
+   },
+   {
+    "he": "שִׂמְחָה",
+    "translit": "sim-KHA",
+    "correct": "Joy / Celebration",
+    "options": [
+     "Joy / Celebration",
+     "Uncle / Aunt",
+     "Son / Daughter",
+     "Grandpa / Grandma"
+    ],
+    "example": "זֹאת שִׂמְחָה גְּדוֹלָה!",
+    "hint": "noun"
+   },
+   {
+    "he": "חָדָשׁ",
+    "translit": "kha-DASH",
+    "correct": "New (m)",
+    "options": [
+     "New (m)",
+     "Veteran / Long-time (m)",
+     "Right / Correct (m)",
+     "Young (m)"
+    ],
+    "example": "הוּא עוֹלֶה חָדָשׁ.",
+    "hint": "♂ חָדָשׁ · ♀ חֲדָשָׁה"
+   },
+   {
+    "he": "וָתִיק",
+    "translit": "va-TIK",
+    "correct": "Veteran / Long-time (m)",
+    "options": [
+     "Veteran / Long-time (m)",
+     "Young (m)",
+     "Old (m, people)",
+     "Right / Correct (m)"
+    ],
+    "example": "הוּא לֹא עוֹלֶה חָדָשׁ, הוּא וָתִיק.",
+    "hint": "♂ וָתִיק · ♀ וָתִיקָה"
+   },
+   {
+    "he": "נֶכֶד / נֶכְדָּה",
+    "translit": "NE-khed / nekh-DA",
+    "correct": "Grandson / Granddaughter",
+    "options": [
+     "Grandson / Granddaughter",
+     "Grandpa / Grandma",
+     "Land / Country",
+     "Uncle / Aunt"
+    ],
+    "example": "דָּן נֶכֶד, רוּת נֶכְדָּה.",
+    "hint": "noun"
+   },
+   {
+    "he": "זָקֵן",
+    "translit": "za-KEN",
+    "correct": "Old (m, people)",
+    "options": [
+     "Old (m, people)",
+     "New (m)",
+     "Veteran / Long-time (m)",
+     "Young (m)"
+    ],
+    "example": "סַבָּא זָקֵן.",
+    "hint": "♂ זָקֵן · ♀ זְקֵנָה"
+   },
+   {
+    "he": "נָכוֹן",
+    "translit": "na-KHON",
+    "correct": "Right / Correct (m)",
+    "options": [
+     "Right / Correct (m)",
+     "New (m)",
+     "Veteran / Long-time (m)",
+     "Old (m, people)"
+    ],
+    "example": "נָכוֹן!",
+    "hint": "♂ נָכוֹן · ♀ נְכוֹנָה"
+   },
+   {
+    "he": "כַּמָּה",
+    "translit": "KA-ma",
+    "correct": "How many / How much",
+    "options": [
+     "How many / How much",
+     "A little",
+     "Home (to home)",
+     "Less / Minus"
+    ],
+    "example": "כַּמָּה יְלָדִים?",
+    "hint": "בֶּן כַּמָּה אַתָּה? = How old are you (m)?"
+   },
+   {
+    "he": "מְנוּחָה",
+    "translit": "me-nu-KHA",
+    "correct": "Rest",
+    "options": [
+     "Rest",
+     "Son / Daughter",
+     "Land / Country",
+     "Army"
+    ],
+    "example": "אַחֲרֵי הָעֲבוֹדָה, מְנוּחָה.",
+    "hint": "From the book list of lesson 8"
+   }
+  ]
+ },
+ "shiur8_ex3": {
+  "id": "shiur8_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 8 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "The Land of Israel. <em>(Land / Country)</em>",
+    "pre": "",
+    "post": "יִשְׂרָאֵל.",
+    "options": [
+     "גְּבֶרֶת",
+     "אֶרֶץ",
+     "דּוֹד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Land / Country</strong>",
+    "feedback": {
+     "rule": "<strong>אֶרֶץ</strong> = Land / Country<br>בָּאָרֶץ = in Israel (everyday Hebrew)",
+     "sentence": "אֶרֶץ יִשְׂרָאֵל."
     }
-  },
-
-  // 2 — אֵין does not change (f noun)
-  {
-    en:      'There is <em>no cake</em> today.',
-    pre:     '',
-    post:    'עוּגָה הַיּוֹם.',
-    options: ['אֵינָה', 'לֹא יֵשׁ', 'אֵין'],
-    correct: 2,
-    hint: '<strong>אֵין</strong> = there is no · never changes — same for all genders',
-    feedback: {
-      rule: '<strong>אֵין</strong> עוּגָה = There is no cake.<br>⚠️ Never say ✗ אֵינָה or ✗ לֹא יֵשׁ<br>אֵין is the only correct form regardless of gender or number.',
-      sentence: 'אֵין עוּגָה הַיּוֹם.'
+   },
+   {
+    "en": "Dad works at the office. <em>(Dad (Father))</em>",
+    "pre": "",
+    "post": "עוֹבֵד בַּמִּשְׂרָד.",
+    "options": [
+     "הוֹרִים",
+     "אַבָּא",
+     "אִמָּא"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Dad (Father)</strong>",
+    "feedback": {
+     "rule": "<strong>אַבָּא</strong> = Dad (Father)<br>אַבָּא = dad · אָב = father (formal)",
+     "sentence": "אַבָּא עוֹבֵד בַּמִּשְׂרָד."
     }
-  },
-
-  // 3 — רוֹצֶה (m) vs רוֹצָה (f)
-  {
-    en:      '<em>He</em> wants soup and bread.',
-    pre:     '<span class="subject-hl">הוּא</span>',
-    post:    'מָרָק וְלֶחֶם.',
-    options: ['רוֹצָה', 'מַזְמִין', 'רוֹצֶה'],
-    correct: 2,
-    hint: '<span class="hint-he">הוּא</span> = He · ♂ → <strong>רוֹצֶה</strong> (tsere under צ)',
-    feedback: {
-      rule: 'הוּא → <strong>רוֹצֶה</strong> (tsere: צֶ).<br>♂ רוֹצֶ<strong>ה</strong> · ♀ רוֹצָ<strong>ה</strong><br>Both end in ה but the vowel under צ differs — listen carefully!',
-      sentence: 'הוּא רוֹצֶה מָרָק וְלֶחֶם.'
+   },
+   {
+    "en": "Mom is a teacher. <em>(Mom (Mother))</em>",
+    "pre": "",
+    "post": "מוֹרָה.",
+    "options": [
+     "אָח",
+     "אִמָּא",
+     "בֵּן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Mom (Mother)</strong>",
+    "feedback": {
+     "rule": "<strong>אִמָּא</strong> = Mom (Mother)<br>אִמָּא = mom · אֵם = mother (formal)",
+     "sentence": "אִמָּא מוֹרָה."
     }
-  },
-
-  // 4 — רוֹצָה (f)
-  {
-    en:      '<em>She</em> wants coffee and cake.',
-    pre:     '<span class="subject-hl">הִיא</span>',
-    post:    'קָפֶה וְעוּגָה.',
-    options: ['רוֹצֶה', 'רוֹצָה', 'מַזְמִינָה'],
-    correct: 1,
-    hint: '<span class="hint-he">הִיא</span> = She · ♀ → <strong>רוֹצָה</strong> (kamatz under צ)',
-    feedback: {
-      rule: 'הִיא → <strong>רוֹצָה</strong> (kamatz: צָ).<br>The vowel difference is subtle but important:<br>♂ רוֹצֶה (e sound) · ♀ רוֹצָה (a sound)',
-      sentence: 'הִיא רוֹצָה קָפֶה וְעוּגָה.'
+   },
+   {
+    "en": "Parents and children. <em>(Parents)</em>",
+    "pre": "",
+    "post": "וִילָדִים.",
+    "options": [
+     "שִׂמְחָה",
+     "הוֹרִים",
+     "בֵּן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Parents</strong>",
+    "feedback": {
+     "rule": "<strong>הוֹרִים</strong> = Parents",
+     "sentence": "הוֹרִים וִילָדִים."
     }
-  },
-
-  // 5 — מַזְמִין (m) in context
-  {
-    en:      '<em>He</em> orders fish and salad.',
-    pre:     '<span class="subject-hl">הוּא</span>',
-    post:    'דָּג וְסָלָט.',
-    options: ['מַזְמִינָה', 'רוֹצֶה', 'מַזְמִין'],
-    correct: 2,
-    hint: '<span class="hint-he">הוּא</span> = He · ordering food → <strong>מַזְמִין</strong>',
-    feedback: {
-      rule: 'הוּא → <strong>מַזְמִין</strong>.<br>רוֹצֶה = wants (general desire)<br>מַזְמִין = orders (specific action at a restaurant)<br>Both are correct in context — but here "orders" is more precise.',
-      sentence: 'הוּא מַזְמִין דָּג וְסָלָט.'
+   },
+   {
+    "en": "Mrs. Cohen is a teacher. <em>(Lady / Mrs.)</em>",
+    "pre": "",
+    "post": "כֹּהֵן מוֹרָה.",
+    "options": [
+     "בֵּן",
+     "הוֹרִים",
+     "גְּבֶרֶת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Lady / Mrs.</strong>",
+    "feedback": {
+     "rule": "<strong>גְּבֶרֶת</strong> = Lady / Mrs.<br>אָדוֹן = Mr. · גְּבֶרֶת = Mrs.",
+     "sentence": "גְּבֶרֶת כֹּהֵן מוֹרָה."
     }
-  },
-
-  // 6 — יֵשׁ/אֵין + plural
-  {
-    en:      'There are <em>no fruits</em> today.',
-    pre:     '',
-    post:    'פֵּרוֹת הַיּוֹם.',
-    options: ['יֵשׁ', 'אֵינָם', 'אֵין'],
-    correct: 2,
-    hint: 'Plural noun but <strong>אֵין</strong> still does not change!',
-    feedback: {
-      rule: '<strong>אֵין</strong> פֵּרוֹת = There are no fruits.<br>⚠️ Even with plural noun — still אֵין, not ✗ אֵינָם<br>יֵשׁ/אֵין are invariable particles, not verbs.',
-      sentence: 'אֵין פֵּרוֹת הַיּוֹם.'
+   },
+   {
+    "en": "Dan and Ruth: brother and sister. <em>(Brother / Sister)</em>",
+    "pre": "דָּן וְרוּת:",
+    "post": "וְאָחוֹת.",
+    "options": [
+     "אָח",
+     "אַבָּא",
+     "נֶכֶד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Brother / Sister</strong>",
+    "feedback": {
+     "rule": "<strong>אָח</strong> = Brother / Sister",
+     "sentence": "דָּן וְרוּת: אָח וְאָחוֹת."
     }
-  },
-
-  // 7 — מְבַשֵּׁל/מְבַשֶּׁלֶת
-  {
-    en:      '<em>She</em> cooks breakfast every morning.',
-    pre:     '<span class="subject-hl">הִיא</span>',
-    post:    'אֲרוּחַת בּוֹקֶר כָּל בּוֹקֶר.',
-    options: ['מְבַשֵּׁל', 'מְבַשֶּׁלֶת', 'רוֹצָה'],
-    correct: 1,
-    hint: '<span class="hint-he">הִיא</span> = She · ♀ → <strong>מְבַשֶּׁלֶת</strong>',
-    feedback: {
-      rule: 'הִיא → <strong>מְבַשֶּׁלֶת</strong>.<br>♂ מְבַשֵּׁל · ♀ מְבַשֶּׁ<strong>לֶת</strong><br>Pi\'el binyan: note the dagesh שּׁ in the masculine form.',
-      sentence: 'הִיא מְבַשֶּׁלֶת אֲרוּחַת בּוֹקֶר כָּל בּוֹקֶר.'
+   },
+   {
+    "en": "Grandpa lives in Jerusalem. <em>(Grandpa / Grandma)</em>",
+    "pre": "",
+    "post": "גָּר בִּירוּשָׁלַיִם.",
+    "options": [
+     "גַּן יְלָדִים",
+     "סַבָּא",
+     "בֵּן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Grandpa / Grandma</strong>",
+    "feedback": {
+     "rule": "<strong>סַבָּא</strong> = Grandpa / Grandma",
+     "sentence": "סַבָּא גָּר בִּירוּשָׁלַיִם."
     }
-  },
-
-  // 8 — טָעִים/טְעִימָה adjective agreement
-  {
-    en:      'The <em>soup</em> is very tasty.',
-    pre:     'הַ<span class="subject-hl">מָּרָק</span>',
-    post:    'מְאוֹד.',
-    options: ['טְעִימָה', 'טוֹב', 'טָעִים'],
-    correct: 2,
-    hint: '<span class="hint-he">מָרָק</span> = soup · ♂ masculine → adjective must be masculine',
-    feedback: {
-      rule: 'מָרָק is masculine → adjective agrees: <strong>טָעִים</strong>.<br>♂ טָעִים · ♀ טְעִימָה<br>הַמָּנָה טְעִימָה (f) · הַמָּרָק טָעִים (m)',
-      sentence: 'הַמָּרָק טָעִים מְאוֹד.'
+   },
+   {
+    "en": "Uncle Moshe lives in Haifa. <em>(Uncle / Aunt)</em>",
+    "pre": "",
+    "post": "מֹשֶׁה גָּר בְּחֵיפָה.",
+    "options": [
+     "גְּבֶרֶת",
+     "דּוֹד",
+     "שִׂמְחָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Uncle / Aunt</strong>",
+    "feedback": {
+     "rule": "<strong>דּוֹד</strong> = Uncle / Aunt",
+     "sentence": "דּוֹד מֹשֶׁה גָּר בְּחֵיפָה."
     }
-  },
-
-  // 9 — full restaurant dialogue sentence
-  {
-    en:      'The bill, <em>please</em>!',
-    pre:     'הַחֶשְׁבּוֹן,',
-    post:    '!',
-    options: ['תּוֹדָה רַבָּה', 'סְלִיחָה', 'בְּבַקָּשָׁה'],
-    correct: 2,
-    hint: 'You are asking for something → <strong>בְּבַקָּשָׁה</strong> = please',
-    feedback: {
-      rule: 'הַחֶשְׁבּוֹן, <strong>בְּבַקָּשָׁה</strong>! = The bill, please!<br>בְּבַקָּשָׁה has 2 uses:<br>1. When asking: הַחֶשְׁבּוֹן, בְּבַקָּשָׁה = please give me the bill<br>2. When giving: here you go / you\'re welcome',
-      sentence: 'הַחֶשְׁבּוֹן, בְּבַקָּשָׁה!'
+   },
+   {
+    "en": "He is a young man. <em>(Young (m))</em>",
+    "pre": "הוּא אִישׁ",
+    "post": ".",
+    "options": [
+     "צָעִיר",
+     "נָכוֹן",
+     "חָדָשׁ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Young (m)</strong>",
+    "feedback": {
+     "rule": "<strong>צָעִיר</strong> = Young (m)<br>♂ צָעִיר · ♀ צְעִירָה",
+     "sentence": "הוּא אִישׁ צָעִיר."
     }
-  },
-
-]
-  }
+   },
+   {
+    "en": "Dan is a son, Ruth is a daughter. <em>(Son / Daughter)</em>",
+    "pre": "דָּן",
+    "post": ", רוּת בַּת.",
+    "options": [
+     "נֶכֶד",
+     "בֵּן",
+     "אָח"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Son / Daughter</strong>",
+    "feedback": {
+     "rule": "<strong>בֵּן</strong> = Son / Daughter",
+     "sentence": "דָּן בֵּן, רוּת בַּת."
+    }
+   },
+   {
+    "en": "This is a kindergarten. <em>(Kindergarten)</em>",
+    "pre": "זֶה",
+    "post": ".",
+    "options": [
+     "הוֹרִים",
+     "גַּן יְלָדִים",
+     "בֵּן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Kindergarten</strong>",
+    "feedback": {
+     "rule": "<strong>גַּן יְלָדִים</strong> = Kindergarten",
+     "sentence": "זֶה גַּן יְלָדִים."
+    }
+   },
+   {
+    "en": "This is a great joy! <em>(Joy / Celebration)</em>",
+    "pre": "זֹאת",
+    "post": "גְּדוֹלָה!",
+    "options": [
+     "שִׂמְחָה",
+     "אַבָּא",
+     "הוֹרִים"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Joy / Celebration</strong>",
+    "feedback": {
+     "rule": "<strong>שִׂמְחָה</strong> = Joy / Celebration",
+     "sentence": "זֹאת שִׂמְחָה גְּדוֹלָה!"
+    }
+   },
+   {
+    "en": "He is a new immigrant. <em>(New (m))</em>",
+    "pre": "הוּא עוֹלֶה",
+    "post": ".",
+    "options": [
+     "נָכוֹן",
+     "וָתִיק",
+     "חָדָשׁ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>New (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חָדָשׁ</strong> = New (m)<br>♂ חָדָשׁ · ♀ חֲדָשָׁה",
+     "sentence": "הוּא עוֹלֶה חָדָשׁ."
+    }
+   },
+   {
+    "en": "He is not a new immigrant, he is a veteran. <em>(Veteran / Long-time (m))</em>",
+    "pre": "הוּא לֹא עוֹלֶה חָדָשׁ, הוּא",
+    "post": ".",
+    "options": [
+     "זָקֵן",
+     "וָתִיק",
+     "חָדָשׁ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Veteran / Long-time (m)</strong>",
+    "feedback": {
+     "rule": "<strong>וָתִיק</strong> = Veteran / Long-time (m)<br>♂ וָתִיק · ♀ וָתִיקָה<br>Opposite: חָדָשׁ",
+     "sentence": "הוּא לֹא עוֹלֶה חָדָשׁ, הוּא וָתִיק."
+    }
+   },
+   {
+    "en": "Dan is a grandson, Ruth is a granddaughter. <em>(Grandson / Granddaughter)</em>",
+    "pre": "דָּן",
+    "post": ", רוּת נֶכְדָּה.",
+    "options": [
+     "אֶרֶץ",
+     "נֶכֶד",
+     "הוֹרִים"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Grandson / Granddaughter</strong>",
+    "feedback": {
+     "rule": "<strong>נֶכֶד</strong> = Grandson / Granddaughter",
+     "sentence": "דָּן נֶכֶד, רוּת נֶכְדָּה."
+    }
+   },
+   {
+    "en": "Grandpa is old. <em>(Old (m, people))</em>",
+    "pre": "סַבָּא",
+    "post": ".",
+    "options": [
+     "נָכוֹן",
+     "וָתִיק",
+     "זָקֵן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Old (m, people)</strong>",
+    "feedback": {
+     "rule": "<strong>זָקֵן</strong> = Old (m, people)<br>♂ זָקֵן · ♀ זְקֵנָה<br>For things use יָשָׁן",
+     "sentence": "סַבָּא זָקֵן."
+    }
+   },
+   {
+    "en": "That's right! <em>(Right / Correct (m))</em>",
+    "pre": "",
+    "post": "!",
+    "options": [
+     "וָתִיק",
+     "צָעִיר",
+     "נָכוֹן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Right / Correct (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נָכוֹן</strong> = Right / Correct (m)<br>♂ נָכוֹן · ♀ נְכוֹנָה<br>לֹא נָכוֹן = not true",
+     "sentence": "נָכוֹן!"
+    }
+   },
+   {
+    "en": "How many children? <em>(How many / How much)</em>",
+    "pre": "",
+    "post": "יְלָדִים?",
+    "options": [
+     "גַּן יְלָדִים",
+     "כַּמָּה",
+     "סַבָּא"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>How many / How much</strong>",
+    "feedback": {
+     "rule": "<strong>כַּמָּה</strong> = How many / How much<br>בֶּן כַּמָּה אַתָּה? = How old are you (m)?",
+     "sentence": "כַּמָּה יְלָדִים?"
+    }
+   },
+   {
+    "en": "After work, rest. <em>(Rest)</em>",
+    "pre": "אַחֲרֵי הָעֲבוֹדָה,",
+    "post": ".",
+    "options": [
+     "גְּבֶרֶת",
+     "הוֹרִים",
+     "מְנוּחָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Rest</strong>",
+    "feedback": {
+     "rule": "<strong>מְנוּחָה</strong> = Rest<br>From the book list of lesson 8",
+     "sentence": "אַחֲרֵי הָעֲבוֹדָה, מְנוּחָה."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1262,7 +1718,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1506,7 +1962,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

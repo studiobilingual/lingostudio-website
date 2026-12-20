@@ -798,401 +798,978 @@ footer{
 <script>
 const LESSON_N = 15;
 const LESSON_DATA = {
-"shiur15_ex1":{
-    id:"shiur15_ex1",next:"shiur15_ex2",
-    name:"\u05d1\u05b7\u05bc\u05d8\u05b4\u05bc\u05d9\u05bc\u05d5\u05bc\u05dc",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 15 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'הִגִּיעַ',
-    translit: 'hi-GI-a',
-    en: 'Arrived (m)',
-    example: 'דָּן הִגִּיעַ לְיִשְׂרָאֵל לִפְנֵי שָׁנָה.',
-    exampleEn: 'Dan arrived in Israel a year ago.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: הִגִּיעַ / F: הִגִּיעָה\nHif\'il binyan - note הִ prefix\nלְהַגִּיעַ = to arrive\nCommon phrase: מָתַי הִגַּעְתָּ? = When did you arrive?',
-    isReview: false
-  },
-  {
-    he: 'עָלָה',
-    translit: 'a-LA',
-    en: 'Went up / Made aliyah (m)',
-    example: 'דָּן עָלָה לָאָרֶץ בַּשָּׁנָה שֶׁעָבְרָה.',
-    exampleEn: 'Dan made aliyah last year.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: עָלָה / F: עָלְתָה\nעָלָה = went up / immigrated to Israel (aliyah)\nעֲלִיָּה = immigration to Israel\nעָלָה also = costs (present) - same word, different tense!',
-    isReview: false
-  },
-  {
-    he: 'חָזַר',
-    translit: 'kha-ZAR',
-    en: 'Returned (m)',
-    example: 'דָּן חָזַר הַבַּיְתָה בְּשֶׁבַע בָּעֶרֶב.',
-    exampleEn: 'Dan returned home at seven in the evening.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: חָזַר / F: חָזְרָה\nלַחֲזוֹר = to return\nחָזַר הַבַּיְתָה = returned home\nחַזְרָה = return / rehearsal',
-    isReview: false
-  },
-  {
-    he: 'פָּגַשׁ',
-    translit: 'pa-GASH',
-    en: 'Met (m)',
-    example: 'דָּן פָּגַשׁ חֲבֵרִים חֲדָשִׁים בָּאוּלְפָּן.',
-    exampleEn: 'Dan met new friends at the ulpan.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: פָּגַשׁ / F: פָּגְשָׁה\nלִפְגּוֹשׁ = to meet\nפְּגִישָׁה = meeting (noun, from same root)\nUsed for meeting people (not places)',
-    isReview: false
-  },
-  {
-    he: 'שָׁמַע',
-    translit: 'sha-MA',
-    en: 'Heard (m)',
-    example: 'דָּן שָׁמַע מוּזִיקָה וְהִתְחִיל לִרְקוֹד.',
-    exampleEn: 'Dan heard music and started to dance.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: שָׁמַע / F: שָׁמְעָה\nלִשְׁמוֹעַ = to hear/listen\nPresent: שׁוֹמֵעַ (m)\nשְׁמַע יִשְׂרָאֵל = Hear O Israel (famous prayer)',
-    isReview: false
-  },
-  {
-    he: 'נָתַן',
-    translit: 'na-TAN',
-    en: 'Gave (m)',
-    example: 'תָּמָר נָתְנָה לְדָן מַפְתֵּחַ.',
-    exampleEn: 'Tamar gave Dan a key.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: נָתַן / F: נָתְנָה\nPresent: נוֹתֵן (m) - from lesson 10!\nלָתֵת = to give (infinitive)\nנָתַן is the past of נוֹתֵן',
-    isReview: false
-  },
-  {
-    he: 'כָּתַב',
-    translit: 'ka-TAV',
-    en: 'Wrote (m)',
-    example: 'דָּן כָּתַב מִכְתָּב לַמִּשְׁפָּחָה שֶׁלּוֹ.',
-    exampleEn: 'Dan wrote a letter to his family.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: כָּתַב\nF: כָּתְבָה\nI: כָּתַבְתִּי\nPresent: כּוֹתֵב (m) - from lesson 10!\nThis is the PARADIGM VERB for lesson 15',
-    isReview: false
-  },
-  {
-    he: 'שָׁאַל',
-    translit: 'sha-AL',
-    en: 'Asked (m)',
-    example: 'דָּן שָׁאַל אֶת תָּמָר שְׁאֵלָה חֲשׁוּבָה.',
-    exampleEn: 'Dan asked Tamar an important question.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: שָׁאַל / F: שָׁאֲלָה\nלִשְׁאוֹל = to ask\nשְׁאֵלָה = question (noun)',
-    isReview: false
-  },
-  {
-    he: 'כָּתַבְתִּי',
-    translit: 'ka-TAV-ti',
-    en: 'I wrote',
-    example: 'כָּתַבְתִּי מִכְתָּב לְאִמָּא שֶׁלִּי הַלַּיְלָה.',
-    exampleEn: 'I wrote a letter to my mom last night.',
-    pos: 'verb',
-    gender: null,
-    tip: 'תִּי suffix = I (first person past)\nSame pattern for ALL Pa\'al verbs:\nכָּתַב (he) + תִּי = כָּתַבְתִּי (I)\nסָגַר (he) + תִּי = סָגַרְתִּי (I)\nהָלַךְ (he) + תִּי = הָלַכְתִּי (I)',
-    isReview: false
-  },
-  {
-    he: 'אָכַלְתִּי',
-    translit: 'a-KHAL-ti',
-    en: 'I ate',
-    example: 'אָכַלְתִּי חַלָּה טוֹבָה אֶתְמוֹל.',
-    exampleEn: 'I ate good challah yesterday.',
-    pos: 'verb',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'הָלַכְתִּי',
-    translit: 'ha-LAKH-ti',
-    en: 'I went',
-    example: 'הָלַכְתִּי לַשּׁוּק בַּבּוֹקֶר.',
-    exampleEn: 'I went to the market in the morning.',
-    pos: 'verb',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'חָזַרְתִּי',
-    translit: 'kha-ZAR-ti',
-    en: 'I returned',
-    example: 'חָזַרְתִּי הַבַּיְתָה עָיֵף מְאוֹד.',
-    exampleEn: 'I returned home very tired.',
-    pos: 'verb',
-    gender: null,
-    tip: 'Pattern: he returned = חָזַר\nI returned = חָזַרְתִּי\nSimple rule: take the M past form and add תִּי',
-    isReview: false
-  },
-  {
-    he: 'כָּתְבָה',
-    translit: 'khat-VA',
-    en: 'She wrote',
-    example: 'תָּמָר כָּתְבָה לְדָן הוֹדָעָה בְּעִבְרִית.',
-    exampleEn: 'Tamar wrote Dan a message in Hebrew.',
-    pos: 'verb',
-    gender: 'F',
-    tip: 'F past pattern:\nM: כָּתַב → F: כָּתְבָה\nM: חָזַר → F: חָזְרָה\nM: פָּגַשׁ → F: פָּגְשָׁה\nPattern: vowel under 2nd letter changes to shva + ָה ending',
-    isReview: false
-  },
-  {
-    he: 'הָלְכָה',
-    translit: 'hal-KHA',
-    en: 'She went',
-    example: 'תָּמָר הָלְכָה לַשּׁוּק בַּבּוֹקֶר.',
-    exampleEn: 'Tamar went to the market in the morning.',
-    pos: 'verb',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'דֶּרֶךְ',
-    translit: 'DE-rekh',
-    en: 'Way / Road / Path',
-    example: 'הַדֶּרֶךְ שֶׁל דָּן לְיִשְׂרָאֵל הָיְתָה אֲרוּכָּה.',
-    exampleEn: 'Dan\'s road to Israel was long.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'דֶּרֶךְ = way/road (also: manner, method)\nבַּדֶּרֶךְ = on the way\nדֶּרֶךְ אֶרֶץ = good manners (lit. way of the land)\nAlex Haley: "עַל הַדֶּרֶךְ"',
-    isReview: false
-  },
-  {
-    he: 'הַר',
-    translit: 'har',
-    en: 'Mountain',
-    example: 'דָּן רָאָה אֶת הַר הַכַּרְמֶל מֵרָחוֹק.',
-    exampleEn: 'Dan saw Mount Carmel from afar.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'הַר = mountain\nהָרִים = mountains (pl)\nהַר הַבַּיִת = Temple Mount\nהַר הַכַּרְמֶל = Mount Carmel (Haifa)',
-    isReview: false
-  },
-  {
-    he: 'לַיְלָה',
-    translit: 'LAI-la',
-    en: 'Night',
-    example: 'דָּן לָמַד עִבְרִית כָּל הַלַּיְלָה.',
-    exampleEn: 'Dan studied Hebrew all night.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'לַיְלָה = night (M despite -ה ending!)\nהַלַּיְלָה = tonight / last night\nבַּלַּיְלָה = at night\nלַיְלָה טוֹב = Good night!',
-    isReview: false
-  }
-]
-  },
-  "shiur15_ex2":{
-    id:"shiur15_ex2",next:"shiur15_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 15 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'כָּתַבְתִּי',
-    translit: 'ka-TAV-ti',
-    correct: 'I wrote',
-    options: ['I wrote', 'He wrote', 'She wrote', 'We wrote'],
-    example: 'כָּתַבְתִּי מִכְתָּב לְאִמָּא.',
-    hint: 'תִּי suffix = first person past (I)'
-  },
-  {
-    he: 'הִגִּיעַ',
-    translit: 'hi-GI-a',
-    correct: 'Arrived (m)',
-    options: ['Arrived (m)', 'Left (m)', 'Returned (m)', 'Arrived (f)'],
-    example: 'דָּן הִגִּיעַ לְנָתְבֶּן גּוּרְיוֹן.',
-    hint: 'Hif\'il prefix הִ - / F: הִגִּיעָה'
-  },
-  {
-    he: 'כָּתְבָה',
-    translit: 'khat-VA',
-    correct: 'She wrote',
-    options: ['She wrote', 'He wrote', 'I wrote', 'They wrote'],
-    example: 'תָּמָר כָּתְבָה הוֹדָעָה.',
-    hint: 'F past: vowel shifts + ָה ending'
-  },
-  {
-    he: 'חָזַר',
-    translit: 'kha-ZAR',
-    correct: 'Returned (m)',
-    options: ['Returned (m)', 'Went (m)', 'Left (m)', 'Arrived (m)'],
-    example: 'דָּן חָזַר הַבַּיְתָה.',
-    hint: 'M past / F: חָזְרָה / I: חָזַרְתִּי'
-  },
-  {
-    he: 'הָלַכְתִּי',
-    translit: 'ha-LAKH-ti',
-    correct: 'I went',
-    options: ['I went', 'She went', 'He went', 'You (m) went'],
-    example: 'הָלַכְתִּי לַשּׁוּק.',
-    hint: 'תִּי suffix = I / הָלַךְ = he went'
-  },
-  {
-    he: 'פָּגַשׁ',
-    translit: 'pa-GASH',
-    correct: 'Met (m)',
-    options: ['Met (m)', 'Saw (m)', 'Spoke to (m)', 'Met (f)'],
-    example: 'דָּן פָּגַשׁ חֲבֵרִים חֲדָשִׁים.',
-    hint: 'From root פגש / F: פָּגְשָׁה'
-  },
-  {
-    he: 'עָלָה',
-    translit: 'a-LA',
-    correct: 'Went up / Made aliyah (m)',
-    options: ['Went up / Made aliyah (m)', 'Went down (m)', 'Arrived (m)', 'Costs'],
-    example: 'דָּן עָלָה לָאָרֶץ.',
-    hint: 'Also means "costs" in present - same word, different tense!'
-  },
-  {
-    he: 'שָׁמַע',
-    translit: 'sha-MA',
-    correct: 'Heard (m)',
-    options: ['Heard (m)', 'Listened (m)', 'Understood (m)', 'Heard (f)'],
-    example: 'דָּן שָׁמַע מוּזִיקָה.',
-    hint: 'F: שָׁמְעָה / שְׁמַע יִשְׂרָאֵל!'
-  },
-  {
-    he: 'דֶּרֶךְ',
-    translit: 'DE-rekh',
-    correct: 'Way / Road',
-    options: ['Way / Road', 'Street', 'Path', 'Direction'],
-    example: 'הַדֶּרֶךְ שֶׁל דָּן לְיִשְׂרָאֵל.',
-    hint: 'F noun / בַּדֶּרֶךְ = on the way'
-  },
-  {
-    he: 'נָתַן',
-    translit: 'na-TAN',
-    correct: 'Gave (m)',
-    options: ['Gave (m)', 'Took (m)', 'Sent (m)', 'Gave (f)'],
-    example: 'תָּמָר נָתְנָה לְדָן עֵצָה.',
-    hint: 'Past of נוֹתֵן (gives) from lesson 10!'
-  }
-]
-  },
-  "shiur15_ex3":{
-    id:"shiur15_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 15 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Say it in Hebrew: <em>I wrote</em> a letter.',
-    pre: 'אֲנִי',
-    post: 'מִכְתָּב.',
-    options: ['כָּתַב', 'כָּתְבָה', 'כָּתַבְתִּי'],
-    correct: 2,
-    hint: 'I (first person) past = <strong>תִּי</strong> suffix',
-    feedback: {
-      rule: 'אֲנִי <strong>כָּתַבְתִּי</strong> מִכְתָּב = I wrote a letter.<br>Rule: M past form + תִּי = first person past<br>כָּתַב (he) + תִּי = כָּתַבְתִּי (I)<br>Same for ALL Pa\'al verbs!',
-      sentence: 'אֲנִי כָּתַבְתִּי מִכְתָּב.'
+ "shiur15_ex1": {
+  "id": "shiur15_ex1",
+  "next": "shiur15_ex2",
+  "name": "הַטִּיּוּל לְתֵל חַי",
+  "pill": "שיעור 15 · תרגיל 1",
+  "cards": [
+   {
+    "he": "טִיּוּל",
+    "translit": "ti-YUL",
+    "en": "Trip / Hike",
+    "example": "זֶה טִיּוּל יָפֶה.",
+    "exampleEn": "This is a beautiful trip.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רַכֶּבֶת",
+    "translit": "ra-KE-vet",
+    "en": "Train",
+    "example": "זֹאת רַכֶּבֶת לְחֵיפָה.",
+    "exampleEn": "This is a train to Haifa.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "נַעַר",
+    "translit": "NA-ar",
+    "en": "Boy / Youth",
+    "example": "הוּא נַעַר צָעִיר.",
+    "exampleEn": "He is a young boy.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ נַעַר · ♀ נַעֲרָה",
+    "isReview": false
+   },
+   {
+    "he": "דֶּרֶךְ",
+    "translit": "DE-rekh",
+    "en": "Way / Road",
+    "example": "זֹאת דֶּרֶךְ אֲרוּכָּה.",
+    "exampleEn": "This is a long way.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רֶגֶל",
+    "translit": "RE-gel",
+    "en": "Leg / Foot",
+    "example": "הוּא הוֹלֵךְ בָּרֶגֶל.",
+    "exampleEn": "He goes on foot.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "בָּרֶגֶל = on foot",
+    "isReview": false
+   },
+   {
+    "he": "הַר",
+    "translit": "har",
+    "en": "Mountain",
+    "example": "זֶה הַר גָּדוֹל.",
+    "exampleEn": "This is a big mountain.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גִּיבּוֹר",
+    "translit": "gi-BOR",
+    "en": "Hero (m)",
+    "example": "טְרוּמְפֶּלְדּוֹר הָיָה גִּיבּוֹר.",
+    "exampleEn": "Trumpeldor was a hero.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ גִּיבּוֹר · ♀ גִּיבּוֹרָה",
+    "isReview": false
+   },
+   {
+    "he": "לַיְלָה",
+    "translit": "LAI-la",
+    "en": "Night",
+    "example": "לַיְלָה טוֹב!",
+    "exampleEn": "Good night!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "⚠️ לַיְלָה is masculine, even though it ends in ה",
+    "isReview": false
+   },
+   {
+    "he": "כְּפָר",
+    "translit": "kfar",
+    "en": "Village",
+    "example": "זֶה כְּפָר קָטָן.",
+    "exampleEn": "This is a small village.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׂמֵחַ",
+    "translit": "sa-ME-akh",
+    "en": "Happy (m)",
+    "example": "הוּא שָׂמֵחַ מְאוֹד.",
+    "exampleEn": "He is very happy.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ שָׂמֵחַ · ♀ שְׂמֵחָה",
+    "isReview": false
+   },
+   {
+    "he": "מְסַפֵּר",
+    "translit": "me-sa-PER",
+    "en": "Tells (m)",
+    "example": "סַבָּא מְסַפֵּר עַל הַטִּיּוּל.",
+    "exampleEn": "Grandpa tells about the trip.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מְסַפֵּר · ♀ מְסַפֶּרֶת\n⚠️ מְסַפֵּר (tells) · מִסְפָּר (number)",
+    "isReview": false
+   },
+   {
+    "he": "שָׁר",
+    "translit": "shar",
+    "en": "Sings (m)",
+    "example": "הוּא שָׁר בַּטִּיּוּל.",
+    "exampleEn": "He sings on the trip.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ שָׁר · ♀ שָׁרָה",
+    "isReview": false
+   },
+   {
+    "he": "אֶפֶס",
+    "translit": "E-fes",
+    "en": "Zero",
+    "example": "אֶפֶס, אַחַת, שְׁתַּיִם.",
+    "exampleEn": "Zero, one, two.",
+    "pos": "number",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עָבַר",
+    "translit": "a-VAR",
+    "en": "Passed / Crossed (m)",
+    "example": "הַזְּמַן עָבַר מַהֵר.",
+    "exampleEn": "Time passed quickly.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ עָבַר · ♀ עָבְרָה",
+    "isReview": false
+   },
+   {
+    "he": "פָּגַשׁ",
+    "translit": "pa-GASH",
+    "en": "Met (m)",
+    "example": "בַּטִּיּוּל הוּא פָּגַשׁ חָבֵר.",
+    "exampleEn": "On the trip he met a friend.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ פָּגַשׁ · ♀ פָּגְשָׁה",
+    "isReview": false
+   },
+   {
+    "he": "נָפַל",
+    "translit": "na-FAL",
+    "en": "Fell (m)",
+    "example": "הַיֶּלֶד נָפַל.",
+    "exampleEn": "The child fell.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ נָפַל · ♀ נָפְלָה",
+    "isReview": false
+   },
+   {
+    "he": "מָלֵא",
+    "translit": "ma-LE",
+    "en": "Full (m)",
+    "example": "הָאוֹטוֹבּוּס מָלֵא.",
+    "exampleEn": "The bus is full.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ מָלֵא · ♀ מְלֵאָה",
+    "isReview": false
+   },
+   {
+    "he": "רָחוֹק",
+    "translit": "ra-KHOK",
+    "en": "Far (m)",
+    "example": "הַכְּפָר רָחוֹק.",
+    "exampleEn": "The village is far.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רָחוֹק · ♀ רְחוֹקָה",
+    "isReview": false
+   },
+   {
+    "he": "סָבִיב (מִסָּבִיב)",
+    "translit": "sa-VIV (mi-sa-VIV)",
+    "en": "Around",
+    "example": "הֵם הָלְכוּ סָבִיב הָהָר.",
+    "exampleEn": "They walked around the mountain.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "סָבִיב = מִסָּבִיב = around",
+    "isReview": false
+   },
+   {
+    "he": "הָלְאָה",
+    "translit": "HAL-a",
+    "en": "Onward / Further",
+    "example": "הֵם הָלְכוּ הָלְאָה.",
+    "exampleEn": "They walked on.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עַד",
+    "translit": "ad",
+    "en": "Until / Up to",
+    "example": "אֲנִי עוֹבֵד עַד הָעֶרֶב.",
+    "exampleEn": "I work until the evening.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בְּעַד",
+    "translit": "be-AD",
+    "en": "For (in favor of)",
+    "example": "אֲנִי בְּעַד!",
+    "exampleEn": "I am for it!",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בִּשְׁבִיל",
+    "translit": "bish-VIL",
+    "en": "For (the sake of)",
+    "example": "זֶה בִּשְׁבִיל דָּן.",
+    "exampleEn": "This is for Dan.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בֶּאֱמֶת",
+    "translit": "be-e-MET",
+    "en": "Really / Truly",
+    "example": "בֶּאֱמֶת?",
+    "exampleEn": "Really?",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   }
+  ]
+ },
+ "shiur15_ex2": {
+  "id": "shiur15_ex2",
+  "next": "shiur15_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 15 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "טִיּוּל",
+    "translit": "ti-YUL",
+    "correct": "Trip / Hike",
+    "options": [
+     "Trip / Hike",
+     "Mountain",
+     "Boy / Youth",
+     "Way / Road"
+    ],
+    "example": "זֶה טִיּוּל יָפֶה.",
+    "hint": "noun"
+   },
+   {
+    "he": "רַכֶּבֶת",
+    "translit": "ra-KE-vet",
+    "correct": "Train",
+    "options": [
+     "Train",
+     "Boy / Youth",
+     "Trip / Hike",
+     "Way / Road"
+    ],
+    "example": "זֹאת רַכֶּבֶת לְחֵיפָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "נַעַר",
+    "translit": "NA-ar",
+    "correct": "Boy / Youth",
+    "options": [
+     "Boy / Youth",
+     "Hero (m)",
+     "Way / Road",
+     "Mountain"
+    ],
+    "example": "הוּא נַעַר צָעִיר.",
+    "hint": "♂ נַעַר · ♀ נַעֲרָה"
+   },
+   {
+    "he": "דֶּרֶךְ",
+    "translit": "DE-rekh",
+    "correct": "Way / Road",
+    "options": [
+     "Way / Road",
+     "Train",
+     "Boy / Youth",
+     "Village"
+    ],
+    "example": "זֹאת דֶּרֶךְ אֲרוּכָּה.",
+    "hint": "noun"
+   },
+   {
+    "he": "רֶגֶל",
+    "translit": "RE-gel",
+    "correct": "Leg / Foot",
+    "options": [
+     "Leg / Foot",
+     "Trip / Hike",
+     "Boy / Youth",
+     "Mountain"
+    ],
+    "example": "הוּא הוֹלֵךְ בָּרֶגֶל.",
+    "hint": "בָּרֶגֶל = on foot"
+   },
+   {
+    "he": "הַר",
+    "translit": "har",
+    "correct": "Mountain",
+    "options": [
+     "Mountain",
+     "Boy / Youth",
+     "Hero (m)",
+     "Train"
+    ],
+    "example": "זֶה הַר גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "גִּיבּוֹר",
+    "translit": "gi-BOR",
+    "correct": "Hero (m)",
+    "options": [
+     "Hero (m)",
+     "Night",
+     "Trip / Hike",
+     "Boy / Youth"
+    ],
+    "example": "טְרוּמְפֶּלְדּוֹר הָיָה גִּיבּוֹר.",
+    "hint": "♂ גִּיבּוֹר · ♀ גִּיבּוֹרָה"
+   },
+   {
+    "he": "לַיְלָה",
+    "translit": "LAI-la",
+    "correct": "Night",
+    "options": [
+     "Night",
+     "Trip / Hike",
+     "Boy / Youth",
+     "Way / Road"
+    ],
+    "example": "לַיְלָה טוֹב!",
+    "hint": "⚠️ לַיְלָה is masculine, even though it ends in ה"
+   },
+   {
+    "he": "כְּפָר",
+    "translit": "kfar",
+    "correct": "Village",
+    "options": [
+     "Village",
+     "Leg / Foot",
+     "Trip / Hike",
+     "Mountain"
+    ],
+    "example": "זֶה כְּפָר קָטָן.",
+    "hint": "noun"
+   },
+   {
+    "he": "שָׂמֵחַ",
+    "translit": "sa-ME-akh",
+    "correct": "Happy (m)",
+    "options": [
+     "Happy (m)",
+     "Full (m)",
+     "Far (m)",
+     "Fifth (m)"
+    ],
+    "example": "הוּא שָׂמֵחַ מְאוֹד.",
+    "hint": "♂ שָׂמֵחַ · ♀ שְׂמֵחָה"
+   },
+   {
+    "he": "מְסַפֵּר",
+    "translit": "me-sa-PER",
+    "correct": "Tells (m)",
+    "options": [
+     "Tells (m)",
+     "Met (m)",
+     "Fell (m)",
+     "Passed / Crossed (m)"
+    ],
+    "example": "סַבָּא מְסַפֵּר עַל הַטִּיּוּל.",
+    "hint": "♂ מְסַפֵּר · ♀ מְסַפֶּרֶת"
+   },
+   {
+    "he": "שָׁר",
+    "translit": "shar",
+    "correct": "Sings (m)",
+    "options": [
+     "Sings (m)",
+     "Met (m)",
+     "Fell (m)",
+     "Passed / Crossed (m)"
+    ],
+    "example": "הוּא שָׁר בַּטִּיּוּל.",
+    "hint": "♂ שָׁר · ♀ שָׁרָה"
+   },
+   {
+    "he": "אֶפֶס",
+    "translit": "E-fes",
+    "correct": "Zero",
+    "options": [
+     "Zero",
+     "Nine (f)",
+     "Six (f)",
+     "One (f)"
+    ],
+    "example": "אֶפֶס, אַחַת, שְׁתַּיִם.",
+    "hint": "number"
+   },
+   {
+    "he": "עָבַר",
+    "translit": "a-VAR",
+    "correct": "Passed / Crossed (m)",
+    "options": [
+     "Passed / Crossed (m)",
+     "Sings (m)",
+     "Tells (m)",
+     "Met (m)"
+    ],
+    "example": "הַזְּמַן עָבַר מַהֵר.",
+    "hint": "Past tense · ♂ עָבַר · ♀ עָבְרָה"
+   },
+   {
+    "he": "פָּגַשׁ",
+    "translit": "pa-GASH",
+    "correct": "Met (m)",
+    "options": [
+     "Met (m)",
+     "Fell (m)",
+     "Passed / Crossed (m)",
+     "Tells (m)"
+    ],
+    "example": "בַּטִּיּוּל הוּא פָּגַשׁ חָבֵר.",
+    "hint": "Past tense · ♂ פָּגַשׁ · ♀ פָּגְשָׁה"
+   },
+   {
+    "he": "נָפַל",
+    "translit": "na-FAL",
+    "correct": "Fell (m)",
+    "options": [
+     "Fell (m)",
+     "Sings (m)",
+     "Met (m)",
+     "Tells (m)"
+    ],
+    "example": "הַיֶּלֶד נָפַל.",
+    "hint": "Past tense · ♂ נָפַל · ♀ נָפְלָה"
+   },
+   {
+    "he": "מָלֵא",
+    "translit": "ma-LE",
+    "correct": "Full (m)",
+    "options": [
+     "Full (m)",
+     "Far (m)",
+     "Happy (m)",
+     "Fresh (m)"
+    ],
+    "example": "הָאוֹטוֹבּוּס מָלֵא.",
+    "hint": "♂ מָלֵא · ♀ מְלֵאָה"
+   },
+   {
+    "he": "רָחוֹק",
+    "translit": "ra-KHOK",
+    "correct": "Far (m)",
+    "options": [
+     "Far (m)",
+     "Happy (m)",
+     "Full (m)",
+     "Beautiful / Nice (m)"
+    ],
+    "example": "הַכְּפָר רָחוֹק.",
+    "hint": "♂ רָחוֹק · ♀ רְחוֹקָה"
+   },
+   {
+    "he": "סָבִיב (מִסָּבִיב)",
+    "translit": "sa-VIV (mi-sa-VIV)",
+    "correct": "Around",
+    "options": [
+     "Around",
+     "For (the sake of)",
+     "Until / Up to",
+     "To / Toward"
+    ],
+    "example": "הֵם הָלְכוּ סָבִיב הָהָר.",
+    "hint": "סָבִיב = מִסָּבִיב = around"
+   },
+   {
+    "he": "הָלְאָה",
+    "translit": "HAL-a",
+    "correct": "Onward / Further",
+    "options": [
+     "Onward / Further",
+     "Really / Truly",
+     "Already",
+     "Where to?"
+    ],
+    "example": "הֵם הָלְכוּ הָלְאָה.",
+    "hint": "adv"
+   },
+   {
+    "he": "עַד",
+    "translit": "ad",
+    "correct": "Until / Up to",
+    "options": [
+     "Until / Up to",
+     "Around",
+     "For (the sake of)",
+     "From"
+    ],
+    "example": "אֲנִי עוֹבֵד עַד הָעֶרֶב.",
+    "hint": "prep"
+   },
+   {
+    "he": "בְּעַד",
+    "translit": "be-AD",
+    "correct": "For (in favor of)",
+    "options": [
+     "For (in favor of)",
+     "Until / Up to",
+     "Around",
+     "To / Toward"
+    ],
+    "example": "אֲנִי בְּעַד!",
+    "hint": "prep"
+   },
+   {
+    "he": "בִּשְׁבִיל",
+    "translit": "bish-VIL",
+    "correct": "For (the sake of)",
+    "options": [
+     "For (the sake of)",
+     "Around",
+     "Until / Up to",
+     "On / About"
+    ],
+    "example": "זֶה בִּשְׁבִיל דָּן.",
+    "hint": "prep"
+   },
+   {
+    "he": "בֶּאֱמֶת",
+    "translit": "be-e-MET",
+    "correct": "Really / Truly",
+    "options": [
+     "Really / Truly",
+     "Onward / Further",
+     "How many / How much",
+     "A little"
+    ],
+    "example": "בֶּאֱמֶת?",
+    "hint": "adv"
+   }
+  ]
+ },
+ "shiur15_ex3": {
+  "id": "shiur15_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 15 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a beautiful trip. <em>(Trip / Hike)</em>",
+    "pre": "זֶה",
+    "post": "יָפֶה.",
+    "options": [
+     "גִּיבּוֹר",
+     "טִיּוּל",
+     "נַעַר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Trip / Hike</strong>",
+    "feedback": {
+     "rule": "<strong>טִיּוּל</strong> = Trip / Hike",
+     "sentence": "זֶה טִיּוּל יָפֶה."
     }
-  },
-  {
-    en: 'Say it in Hebrew: <em>I returned</em> home tired.',
-    pre: 'אֲנִי',
-    post: 'הַבַּיְתָה עָיֵף.',
-    options: ['חָזַרְתִּי', 'חָזַר', 'חָזְרָה'],
-    correct: 0,
-    hint: 'I = תִּי suffix / חָזַר (he) + תִּי',
-    feedback: {
-      rule: 'אֲנִי <strong>חָזַרְתִּי</strong> הַבַּיְתָה = I returned home.<br>חָזַר + תִּי = חָזַרְתִּי<br>Mini-table:\nהוּא חָזַר / הִיא חָזְרָה / אֲנִי חָזַרְתִּי',
-      sentence: 'אֲנִי חָזַרְתִּי הַבַּיְתָה עָיֵף.'
+   },
+   {
+    "en": "This is a train to Haifa. <em>(Train)</em>",
+    "pre": "זֹאת",
+    "post": "לְחֵיפָה.",
+    "options": [
+     "נַעַר",
+     "כְּפָר",
+     "רַכֶּבֶת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Train</strong>",
+    "feedback": {
+     "rule": "<strong>רַכֶּבֶת</strong> = Train",
+     "sentence": "זֹאת רַכֶּבֶת לְחֵיפָה."
     }
-  },
-  {
-    en: 'Say it in Hebrew: <em>I heard</em> music.',
-    pre: 'אֲנִי',
-    post: 'מוּזִיקָה.',
-    options: ['שָׁמַע', 'שָׁמְעָה', 'שָׁמַעְתִּי'],
-    correct: 2,
-    hint: 'I = תִּי / שָׁמַע (he) + תִּי',
-    feedback: {
-      rule: 'אֲנִי <strong>שָׁמַעְתִּי</strong> מוּזִיקָה = I heard music.<br>שָׁמַע + תִּי = שָׁמַעְתִּי<br>The תִּי suffix works the same for every Pa\'al verb.',
-      sentence: 'אֲנִי שָׁמַעְתִּי מוּזִיקָה.'
+   },
+   {
+    "en": "He is a young boy. <em>(Boy / Youth)</em>",
+    "pre": "הוּא",
+    "post": "צָעִיר.",
+    "options": [
+     "נַעַר",
+     "טִיּוּל",
+     "רַכֶּבֶת"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Boy / Youth</strong>",
+    "feedback": {
+     "rule": "<strong>נַעַר</strong> = Boy / Youth<br>♂ נַעַר · ♀ נַעֲרָה",
+     "sentence": "הוּא נַעַר צָעִיר."
     }
-  },
-  {
-    en: 'Tamar <em>wrote</em> a message in Hebrew.',
-    pre: 'תָּמָר',
-    post: 'הוֹדָעָה בְּעִבְרִית.',
-    options: ['כָּתַב', 'כָּתַבְתִּי', 'כָּתְבָה'],
-    correct: 2,
-    hint: 'Tamar = she (F) past = <strong>כָּתְבָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>כָּתְבָה</strong> הוֹדָעָה = Tamar wrote a message.<br>F past pattern: כָּתַב → כָּתְבָה<br>Vowel under ת shifts from patah to shva + ָה at end.',
-      sentence: 'תָּמָר כָּתְבָה הוֹדָעָה בְּעִבְרִית.'
+   },
+   {
+    "en": "This is a long way. <em>(Way / Road)</em>",
+    "pre": "זֹאת",
+    "post": "אֲרוּכָּה.",
+    "options": [
+     "דֶּרֶךְ",
+     "הַר",
+     "לַיְלָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Way / Road</strong>",
+    "feedback": {
+     "rule": "<strong>דֶּרֶךְ</strong> = Way / Road",
+     "sentence": "זֹאת דֶּרֶךְ אֲרוּכָּה."
     }
-  },
-  {
-    en: 'Tamar <em>returned</em> home at ten.',
-    pre: 'תָּמָר',
-    post: 'הַבַּיְתָה בְּעֶשֶׂר.',
-    options: ['חָזְרָה', 'חָזַר', 'חָזַרְתִּי'],
-    correct: 0,
-    hint: 'Tamar = she (F) past = <strong>חָזְרָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>חָזְרָה</strong> הַבַּיְתָה = Tamar returned home.<br>חָזַר (M) → חָזְרָה (F)<br>Compare all 3:\nהוּא חָזַר / הִיא חָזְרָה / אֲנִי חָזַרְתִּי',
-      sentence: 'תָּמָר חָזְרָה הַבַּיְתָה בְּעֶשֶׂר.'
+   },
+   {
+    "en": "This is a big mountain. <em>(Mountain)</em>",
+    "pre": "זֶה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "נַעַר",
+     "הַר",
+     "גִּיבּוֹר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Mountain</strong>",
+    "feedback": {
+     "rule": "<strong>הַר</strong> = Mountain",
+     "sentence": "זֶה הַר גָּדוֹל."
     }
-  },
-  {
-    en: 'Tamar <em>gave</em> Dan a key.',
-    pre: 'תָּמָר',
-    post: 'לְדָן מַפְתֵּחַ.',
-    options: ['נָתַן', 'נָתְנָה', 'נָתַתִּי'],
-    correct: 1,
-    hint: 'Tamar = she (F) past = <strong>נָתְנָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>נָתְנָה</strong> לְדָן מַפְתֵּחַ.<br>נָתַן (M) → נָתְנָה (F)<br>Present נוֹתֵן was in lesson 10 - now you know the past!',
-      sentence: 'תָּמָר נָתְנָה לְדָן מַפְתֵּחַ.'
+   },
+   {
+    "en": "Trumpeldor was a hero. <em>(Hero (m))</em>",
+    "pre": "טְרוּמְפֶּלְדּוֹר הָיָה",
+    "post": ".",
+    "options": [
+     "דֶּרֶךְ",
+     "רַכֶּבֶת",
+     "גִּיבּוֹר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Hero (m)</strong>",
+    "feedback": {
+     "rule": "<strong>גִּיבּוֹר</strong> = Hero (m)<br>♂ גִּיבּוֹר · ♀ גִּיבּוֹרָה",
+     "sentence": "טְרוּמְפֶּלְדּוֹר הָיָה גִּיבּוֹר."
     }
-  },
-  {
-    en: 'Who does <em>הִגִּיעַ</em> describe?',
-    pre: '',
-    post: 'הִגִּיעַ לְיִשְׂרָאֵל.',
-    options: ['אֲנִי', 'הִיא', 'הוּא'],
-    correct: 2,
-    hint: 'No תִּי suffix, no ָה ending = M third person',
-    feedback: {
-      rule: '<strong>הוּא</strong> הִגִּיעַ = He arrived.<br>No suffix = third person M (he)<br>הִגִּיעַ (he) / הִגִּיעָה (she) / הִגַּעְתִּי (I)',
-      sentence: 'הוּא הִגִּיעַ לְיִשְׂרָאֵל.'
+   },
+   {
+    "en": "Good night! <em>(Night)</em>",
+    "pre": "",
+    "post": "טוֹב!",
+    "options": [
+     "נַעַר",
+     "לַיְלָה",
+     "גִּיבּוֹר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Night</strong>",
+    "feedback": {
+     "rule": "<strong>לַיְלָה</strong> = Night<br>⚠️ לַיְלָה is masculine, even though it ends in ה",
+     "sentence": "לַיְלָה טוֹב!"
     }
-  },
-  {
-    en: 'Who does <em>פָּגְשָׁה</em> describe?',
-    pre: '',
-    post: 'פָּגְשָׁה אֶת דָּן.',
-    options: ['הוּא', 'הִיא', 'אֲנִי'],
-    correct: 1,
-    hint: 'ָה ending = F third person',
-    feedback: {
-      rule: '<strong>הִיא</strong> פָּגְשָׁה = She met.<br>ָה ending = feminine past (she)<br>פָּגַשׁ (he) / פָּגְשָׁה (she) / פָּגַשְׁתִּי (I)',
-      sentence: 'הִיא פָּגְשָׁה אֶת דָּן.'
+   },
+   {
+    "en": "This is a small village. <em>(Village)</em>",
+    "pre": "זֶה",
+    "post": "קָטָן.",
+    "options": [
+     "דֶּרֶךְ",
+     "לַיְלָה",
+     "כְּפָר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Village</strong>",
+    "feedback": {
+     "rule": "<strong>כְּפָר</strong> = Village",
+     "sentence": "זֶה כְּפָר קָטָן."
     }
-  },
-  {
-    en: 'Complete Dan\'s diary: Yesterday, <em>I arrived</em> in Israel.',
-    pre: 'אֶתְמוֹל',
-    post: 'לְיִשְׂרָאֵל. (from Dan)',
-    options: ['הִגִּיעַ', 'הִגִּיעָה', 'הִגַּעְתִּי'],
-    correct: 2,
-    hint: 'Dan writes about himself = I = תִּי suffix',
-    feedback: {
-      rule: 'אֶתְמוֹל <strong>הִגַּעְתִּי</strong> לְיִשְׂרָאֵל = Yesterday I arrived in Israel.<br>Hif\'il past first person: הִגִּיעַ + תִּי = הִגַּעְתִּי<br>Full mini-table for הִגִּיעַ:<br>הוּא הִגִּיעַ / הִיא הִגִּיעָה / אֲנִי הִגַּעְתִּי',
-      sentence: 'אֶתְמוֹל הִגַּעְתִּי לְיִשְׂרָאֵל.'
+   },
+   {
+    "en": "He is very happy. <em>(Happy (m))</em>",
+    "pre": "הוּא",
+    "post": "מְאוֹד.",
+    "options": [
+     "רָחוֹק",
+     "שָׂמֵחַ",
+     "מָלֵא"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Happy (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שָׂמֵחַ</strong> = Happy (m)<br>♂ שָׂמֵחַ · ♀ שְׂמֵחָה",
+     "sentence": "הוּא שָׂמֵחַ מְאוֹד."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "Grandpa tells about the trip. <em>(Tells (m))</em>",
+    "pre": "סַבָּא",
+    "post": "עַל הַטִּיּוּל.",
+    "options": [
+     "פָּגַשׁ",
+     "עָבַר",
+     "מְסַפֵּר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Tells (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְסַפֵּר</strong> = Tells (m)<br>♂ מְסַפֵּר · ♀ מְסַפֶּרֶת<br>⚠️ מְסַפֵּר (tells) · מִסְפָּר (number)",
+     "sentence": "סַבָּא מְסַפֵּר עַל הַטִּיּוּל."
+    }
+   },
+   {
+    "en": "He sings on the trip. <em>(Sings (m))</em>",
+    "pre": "הוּא",
+    "post": "בַּטִּיּוּל.",
+    "options": [
+     "מְסַפֵּר",
+     "שָׁר",
+     "עָבַר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Sings (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁר</strong> = Sings (m)<br>♂ שָׁר · ♀ שָׁרָה",
+     "sentence": "הוּא שָׁר בַּטִּיּוּל."
+    }
+   },
+   {
+    "en": "Zero, one, two. <em>(Zero)</em>",
+    "pre": "",
+    "post": ", אַחַת, שְׁתַּיִם.",
+    "options": [
+     "טִיּוּל",
+     "אֶפֶס",
+     "בְּעַד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Zero</strong>",
+    "feedback": {
+     "rule": "<strong>אֶפֶס</strong> = Zero",
+     "sentence": "אֶפֶס, אַחַת, שְׁתַּיִם."
+    }
+   },
+   {
+    "en": "Time passed quickly. <em>(Passed / Crossed (m))</em>",
+    "pre": "הַזְּמַן",
+    "post": "מַהֵר.",
+    "options": [
+     "עָבַר",
+     "מְסַפֵּר",
+     "שָׁר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Passed / Crossed (m)</strong>",
+    "feedback": {
+     "rule": "<strong>עָבַר</strong> = Passed / Crossed (m)<br>Past tense · ♂ עָבַר · ♀ עָבְרָה",
+     "sentence": "הַזְּמַן עָבַר מַהֵר."
+    }
+   },
+   {
+    "en": "On the trip he met a friend. <em>(Met (m))</em>",
+    "pre": "בַּטִּיּוּל הוּא",
+    "post": "חָבֵר.",
+    "options": [
+     "שָׁר",
+     "פָּגַשׁ",
+     "מְסַפֵּר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Met (m)</strong>",
+    "feedback": {
+     "rule": "<strong>פָּגַשׁ</strong> = Met (m)<br>Past tense · ♂ פָּגַשׁ · ♀ פָּגְשָׁה",
+     "sentence": "בַּטִּיּוּל הוּא פָּגַשׁ חָבֵר."
+    }
+   },
+   {
+    "en": "The child fell. <em>(Fell (m))</em>",
+    "pre": "הַיֶּלֶד",
+    "post": ".",
+    "options": [
+     "מְסַפֵּר",
+     "פָּגַשׁ",
+     "נָפַל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Fell (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נָפַל</strong> = Fell (m)<br>Past tense · ♂ נָפַל · ♀ נָפְלָה",
+     "sentence": "הַיֶּלֶד נָפַל."
+    }
+   },
+   {
+    "en": "The bus is full. <em>(Full (m))</em>",
+    "pre": "הָאוֹטוֹבּוּס",
+    "post": ".",
+    "options": [
+     "שָׂמֵחַ",
+     "מָלֵא",
+     "רָחוֹק"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Full (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מָלֵא</strong> = Full (m)<br>♂ מָלֵא · ♀ מְלֵאָה",
+     "sentence": "הָאוֹטוֹבּוּס מָלֵא."
+    }
+   },
+   {
+    "en": "The village is far. <em>(Far (m))</em>",
+    "pre": "הַכְּפָר",
+    "post": ".",
+    "options": [
+     "שָׂמֵחַ",
+     "מָלֵא",
+     "רָחוֹק"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Far (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רָחוֹק</strong> = Far (m)<br>♂ רָחוֹק · ♀ רְחוֹקָה",
+     "sentence": "הַכְּפָר רָחוֹק."
+    }
+   },
+   {
+    "en": "They walked around the mountain. <em>(Around)</em>",
+    "pre": "הֵם הָלְכוּ",
+    "post": "הָהָר.",
+    "options": [
+     "סָבִיב",
+     "בִּשְׁבִיל",
+     "בְּעַד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Around</strong>",
+    "feedback": {
+     "rule": "<strong>סָבִיב</strong> = Around<br>סָבִיב = מִסָּבִיב = around",
+     "sentence": "הֵם הָלְכוּ סָבִיב הָהָר."
+    }
+   },
+   {
+    "en": "They walked on. <em>(Onward / Further)</em>",
+    "pre": "הֵם הָלְכוּ",
+    "post": ".",
+    "options": [
+     "בֶּאֱמֶת",
+     "הָלְאָה",
+     "בְּעַד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Onward / Further</strong>",
+    "feedback": {
+     "rule": "<strong>הָלְאָה</strong> = Onward / Further",
+     "sentence": "הֵם הָלְכוּ הָלְאָה."
+    }
+   },
+   {
+    "en": "I work until the evening. <em>(Until / Up to)</em>",
+    "pre": "אֲנִי עוֹבֵד",
+    "post": "הָעֶרֶב.",
+    "options": [
+     "בִּשְׁבִיל",
+     "סָבִיב",
+     "עַד"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Until / Up to</strong>",
+    "feedback": {
+     "rule": "<strong>עַד</strong> = Until / Up to",
+     "sentence": "אֲנִי עוֹבֵד עַד הָעֶרֶב."
+    }
+   },
+   {
+    "en": "I am for it! <em>(For (in favor of))</em>",
+    "pre": "אֲנִי",
+    "post": "!",
+    "options": [
+     "בְּעַד",
+     "בִּשְׁבִיל",
+     "סָבִיב"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>For (in favor of)</strong>",
+    "feedback": {
+     "rule": "<strong>בְּעַד</strong> = For (in favor of)",
+     "sentence": "אֲנִי בְּעַד!"
+    }
+   },
+   {
+    "en": "This is for Dan. <em>(For (the sake of))</em>",
+    "pre": "זֶה",
+    "post": "דָּן.",
+    "options": [
+     "בְּעַד",
+     "בִּשְׁבִיל",
+     "עַד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>For (the sake of)</strong>",
+    "feedback": {
+     "rule": "<strong>בִּשְׁבִיל</strong> = For (the sake of)",
+     "sentence": "זֶה בִּשְׁבִיל דָּן."
+    }
+   },
+   {
+    "en": "Really? <em>(Really / Truly)</em>",
+    "pre": "",
+    "post": "?",
+    "options": [
+     "הָלְאָה",
+     "דֶּרֶךְ",
+     "בֶּאֱמֶת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Really / Truly</strong>",
+    "feedback": {
+     "rule": "<strong>בֶּאֱמֶת</strong> = Really / Truly",
+     "sentence": "בֶּאֱמֶת?"
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1301,7 +1878,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1545,7 +2122,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

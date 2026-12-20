@@ -798,379 +798,754 @@ footer{
 <script>
 const LESSON_N = 24;
 const LESSON_DATA = {
-"shiur24_ex1":{
-    id:"shiur24_ex1",next:"shiur24_ex2",
-    name:"\u05d9\u05d5\u05b9\u05dd \u05d4\u05d5\u05bc\u05dc\u05b6\u05bc\u05d3\u05b6\u05ea",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 24 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'אֵלֵךְ',
-    translit: 'e-LEKH',
-    en: 'I will go',
-    example: 'אֵלֵךְ לַמְּסִיבָּה שֶׁל תָּמָר מָחָר.',
-    exampleEn: 'I will go to Tamar\'s party tomorrow.',
-    pos: 'verb',
-    gender: null,
-    tip: 'אֵלֵךְ / יֵלֵךְ / תֵּלֵךְ = I/he/she will go\nIrregular - root הלך\nNote: אֵ- (not אֶ-) for this verb\nPresent: הוֹלֵךְ / Past: הָלַךְ / Future: יֵלֵךְ',
-    isReview: false
-  },
-  {
-    he: 'יֵלֵךְ',
-    translit: 'ye-LEKH',
-    en: 'He will go',
-    example: 'דָּן יֵלֵךְ לָאוּלְפָּן כָּל יוֹם.',
-    exampleEn: 'Dan will go to the ulpan every day.',
-    pos: 'verb',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אָבוֹא',
-    translit: 'a-VO',
-    en: 'I will come',
-    example: 'אָבוֹא לַמְּסִיבָּה בְּשֶׁבַע.',
-    exampleEn: 'I will come to the party at seven.',
-    pos: 'verb',
-    gender: null,
-    tip: 'אָבוֹא / יָבוֹא / תָּבוֹא = I/he/she will come\nIrregular - root בוא\nPresent: בָּא / Past: בָּא (same as present!)\nFuture: יָבוֹא',
-    isReview: false
-  },
-  {
-    he: 'יָבוֹא',
-    translit: 'ya-VO',
-    en: 'He will come',
-    example: 'דָּן יָבוֹא לְחַגֵּג עִם תָּמָר.',
-    exampleEn: 'Dan will come to celebrate with Tamar.',
-    pos: 'verb',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אָקוּם',
-    translit: 'a-KUM',
-    en: 'I will get up',
-    example: 'מָחָר אָקוּם מוּקְדָּם לַמְּסִיבָּה.',
-    exampleEn: 'Tomorrow I will get up early for the party.',
-    pos: 'verb',
-    gender: null,
-    tip: 'Irregular - root קום\nNote: אָ- prefix (like אָבוֹא)\nPresent: קָם / Past: קָמְתִּי / Future: אָקוּם',
-    isReview: false
-  },
-  {
-    he: 'אֵשֵׁב',
-    translit: 'e-SHEV',
-    en: 'I will sit',
-    example: 'אֵשֵׁב לְיַד תָּמָר בַּמְּסִיבָּה.',
-    exampleEn: 'I will sit next to Tamar at the party.',
-    pos: 'verb',
-    gender: null,
-    tip: 'Irregular - root ישב\nSame אֵ- pattern as אֵלֵךְ\nPresent: יוֹשֵׁב / Past: יָשַׁבְתִּי / Future: אֵשֵׁב',
-    isReview: false
-  },
-  {
-    he: 'יוֹם הוּלֶּדֶת',
-    translit: 'yom hu-LE-det',
-    en: 'Birthday',
-    example: 'הַיּוֹם יוֹם הוּלֶּדֶת שֶׁל דָּן!',
-    exampleEn: 'Today is Dan\'s birthday!',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'יוֹם הוּלֶּדֶת = birthday (lit. day of birth)\nיוֹם הוּלֶּדֶת שָׂמֵחַ! = Happy birthday!\nFrom נוֹלַד = was born',
-    isReview: false
-  },
-  {
-    he: 'אַל',
-    translit: 'al',
-    en: 'Do not (negative imperative)',
-    example: 'אַל תִּשְׁכַּח אֶת הַמַּתָּנָה!',
-    exampleEn: 'Don\'t forget the gift!',
-    pos: 'particle',
-    gender: null,
-    tip: 'אַל + future tense = do not (command)\nאַל תֵּלֵךְ! = Don\'t go!\nאַל תִּשְׁכַּח! = Don\'t forget!\nCompare: לֹא = not (statement)',
-    isReview: false
-  },
-  {
-    he: 'מִיָּד',
-    translit: 'mi-YAD',
-    en: 'Immediately',
-    example: 'תָּמָר פָּתְחָה אֶת הַמַּתָּנָה מִיָּד!',
-    exampleEn: 'Tamar opened the gift immediately!',
-    pos: 'adv',
-    gender: null,
-    tip: 'מִיָּד = immediately\nLit. "from the hand" (at once)\nמִיָּד! = Right away!\nEssential Israeli: עַכְשָׁיו זֶה מִיָּד? = Now is immediately?',
-    isReview: false
-  },
-  {
-    he: 'אֲפִילּוּ',
-    translit: 'a-fi-LU',
-    en: 'Even',
-    example: 'אֲפִילּוּ דָּן יָכוֹל לִרְקוֹד עַכְשָׁיו!',
-    exampleEn: 'Even Dan can dance now!',
-    pos: 'adv',
-    gender: null,
-    tip: 'אֲפִילּוּ = even (emphatic)\nאֲפִילּוּ לֹא = not even\nאֲפִילּוּ הוּא = even he\nUsed to emphasize unexpected examples',
-    isReview: false
-  },
-  {
-    he: 'מְפוּרְסָם',
-    translit: 'me-fur-SAM',
-    en: 'Famous (m)',
-    example: 'דָּן נַעֲשָׂה מְפוּרְסָם בְּיִשְׂרָאֵל!',
-    exampleEn: 'Dan became famous in Israel!',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: מְפוּרְסָם / F: מְפוּרְסֶמֶת\nFrom פִּרְסוּם = publicity\nאָדָם מְפוּרְסָם = famous person',
-    isReview: false
-  },
-  {
-    he: 'רוֹפֵא',
-    translit: 'ro-FE',
-    en: 'Doctor (m)',
-    example: 'תָּמָר הִיא רוֹפְאָה מְפוּרְסֶמֶת.',
-    exampleEn: 'Tamar is a famous doctor.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'M: רוֹפֵא / F: רוֹפְאָה\nרוֹפֵא שִׁינַּיִם = dentist\nרוֹפֵא עֵינַיִם = eye doctor\nלִקְרוֹא לָרוֹפֵא = to call the doctor',
-    isReview: false
-  },
-  {
-    he: 'מוּכְשָׁר',
-    translit: 'mukh-SHAR',
-    en: 'Talented (m)',
-    example: 'דָּן מוּכְשָׁר - הוּא לָמַד עִבְרִית בְּשָׁנָה אַחַת!',
-    exampleEn: 'Dan is talented - he learned Hebrew in one year!',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: מוּכְשָׁר / F: מוּכְשֶׁרֶת\nכִּשְׁרוֹן = talent (noun)',
-    isReview: false
-  },
-  {
-    he: 'לְכַבֵּד',
-    translit: 'le-kha-BED',
-    en: 'To honor',
-    example: 'דָּן מְכַבֵּד אֶת הַמּוֹרִים שֶׁלּוֹ.',
-    exampleEn: 'Dan honors his teachers.',
-    pos: 'verb',
-    gender: null,
-    tip: 'לְכַבֵּד = to honor (Pi\'el infinitive)\nכָּבוֹד = honor (noun)\nבְּכָבוֹד רַב = with great respect\nכָּבֵד אֶת אָבִיךָ = honor your father',
-    isReview: false
-  },
-  {
-    he: 'אֲפִילּוּ לֹא',
-    translit: 'a-fi-LU LO',
-    en: 'Not even',
-    example: 'דָּן לֹא שָׁכַח - אֲפִילּוּ לֹא אֶחָד!',
-    exampleEn: 'Dan did not forget - not even one!',
-    pos: 'expression',
-    gender: null,
-    tip: null,
-    isReview: false
-  }
-]
-  },
-  "shiur24_ex2":{
-    id:"shiur24_ex2",next:"shiur24_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 24 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'אֵלֵךְ',
-    translit: 'e-LEKH',
-    correct: 'I will go',
-    options: ['I will go', 'He will go', 'I went', 'I go'],
-    example: 'מָחָר אֵלֵךְ לַשּׁוּק.',
-    hint: 'Irregular future of הלך / He: יֵלֵךְ'
-  },
-  {
-    he: 'אָבוֹא',
-    translit: 'a-VO',
-    correct: 'I will come',
-    options: ['I will come', 'He will come', 'I came', 'Come!'],
-    example: 'אָבוֹא בְּשֶׁבַע.',
-    hint: 'Irregular future of בוא / He: יָבוֹא'
-  },
-  {
-    he: 'יָבוֹא',
-    translit: 'ya-VO',
-    correct: 'He will come',
-    options: ['He will come', 'I will come', 'He came', 'Come! (m)'],
-    example: 'דָּן יָבוֹא מָחָר.',
-    hint: 'Irregular future of בוא / I: אָבוֹא'
-  },
-  {
-    he: 'אַל',
-    translit: 'al',
-    correct: 'Do not',
-    options: ['Do not', 'Not', 'Never', 'Without'],
-    example: 'אַל תִּשְׁכַּח!',
-    hint: 'אַל + future = do not / לֹא = not (statement)'
-  },
-  {
-    he: 'מִיָּד',
-    translit: 'mi-YAD',
-    correct: 'Immediately',
-    options: ['Immediately', 'Soon', 'Now', 'Later'],
-    example: 'בּוֹא מִיָּד!',
-    hint: 'Lit. "from the hand" - at once'
-  },
-  {
-    he: 'יוֹם הוּלֶּדֶת',
-    translit: 'yom hu-LE-det',
-    correct: 'Birthday',
-    options: ['Birthday', 'Holiday', 'Anniversary', 'Wedding'],
-    example: 'יוֹם הוּלֶּדֶת שָׂמֵחַ!',
-    hint: 'Lit. day of birth / from נוֹלַד'
-  },
-  {
-    he: 'רוֹפֵא',
-    translit: 'ro-FE',
-    correct: 'Doctor',
-    options: ['Doctor', 'Nurse', 'Dentist', 'Teacher'],
-    example: 'תָּמָר הִיא רוֹפְאָה.',
-    hint: 'M: רוֹפֵא / F: רוֹפְאָה'
-  },
-  {
-    he: 'אֲפִילּוּ',
-    translit: 'a-fi-LU',
-    correct: 'Even',
-    options: ['Even', 'Also', 'Only', 'Almost'],
-    example: 'אֲפִילּוּ דָּן יָכוֹל!',
-    hint: 'Emphasizes unexpected / אֲפִילּוּ לֹא = not even'
-  },
-  {
-    he: 'מוּכְשָׁר',
-    translit: 'mukh-SHAR',
-    correct: 'Talented',
-    options: ['Talented', 'Smart', 'Famous', 'Strong'],
-    example: 'דָּן מוּכְשָׁר מְאוֹד.',
-    hint: 'F: מוּכְשֶׁרֶת / כִּשְׁרוֹן = talent'
-  },
-  {
-    he: 'אֵשֵׁב',
-    translit: 'e-SHEV',
-    correct: 'I will sit',
-    options: ['I will sit', 'I sat', 'I sit', 'He will sit'],
-    example: 'אֵשֵׁב לְיַד תָּמָר.',
-    hint: 'Irregular future of ישב / same אֵ- as אֵלֵךְ'
-  }
-]
-  },
-  "shiur24_ex3":{
-    id:"shiur24_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 24 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Tomorrow <em>I will go</em> to Tamar\'s party.',
-    pre: 'מָחָר',
-    post: 'לַמְּסִיבָּה שֶׁל תָּמָר.',
-    options: ['הָלַכְתִּי', 'הוֹלֵךְ', 'אֵלֵךְ'],
-    correct: 2,
-    hint: 'I + future + irregular הלך = <strong>אֵלֵךְ</strong>',
-    feedback: {
-      rule: 'מָחָר <strong>אֵלֵךְ</strong> לַמְּסִיבָּה.<br>Irregular: I will go = אֵלֵךְ (not אֶלֵךְ!)<br>He will go = יֵלֵךְ / She = תֵּלֵךְ',
-      sentence: 'מָחָר אֵלֵךְ לַמְּסִיבָּה שֶׁל תָּמָר.'
+ "shiur24_ex1": {
+  "id": "shiur24_ex1",
+  "next": "shiur24_ex2",
+  "name": "\"דּוֹקְטוֹר\" פְּנִינָה",
+  "pill": "שיעור 24 · תרגיל 1",
+  "cards": [
+   {
+    "he": "אוֹת",
+    "translit": "ot",
+    "en": "Letter (of the alphabet)",
+    "example": "אוֹת אַחַת.",
+    "exampleEn": "One letter.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "אוֹת = a letter of the alphabet · מִכְתָּב = a letter you send",
+    "isReview": false
+   },
+   {
+    "he": "מוּכְשָׁר",
+    "translit": "mukh-SHAR",
+    "en": "Talented (m)",
+    "example": "הוּא מְעַצֵּב מוּכְשָׁר.",
+    "exampleEn": "He is a talented designer.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ מוּכְשָׁר · ♀ מוּכְשֶׁרֶת",
+    "isReview": false
+   },
+   {
+    "he": "מְעַצֵּב",
+    "translit": "me-a-TSEV",
+    "en": "Designer (m)",
+    "example": "אֲנִי מְעַצֵּב בְּגָדִים.",
+    "exampleEn": "I am a clothes designer.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ מְעַצֵּב · ♀ מְעַצֶּבֶת",
+    "isReview": false
+   },
+   {
+    "he": "מִקְצוֹעַ",
+    "translit": "mik-TSO-a",
+    "en": "Profession",
+    "example": "זֶה מִקְצוֹעַ טוֹב.",
+    "exampleEn": "It is a good profession.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִילָּה",
+    "translit": "mi-LA",
+    "en": "Word",
+    "example": "מִילָּה חֲדָשָׁה.",
+    "exampleEn": "A new word.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "נַעַל",
+    "translit": "NA-al",
+    "en": "Shoe",
+    "example": "נַעַל אַחַת.",
+    "exampleEn": "One shoe.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "plural: נַעֲלַיִים",
+    "isReview": false
+   },
+   {
+    "he": "סוּלְיָה",
+    "translit": "sul-YA",
+    "en": "Sole (of a shoe)",
+    "example": "צָרִיךְ סוּלְיָה חֲדָשָׁה.",
+    "exampleEn": "It needs a new sole.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְעַנְיֵין",
+    "translit": "me-an-YEN",
+    "en": "Interesting (m)",
+    "example": "זֶה מְעַנְיֵין!",
+    "exampleEn": "That's interesting!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ מְעַנְיֵין · ♀ מְעַנְיֶינֶת",
+    "isReview": false
+   },
+   {
+    "he": "כָּל מִינֵי",
+    "translit": "kol mi-NEI",
+    "en": "All kinds of",
+    "example": "יֵשׁ כָּל מִינֵי נַעֲלַיִים.",
+    "exampleEn": "There are all kinds of shoes.",
+    "pos": "particle",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לְשַׂחֵק",
+    "translit": "le-sa-KHEK",
+    "en": "To play",
+    "example": "הַיְּלָדִים רוֹצִים לְשַׂחֵק.",
+    "exampleEn": "The children want to play.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל)",
+    "isReview": false
+   },
+   {
+    "he": "לַחְשׁוֹב",
+    "translit": "lakh-SHOV",
+    "en": "To think",
+    "example": "צָרִיךְ לַחְשׁוֹב.",
+    "exampleEn": "You need to think.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל)",
+    "isReview": false
+   },
+   {
+    "he": "אֲפִילּוּ",
+    "translit": "a-FI-lu",
+    "en": "Even",
+    "example": "אֲפִילּוּ דָּן יוֹדֵעַ!",
+    "exampleEn": "Even Dan knows!",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִיָּד",
+    "translit": "mi-YAD",
+    "en": "Immediately",
+    "example": "בּוֹא מִיָּד!",
+    "exampleEn": "Come immediately!",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לַעֲזוֹר",
+    "translit": "la-a-ZOR",
+    "en": "To help",
+    "example": "אֲנִי יָכוֹל לַעֲזוֹר?",
+    "exampleEn": "Can I help?",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל)",
+    "isReview": false
+   },
+   {
+    "he": "לְתַקֵּן",
+    "translit": "le-ta-KEN",
+    "en": "To fix / To correct",
+    "example": "צָרִיךְ לְתַקֵּן אֶת הַנַּעַל.",
+    "exampleEn": "The shoe needs fixing.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל)",
+    "isReview": false
+   },
+   {
+    "he": "יוֹם הוּלֶּדֶת",
+    "translit": "yom hu-LE-det",
+    "en": "Birthday",
+    "example": "יוֹם הוּלֶּדֶת שָׂמֵחַ!",
+    "exampleEn": "Happy birthday!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִישֶׁהוּ / מִישֶׁהִי",
+    "translit": "MI-she-hu / MI-she-hi",
+    "en": "Someone (m / f)",
+    "example": "מִישֶׁהוּ בַּבַּיִת?",
+    "exampleEn": "Is someone home?",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חֲדַר אוֹכֶל",
+    "translit": "kha-DAR O-khel",
+    "en": "Dining room / Dining hall",
+    "example": "זֶה חֲדַר אוֹכֶל גָּדוֹל.",
+    "exampleEn": "This is a big dining hall.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   }
+  ]
+ },
+ "shiur24_ex2": {
+  "id": "shiur24_ex2",
+  "next": "shiur24_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 24 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "אוֹת",
+    "translit": "ot",
+    "correct": "Letter (of the alphabet)",
+    "options": [
+     "Letter (of the alphabet)",
+     "Birthday",
+     "Profession",
+     "Word"
+    ],
+    "example": "אוֹת אַחַת.",
+    "hint": "אוֹת = a letter of the alphabet · מִכְתָּב = a letter you send"
+   },
+   {
+    "he": "מוּכְשָׁר",
+    "translit": "mukh-SHAR",
+    "correct": "Talented (m)",
+    "options": [
+     "Talented (m)",
+     "Interesting (m)",
+     "Missing / Lacking (m)",
+     "Excellent (m)"
+    ],
+    "example": "הוּא מְעַצֵּב מוּכְשָׁר.",
+    "hint": "♂ מוּכְשָׁר · ♀ מוּכְשֶׁרֶת"
+   },
+   {
+    "he": "מְעַצֵּב",
+    "translit": "me-a-TSEV",
+    "correct": "Designer (m)",
+    "options": [
+     "Designer (m)",
+     "Dining room / Dining hall",
+     "Birthday",
+     "Shoe"
+    ],
+    "example": "אֲנִי מְעַצֵּב בְּגָדִים.",
+    "hint": "♂ מְעַצֵּב · ♀ מְעַצֶּבֶת"
+   },
+   {
+    "he": "מִקְצוֹעַ",
+    "translit": "mik-TSO-a",
+    "correct": "Profession",
+    "options": [
+     "Profession",
+     "Sole (of a shoe)",
+     "Word",
+     "Birthday"
+    ],
+    "example": "זֶה מִקְצוֹעַ טוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "מִילָּה",
+    "translit": "mi-LA",
+    "correct": "Word",
+    "options": [
+     "Word",
+     "Birthday",
+     "Shoe",
+     "Letter (of the alphabet)"
+    ],
+    "example": "מִילָּה חֲדָשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "נַעַל",
+    "translit": "NA-al",
+    "correct": "Shoe",
+    "options": [
+     "Shoe",
+     "Letter (of the alphabet)",
+     "Birthday",
+     "Sole (of a shoe)"
+    ],
+    "example": "נַעַל אַחַת.",
+    "hint": "plural: נַעֲלַיִים"
+   },
+   {
+    "he": "סוּלְיָה",
+    "translit": "sul-YA",
+    "correct": "Sole (of a shoe)",
+    "options": [
+     "Sole (of a shoe)",
+     "Birthday",
+     "Profession",
+     "Letter (of the alphabet)"
+    ],
+    "example": "צָרִיךְ סוּלְיָה חֲדָשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "מְעַנְיֵין",
+    "translit": "me-an-YEN",
+    "correct": "Interesting (m)",
+    "options": [
+     "Interesting (m)",
+     "Talented (m)",
+     "First (m)",
+     "Fifth (m)"
+    ],
+    "example": "זֶה מְעַנְיֵין!",
+    "hint": "♂ מְעַנְיֵין · ♀ מְעַנְיֶינֶת"
+   },
+   {
+    "he": "כָּל מִינֵי",
+    "translit": "kol mi-NEI",
+    "correct": "All kinds of",
+    "options": [
+     "All kinds of",
+     "That / Who / Which",
+     "But",
+     "Or"
+    ],
+    "example": "יֵשׁ כָּל מִינֵי נַעֲלַיִים.",
+    "hint": "particle"
+   },
+   {
+    "he": "לְשַׂחֵק",
+    "translit": "le-sa-KHEK",
+    "correct": "To play",
+    "options": [
+     "To play",
+     "To help",
+     "To think",
+     "To fix / To correct"
+    ],
+    "example": "הַיְּלָדִים רוֹצִים לְשַׂחֵק.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל)"
+   },
+   {
+    "he": "לַחְשׁוֹב",
+    "translit": "lakh-SHOV",
+    "correct": "To think",
+    "options": [
+     "To think",
+     "To fix / To correct",
+     "To help",
+     "To play"
+    ],
+    "example": "צָרִיךְ לַחְשׁוֹב.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל)"
+   },
+   {
+    "he": "אֲפִילּוּ",
+    "translit": "a-FI-lu",
+    "correct": "Even",
+    "options": [
+     "Even",
+     "Immediately",
+     "Possible / Impossible",
+     "Up / Upstairs"
+    ],
+    "example": "אֲפִילּוּ דָּן יוֹדֵעַ!",
+    "hint": "adv"
+   },
+   {
+    "he": "מִיָּד",
+    "translit": "mi-YAD",
+    "correct": "Immediately",
+    "options": [
+     "Immediately",
+     "Even",
+     "How many / How much",
+     "More / Still / Another"
+    ],
+    "example": "בּוֹא מִיָּד!",
+    "hint": "adv"
+   },
+   {
+    "he": "לַעֲזוֹר",
+    "translit": "la-a-ZOR",
+    "correct": "To help",
+    "options": [
+     "To help",
+     "To fix / To correct",
+     "To play",
+     "To think"
+    ],
+    "example": "אֲנִי יָכוֹל לַעֲזוֹר?",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל)"
+   },
+   {
+    "he": "לְתַקֵּן",
+    "translit": "le-ta-KEN",
+    "correct": "To fix / To correct",
+    "options": [
+     "To fix / To correct",
+     "To help",
+     "To play",
+     "To think"
+    ],
+    "example": "צָרִיךְ לְתַקֵּן אֶת הַנַּעַל.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל)"
+   },
+   {
+    "he": "יוֹם הוּלֶּדֶת",
+    "translit": "yom hu-LE-det",
+    "correct": "Birthday",
+    "options": [
+     "Birthday",
+     "Shoe",
+     "Letter (of the alphabet)",
+     "Designer (m)"
+    ],
+    "example": "יוֹם הוּלֶּדֶת שָׂמֵחַ!",
+    "hint": "noun"
+   },
+   {
+    "he": "מִישֶׁהוּ / מִישֶׁהִי",
+    "translit": "MI-she-hu / MI-she-hi",
+    "correct": "Someone (m / f)",
+    "options": [
+     "Someone (m / f)",
+     "This / It (m)",
+     "They (m)",
+     "You (pl. m)"
+    ],
+    "example": "מִישֶׁהוּ בַּבַּיִת?",
+    "hint": "pronoun"
+   },
+   {
+    "he": "חֲדַר אוֹכֶל",
+    "translit": "kha-DAR O-khel",
+    "correct": "Dining room / Dining hall",
+    "options": [
+     "Dining room / Dining hall",
+     "Birthday",
+     "Sole (of a shoe)",
+     "Letter (of the alphabet)"
+    ],
+    "example": "זֶה חֲדַר אוֹכֶל גָּדוֹל.",
+    "hint": "noun"
+   }
+  ]
+ },
+ "shiur24_ex3": {
+  "id": "shiur24_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 24 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "One letter. <em>(Letter (of the alphabet))</em>",
+    "pre": "",
+    "post": "אַחַת.",
+    "options": [
+     "אוֹת",
+     "מִקְצוֹעַ",
+     "סוּלְיָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Letter (of the alphabet)</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹת</strong> = Letter (of the alphabet)<br>אוֹת = a letter of the alphabet · מִכְתָּב = a letter you send",
+     "sentence": "אוֹת אַחַת."
     }
-  },
-  {
-    en: 'Dan <em>will come</em> to celebrate with Tamar.',
-    pre: 'דָּן',
-    post: 'לְחַגֵּג עִם תָּמָר.',
-    options: ['אָבוֹא', 'בָּא', 'יָבוֹא'],
-    correct: 2,
-    hint: 'He (Dan) + future + irregular בוא = <strong>יָבוֹא</strong>',
-    feedback: {
-      rule: 'דָּן <strong>יָבוֹא</strong> לְחַגֵּג.<br>Irregular: he will come = יָבוֹא<br>I will come = אָבוֹא / She will come = תָּבוֹא',
-      sentence: 'דָּן יָבוֹא לְחַגֵּג עִם תָּמָר.'
+   },
+   {
+    "en": "He is a talented designer. <em>(Talented (m))</em>",
+    "pre": "הוּא מְעַצֵּב",
+    "post": ".",
+    "options": [
+     "מְעַנְיֵין",
+     "לְתַקֵּן",
+     "מוּכְשָׁר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Talented (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מוּכְשָׁר</strong> = Talented (m)<br>♂ מוּכְשָׁר · ♀ מוּכְשֶׁרֶת",
+     "sentence": "הוּא מְעַצֵּב מוּכְשָׁר."
     }
-  },
-  {
-    en: 'Don\'t forget the gift!',
-    pre: '',
-    post: 'תִּשְׁכַּח אֶת הַמַּתָּנָה!',
-    options: ['לֹא', 'אֵין', 'אַל'],
-    correct: 2,
-    hint: 'Negative command = <strong>אַל</strong> + future tense',
-    feedback: {
-      rule: '<strong>אַל</strong> תִּשְׁכַּח = Don\'t forget!<br>אַל + future form = negative command<br>לֹא = not (statement) / אַל = don\'t (command)',
-      sentence: 'אַל תִּשְׁכַּח אֶת הַמַּתָּנָה!'
+   },
+   {
+    "en": "I am a clothes designer. <em>(Designer (m))</em>",
+    "pre": "אֲנִי",
+    "post": "בְּגָדִים.",
+    "options": [
+     "סוּלְיָה",
+     "מְעַצֵּב",
+     "נַעַל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Designer (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְעַצֵּב</strong> = Designer (m)<br>♂ מְעַצֵּב · ♀ מְעַצֶּבֶת",
+     "sentence": "אֲנִי מְעַצֵּב בְּגָדִים."
     }
-  },
-  {
-    en: 'I will come to the party <em>immediately</em>!',
-    pre: 'אָבוֹא לַמְּסִיבָּה',
-    post: '!',
-    options: ['לְאַט', 'מָחָר', 'מִיָּד'],
-    correct: 2,
-    hint: 'immediately = <strong>מִיָּד</strong>',
-    feedback: {
-      rule: 'אָבוֹא לַמְּסִיבָּה <strong>מִיָּד</strong>!<br>מִיָּד = immediately / right now<br>Opposite: מְאוּחָר = late / לְאַט = slowly',
-      sentence: 'אָבוֹא לַמְּסִיבָּה מִיָּד!'
+   },
+   {
+    "en": "It is a good profession. <em>(Profession)</em>",
+    "pre": "זֶה",
+    "post": "טוֹב.",
+    "options": [
+     "אוֹת",
+     "מִילָּה",
+     "מִקְצוֹעַ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Profession</strong>",
+    "feedback": {
+     "rule": "<strong>מִקְצוֹעַ</strong> = Profession",
+     "sentence": "זֶה מִקְצוֹעַ טוֹב."
     }
-  },
-  {
-    en: '<em>Even</em> Dan learned Hebrew in one year!',
-    pre: '',
-    post: 'דָּן לָמַד עִבְרִית בְּשָׁנָה אַחַת!',
-    options: ['גַּם', 'רַק', 'אֲפִילּוּ'],
-    correct: 2,
-    hint: 'emphasizes unexpected achievement = <strong>אֲפִילּוּ</strong>',
-    feedback: {
-      rule: '<strong>אֲפִילּוּ</strong> דָּן לָמַד = Even Dan learned!<br>אֲפִילּוּ emphasizes something surprising or extreme<br>גַּם = also / רַק = only',
-      sentence: 'אֲפִילּוּ דָּן לָמַד עִבְרִית בְּשָׁנָה אַחַת!'
+   },
+   {
+    "en": "A new word. <em>(Word)</em>",
+    "pre": "",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "מִילָּה",
+     "יוֹם הוּלֶּדֶת",
+     "חֲדַר אוֹכֶל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Word</strong>",
+    "feedback": {
+     "rule": "<strong>מִילָּה</strong> = Word",
+     "sentence": "מִילָּה חֲדָשָׁה."
     }
-  },
-  {
-    en: 'Tamar <em>will go</em> to the doctor tomorrow.',
-    pre: 'תָּמָר',
-    post: 'לָרוֹפֵא מָחָר.',
-    options: ['יֵלֵךְ', 'אֵלֵךְ', 'תֵּלֵךְ'],
-    correct: 2,
-    hint: 'She (Tamar) + future + irregular = <strong>תֵּלֵךְ</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>תֵּלֵךְ</strong> לָרוֹפֵא = Tamar will go to the doctor.<br>She future: תֵּלֵךְ / I: אֵלֵךְ / He: יֵלֵךְ<br>All start with the same vowel pattern ֵ + לֵךְ',
-      sentence: 'תָּמָר תֵּלֵךְ לָרוֹפֵא מָחָר.'
+   },
+   {
+    "en": "One shoe. <em>(Shoe)</em>",
+    "pre": "",
+    "post": "אַחַת.",
+    "options": [
+     "אוֹת",
+     "סוּלְיָה",
+     "נַעַל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Shoe</strong>",
+    "feedback": {
+     "rule": "<strong>נַעַל</strong> = Shoe<br>plural: נַעֲלַיִים",
+     "sentence": "נַעַל אַחַת."
     }
-  },
-  {
-    en: '<em>I will sit</em> next to Tamar at the party.',
-    pre: '',
-    post: 'לְיַד תָּמָר בַּמְּסִיבָּה.',
-    options: ['יָשַׁבְתִּי', 'יוֹשֵׁב', 'אֵשֵׁב'],
-    correct: 2,
-    hint: 'I + future + irregular ישב = <strong>אֵשֵׁב</strong>',
-    feedback: {
-      rule: '<strong>אֵשֵׁב</strong> לְיַד תָּמָר = I will sit next to Tamar.<br>Irregular I-future: אֵלֵךְ / אֵשֵׁב (both use אֵ- prefix)<br>Past: יָשַׁבְתִּי / Present: יוֹשֵׁב / Future: אֵשֵׁב',
-      sentence: 'אֵשֵׁב לְיַד תָּמָר בַּמְּסִיבָּה.'
+   },
+   {
+    "en": "It needs a new sole. <em>(Sole (of a shoe))</em>",
+    "pre": "צָרִיךְ",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "מִילָּה",
+     "סוּלְיָה",
+     "חֲדַר אוֹכֶל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Sole (of a shoe)</strong>",
+    "feedback": {
+     "rule": "<strong>סוּלְיָה</strong> = Sole (of a shoe)",
+     "sentence": "צָרִיךְ סוּלְיָה חֲדָשָׁה."
     }
-  },
-  {
-    en: 'Dan <em>will get up</em> early tomorrow.',
-    pre: 'דָּן',
-    post: 'מוּקְדָּם מָחָר.',
-    options: ['קָם', 'קָמְתִּי', 'יָקוּם'],
-    correct: 2,
-    hint: 'He (Dan) + future + irregular קום = <strong>יָקוּם</strong>',
-    feedback: {
-      rule: 'דָּן <strong>יָקוּם</strong> מוּקְדָּם = Dan will get up early.<br>He future irregular: יָקוּם (from קום)<br>I future: אָקוּם / Past: קָמְתִּי',
-      sentence: 'דָּן יָקוּם מוּקְדָּם מָחָר.'
+   },
+   {
+    "en": "That's interesting! <em>(Interesting (m))</em>",
+    "pre": "זֶה",
+    "post": "!",
+    "options": [
+     "מוּכְשָׁר",
+     "מְעַנְיֵין",
+     "מִקְצוֹעַ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Interesting (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְעַנְיֵין</strong> = Interesting (m)<br>♂ מְעַנְיֵין · ♀ מְעַנְיֶינֶת",
+     "sentence": "זֶה מְעַנְיֵין!"
     }
-  },
-  {
-    en: 'Dan says: "<em>Don\'t go</em> home yet!" (to a male)',
-    pre: 'דָּן אוֹמֵר:',
-    post: 'הַבַּיְתָה עֲדַיִן!',
-    options: ['לֹא תֵּלֵךְ', 'אַל תֵּלֵךְ', 'אַל לֵךְ'],
-    correct: 1,
-    hint: 'Do not = <strong>אַל</strong> + future form',
-    feedback: {
-      rule: '<strong>אַל תֵּלֵךְ</strong> = Don\'t go! (to a male)<br>אַל + future = negative command<br>Note: אַל לֵךְ is wrong! Must use future form, not imperative.',
-      sentence: 'אַל תֵּלֵךְ הַבַּיְתָה עֲדַיִן!'
+   },
+   {
+    "en": "There are all kinds of shoes. <em>(All kinds of)</em>",
+    "pre": "יֵשׁ",
+    "post": "נַעֲלַיִים.",
+    "options": [
+     "יוֹם הוּלֶּדֶת",
+     "כָּל מִינֵי",
+     "לַעֲזוֹר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>All kinds of</strong>",
+    "feedback": {
+     "rule": "<strong>כָּל מִינֵי</strong> = All kinds of",
+     "sentence": "יֵשׁ כָּל מִינֵי נַעֲלַיִים."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "The children want to play. <em>(To play)</em>",
+    "pre": "הַיְּלָדִים רוֹצִים",
+    "post": ".",
+    "options": [
+     "לַחְשׁוֹב",
+     "לְתַקֵּן",
+     "לְשַׂחֵק"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>To play</strong>",
+    "feedback": {
+     "rule": "<strong>לְשַׂחֵק</strong> = To play<br>Infinitive (שֵׁם הַפּוֹעַל)",
+     "sentence": "הַיְּלָדִים רוֹצִים לְשַׂחֵק."
+    }
+   },
+   {
+    "en": "You need to think. <em>(To think)</em>",
+    "pre": "צָרִיךְ",
+    "post": ".",
+    "options": [
+     "לַחְשׁוֹב",
+     "לַעֲזוֹר",
+     "לְשַׂחֵק"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>To think</strong>",
+    "feedback": {
+     "rule": "<strong>לַחְשׁוֹב</strong> = To think<br>Infinitive (שֵׁם הַפּוֹעַל)",
+     "sentence": "צָרִיךְ לַחְשׁוֹב."
+    }
+   },
+   {
+    "en": "Even Dan knows! <em>(Even)</em>",
+    "pre": "",
+    "post": "דָּן יוֹדֵעַ!",
+    "options": [
+     "מִיָּד",
+     "לַחְשׁוֹב",
+     "אֲפִילּוּ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Even</strong>",
+    "feedback": {
+     "rule": "<strong>אֲפִילּוּ</strong> = Even",
+     "sentence": "אֲפִילּוּ דָּן יוֹדֵעַ!"
+    }
+   },
+   {
+    "en": "Come immediately! <em>(Immediately)</em>",
+    "pre": "בּוֹא",
+    "post": "!",
+    "options": [
+     "מִיָּד",
+     "אֲפִילּוּ",
+     "כָּל מִינֵי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Immediately</strong>",
+    "feedback": {
+     "rule": "<strong>מִיָּד</strong> = Immediately",
+     "sentence": "בּוֹא מִיָּד!"
+    }
+   },
+   {
+    "en": "Can I help? <em>(To help)</em>",
+    "pre": "אֲנִי יָכוֹל",
+    "post": "?",
+    "options": [
+     "לְשַׂחֵק",
+     "לַעֲזוֹר",
+     "לְתַקֵּן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>To help</strong>",
+    "feedback": {
+     "rule": "<strong>לַעֲזוֹר</strong> = To help<br>Infinitive (שֵׁם הַפּוֹעַל)",
+     "sentence": "אֲנִי יָכוֹל לַעֲזוֹר?"
+    }
+   },
+   {
+    "en": "The shoe needs fixing. <em>(To fix / To correct)</em>",
+    "pre": "צָרִיךְ",
+    "post": "אֶת הַנַּעַל.",
+    "options": [
+     "לַחְשׁוֹב",
+     "לַעֲזוֹר",
+     "לְתַקֵּן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>To fix / To correct</strong>",
+    "feedback": {
+     "rule": "<strong>לְתַקֵּן</strong> = To fix / To correct<br>Infinitive (שֵׁם הַפּוֹעַל)",
+     "sentence": "צָרִיךְ לְתַקֵּן אֶת הַנַּעַל."
+    }
+   },
+   {
+    "en": "Happy birthday! <em>(Birthday)</em>",
+    "pre": "",
+    "post": "שָׂמֵחַ!",
+    "options": [
+     "יוֹם הוּלֶּדֶת",
+     "מְעַצֵּב",
+     "מִקְצוֹעַ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Birthday</strong>",
+    "feedback": {
+     "rule": "<strong>יוֹם הוּלֶּדֶת</strong> = Birthday",
+     "sentence": "יוֹם הוּלֶּדֶת שָׂמֵחַ!"
+    }
+   },
+   {
+    "en": "Is someone home? <em>(Someone (m / f))</em>",
+    "pre": "",
+    "post": "בַּבַּיִת?",
+    "options": [
+     "אֲפִילּוּ",
+     "מְעַנְיֵין",
+     "מִישֶׁהוּ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Someone (m / f)</strong>",
+    "feedback": {
+     "rule": "<strong>מִישֶׁהוּ</strong> = Someone (m / f)",
+     "sentence": "מִישֶׁהוּ בַּבַּיִת?"
+    }
+   },
+   {
+    "en": "This is a big dining hall. <em>(Dining room / Dining hall)</em>",
+    "pre": "זֶה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "סוּלְיָה",
+     "חֲדַר אוֹכֶל",
+     "מְעַצֵּב"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Dining room / Dining hall</strong>",
+    "feedback": {
+     "rule": "<strong>חֲדַר אוֹכֶל</strong> = Dining room / Dining hall",
+     "sentence": "זֶה חֲדַר אוֹכֶל גָּדוֹל."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1279,7 +1654,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1523,7 +1898,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

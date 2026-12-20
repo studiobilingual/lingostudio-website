@@ -798,379 +798,794 @@ footer{
 <script>
 const LESSON_N = 22;
 const LESSON_DATA = {
-"shiur22_ex1":{
-    id:"shiur22_ex1",next:"shiur22_ex2",
-    name:"\u05d1\u05b7\u05bc\u05d3\u05bc\u05d5\u05b9\u05d0\u05b7\u05e8",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 22 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'דּוֹאַר',
-    translit: 'DO-ar',
-    en: 'Mail / Post office',
-    example: 'דָּן הוֹלֵךְ לַדּוֹאַר לִשְׁלוֹחַ חֲבִילָה.',
-    exampleEn: 'Dan goes to the post office to send a package.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'דּוֹאַר = post office / mail\nדּוֹאַר אֱלֶקְטְרוֹנִי = email\nתֵּיבַת דּוֹאַר = mailbox',
-    isReview: false
-  },
-  {
-    he: 'חֲבִילָה',
-    translit: 'kha-vi-LA',
-    en: 'Package / Parcel',
-    example: 'דָּן קִיבֵּל חֲבִילָה מֵהַמִּשְׁפָּחָה שֶׁלּוֹ.',
-    exampleEn: 'Dan received a package from his family.',
-    pos: 'noun',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'טוֹפֶס',
-    translit: 'TO-fes',
-    en: 'Form',
-    example: 'דָּן מְמַלֵּא טוֹפֶס בַּדּוֹאַר.',
-    exampleEn: 'Dan fills out a form at the post office.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'טוֹפֶס = form (to fill)\nלְמַלֵּא טוֹפֶס = to fill out a form\nEssential bureaucracy word for immigrants!',
-    isReview: false
-  },
-  {
-    he: 'תּוֹר',
-    translit: 'tor',
-    en: 'Queue / Turn',
-    example: 'דָּן עוֹמֵד בַּתּוֹר חֲצִי שָׁעָה.',
-    exampleEn: 'Dan stands in the queue for half an hour.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'תּוֹר = queue/turn\nלְחַכּוֹת בַּתּוֹר = to wait in line\nהִגִּיעַ הַתּוֹר שֶׁלְּךָ = it is your turn\nIsrael: queues can be... flexible',
-    isReview: false
-  },
-  {
-    he: 'גְּלוּיָה',
-    translit: 'glu-YA',
-    en: 'Postcard',
-    example: 'תָּמָר שָׁלְחָה לְדָן גְּלוּיָה מֵחֵיפָה.',
-    exampleEn: 'Tamar sent Dan a postcard from Haifa.',
-    pos: 'noun',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'נִשְׁלַח',
-    translit: 'nish-LAKH',
-    en: 'We will send',
-    example: 'נִשְׁלַח אֶת הַחֲבִילָה יַחַד.',
-    exampleEn: 'We will send the package together.',
-    pos: 'verb',
-    gender: null,
-    tip: 'נִ- prefix = we (1st person plural future)\nFull future of שלח:\nאֲנִי אֶשְׁלַח / אַתָּה תִּשְׁלַח\nהוּא יִשְׁלַח / אֲנַחְנוּ נִשְׁלַח\nהֵם יִשְׁלְחוּ',
-    isReview: false
-  },
-  {
-    he: 'יִשְׁלְחוּ',
-    translit: 'yish-le-KHU',
-    en: 'They will send',
-    example: 'הֵם יִשְׁלְחוּ אֶת הַטּוֹפֶס מָחָר.',
-    exampleEn: 'They will send the form tomorrow.',
-    pos: 'verb',
-    gender: null,
-    tip: 'וּ suffix on future = they\nיִשְׁלְחוּ = they will send\nCompare past: שָׁלְחוּ = they sent\nThe וּ suffix marks plural throughout',
-    isReview: false
-  },
-  {
-    he: 'אֶמְצָא',
-    translit: 'em-TZA',
-    en: 'I will find',
-    example: 'אֶמְצָא אֶת כְּתוֹבֶת הַדּוֹאַר בְּגוּגֶל.',
-    exampleEn: 'I will find the post office address on Google.',
-    pos: 'verb',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אֶזְכּוֹר',
-    translit: 'ez-KOR',
-    en: 'I will remember',
-    example: 'אֶזְכּוֹר לִשְׁלוֹחַ אֶת הַבּוּל!',
-    exampleEn: 'I will remember to send the stamp!',
-    pos: 'verb',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'חִנָּם',
-    translit: 'khi-NAM',
-    en: 'For free / In vain',
-    example: 'דָּן קִיבֵּל חֲבִילָה חִנָּם מֵחָבֵר.',
-    exampleEn: 'Dan received a package for free from a friend.',
-    pos: 'adv',
-    gender: null,
-    tip: 'חִנָּם = for free OR in vain\nבְּחִנָּם = for nothing\nלַחִנָּם = to no avail\nCommon phrase: זֶה לֹא חִנָּם = this is not free',
-    isReview: false
-  },
-  {
-    he: 'מְיוּחָד',
-    translit: 'me-yu-KHAD',
-    en: 'Special / Unique (m)',
-    example: 'דָּן שָׁלַח מִכְתָּב מְיוּחָד לְתָמָר.',
-    exampleEn: 'Dan sent Tamar a special letter.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: מְיוּחָד / F: מְיוּחֶדֶת\nדּוֹאַר מְיוּחָד = special delivery\nOpposite: רָגִיל = regular',
-    isReview: false
-  },
-  {
-    he: 'רָגִיל',
-    translit: 'ra-GIL',
-    en: 'Regular / Normal (m)',
-    example: 'מִכְתָּב רָגִיל עוֹלֶה פָּחוֹת מִמְּיוּחָד.',
-    exampleEn: 'A regular letter costs less than special.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: רָגִיל / F: רְגִילָה\nOpposite: מְיוּחָד = special\nכְּרָגִיל = usually/normally\nזֶה רָגִיל = this is normal',
-    isReview: false
-  },
-  {
-    he: 'לְמַטָּה / לְמַעְלָה',
-    translit: 'le-ma-TA / le-ma-LA',
-    en: 'Down / Up',
-    example: 'הַדּוֹאַר לְמַטָּה, הַמִּשְׂרָד לְמַעְלָה.',
-    exampleEn: 'The post office is downstairs, the office is upstairs.',
-    pos: 'adv',
-    gender: null,
-    tip: 'לְמַטָּה = down/downstairs\nלְמַעְלָה = up/upstairs\nDirection vs location: מַטָּה / מַעְלָה (location)\nלְמַטָּה / לְמַעְלָה (direction)',
-    isReview: false
-  },
-  {
-    he: 'כַּרְטִיס בְּרָכָה',
-    translit: 'kar-TIS be-ra-KHA',
-    en: 'Greeting card',
-    example: 'תָּמָר קוֹנָה כַּרְטִיס בְּרָכָה לְיוֹם הוּלֶּדֶת.',
-    exampleEn: 'Tamar buys a greeting card for a birthday.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'מִשְׁקָפַיִם',
-    translit: 'mish-ka-FA-yim',
-    en: 'Glasses / Eyeglasses',
-    example: 'דָּן לֹא יָכוֹל לִקְרוֹא בְּלִי הַמִּשְׁקָפַיִם שֶׁלּוֹ.',
-    exampleEn: 'Dan cannot read without his glasses.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מִשְׁקָפַיִם = glasses (always plural in Hebrew!)\nFrom שָׁקַף = to look through\nמִשְׁקָפֵי שֶׁמֶשׁ = sunglasses',
-    isReview: false
-  }
-]
-  },
-  "shiur22_ex2":{
-    id:"shiur22_ex2",next:"shiur22_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 22 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'נִשְׁלַח',
-    translit: 'nish-LAKH',
-    correct: 'We will send',
-    options: ['We will send', 'I will send', 'They will send', 'We sent'],
-    example: 'נִשְׁלַח אֶת הַחֲבִילָה יַחַד.',
-    hint: 'נִ- prefix = we, future'
-  },
-  {
-    he: 'יִשְׁלְחוּ',
-    translit: 'yish-le-KHU',
-    correct: 'They will send',
-    options: ['They will send', 'We will send', 'He will send', 'They sent'],
-    example: 'הֵם יִשְׁלְחוּ מָחָר.',
-    hint: 'וּ suffix = they (plural)'
-  },
-  {
-    he: 'טוֹפֶס',
-    translit: 'TO-fes',
-    correct: 'Form',
-    options: ['Form', 'Letter', 'Package', 'Stamp'],
-    example: 'דָּן מְמַלֵּא טוֹפֶס.',
-    hint: 'לְמַלֵּא טוֹפֶס = to fill out a form'
-  },
-  {
-    he: 'תּוֹר',
-    translit: 'tor',
-    correct: 'Queue / Turn',
-    options: ['Queue / Turn', 'Row', 'Ticket', 'Number'],
-    example: 'דָּן עוֹמֵד בַּתּוֹר.',
-    hint: 'הִגִּיעַ הַתּוֹר שֶׁלְּךָ = it is your turn'
-  },
-  {
-    he: 'חִנָּם',
-    translit: 'khi-NAM',
-    correct: 'For free',
-    options: ['For free', 'Expensive', 'Fast', 'Special'],
-    example: 'דָּן קִיבֵּל זֶה חִנָּם.',
-    hint: 'Also means "in vain"'
-  },
-  {
-    he: 'מְיוּחָד',
-    translit: 'me-yu-KHAD',
-    correct: 'Special',
-    options: ['Special', 'Regular', 'Fast', 'New'],
-    example: 'דּוֹאַר מְיוּחָד.',
-    hint: 'Opposite: רָגִיל = regular'
-  },
-  {
-    he: 'אֶמְצָא',
-    translit: 'em-TZA',
-    correct: 'I will find',
-    options: ['I will find', 'I found', 'I find', 'He will find'],
-    example: 'אֶמְצָא אֶת הַכְּתוֹבֶת.',
-    hint: 'אֶ- prefix = I, future'
-  },
-  {
-    he: 'לְמַטָּה',
-    translit: 'le-ma-TA',
-    correct: 'Down / Downstairs',
-    options: ['Down / Downstairs', 'Up / Upstairs', 'Outside', 'Inside'],
-    example: 'הַדּוֹאַר לְמַטָּה.',
-    hint: 'Opposite: לְמַעְלָה = up/upstairs'
-  },
-  {
-    he: 'מִשְׁקָפַיִם',
-    translit: 'mish-ka-FA-yim',
-    correct: 'Glasses',
-    options: ['Glasses', 'Contact lenses', 'Mirror', 'Window'],
-    example: 'דָּן לֹא יָכוֹל בְּלִי מִשְׁקָפַיִם.',
-    hint: 'Always plural in Hebrew!'
-  },
-  {
-    he: 'אֶזְכּוֹר',
-    translit: 'ez-KOR',
-    correct: 'I will remember',
-    options: ['I will remember', 'I remembered', 'I remember', 'He will remember'],
-    example: 'אֶזְכּוֹר לִשְׁלוֹחַ!',
-    hint: 'אֶ- prefix = I, future'
-  }
-]
-  },
-  "shiur22_ex3":{
-    id:"shiur22_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 22 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: '<em>We will send</em> the package together.',
-    pre: '',
-    post: 'אֶת הַחֲבִילָה יַחַד.',
-    options: ['אֶשְׁלַח', 'יִשְׁלַח', 'נִשְׁלַח'],
-    correct: 2,
-    hint: 'We = נִ- prefix = <strong>נִשְׁלַח</strong>',
-    feedback: {
-      rule: '<strong>נִשְׁלַח</strong> אֶת הַחֲבִילָה יַחַד.<br>Future: I=אֶ / He=יִ / She=תִּ / We=נִ / They=יִ+וּ<br>נִ- prefix marks first person plural',
-      sentence: 'נִשְׁלַח אֶת הַחֲבִילָה יַחַד.'
+ "shiur22_ex1": {
+  "id": "shiur22_ex1",
+  "next": "shiur22_ex2",
+  "name": "בַּדּוֹאַר / שָׁכַחְתִּי",
+  "pill": "שיעור 22 · תרגיל 1",
+  "cards": [
+   {
+    "he": "דּוֹאַר",
+    "translit": "DO-ar",
+    "en": "Post / Mail",
+    "example": "יֵשׁ דּוֹאַר?",
+    "exampleEn": "Is there any mail?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גְּלוּיָה",
+    "translit": "glu-YA",
+    "en": "Postcard",
+    "example": "גְּלוּיָה מֵאֵילַת.",
+    "exampleEn": "A postcard from Eilat.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כַּרְטִיס בְּרָכָה",
+    "translit": "kar-TIS bra-KHA",
+    "en": "Greeting card",
+    "example": "כַּרְטִיס בְּרָכָה לְיוֹם הוּלֶּדֶת.",
+    "exampleEn": "A birthday card.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "נְיָיר",
+    "translit": "ne-YAR",
+    "en": "Paper",
+    "example": "אֵין נְיָיר.",
+    "exampleEn": "There is no paper.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עִיפָּרוֹן",
+    "translit": "i-pa-RON",
+    "en": "Pencil",
+    "example": "יֵשׁ לְךָ עִיפָּרוֹן?",
+    "exampleEn": "Do you (m) have a pencil?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עֵט",
+    "translit": "et",
+    "en": "Pen",
+    "example": "עֵט שָׁחוֹר.",
+    "exampleEn": "A black pen.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִשְׁקָפַיִים",
+    "translit": "mish-ka-FA-yim",
+    "en": "Glasses",
+    "example": "אֲנִי צָרִיךְ מִשְׁקָפַיִים.",
+    "exampleEn": "I need glasses.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "Always plural",
+    "isReview": false
+   },
+   {
+    "he": "מַזָּל",
+    "translit": "ma-ZAL",
+    "en": "Luck",
+    "example": "אֵיזֶה מַזָּל!",
+    "exampleEn": "What luck!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "מַזָּל טוֹב = congratulations",
+    "isReview": false
+   },
+   {
+    "he": "רָשׁוּם",
+    "translit": "ra-SHUM",
+    "en": "Registered / Written down (m)",
+    "example": "מִכְתָּב רָשׁוּם.",
+    "exampleEn": "A registered letter.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רָשׁוּם · ♀ רְשׁוּמָה",
+    "isReview": false
+   },
+   {
+    "he": "בָּרוּר",
+    "translit": "ba-RUR",
+    "en": "Clear (m)",
+    "example": "בָּרוּר!",
+    "exampleEn": "Of course! (lit. clear)",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ בָּרוּר · ♀ בְּרוּרָה",
+    "isReview": false
+   },
+   {
+    "he": "פָּשׁוּט",
+    "translit": "pa-SHUT",
+    "en": "Simple (m)",
+    "example": "זֶה פָּשׁוּט.",
+    "exampleEn": "It is simple.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ פָּשׁוּט · ♀ פְּשׁוּטָה",
+    "isReview": false
+   },
+   {
+    "he": "דָּחוּף",
+    "translit": "da-KHUF",
+    "en": "Urgent (m)",
+    "example": "זֶה דָּחוּף!",
+    "exampleEn": "It's urgent!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ דָּחוּף · ♀ דְּחוּפָה",
+    "isReview": false
+   },
+   {
+    "he": "רָגִיל",
+    "translit": "ra-GIL",
+    "en": "Regular / Ordinary (m)",
+    "example": "דּוֹאַר רָגִיל.",
+    "exampleEn": "Regular mail.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רָגִיל · ♀ רְגִילָה",
+    "isReview": false
+   },
+   {
+    "he": "לִכְבוֹד",
+    "translit": "likh-VOD",
+    "en": "To (in a letter) / In honor of",
+    "example": "לִכְבוֹד מַר כֹּהֵן.",
+    "exampleEn": "To Mr. Cohen.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִיקּוּד",
+    "translit": "mi-KUD",
+    "en": "Postal code",
+    "example": "צָרִיךְ מִיקּוּד.",
+    "exampleEn": "You need a postal code.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בְּוַודַּאי",
+    "translit": "be-va-DAI",
+    "en": "Certainly / Of course",
+    "example": "בְּוַודַּאי!",
+    "exampleEn": "Of course!",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַשֶּׁהוּ",
+    "translit": "MA-she-hu",
+    "en": "Something",
+    "example": "עוֹד מַשֶּׁהוּ?",
+    "exampleEn": "Anything else?",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תֵּיבַת דּוֹאַר",
+    "translit": "tei-VAT DO-ar",
+    "en": "Mailbox",
+    "example": "אֵיפֹה יֵשׁ תֵּיבַת דּוֹאַר?",
+    "exampleEn": "Where is there a mailbox?",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אֶפְשָׁר / אִי־אֶפְשָׁר",
+    "translit": "ef-SHAR / i-ef-SHAR",
+    "en": "Possible / Impossible",
+    "example": "אֶפְשָׁר לְשַׁלֵּם בְּאַשְׁרַאי?",
+    "exampleEn": "Can I pay by credit card?",
+    "pos": "adv",
+    "gender": null,
+    "tip": "אֶפְשָׁר = it is possible · אִי־אֶפְשָׁר = it is impossible",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur22_ex2": {
+  "id": "shiur22_ex2",
+  "next": "shiur22_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 22 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "דּוֹאַר",
+    "translit": "DO-ar",
+    "correct": "Post / Mail",
+    "options": [
+     "Post / Mail",
+     "Mailbox",
+     "Pen",
+     "Postcard"
+    ],
+    "example": "יֵשׁ דּוֹאַר?",
+    "hint": "noun"
+   },
+   {
+    "he": "גְּלוּיָה",
+    "translit": "glu-YA",
+    "correct": "Postcard",
+    "options": [
+     "Postcard",
+     "Pencil",
+     "Mailbox",
+     "Glasses"
+    ],
+    "example": "גְּלוּיָה מֵאֵילַת.",
+    "hint": "noun"
+   },
+   {
+    "he": "כַּרְטִיס בְּרָכָה",
+    "translit": "kar-TIS bra-KHA",
+    "correct": "Greeting card",
+    "options": [
+     "Greeting card",
+     "Mailbox",
+     "Pencil",
+     "Postcard"
+    ],
+    "example": "כַּרְטִיס בְּרָכָה לְיוֹם הוּלֶּדֶת.",
+    "hint": "noun"
+   },
+   {
+    "he": "נְיָיר",
+    "translit": "ne-YAR",
+    "correct": "Paper",
+    "options": [
+     "Paper",
+     "Mailbox",
+     "Glasses",
+     "Postal code"
+    ],
+    "example": "אֵין נְיָיר.",
+    "hint": "noun"
+   },
+   {
+    "he": "עִיפָּרוֹן",
+    "translit": "i-pa-RON",
+    "correct": "Pencil",
+    "options": [
+     "Pencil",
+     "Luck",
+     "Postcard",
+     "Post / Mail"
+    ],
+    "example": "יֵשׁ לְךָ עִיפָּרוֹן?",
+    "hint": "noun"
+   },
+   {
+    "he": "עֵט",
+    "translit": "et",
+    "correct": "Pen",
+    "options": [
+     "Pen",
+     "Glasses",
+     "Postcard",
+     "Paper"
+    ],
+    "example": "עֵט שָׁחוֹר.",
+    "hint": "noun"
+   },
+   {
+    "he": "מִשְׁקָפַיִים",
+    "translit": "mish-ka-FA-yim",
+    "correct": "Glasses",
+    "options": [
+     "Glasses",
+     "Postcard",
+     "Mailbox",
+     "Pencil"
+    ],
+    "example": "אֲנִי צָרִיךְ מִשְׁקָפַיִים.",
+    "hint": "Always plural"
+   },
+   {
+    "he": "מַזָּל",
+    "translit": "ma-ZAL",
+    "correct": "Luck",
+    "options": [
+     "Luck",
+     "Mailbox",
+     "Pen",
+     "Postcard"
+    ],
+    "example": "אֵיזֶה מַזָּל!",
+    "hint": "מַזָּל טוֹב = congratulations"
+   },
+   {
+    "he": "רָשׁוּם",
+    "translit": "ra-SHUM",
+    "correct": "Registered / Written down (m)",
+    "options": [
+     "Registered / Written down (m)",
+     "Simple (m)",
+     "Clear (m)",
+     "Regular / Ordinary (m)"
+    ],
+    "example": "מִכְתָּב רָשׁוּם.",
+    "hint": "♂ רָשׁוּם · ♀ רְשׁוּמָה"
+   },
+   {
+    "he": "בָּרוּר",
+    "translit": "ba-RUR",
+    "correct": "Clear (m)",
+    "options": [
+     "Clear (m)",
+     "Urgent (m)",
+     "Simple (m)",
+     "Registered / Written down (m)"
+    ],
+    "example": "בָּרוּר!",
+    "hint": "♂ בָּרוּר · ♀ בְּרוּרָה"
+   },
+   {
+    "he": "פָּשׁוּט",
+    "translit": "pa-SHUT",
+    "correct": "Simple (m)",
+    "options": [
+     "Simple (m)",
+     "Regular / Ordinary (m)",
+     "Registered / Written down (m)",
+     "Urgent (m)"
+    ],
+    "example": "זֶה פָּשׁוּט.",
+    "hint": "♂ פָּשׁוּט · ♀ פְּשׁוּטָה"
+   },
+   {
+    "he": "דָּחוּף",
+    "translit": "da-KHUF",
+    "correct": "Urgent (m)",
+    "options": [
+     "Urgent (m)",
+     "Registered / Written down (m)",
+     "Regular / Ordinary (m)",
+     "Simple (m)"
+    ],
+    "example": "זֶה דָּחוּף!",
+    "hint": "♂ דָּחוּף · ♀ דְּחוּפָה"
+   },
+   {
+    "he": "רָגִיל",
+    "translit": "ra-GIL",
+    "correct": "Regular / Ordinary (m)",
+    "options": [
+     "Regular / Ordinary (m)",
+     "Registered / Written down (m)",
+     "Simple (m)",
+     "Clear (m)"
+    ],
+    "example": "דּוֹאַר רָגִיל.",
+    "hint": "♂ רָגִיל · ♀ רְגִילָה"
+   },
+   {
+    "he": "לִכְבוֹד",
+    "translit": "likh-VOD",
+    "correct": "To (in a letter) / In honor of",
+    "options": [
+     "To (in a letter) / In honor of",
+     "Before",
+     "To you / For you (m)",
+     "To him / For him"
+    ],
+    "example": "לִכְבוֹד מַר כֹּהֵן.",
+    "hint": "prep"
+   },
+   {
+    "he": "מִיקּוּד",
+    "translit": "mi-KUD",
+    "correct": "Postal code",
+    "options": [
+     "Postal code",
+     "Glasses",
+     "Pencil",
+     "Luck"
+    ],
+    "example": "צָרִיךְ מִיקּוּד.",
+    "hint": "noun"
+   },
+   {
+    "he": "בְּוַודַּאי",
+    "translit": "be-va-DAI",
+    "correct": "Certainly / Of course",
+    "options": [
+     "Certainly / Of course",
+     "Possible / Impossible",
+     "Down / Downstairs",
+     "How many / How much"
+    ],
+    "example": "בְּוַודַּאי!",
+    "hint": "adv"
+   },
+   {
+    "he": "מַשֶּׁהוּ",
+    "translit": "MA-she-hu",
+    "correct": "Something",
+    "options": [
+     "Something",
+     "What?",
+     "Who?",
+     "This / It (m)"
+    ],
+    "example": "עוֹד מַשֶּׁהוּ?",
+    "hint": "pronoun"
+   },
+   {
+    "he": "תֵּיבַת דּוֹאַר",
+    "translit": "tei-VAT DO-ar",
+    "correct": "Mailbox",
+    "options": [
+     "Mailbox",
+     "Pencil",
+     "Luck",
+     "Postal code"
+    ],
+    "example": "אֵיפֹה יֵשׁ תֵּיבַת דּוֹאַר?",
+    "hint": "noun"
+   },
+   {
+    "he": "אֶפְשָׁר / אִי־אֶפְשָׁר",
+    "translit": "ef-SHAR / i-ef-SHAR",
+    "correct": "Possible / Impossible",
+    "options": [
+     "Possible / Impossible",
+     "Certainly / Of course",
+     "Exactly",
+     "Where to?"
+    ],
+    "example": "אֶפְשָׁר לְשַׁלֵּם בְּאַשְׁרַאי?",
+    "hint": "אֶפְשָׁר = it is possible · אִי־אֶפְשָׁר = it is impossible"
+   }
+  ]
+ },
+ "shiur22_ex3": {
+  "id": "shiur22_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 22 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "Is there any mail? <em>(Post / Mail)</em>",
+    "pre": "יֵשׁ",
+    "post": "?",
+    "options": [
+     "תֵּיבַת דּוֹאַר",
+     "מִשְׁקָפַיִים",
+     "דּוֹאַר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Post / Mail</strong>",
+    "feedback": {
+     "rule": "<strong>דּוֹאַר</strong> = Post / Mail",
+     "sentence": "יֵשׁ דּוֹאַר?"
     }
-  },
-  {
-    en: '<em>They will send</em> the form tomorrow.',
-    pre: 'הֵם',
-    post: 'אֶת הַטּוֹפֶס מָחָר.',
-    options: ['נִשְׁלַח', 'אֶשְׁלַח', 'יִשְׁלְחוּ'],
-    correct: 2,
-    hint: 'They = יִ- + וּ suffix = <strong>יִשְׁלְחוּ</strong>',
-    feedback: {
-      rule: 'הֵם <strong>יִשְׁלְחוּ</strong> = they will send.<br>Future they: יִ + root + וּ<br>The וּ suffix marks plural throughout Hebrew tenses',
-      sentence: 'הֵם יִשְׁלְחוּ אֶת הַטּוֹפֶס מָחָר.'
+   },
+   {
+    "en": "A postcard from Eilat. <em>(Postcard)</em>",
+    "pre": "",
+    "post": "מֵאֵילַת.",
+    "options": [
+     "תֵּיבַת דּוֹאַר",
+     "גְּלוּיָה",
+     "נְיָיר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Postcard</strong>",
+    "feedback": {
+     "rule": "<strong>גְּלוּיָה</strong> = Postcard",
+     "sentence": "גְּלוּיָה מֵאֵילַת."
     }
-  },
-  {
-    en: 'Dan and Tamar say: "<em>We will find</em> the address."',
-    pre: 'דָּן וְתָמָר: אֲנַחְנוּ',
-    post: 'אֶת הַכְּתוֹבֶת.',
-    options: ['אֶמְצָא', 'יִמְצְאוּ', 'נִמְצָא'],
-    correct: 2,
-    hint: 'We = נִ- prefix = <strong>נִמְצָא</strong>',
-    feedback: {
-      rule: 'אֲנַחְנוּ <strong>נִמְצָא</strong> = we will find.<br>Same pattern: נִשְׁלַח / נִמְצָא / נִכְתּוֹב<br>All first person plural future start with נִ-',
-      sentence: 'אֲנַחְנוּ נִמְצָא אֶת הַכְּתוֹבֶת.'
+   },
+   {
+    "en": "A birthday card. <em>(Greeting card)</em>",
+    "pre": "",
+    "post": "לְיוֹם הוּלֶּדֶת.",
+    "options": [
+     "מִיקּוּד",
+     "דּוֹאַר",
+     "כַּרְטִיס בְּרָכָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Greeting card</strong>",
+    "feedback": {
+     "rule": "<strong>כַּרְטִיס בְּרָכָה</strong> = Greeting card",
+     "sentence": "כַּרְטִיס בְּרָכָה לְיוֹם הוּלֶּדֶת."
     }
-  },
-  {
-    en: 'Dan: "<em>I will remember</em> to buy a stamp!"',
-    pre: 'דָּן:',
-    post: 'לִקְנוֹת בּוּל!',
-    options: ['זָכַרְתִּי', 'זוֹכֵר', 'אֶזְכּוֹר'],
-    correct: 2,
-    hint: 'I + future = אֶ- = <strong>אֶזְכּוֹר</strong>',
-    feedback: {
-      rule: 'דָּן: <strong>אֶזְכּוֹר</strong> לִקְנוֹת בּוּל!<br>Future I: אֶזְכּוֹר / Past I: זָכַרְתִּי / Present: זוֹכֵר',
-      sentence: 'אֶזְכּוֹר לִקְנוֹת בּוּל!'
+   },
+   {
+    "en": "There is no paper. <em>(Paper)</em>",
+    "pre": "אֵין",
+    "post": ".",
+    "options": [
+     "תֵּיבַת דּוֹאַר",
+     "נְיָיר",
+     "מִשְׁקָפַיִים"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Paper</strong>",
+    "feedback": {
+     "rule": "<strong>נְיָיר</strong> = Paper",
+     "sentence": "אֵין נְיָיר."
     }
-  },
-  {
-    en: 'This postcard is <em>special</em>.',
-    pre: 'הַגְּלוּיָה הַזֹּאת',
-    post: '.',
-    options: ['רְגִילָה', 'מְיוּחָד', 'מְיוּחֶדֶת'],
-    correct: 2,
-    hint: 'גְּלוּיָה = feminine → adjective must be F',
-    feedback: {
-      rule: 'הַגְּלוּיָה הַזֹּאת <strong>מְיוּחֶדֶת</strong>.<br>גְּלוּיָה = F noun → adjective must be F: מְיוּחֶדֶת<br>M: מְיוּחָד / F: מְיוּחֶדֶת',
-      sentence: 'הַגְּלוּיָה הַזֹּאת מְיוּחֶדֶת.'
+   },
+   {
+    "en": "Do you (m) have a pencil? <em>(Pencil)</em>",
+    "pre": "יֵשׁ לְךָ",
+    "post": "?",
+    "options": [
+     "מַזָּל",
+     "כַּרְטִיס בְּרָכָה",
+     "עִיפָּרוֹן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Pencil</strong>",
+    "feedback": {
+     "rule": "<strong>עִיפָּרוֹן</strong> = Pencil",
+     "sentence": "יֵשׁ לְךָ עִיפָּרוֹן?"
     }
-  },
-  {
-    en: 'Dan waits in the <em>queue</em> for thirty minutes.',
-    pre: 'דָּן מְחַכֶּה בַּ',
-    post: 'שְׁלוֹשִׁים דַּקּוֹת.',
-    options: ['תּוֹר', 'טוֹפֶס', 'תַּאֲרִיךְ'],
-    correct: 0,
-    hint: 'waiting in line = <strong>תּוֹר</strong>',
-    feedback: {
-      rule: 'דָּן מְחַכֶּה בַּ<strong>תּוֹר</strong> שְׁלוֹשִׁים דַּקּוֹת.<br>תּוֹר = queue/turn<br>לְחַכּוֹת בַּתּוֹר = to wait in line',
-      sentence: 'דָּן מְחַכֶּה בַּתּוֹר שְׁלוֹשִׁים דַּקּוֹת.'
+   },
+   {
+    "en": "A black pen. <em>(Pen)</em>",
+    "pre": "",
+    "post": "שָׁחוֹר.",
+    "options": [
+     "נְיָיר",
+     "מִשְׁקָפַיִים",
+     "עֵט"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Pen</strong>",
+    "feedback": {
+     "rule": "<strong>עֵט</strong> = Pen",
+     "sentence": "עֵט שָׁחוֹר."
     }
-  },
-  {
-    en: 'Dan cannot read without his <em>glasses</em>.',
-    pre: 'דָּן לֹא יָכוֹל לִקְרוֹא בְּלִי',
-    post: 'שֶׁלּוֹ.',
-    options: ['עֵינַיִם', 'אוֹר', 'מִשְׁקָפַיִם'],
-    correct: 2,
-    hint: 'eyeglasses = <strong>מִשְׁקָפַיִם</strong> (always plural!)',
-    feedback: {
-      rule: 'דָּן לֹא יָכוֹל בְּלִי <strong>מִשְׁקָפַיִם</strong>.<br>מִשְׁקָפַיִם = always plural in Hebrew<br>מִשְׁקָפֵי שֶׁמֶשׁ = sunglasses',
-      sentence: 'דָּן לֹא יָכוֹל לִקְרוֹא בְּלִי מִשְׁקָפַיִם שֶׁלּוֹ.'
+   },
+   {
+    "en": "I need glasses. <em>(Glasses)</em>",
+    "pre": "אֲנִי צָרִיךְ",
+    "post": ".",
+    "options": [
+     "עִיפָּרוֹן",
+     "עֵט",
+     "מִשְׁקָפַיִים"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Glasses</strong>",
+    "feedback": {
+     "rule": "<strong>מִשְׁקָפַיִים</strong> = Glasses<br>Always plural",
+     "sentence": "אֲנִי צָרִיךְ מִשְׁקָפַיִים."
     }
-  },
-  {
-    en: 'The post office is <em>downstairs</em>, the office is upstairs.',
-    pre: 'הַדּוֹאַר',
-    post: ', הַמִּשְׂרָד לְמַעְלָה.',
-    options: ['לְמַעְלָה', 'בִּפְנִים', 'לְמַטָּה'],
-    correct: 2,
-    hint: 'downstairs = <strong>לְמַטָּה</strong>',
-    feedback: {
-      rule: 'הַדּוֹאַר <strong>לְמַטָּה</strong> = the post office is downstairs.<br>לְמַטָּה = down/downstairs / לְמַעְלָה = up/upstairs',
-      sentence: 'הַדּוֹאַר לְמַטָּה, הַמִּשְׂרָד לְמַעְלָה.'
+   },
+   {
+    "en": "What luck! <em>(Luck)</em>",
+    "pre": "אֵיזֶה",
+    "post": "!",
+    "options": [
+     "מַזָּל",
+     "תֵּיבַת דּוֹאַר",
+     "גְּלוּיָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Luck</strong>",
+    "feedback": {
+     "rule": "<strong>מַזָּל</strong> = Luck<br>מַזָּל טוֹב = congratulations",
+     "sentence": "אֵיזֶה מַזָּל!"
     }
-  },
-  {
-    en: 'Dan fills out the <em>form</em> at the post office.',
-    pre: 'דָּן מְמַלֵּא אֶת הַ',
-    post: 'בַּדּוֹאַר.',
-    options: ['מַעֲטָפָה', 'טוֹפֶס', 'בּוּל'],
-    correct: 1,
-    hint: 'to fill out = <strong>טוֹפֶס</strong>',
-    feedback: {
-      rule: 'דָּן מְמַלֵּא אֶת הַ<strong>טּוֹפֶס</strong> בַּדּוֹאַר.<br>טוֹפֶס = form (bureaucratic)<br>לְמַלֵּא טוֹפֶס = to fill out a form',
-      sentence: 'דָּן מְמַלֵּא אֶת הַטּוֹפֶס בַּדּוֹאַר.'
+   },
+   {
+    "en": "A registered letter. <em>(Registered / Written down (m))</em>",
+    "pre": "מִכְתָּב",
+    "post": ".",
+    "options": [
+     "פָּשׁוּט",
+     "רָשׁוּם",
+     "בָּרוּר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Registered / Written down (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רָשׁוּם</strong> = Registered / Written down (m)<br>♂ רָשׁוּם · ♀ רְשׁוּמָה",
+     "sentence": "מִכְתָּב רָשׁוּם."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "Of course! (lit. clear) <em>(Clear (m))</em>",
+    "pre": "",
+    "post": "!",
+    "options": [
+     "בָּרוּר",
+     "פָּשׁוּט",
+     "רָגִיל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Clear (m)</strong>",
+    "feedback": {
+     "rule": "<strong>בָּרוּר</strong> = Clear (m)<br>♂ בָּרוּר · ♀ בְּרוּרָה",
+     "sentence": "בָּרוּר!"
+    }
+   },
+   {
+    "en": "It is simple. <em>(Simple (m))</em>",
+    "pre": "זֶה",
+    "post": ".",
+    "options": [
+     "רָגִיל",
+     "פָּשׁוּט",
+     "בָּרוּר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Simple (m)</strong>",
+    "feedback": {
+     "rule": "<strong>פָּשׁוּט</strong> = Simple (m)<br>♂ פָּשׁוּט · ♀ פְּשׁוּטָה",
+     "sentence": "זֶה פָּשׁוּט."
+    }
+   },
+   {
+    "en": "It's urgent! <em>(Urgent (m))</em>",
+    "pre": "זֶה",
+    "post": "!",
+    "options": [
+     "פָּשׁוּט",
+     "בָּרוּר",
+     "דָּחוּף"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Urgent (m)</strong>",
+    "feedback": {
+     "rule": "<strong>דָּחוּף</strong> = Urgent (m)<br>♂ דָּחוּף · ♀ דְּחוּפָה",
+     "sentence": "זֶה דָּחוּף!"
+    }
+   },
+   {
+    "en": "Regular mail. <em>(Regular / Ordinary (m))</em>",
+    "pre": "דּוֹאַר",
+    "post": ".",
+    "options": [
+     "רָגִיל",
+     "דָּחוּף",
+     "בָּרוּר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Regular / Ordinary (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רָגִיל</strong> = Regular / Ordinary (m)<br>♂ רָגִיל · ♀ רְגִילָה",
+     "sentence": "דּוֹאַר רָגִיל."
+    }
+   },
+   {
+    "en": "To Mr. Cohen. <em>(To (in a letter) / In honor of)</em>",
+    "pre": "",
+    "post": "מַר כֹּהֵן.",
+    "options": [
+     "דָּחוּף",
+     "לִכְבוֹד",
+     "מִשְׁקָפַיִים"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>To (in a letter) / In honor of</strong>",
+    "feedback": {
+     "rule": "<strong>לִכְבוֹד</strong> = To (in a letter) / In honor of",
+     "sentence": "לִכְבוֹד מַר כֹּהֵן."
+    }
+   },
+   {
+    "en": "You need a postal code. <em>(Postal code)</em>",
+    "pre": "צָרִיךְ",
+    "post": ".",
+    "options": [
+     "מַזָּל",
+     "מִיקּוּד",
+     "מִשְׁקָפַיִים"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Postal code</strong>",
+    "feedback": {
+     "rule": "<strong>מִיקּוּד</strong> = Postal code",
+     "sentence": "צָרִיךְ מִיקּוּד."
+    }
+   },
+   {
+    "en": "Of course! <em>(Certainly / Of course)</em>",
+    "pre": "",
+    "post": "!",
+    "options": [
+     "אֶפְשָׁר",
+     "עִיפָּרוֹן",
+     "בְּוַודַּאי"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Certainly / Of course</strong>",
+    "feedback": {
+     "rule": "<strong>בְּוַודַּאי</strong> = Certainly / Of course",
+     "sentence": "בְּוַודַּאי!"
+    }
+   },
+   {
+    "en": "Anything else? <em>(Something)</em>",
+    "pre": "עוֹד",
+    "post": "?",
+    "options": [
+     "פָּשׁוּט",
+     "דָּחוּף",
+     "מַשֶּׁהוּ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Something</strong>",
+    "feedback": {
+     "rule": "<strong>מַשֶּׁהוּ</strong> = Something",
+     "sentence": "עוֹד מַשֶּׁהוּ?"
+    }
+   },
+   {
+    "en": "Where is there a mailbox? <em>(Mailbox)</em>",
+    "pre": "אֵיפֹה יֵשׁ",
+    "post": "?",
+    "options": [
+     "תֵּיבַת דּוֹאַר",
+     "מִיקּוּד",
+     "דּוֹאַר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Mailbox</strong>",
+    "feedback": {
+     "rule": "<strong>תֵּיבַת דּוֹאַר</strong> = Mailbox",
+     "sentence": "אֵיפֹה יֵשׁ תֵּיבַת דּוֹאַר?"
+    }
+   },
+   {
+    "en": "Can I pay by credit card? <em>(Possible / Impossible)</em>",
+    "pre": "",
+    "post": "לְשַׁלֵּם בְּאַשְׁרַאי?",
+    "options": [
+     "אֶפְשָׁר",
+     "בְּוַודַּאי",
+     "רָשׁוּם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Possible / Impossible</strong>",
+    "feedback": {
+     "rule": "<strong>אֶפְשָׁר</strong> = Possible / Impossible<br>אֶפְשָׁר = it is possible · אִי־אֶפְשָׁר = it is impossible",
+     "sentence": "אֶפְשָׁר לְשַׁלֵּם בְּאַשְׁרַאי?"
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1279,7 +1694,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1523,7 +1938,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

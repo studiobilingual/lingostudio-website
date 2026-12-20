@@ -798,412 +798,994 @@ footer{
 <script>
 const LESSON_N = 11;
 const LESSON_DATA = {
-"shiur11_ex1":{
-    id:"shiur11_ex1",next:"shiur11_ex2",
-    name:"\u05d1\u05b7\u05bc\u05d7\u05b2\u05e0\u05d5\u05bc\u05ea",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 11 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'חֲנוּת מַכּוֹלֶת',
-    translit: 'kha-NUT ma-KO-let',
-    en: 'Grocery store',
-    example: 'דָּן הוֹלֵךְ לַחֲנוּת מַכּוֹלֶת כָּל יוֹם שֵׁנִי.',
-    exampleEn: 'Dan goes to the grocery store every Monday.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'מַכּוֹלֶת from כֹּל = everything → sells everything\nבַּחֲנוּת = in the store (בְּ+הַ)\nלַחֲנוּת = to the store (לְ+הַ)',
-    isReview: false
-  },
-  {
-    he: 'מְחִיר',
-    translit: 'me-KHIR',
-    en: 'Price',
-    example: 'מַה הַמְּחִיר? — מֵאָה שֶׁקֶל.',
-    exampleEn: 'What is the price? — One hundred shekels.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'שֶׁקֶל',
-    translit: 'SHE-kel',
-    en: 'Shekel (Israeli currency)',
-    example: 'דָּן מְשַׁלֵּם עֶשְׂרִים שֶׁקֶל.',
-    exampleEn: 'Dan pays twenty shekels.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'שֶׁקֶל = 1 shekel\nשְׁקָלִים = shekels (plural)\nISO code: ILS · symbol: ₪',
-    isReview: false
-  },
-  {
-    he: 'עוֹדֶף',
-    translit: 'O-def',
-    en: 'Change (money back)',
-    example: 'יֵשׁ לְךָ עוֹדֶף? כֵּן, הִנֵּה עֶשֶׂר שֶׁקֶל.',
-    exampleEn: 'Do you have change? Yes, here are ten shekels.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'בַּקְבּוּק',
-    translit: 'bak-BUK',
-    en: 'Bottle',
-    example: 'תָּמָר קוֹנָה בַּקְבּוּק יַיִן אָדוֹם.',
-    exampleEn: 'Tamar buys a bottle of red wine.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'חַלָּה',
-    translit: 'kha-LA',
-    en: 'Challah (Shabbat bread)',
-    example: 'דָּן קוֹנֶה חַלָּה לְשַׁבָּת.',
-    exampleEn: 'Dan buys challah for Shabbat.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'חַלָּה = braided bread for Shabbat and holidays\nTamar teaches Dan: בְּשַׁבָּת אוֹכְלִים חַלָּה!\nOn Shabbat we eat challah!',
-    isReview: false
-  },
-  {
-    he: 'מֵאָה',
-    translit: 'me-A',
-    en: 'Hundred (100)',
-    example: 'הַכֹּל עוֹלֶה מֵאָה שְׁקָלִים.',
-    exampleEn: 'Everything costs one hundred shekels.',
-    pos: 'num',
-    gender: null,
-    tip: 'Numbers above 100:\n100 מֵאָה · 200 מָאתַיִם · 300 שְׁלוֹשׁ מֵאוֹת\n1000 אֶלֶף · 2000 אַלְפַּיִם\nPrice: עוֹלֶה מֵאָה שֶׁקֶל = costs 100 shekels',
-    isReview: false
-  },
-  {
-    he: 'אֶלֶף',
-    translit: 'E-lef',
-    en: 'Thousand (1000)',
-    example: 'הַמְּחִיר הוּא אַרְבַּעַת אֲלָפִים שֶׁקֶל.',
-    exampleEn: 'The price is four thousand shekels.',
-    pos: 'num',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'צָרִיךְ',
-    translit: 'tza-RIKH',
-    en: 'Needs / Must (m)',
-    example: 'דָּן צָרִיךְ לִקְנוֹת לֶחֶם וְחָלָב.',
-    exampleEn: 'Dan needs to buy bread and milk.',
-    pos: 'verb',
-    gender: 'M',
-    tip: '♂ צָרִיךְ · ♀ צְרִיכָה · pl צְרִיכִים/צְרִיכוֹת\n2 uses:\n1. צָרִיךְ + noun: דָּן צָרִיךְ כֶּסֶף = Dan needs money\n2. צָרִיךְ + לִ+verb: דָּן צָרִיךְ לִקְנוֹת = Dan needs to buy',
-    isReview: false
-  },
-  {
-    he: 'צְרִיכָה',
-    translit: 'tze-ri-KHA',
-    en: 'Needs / Must (f)',
-    example: 'תָּמָר צְרִיכָה לָלֶכֶת לַחֲנוּת.',
-    exampleEn: 'Tamar needs to go to the store.',
-    pos: 'verb',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'עוֹלֶה',
-    translit: 'o-LE',
-    en: 'Costs (m)',
-    example: 'כַּמָּה עוֹלֶה הַבַּקְבּוּק?',
-    exampleEn: 'How much does the bottle cost?',
-    pos: 'verb',
-    gender: 'M',
-    tip: '♂ עוֹלֶה · ♀ עוֹלָה · pl עוֹלִים/עוֹלוֹת\nLit. "goes up" → costs\nכַּמָּה עוֹלֶה? = How much does it cost?\nNote: עוֹלֶה also = immigrant (new immigrant to Israel)',
-    isReview: false
-  },
-  {
-    he: 'מְשַׁלֵּם',
-    translit: 'me-sha-LEM',
-    en: 'Pays (m)',
-    example: 'דָּן מְשַׁלֵּם בְּכַרְטִיס אַשְׁרַאי.',
-    exampleEn: 'Dan pays by credit card.',
-    pos: 'verb',
-    gender: 'M',
-    tip: '♂ מְשַׁלֵּם · ♀ מְשַׁלֶּמֶת\nPi\'el binyan from שָׁלֵם = complete\nלְשַׁלֵּם = to pay (infinitive)',
-    isReview: false
-  },
-  {
-    he: 'מְשַׁלֶּמֶת',
-    translit: 'me-sha-LE-met',
-    en: 'Pays (f)',
-    example: 'תָּמָר מְשַׁלֶּמֶת בְּמַזּוּמָן.',
-    exampleEn: 'Tamar pays in cash.',
-    pos: 'verb',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אִם',
-    translit: 'im',
-    en: 'If',
-    example: 'אִם יֵשׁ הֲנָחָה, דָּן קוֹנֶה שְׁנַיִם.',
-    exampleEn: 'If there is a discount, Dan buys two.',
-    pos: 'conj',
-    gender: null,
-    tip: 'אִם = if (conditional)\nאִם יֵשׁ... = if there is...\nאִם לֹא = if not\nDo not confuse with אֵם = mother!',
-    isReview: false
-  },
-  {
-    he: 'בְּזוֹל',
-    translit: 'be-ZOL',
-    en: 'Cheap / Inexpensive',
-    example: 'כָּאן הַכֹּל בְּזוֹל!',
-    exampleEn: 'Here everything is cheap!',
-    pos: 'adv',
-    gender: null,
-    tip: 'בְּזוֹל = cheap · בְּיוֹקֶר = expensive\nזוֹל (adj, m) · יָקָר (adj, m)\nהַמָּקוֹם הַזֶּה זוֹל = This place is cheap',
-    isReview: false
-  },
-  {
-    he: 'הֲנָחָה',
-    translit: 'ha-na-KHA',
-    en: 'Discount',
-    example: 'יֵשׁ הֲנָחָה? כֵּן, עֶשְׂרִים אָחוּז!',
-    exampleEn: 'Is there a discount? Yes, twenty percent!',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'הֲנָחָה = discount (permanent)\nמִבְצָע = sale/special deal (temporary)\nבְּמִבְצָע = on sale',
-    isReview: false
-  },
-  {
-    he: 'בְּסַךְ הַכֹּל',
-    translit: 'be-SAKH ha-KOL',
-    en: 'In total / Altogether',
-    example: 'בְּסַךְ הַכֹּל שְׁמוֹנִים וְחָמֵשׁ שֶׁקֶל.',
-    exampleEn: 'In total, eighty-five shekels.',
-    pos: 'expression',
-    gender: null,
-    tip: 'בְּסַךְ הַכֹּל = in total (at the checkout)\nסַךְ הַכֹּל = the total amount\nUsed by cashier: בְּסַךְ הַכֹּל... שֶׁקֶל.',
-    isReview: false
-  },
-  {
-    he: 'מוֹכֵר',
-    translit: 'mo-KHER',
-    en: 'Seller / Salesperson (m)',
-    example: 'הַמּוֹכֵר אוֹמֵר: בְּבַקָּשָׁה, מַה אַתָּה צָרִיךְ?',
-    exampleEn: 'The salesperson says: Please, what do you need?',
-    pos: 'noun',
-    gender: 'M',
-    tip: '♂ מוֹכֵר · ♀ מוֹכֶרֶת\nFrom לִמְכּוֹר = to sell\nמוֹכֵר also = sells (present tense verb)',
-    isReview: false
-  }
-]
-  },
-  "shiur11_ex2":{
-    id:"shiur11_ex2",next:"shiur11_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 11 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'צָרִיךְ',
-    translit: 'tza-RIKH',
-    correct: 'Needs / Must (m)',
-    options: ['Needs / Must (m)', 'Needs / Must (f)', 'Wants (m)', 'Pays (m)'],
-    example: 'דָּן צָרִיךְ לִקְנוֹת לֶחֶם.',
-    hint: '♂ צָרִיךְ · ♀ צְרִיכָה — modal verb, no binyan'
-  },
-  {
-    he: 'עוֹלֶה',
-    translit: 'o-LE',
-    correct: 'Costs (m)',
-    options: ['Costs (m)', 'Goes up', 'Immigrates', 'Buys (m)'],
-    example: 'כַּמָּה עוֹלֶה הַחַלָּה?',
-    hint: 'כַּמָּה עוֹלֶה? = How much does it cost? (lit. goes up)'
-  },
-  {
-    he: 'עוֹדֶף',
-    translit: 'O-def',
-    correct: 'Change (money back)',
-    options: ['Change (money back)', 'Discount', 'Price', 'Total'],
-    example: 'יֵשׁ עוֹדֶף? כֵּן, חָמֵשׁ שֶׁקֶל.',
-    hint: 'What the cashier gives you back after paying'
-  },
-  {
-    he: 'אִם',
-    translit: 'im',
-    correct: 'If',
-    options: ['If', 'Mother', 'Also', 'When'],
-    example: 'אִם יֵשׁ הֲנָחָה, אֲנִי קוֹנֶה.',
-    hint: 'Do not confuse with אֵם = mother! Same letters, different vowels.'
-  },
-  {
-    he: 'מְשַׁלֶּמֶת',
-    translit: 'me-sha-LE-met',
-    correct: 'Pays (f)',
-    options: ['Pays (f)', 'Pays (m)', 'Buys (f)', 'Sells (f)'],
-    example: 'תָּמָר מְשַׁלֶּמֶת בְּמַזּוּמָן.',
-    hint: '♂ מְשַׁלֵּם · ♀ מְשַׁלֶּמֶת — Pi\'el binyan'
-  },
-  {
-    he: 'הֲנָחָה',
-    translit: 'ha-na-KHA',
-    correct: 'Discount',
-    options: ['Discount', 'Sale/deal', 'Price', 'Change'],
-    example: 'יֵשׁ הֲנָחָה? כֵּן, עֶשְׂרִים אָחוּז!',
-    hint: 'הֲנָחָה = permanent discount · מִבְצָע = temporary sale'
-  },
-  {
-    he: 'בְּסַךְ הַכֹּל',
-    translit: 'be-SAKH ha-KOL',
-    correct: 'In total / Altogether',
-    options: ['In total / Altogether', 'After all', 'At the store', 'In cash'],
-    example: 'בְּסַךְ הַכֹּל שְׁמוֹנִים שֶׁקֶל.',
-    hint: 'Said by cashier when announcing the final amount'
-  },
-  {
-    he: 'בְּזוֹל',
-    translit: 'be-ZOL',
-    correct: 'Cheap / Inexpensive',
-    options: ['Cheap / Inexpensive', 'Expensive', 'On sale', 'For free'],
-    example: 'פֹּה הַכֹּל בְּזוֹל!',
-    hint: 'בְּזוֹל ↔ בְּיוֹקֶר · זוֹל/יָקָר as adjectives'
-  },
-  {
-    he: 'חַלָּה',
-    translit: 'kha-LA',
-    correct: 'Challah (Shabbat bread)',
-    options: ['Challah (Shabbat bread)', 'Flour', 'Bottle', 'Bread roll'],
-    example: 'דָּן קוֹנֶה חַלָּה לְשַׁבָּת.',
-    hint: 'Braided bread · bought every Friday for Shabbat'
-  },
-  {
-    he: 'מוֹכֵר',
-    translit: 'mo-KHER',
-    correct: 'Seller / Salesperson (m)',
-    options: ['Seller / Salesperson (m)', 'Buyer (m)', 'Customer (m)', 'Cashier (m)'],
-    example: 'הַמּוֹכֵר עוֹזֵר לְדָן.',
-    hint: '♂ מוֹכֵר · ♀ מוֹכֶרֶת · also = sells (verb)'
-  }
-]
-  },
-  "shiur11_ex3":{
-    id:"shiur11_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 11 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan <em>needs</em> bread and milk.',
-    pre: 'דָּן',
-    post: 'לֶחֶם וְחָלָב.',
-    options: ['צְרִיכָה', 'רוֹצֶה', 'צָרִיךְ'],
-    correct: 2,
-    hint: 'Dan = male → <strong>צָרִיךְ</strong>',
-    feedback: {
-      rule: 'דָּן <strong>צָרִיךְ</strong> לֶחֶם וְחָלָב.<br>♂ צָרִיךְ · ♀ צְרִיכָה · pl צְרִיכִים<br>רוֹצֶה = wants (desire) · צָרִיךְ = needs (necessity)',
-      sentence: 'דָּן צָרִיךְ לֶחֶם וְחָלָב.'
+ "shiur11_ex1": {
+  "id": "shiur11_ex1",
+  "next": "shiur11_ex2",
+  "name": "מָה צָרִיךְ יְהוּדִי לְשַׁבָּת?",
+  "pill": "שיעור 11 · תרגיל 1",
+  "cards": [
+   {
+    "he": "חֲנוּת מַכּוֹלֶת",
+    "translit": "kha-NUT ma-KO-let",
+    "en": "Grocery store",
+    "example": "זֹאת חֲנוּת מַכּוֹלֶת קְטַנָּה.",
+    "exampleEn": "This is a small grocery store.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "חֲנוּת = shop",
+    "isReview": false
+   },
+   {
+    "he": "בַּקְבּוּק",
+    "translit": "bak-BUK",
+    "en": "Bottle",
+    "example": "בַּקְבּוּק יַיִן, בְּבַקָּשָׁה.",
+    "exampleEn": "A bottle of wine, please.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "יַיִן",
+    "translit": "YA-yin",
+    "en": "Wine",
+    "example": "אֲנִי רוֹצֶה יַיִן.",
+    "exampleEn": "I want wine.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "קֶמַח",
+    "translit": "KE-makh",
+    "en": "Flour",
+    "example": "אֵין קֶמַח בַּבַּיִת.",
+    "exampleEn": "There is no flour at home.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חַלָּה",
+    "translit": "kha-LA",
+    "en": "Challah",
+    "example": "חַלָּה לְשַׁבָּת.",
+    "exampleEn": "Challah for Shabbat.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "נֵר",
+    "translit": "ner",
+    "en": "Candle",
+    "example": "אֲנִי צָרִיךְ נֵר.",
+    "exampleEn": "I need a candle.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "plural: נֵרוֹת · נֵרוֹת שַׁבָּת = Shabbat candles",
+    "isReview": false
+   },
+   {
+    "he": "זְמַן",
+    "translit": "zman",
+    "en": "Time",
+    "example": "אֵין לִי זְמַן.",
+    "exampleEn": "I have no time.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "זְמַן = time (duration) · שָׁעָה = time on the clock",
+    "isReview": false
+   },
+   {
+    "he": "כֶּסֶף",
+    "translit": "KE-sef",
+    "en": "Money / Silver",
+    "example": "כַּמָּה כֶּסֶף?",
+    "exampleEn": "How much money?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עוֹדֶף",
+    "translit": "O-def",
+    "en": "Change (money)",
+    "example": "הִנֵּה עוֹדֶף, תּוֹדָה.",
+    "exampleEn": "Here is your change, thank you.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שֶׁקֶל",
+    "translit": "SHE-kel",
+    "en": "Shekel",
+    "example": "שֶׁקֶל אֶחָד.",
+    "exampleEn": "One shekel.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "plural: שְׁקָלִים",
+    "isReview": false
+   },
+   {
+    "he": "אֲגוֹרוֹת",
+    "translit": "a-go-ROT",
+    "en": "Agorot (cents)",
+    "example": "עֶשֶׂר אֲגוֹרוֹת.",
+    "exampleEn": "Ten agorot.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "100 אֲגוֹרוֹת = 1 שֶׁקֶל · singular: אֲגוֹרָה",
+    "isReview": false
+   },
+   {
+    "he": "מֵאָה",
+    "translit": "me-A",
+    "en": "Hundred",
+    "example": "מֵאָה שְׁקָלִים.",
+    "exampleEn": "A hundred shekels.",
+    "pos": "number",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אֶלֶף",
+    "translit": "E-lef",
+    "en": "Thousand",
+    "example": "אֶלֶף שְׁקָלִים.",
+    "exampleEn": "A thousand shekels.",
+    "pos": "number",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מוֹכֵר",
+    "translit": "mo-KHER",
+    "en": "Sells / Seller (m)",
+    "example": "הוּא מוֹכֵר לֶחֶם.",
+    "exampleEn": "He sells bread.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מוֹכֵר · ♀ מוֹכֶרֶת",
+    "isReview": false
+   },
+   {
+    "he": "קוֹנֶה",
+    "translit": "ko-NE",
+    "en": "Buys / Buyer (m)",
+    "example": "אֲנִי קוֹנֶה חַלָּה.",
+    "exampleEn": "I buy challah.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ קוֹנֶה · ♀ קוֹנָה",
+    "isReview": false
+   },
+   {
+    "he": "אִם",
+    "translit": "im",
+    "en": "If",
+    "example": "אִם אֵין קֶמַח, אֵין חַלָּה.",
+    "exampleEn": "If there is no flour, there is no challah.",
+    "pos": "particle",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְשַׁלֵּם",
+    "translit": "me-sha-LEM",
+    "en": "Pays (m)",
+    "example": "כַּמָּה אֲנִי מְשַׁלֵּם?",
+    "exampleEn": "How much do I pay?",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מְשַׁלֵּם · ♀ מְשַׁלֶּמֶת",
+    "isReview": false
+   },
+   {
+    "he": "צָרִיךְ",
+    "translit": "tsa-RIKH",
+    "en": "Needs / Must (m)",
+    "example": "אֲנִי צָרִיךְ קֶמַח.",
+    "exampleEn": "I need flour.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ צָרִיךְ · ♀ צְרִיכָה",
+    "isReview": false
+   },
+   {
+    "he": "אָדוֹם",
+    "translit": "a-DOM",
+    "en": "Red (m)",
+    "example": "יַיִן אָדוֹם.",
+    "exampleEn": "Red wine.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ אָדוֹם · ♀ אֲדוּמָּה",
+    "isReview": false
+   },
+   {
+    "he": "בְּזוֹל / בְּיוֹקֶר",
+    "translit": "be-ZOL / be-YO-ker",
+    "en": "Cheaply / Expensively",
+    "example": "פֹּה קוֹנִים בְּזוֹל.",
+    "exampleEn": "Here you buy cheaply.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "ת\"פ = adverb (how?)",
+    "isReview": false
+   },
+   {
+    "he": "הֲנָחָה",
+    "translit": "ha-na-KHA",
+    "en": "Discount",
+    "example": "יֵשׁ הֲנָחָה?",
+    "exampleEn": "Is there a discount?",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִבְצָע",
+    "translit": "miv-TSA",
+    "en": "Special offer / Sale",
+    "example": "יֵשׁ מִבְצָע עַל יַיִן.",
+    "exampleEn": "There is a special offer on wine.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "In the book list together with הֲנָחָה (#220)",
+    "isReview": false
+   },
+   {
+    "he": "עוֹד",
+    "translit": "od",
+    "en": "More / Still / Another",
+    "example": "עוֹד קָפֶה, בְּבַקָּשָׁה.",
+    "exampleEn": "More coffee, please.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בְּסַךְ הַכֹּל",
+    "translit": "be-SAKH ha-KOL",
+    "en": "In total / Altogether",
+    "example": "בְּסַךְ הַכֹּל מֵאָה שְׁקָלִים.",
+    "exampleEn": "A hundred shekels in total.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "In the book list together with עוֹד (#221)",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur11_ex2": {
+  "id": "shiur11_ex2",
+  "next": "shiur11_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 11 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "חֲנוּת מַכּוֹלֶת",
+    "translit": "kha-NUT ma-KO-let",
+    "correct": "Grocery store",
+    "options": [
+     "Grocery store",
+     "Candle",
+     "Money / Silver",
+     "Discount"
+    ],
+    "example": "זֹאת חֲנוּת מַכּוֹלֶת קְטַנָּה.",
+    "hint": "חֲנוּת = shop"
+   },
+   {
+    "he": "בַּקְבּוּק",
+    "translit": "bak-BUK",
+    "correct": "Bottle",
+    "options": [
+     "Bottle",
+     "Change (money)",
+     "Flour",
+     "Candle"
+    ],
+    "example": "בַּקְבּוּק יַיִן, בְּבַקָּשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "יַיִן",
+    "translit": "YA-yin",
+    "correct": "Wine",
+    "options": [
+     "Wine",
+     "Agorot (cents)",
+     "Time",
+     "Shekel"
+    ],
+    "example": "אֲנִי רוֹצֶה יַיִן.",
+    "hint": "noun"
+   },
+   {
+    "he": "קֶמַח",
+    "translit": "KE-makh",
+    "correct": "Flour",
+    "options": [
+     "Flour",
+     "Money / Silver",
+     "Challah",
+     "Shekel"
+    ],
+    "example": "אֵין קֶמַח בַּבַּיִת.",
+    "hint": "noun"
+   },
+   {
+    "he": "חַלָּה",
+    "translit": "kha-LA",
+    "correct": "Challah",
+    "options": [
+     "Challah",
+     "Time",
+     "Discount",
+     "Shekel"
+    ],
+    "example": "חַלָּה לְשַׁבָּת.",
+    "hint": "noun"
+   },
+   {
+    "he": "נֵר",
+    "translit": "ner",
+    "correct": "Candle",
+    "options": [
+     "Candle",
+     "Shekel",
+     "Challah",
+     "Special offer / Sale"
+    ],
+    "example": "אֲנִי צָרִיךְ נֵר.",
+    "hint": "plural: נֵרוֹת · נֵרוֹת שַׁבָּת = Shabbat candles"
+   },
+   {
+    "he": "זְמַן",
+    "translit": "zman",
+    "correct": "Time",
+    "options": [
+     "Time",
+     "Challah",
+     "Discount",
+     "Candle"
+    ],
+    "example": "אֵין לִי זְמַן.",
+    "hint": "זְמַן = time (duration) · שָׁעָה = time on the clock"
+   },
+   {
+    "he": "כֶּסֶף",
+    "translit": "KE-sef",
+    "correct": "Money / Silver",
+    "options": [
+     "Money / Silver",
+     "Special offer / Sale",
+     "Wine",
+     "Candle"
+    ],
+    "example": "כַּמָּה כֶּסֶף?",
+    "hint": "noun"
+   },
+   {
+    "he": "עוֹדֶף",
+    "translit": "O-def",
+    "correct": "Change (money)",
+    "options": [
+     "Change (money)",
+     "Wine",
+     "Challah",
+     "Agorot (cents)"
+    ],
+    "example": "הִנֵּה עוֹדֶף, תּוֹדָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "שֶׁקֶל",
+    "translit": "SHE-kel",
+    "correct": "Shekel",
+    "options": [
+     "Shekel",
+     "Grocery store",
+     "Wine",
+     "Special offer / Sale"
+    ],
+    "example": "שֶׁקֶל אֶחָד.",
+    "hint": "plural: שְׁקָלִים"
+   },
+   {
+    "he": "אֲגוֹרוֹת",
+    "translit": "a-go-ROT",
+    "correct": "Agorot (cents)",
+    "options": [
+     "Agorot (cents)",
+     "Change (money)",
+     "Challah",
+     "Flour"
+    ],
+    "example": "עֶשֶׂר אֲגוֹרוֹת.",
+    "hint": "100 אֲגוֹרוֹת = 1 שֶׁקֶל · singular: אֲגוֹרָה"
+   },
+   {
+    "he": "מֵאָה",
+    "translit": "me-A",
+    "correct": "Hundred",
+    "options": [
+     "Hundred",
+     "Thousand",
+     "Seven (f)",
+     "Three (f)"
+    ],
+    "example": "מֵאָה שְׁקָלִים.",
+    "hint": "number"
+   },
+   {
+    "he": "אֶלֶף",
+    "translit": "E-lef",
+    "correct": "Thousand",
+    "options": [
+     "Thousand",
+     "Hundred",
+     "Nine (f)",
+     "Three (f)"
+    ],
+    "example": "אֶלֶף שְׁקָלִים.",
+    "hint": "number"
+   },
+   {
+    "he": "מוֹכֵר",
+    "translit": "mo-KHER",
+    "correct": "Sells / Seller (m)",
+    "options": [
+     "Sells / Seller (m)",
+     "Buys / Buyer (m)",
+     "Needs / Must (m)",
+     "Pays (m)"
+    ],
+    "example": "הוּא מוֹכֵר לֶחֶם.",
+    "hint": "♂ מוֹכֵר · ♀ מוֹכֶרֶת"
+   },
+   {
+    "he": "קוֹנֶה",
+    "translit": "ko-NE",
+    "correct": "Buys / Buyer (m)",
+    "options": [
+     "Buys / Buyer (m)",
+     "Needs / Must (m)",
+     "Pays (m)",
+     "Sells / Seller (m)"
+    ],
+    "example": "אֲנִי קוֹנֶה חַלָּה.",
+    "hint": "♂ קוֹנֶה · ♀ קוֹנָה"
+   },
+   {
+    "he": "אִם",
+    "translit": "im",
+    "correct": "If",
+    "options": [
+     "If",
+     "But",
+     "There isn't / There aren't",
+     "Here is / Here are"
+    ],
+    "example": "אִם אֵין קֶמַח, אֵין חַלָּה.",
+    "hint": "particle"
+   },
+   {
+    "he": "מְשַׁלֵּם",
+    "translit": "me-sha-LEM",
+    "correct": "Pays (m)",
+    "options": [
+     "Pays (m)",
+     "Needs / Must (m)",
+     "Buys / Buyer (m)",
+     "Sells / Seller (m)"
+    ],
+    "example": "כַּמָּה אֲנִי מְשַׁלֵּם?",
+    "hint": "♂ מְשַׁלֵּם · ♀ מְשַׁלֶּמֶת"
+   },
+   {
+    "he": "צָרִיךְ",
+    "translit": "tsa-RIKH",
+    "correct": "Needs / Must (m)",
+    "options": [
+     "Needs / Must (m)",
+     "Sells / Seller (m)",
+     "Buys / Buyer (m)",
+     "Pays (m)"
+    ],
+    "example": "אֲנִי צָרִיךְ קֶמַח.",
+    "hint": "♂ צָרִיךְ · ♀ צְרִיכָה"
+   },
+   {
+    "he": "אָדוֹם",
+    "translit": "a-DOM",
+    "correct": "Red (m)",
+    "options": [
+     "Red (m)",
+     "Small (m)",
+     "Fifth (m)",
+     "Right / Correct (m)"
+    ],
+    "example": "יַיִן אָדוֹם.",
+    "hint": "♂ אָדוֹם · ♀ אֲדוּמָּה"
+   },
+   {
+    "he": "בְּזוֹל / בְּיוֹקֶר",
+    "translit": "be-ZOL / be-YO-ker",
+    "correct": "Cheaply / Expensively",
+    "options": [
+     "Cheaply / Expensively",
+     "More / Still / Another",
+     "In total / Altogether",
+     "Home (to home)"
+    ],
+    "example": "פֹּה קוֹנִים בְּזוֹל.",
+    "hint": "ת\"פ = adverb (how?)"
+   },
+   {
+    "he": "הֲנָחָה",
+    "translit": "ha-na-KHA",
+    "correct": "Discount",
+    "options": [
+     "Discount",
+     "Shekel",
+     "Challah",
+     "Grocery store"
+    ],
+    "example": "יֵשׁ הֲנָחָה?",
+    "hint": "noun"
+   },
+   {
+    "he": "מִבְצָע",
+    "translit": "miv-TSA",
+    "correct": "Special offer / Sale",
+    "options": [
+     "Special offer / Sale",
+     "Candle",
+     "Agorot (cents)",
+     "Wine"
+    ],
+    "example": "יֵשׁ מִבְצָע עַל יַיִן.",
+    "hint": "In the book list together with הֲנָחָה (#220)"
+   },
+   {
+    "he": "עוֹד",
+    "translit": "od",
+    "correct": "More / Still / Another",
+    "options": [
+     "More / Still / Another",
+     "In total / Altogether",
+     "Cheaply / Expensively",
+     "Only"
+    ],
+    "example": "עוֹד קָפֶה, בְּבַקָּשָׁה.",
+    "hint": "adv"
+   },
+   {
+    "he": "בְּסַךְ הַכֹּל",
+    "translit": "be-SAKH ha-KOL",
+    "correct": "In total / Altogether",
+    "options": [
+     "In total / Altogether",
+     "More / Still / Another",
+     "Cheaply / Expensively",
+     "A lot / Many"
+    ],
+    "example": "בְּסַךְ הַכֹּל מֵאָה שְׁקָלִים.",
+    "hint": "In the book list together with עוֹד (#221)"
+   }
+  ]
+ },
+ "shiur11_ex3": {
+  "id": "shiur11_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 11 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a small grocery store. <em>(Grocery store)</em>",
+    "pre": "זֹאת",
+    "post": "קְטַנָּה.",
+    "options": [
+     "נֵר",
+     "חֲנוּת מַכּוֹלֶת",
+     "מִבְצָע"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Grocery store</strong>",
+    "feedback": {
+     "rule": "<strong>חֲנוּת מַכּוֹלֶת</strong> = Grocery store<br>חֲנוּת = shop",
+     "sentence": "זֹאת חֲנוּת מַכּוֹלֶת קְטַנָּה."
     }
-  },
-  {
-    en: 'Tamar <em>needs</em> to go to the store.',
-    pre: 'תָּמָר',
-    post: 'לָלֶכֶת לַחֲנוּת.',
-    options: ['צָרִיךְ', 'צְרִיכָה', 'צְרִיכִים'],
-    correct: 1,
-    hint: 'Tamar = female → <strong>צְרִיכָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>צְרִיכָה</strong> לָלֶכֶת לַחֲנוּת.<br>♂ צָרִיךְ · ♀ צְרִיכָה<br>צָרִיךְ + לְ + infinitive = needs to do something',
-      sentence: 'תָּמָר צְרִיכָה לָלֶכֶת לַחֲנוּת.'
+   },
+   {
+    "en": "A bottle of wine, please. <em>(Bottle)</em>",
+    "pre": "",
+    "post": "יַיִן, בְּבַקָּשָׁה.",
+    "options": [
+     "שֶׁקֶל",
+     "בַּקְבּוּק",
+     "חֲנוּת מַכּוֹלֶת"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Bottle</strong>",
+    "feedback": {
+     "rule": "<strong>בַּקְבּוּק</strong> = Bottle",
+     "sentence": "בַּקְבּוּק יַיִן, בְּבַקָּשָׁה."
     }
-  },
-  {
-    en: 'How much does the bottle <em>cost</em>?',
-    pre: 'כַּמָּה',
-    post: 'הַבַּקְבּוּק?',
-    options: ['מוֹכֵר', 'עוֹלָה', 'עוֹלֶה'],
-    correct: 2,
-    hint: 'הַבַּקְבּוּק = masculine → <strong>עוֹלֶה</strong>',
-    feedback: {
-      rule: 'כַּמָּה <strong>עוֹלֶה</strong> הַבַּקְבּוּק? = How much does the bottle cost?<br>♂ noun → עוֹלֶה · ♀ noun → עוֹלָה<br>כַּמָּה עוֹלָה הַחַלָּה? (f)',
-      sentence: 'כַּמָּה עוֹלֶה הַבַּקְבּוּק?'
+   },
+   {
+    "en": "I want wine. <em>(Wine)</em>",
+    "pre": "אֲנִי רוֹצֶה",
+    "post": ".",
+    "options": [
+     "חַלָּה",
+     "בַּקְבּוּק",
+     "יַיִן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Wine</strong>",
+    "feedback": {
+     "rule": "<strong>יַיִן</strong> = Wine",
+     "sentence": "אֲנִי רוֹצֶה יַיִן."
     }
-  },
-  {
-    en: 'How much does the challah <em>cost</em>?',
-    pre: 'כַּמָּה',
-    post: 'הַחַלָּה?',
-    options: ['עוֹלֶה', 'מְחִיר', 'עוֹלָה'],
-    correct: 2,
-    hint: 'הַחַלָּה = feminine → <strong>עוֹלָה</strong>',
-    feedback: {
-      rule: 'כַּמָּה <strong>עוֹלָה</strong> הַחַלָּה? = How much does the challah cost?<br>חַלָּה is feminine → verb agrees: עוֹלָה (f)<br>Pattern: כַּמָּה עוֹלֶה/עוֹלָה + [item]?',
-      sentence: 'כַּמָּה עוֹלָה הַחַלָּה?'
+   },
+   {
+    "en": "There is no flour at home. <em>(Flour)</em>",
+    "pre": "אֵין",
+    "post": "בַּבַּיִת.",
+    "options": [
+     "בַּקְבּוּק",
+     "קֶמַח",
+     "עוֹדֶף"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Flour</strong>",
+    "feedback": {
+     "rule": "<strong>קֶמַח</strong> = Flour",
+     "sentence": "אֵין קֶמַח בַּבַּיִת."
     }
-  },
-  {
-    en: '<em>If</em> there is a discount, Dan buys two.',
-    pre: '',
-    post: 'יֵשׁ הֲנָחָה, דָּן קוֹנֶה שְׁנַיִם.',
-    options: ['כִּי', 'כְּשֶׁ', 'אִם'],
-    correct: 2,
-    hint: 'Conditional = <strong>אִם</strong> = if',
-    feedback: {
-      rule: '<strong>אִם</strong> יֵשׁ הֲנָחָה... = If there is a discount...<br>אִם = if (conditional) · כִּי = because · כְּשֶׁ = when<br>⚠️ אִם (if) ≠ אֵם (mother) — same letters, different vowels!',
-      sentence: 'אִם יֵשׁ הֲנָחָה, דָּן קוֹנֶה שְׁנַיִם.'
+   },
+   {
+    "en": "Challah for Shabbat. <em>(Challah)</em>",
+    "pre": "",
+    "post": "לְשַׁבָּת.",
+    "options": [
+     "חַלָּה",
+     "בַּקְבּוּק",
+     "נֵר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Challah</strong>",
+    "feedback": {
+     "rule": "<strong>חַלָּה</strong> = Challah",
+     "sentence": "חַלָּה לְשַׁבָּת."
     }
-  },
-  {
-    en: 'Tamar <em>pays</em> in cash.',
-    pre: 'תָּמָר',
-    post: 'בְּמַזּוּמָן.',
-    options: ['מְשַׁלֵּם', 'קוֹנָה', 'מְשַׁלֶּמֶת'],
-    correct: 2,
-    hint: 'Tamar = female → <strong>מְשַׁלֶּמֶת</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>מְשַׁלֶּמֶת</strong> בְּמַזּוּמָן = Tamar pays in cash.<br>♂ מְשַׁלֵּם · ♀ מְשַׁלֶּמֶת<br>Pi\'el binyan: dagesh in לּ',
-      sentence: 'תָּמָר מְשַׁלֶּמֶת בְּמַזּוּמָן.'
+   },
+   {
+    "en": "I need a candle. <em>(Candle)</em>",
+    "pre": "אֲנִי צָרִיךְ",
+    "post": ".",
+    "options": [
+     "קֶמַח",
+     "חֲנוּת מַכּוֹלֶת",
+     "נֵר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Candle</strong>",
+    "feedback": {
+     "rule": "<strong>נֵר</strong> = Candle<br>plural: נֵרוֹת · נֵרוֹת שַׁבָּת = Shabbat candles",
+     "sentence": "אֲנִי צָרִיךְ נֵר."
     }
-  },
-  {
-    en: 'In <em>total</em>, eighty-five shekels.',
-    pre: '',
-    post: 'שְׁמוֹנִים וְחָמֵשׁ שֶׁקֶל.',
-    options: ['בְּזוֹל', 'בְּסַךְ הַכֹּל', 'בְּיוֹקֶר'],
-    correct: 1,
-    hint: 'Cashier announces final amount → <strong>בְּסַךְ הַכֹּל</strong>',
-    feedback: {
-      rule: '<strong>בְּסַךְ הַכֹּל</strong> שְׁמוֹנִים וְחָמֵשׁ שֶׁקֶל = In total, 85 shekels.<br>Used at checkout to announce the total.<br>בְּזוֹל = cheap · בְּיוֹקֶר = expensive (both describe price, not total)',
-      sentence: 'בְּסַךְ הַכֹּל שְׁמוֹנִים וְחָמֵשׁ שֶׁקֶל.'
+   },
+   {
+    "en": "I have no time. <em>(Time)</em>",
+    "pre": "אֵין לִי",
+    "post": ".",
+    "options": [
+     "הֲנָחָה",
+     "מִבְצָע",
+     "זְמַן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Time</strong>",
+    "feedback": {
+     "rule": "<strong>זְמַן</strong> = Time<br>זְמַן = time (duration) · שָׁעָה = time on the clock",
+     "sentence": "אֵין לִי זְמַן."
     }
-  },
-  {
-    en: 'Dan needs <em>to buy</em> challah for Shabbat.',
-    pre: 'דָּן צָרִיךְ',
-    post: 'חַלָּה לְשַׁבָּת.',
-    options: ['קוֹנֶה', 'לִקְנוֹת', 'קָנָה'],
-    correct: 1,
-    hint: 'צָרִיךְ + infinitive → <strong>לִקְנוֹת</strong> = to buy',
-    feedback: {
-      rule: 'דָּן צָרִיךְ <strong>לִקְנוֹת</strong> חַלָּה = Dan needs to buy challah.<br>צָרִיךְ + לִ + infinitive = needs to do<br>לִקְנוֹת = to buy · לְשַׁלֵּם = to pay · לִמְכּוֹר = to sell',
-      sentence: 'דָּן צָרִיךְ לִקְנוֹת חַלָּה לְשַׁבָּת.'
+   },
+   {
+    "en": "How much money? <em>(Money / Silver)</em>",
+    "pre": "כַּמָּה",
+    "post": "?",
+    "options": [
+     "בַּקְבּוּק",
+     "כֶּסֶף",
+     "עוֹדֶף"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Money / Silver</strong>",
+    "feedback": {
+     "rule": "<strong>כֶּסֶף</strong> = Money / Silver",
+     "sentence": "כַּמָּה כֶּסֶף?"
     }
-  },
-  {
-    en: 'If it is <em>cheap</em>, Tamar buys three bottles.',
-    pre: 'אִם זֶה',
-    post: ', תָּמָר קוֹנָה שְׁלוֹשָׁה בַּקְבּוּקִים.',
-    options: ['בְּיוֹקֶר', 'בְּסַךְ הַכֹּל', 'בְּזוֹל'],
-    correct: 2,
-    hint: 'cheap = <strong>בְּזוֹל</strong> (not expensive = בְּיוֹקֶר)',
-    feedback: {
-      rule: 'אִם זֶה <strong>בְּזוֹל</strong>, תָּמָר קוֹנָה שְׁלוֹשָׁה בַּקְבּוּקִים.<br>בְּזוֹל = cheap/inexpensive · בְּיוֹקֶר = expensive<br>זוֹל (adj) vs בְּזוֹל (adv: cheaply/for cheap)',
-      sentence: 'אִם זֶה בְּזוֹל, תָּמָר קוֹנָה שְׁלוֹשָׁה בַּקְבּוּקִים.'
+   },
+   {
+    "en": "Here is your change, thank you. <em>(Change (money))</em>",
+    "pre": "הִנֵּה",
+    "post": ", תּוֹדָה.",
+    "options": [
+     "עוֹדֶף",
+     "זְמַן",
+     "שֶׁקֶל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Change (money)</strong>",
+    "feedback": {
+     "rule": "<strong>עוֹדֶף</strong> = Change (money)",
+     "sentence": "הִנֵּה עוֹדֶף, תּוֹדָה."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "One shekel. <em>(Shekel)</em>",
+    "pre": "",
+    "post": "אֶחָד.",
+    "options": [
+     "שֶׁקֶל",
+     "הֲנָחָה",
+     "כֶּסֶף"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Shekel</strong>",
+    "feedback": {
+     "rule": "<strong>שֶׁקֶל</strong> = Shekel<br>plural: שְׁקָלִים",
+     "sentence": "שֶׁקֶל אֶחָד."
+    }
+   },
+   {
+    "en": "Ten agorot. <em>(Agorot (cents))</em>",
+    "pre": "עֶשֶׂר",
+    "post": ".",
+    "options": [
+     "קֶמַח",
+     "אֲגוֹרוֹת",
+     "נֵר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Agorot (cents)</strong>",
+    "feedback": {
+     "rule": "<strong>אֲגוֹרוֹת</strong> = Agorot (cents)<br>100 אֲגוֹרוֹת = 1 שֶׁקֶל · singular: אֲגוֹרָה",
+     "sentence": "עֶשֶׂר אֲגוֹרוֹת."
+    }
+   },
+   {
+    "en": "A hundred shekels. <em>(Hundred)</em>",
+    "pre": "",
+    "post": "שְׁקָלִים.",
+    "options": [
+     "אֶלֶף",
+     "מוֹכֵר",
+     "מֵאָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Hundred</strong>",
+    "feedback": {
+     "rule": "<strong>מֵאָה</strong> = Hundred",
+     "sentence": "מֵאָה שְׁקָלִים."
+    }
+   },
+   {
+    "en": "A thousand shekels. <em>(Thousand)</em>",
+    "pre": "",
+    "post": "שְׁקָלִים.",
+    "options": [
+     "אֶלֶף",
+     "מֵאָה",
+     "מְשַׁלֵּם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Thousand</strong>",
+    "feedback": {
+     "rule": "<strong>אֶלֶף</strong> = Thousand",
+     "sentence": "אֶלֶף שְׁקָלִים."
+    }
+   },
+   {
+    "en": "He sells bread. <em>(Sells / Seller (m))</em>",
+    "pre": "הוּא",
+    "post": "לֶחֶם.",
+    "options": [
+     "מְשַׁלֵּם",
+     "צָרִיךְ",
+     "מוֹכֵר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Sells / Seller (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מוֹכֵר</strong> = Sells / Seller (m)<br>♂ מוֹכֵר · ♀ מוֹכֶרֶת",
+     "sentence": "הוּא מוֹכֵר לֶחֶם."
+    }
+   },
+   {
+    "en": "I buy challah. <em>(Buys / Buyer (m))</em>",
+    "pre": "אֲנִי",
+    "post": "חַלָּה.",
+    "options": [
+     "קוֹנֶה",
+     "מְשַׁלֵּם",
+     "מוֹכֵר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Buys / Buyer (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קוֹנֶה</strong> = Buys / Buyer (m)<br>♂ קוֹנֶה · ♀ קוֹנָה",
+     "sentence": "אֲנִי קוֹנֶה חַלָּה."
+    }
+   },
+   {
+    "en": "If there is no flour, there is no challah. <em>(If)</em>",
+    "pre": "",
+    "post": "אֵין קֶמַח, אֵין חַלָּה.",
+    "options": [
+     "אִם",
+     "שֶׁקֶל",
+     "קֶמַח"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>If</strong>",
+    "feedback": {
+     "rule": "<strong>אִם</strong> = If",
+     "sentence": "אִם אֵין קֶמַח, אֵין חַלָּה."
+    }
+   },
+   {
+    "en": "How much do I pay? <em>(Pays (m))</em>",
+    "pre": "כַּמָּה אֲנִי",
+    "post": "?",
+    "options": [
+     "מְשַׁלֵּם",
+     "קוֹנֶה",
+     "מוֹכֵר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Pays (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְשַׁלֵּם</strong> = Pays (m)<br>♂ מְשַׁלֵּם · ♀ מְשַׁלֶּמֶת",
+     "sentence": "כַּמָּה אֲנִי מְשַׁלֵּם?"
+    }
+   },
+   {
+    "en": "I need flour. <em>(Needs / Must (m))</em>",
+    "pre": "אֲנִי",
+    "post": "קֶמַח.",
+    "options": [
+     "צָרִיךְ",
+     "קוֹנֶה",
+     "מְשַׁלֵּם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Needs / Must (m)</strong>",
+    "feedback": {
+     "rule": "<strong>צָרִיךְ</strong> = Needs / Must (m)<br>♂ צָרִיךְ · ♀ צְרִיכָה",
+     "sentence": "אֲנִי צָרִיךְ קֶמַח."
+    }
+   },
+   {
+    "en": "Red wine. <em>(Red (m))</em>",
+    "pre": "יַיִן",
+    "post": ".",
+    "options": [
+     "חַלָּה",
+     "שֶׁקֶל",
+     "אָדוֹם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Red (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אָדוֹם</strong> = Red (m)<br>♂ אָדוֹם · ♀ אֲדוּמָּה",
+     "sentence": "יַיִן אָדוֹם."
+    }
+   },
+   {
+    "en": "Here you buy cheaply. <em>(Cheaply / Expensively)</em>",
+    "pre": "פֹּה קוֹנִים",
+    "post": ".",
+    "options": [
+     "בְּסַךְ הַכֹּל",
+     "עוֹד",
+     "בְּזוֹל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Cheaply / Expensively</strong>",
+    "feedback": {
+     "rule": "<strong>בְּזוֹל</strong> = Cheaply / Expensively<br>ת\"פ = adverb (how?)",
+     "sentence": "פֹּה קוֹנִים בְּזוֹל."
+    }
+   },
+   {
+    "en": "Is there a discount? <em>(Discount)</em>",
+    "pre": "יֵשׁ",
+    "post": "?",
+    "options": [
+     "זְמַן",
+     "הֲנָחָה",
+     "חֲנוּת מַכּוֹלֶת"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Discount</strong>",
+    "feedback": {
+     "rule": "<strong>הֲנָחָה</strong> = Discount",
+     "sentence": "יֵשׁ הֲנָחָה?"
+    }
+   },
+   {
+    "en": "There is a special offer on wine. <em>(Special offer / Sale)</em>",
+    "pre": "יֵשׁ",
+    "post": "עַל יַיִן.",
+    "options": [
+     "חֲנוּת מַכּוֹלֶת",
+     "קֶמַח",
+     "מִבְצָע"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Special offer / Sale</strong>",
+    "feedback": {
+     "rule": "<strong>מִבְצָע</strong> = Special offer / Sale<br>In the book list together with הֲנָחָה (#220)",
+     "sentence": "יֵשׁ מִבְצָע עַל יַיִן."
+    }
+   },
+   {
+    "en": "More coffee, please. <em>(More / Still / Another)</em>",
+    "pre": "",
+    "post": "קָפֶה, בְּבַקָּשָׁה.",
+    "options": [
+     "עוֹד",
+     "בְּזוֹל",
+     "בְּסַךְ הַכֹּל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>More / Still / Another</strong>",
+    "feedback": {
+     "rule": "<strong>עוֹד</strong> = More / Still / Another",
+     "sentence": "עוֹד קָפֶה, בְּבַקָּשָׁה."
+    }
+   },
+   {
+    "en": "A hundred shekels in total. <em>(In total / Altogether)</em>",
+    "pre": "",
+    "post": "מֵאָה שְׁקָלִים.",
+    "options": [
+     "בְּסַךְ הַכֹּל",
+     "עוֹד",
+     "בְּזוֹל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>In total / Altogether</strong>",
+    "feedback": {
+     "rule": "<strong>בְּסַךְ הַכֹּל</strong> = In total / Altogether<br>In the book list together with עוֹד (#221)",
+     "sentence": "בְּסַךְ הַכֹּל מֵאָה שְׁקָלִים."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1312,7 +1894,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1556,7 +2138,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

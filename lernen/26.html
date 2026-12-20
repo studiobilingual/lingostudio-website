@@ -798,373 +798,1114 @@ footer{
 <script>
 const LESSON_N = 26;
 const LESSON_DATA = {
-"shiur26_ex1":{
-    id:"shiur26_ex1",next:"shiur26_ex2",
-    name:"\u05e2\u05b4\u05d1\u05b0\u05e8\u05b4\u05d9\u05ea \ud83c\udf89",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 26 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'עִבְרִית',
-    translit: 'iv-RIT',
-    en: 'Hebrew (language) 🎉',
-    example: 'דָּן מְדַבֵּר עִבְרִית! זֹאת מִלָּה מִסְפַּר 500!',
-    exampleEn: 'Dan speaks Hebrew! This is word number 500!',
-    pos: 'noun',
-    gender: 'F',
-    tip: '🎉 מִלָּה מִסְפַּר 500!\nעִבְרִית = Hebrew language (F)\nלְדַבֵּר עִבְרִית = to speak Hebrew\nהַשָּׂפָה הָעִבְרִית = the Hebrew language\nYou started with שָׁלוֹם - you end with עִבְרִית',
-    isReview: false
-  },
-  {
-    he: 'כָּתַב / כּוֹתֵב / יִכְתּוֹב',
-    translit: 'ka-TAV / ko-TEV / yikh-TOV',
-    en: 'Wrote / Writes / Will write',
-    example: 'דָּן כָּתַב, כּוֹתֵב, וְיִכְתּוֹב עוֹד הַרְבֵּה!',
-    exampleEn: 'Dan wrote, writes, and will write a lot more!',
-    pos: 'verb',
-    gender: 'M',
-    tip: '3 tenses of כתב:\nעָבַר (past): כָּתַב\nהוֹוֶה (present): כּוֹתֵב\nעָתִיד (future): יִכְתּוֹב\nThis pattern works for ALL Pa\'al verbs!',
-    isReview: false
-  },
-  {
-    he: 'הָלַךְ / הוֹלֵךְ / יֵלֵךְ',
-    translit: 'ha-LAKH / ho-LEKH / ye-LEKH',
-    en: 'Went / Goes / Will go',
-    example: 'דָּן הָלַךְ לָאוּלְפָּן, הוֹלֵךְ כָּל יוֹם, וְיֵלֵךְ גַּם מָחָר.',
-    exampleEn: 'Dan went to the ulpan, goes every day, and will go tomorrow too.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'Irregular verb הלך:\nPast: הָלַךְ / Present: הוֹלֵךְ / Future: יֵלֵךְ\nCuriously, the future is most irregular',
-    isReview: false
-  },
-  {
-    he: 'לָמַד / לוֹמֵד / יִלְמַד',
-    translit: 'la-MAD / lo-MED / yil-MAD',
-    en: 'Learned / Learns / Will learn',
-    example: 'דָּן לָמַד, לוֹמֵד, וְיִלְמַד עוֹד.',
-    exampleEn: 'Dan learned, learns, and will learn more.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'The paradigm verb for the whole course:\nPast: לָמַד / Present: לוֹמֵד / Future: יִלְמַד\nAnd all 8 past forms:\nלָמַדְתִּי / לָמַדְתָּ / לָמַדְתְּ / לָמַד / לָמְדָה / לָמַדְנוּ / לְמַדְתֶּם / לָמְדוּ',
-    isReview: false
-  },
-  {
-    he: 'אֵין בְּעָיָה',
-    translit: 'ein be-a-YA',
-    en: 'No problem',
-    example: 'דָּן אוֹמֵר עַכְשָׁיו: אֵין בְּעָיָה!',
-    exampleEn: 'Dan says now: No problem!',
-    pos: 'expression',
-    gender: null,
-    tip: 'The most Israeli expression - now you own it',
-    isReview: false
-  },
-  {
-    he: 'מַה נִּשְׁמָע?',
-    translit: 'ma nish-MA',
-    en: 'What\'s up? / How are things?',
-    example: 'מַה נִּשְׁמָע, דָּן? - הַכֹּל טוֹב!',
-    exampleEn: 'What\'s up, Dan? - Everything\'s good!',
-    pos: 'expression',
-    gender: null,
-    tip: 'Lit. "what is heard?" - ultra-common Israeli greeting\nAnswer: הַכֹּל בְּסֵדֶר = everything\'s fine\nOr: לֹא מַרְגִּישׁ טוֹב = not feeling well',
-    isReview: false
-  },
-  {
-    he: 'יִהְיֶה מַה שֶׁיִּהְיֶה',
-    translit: 'yih-YE ma she-yih-YE',
-    en: 'Whatever will be, will be',
-    example: 'דָּן: יִהְיֶה מַה שֶׁיִּהְיֶה - אֲנִי אֲדַבֵּר עִבְרִית!',
-    exampleEn: 'Dan: Whatever will be, will be - I will speak Hebrew!',
-    pos: 'expression',
-    gender: null,
-    tip: 'Israeli version of "que sera sera"\nShows the future is open\nUse when you accept uncertainty with a smile',
-    isReview: false
-  },
-  {
-    he: 'לְהִתְרָאוֹת',
-    translit: 'le-hit-ra-OT',
-    en: 'See you / Goodbye',
-    example: 'לְהִתְרָאוֹת, וְתַמְשִׁיכוּ לִלְמוֹד!',
-    exampleEn: 'See you, and keep on learning!',
-    pos: 'expression',
-    gender: null,
-    tip: 'לְהִתְרָאוֹת = see you / goodbye\nLit. "to see each other again"\nHitpa\'el infinitive of ראה\nMore warm than שָׁלוֹם at the end',
-    isReview: false
-  },
-  {
-    he: 'שָׂפָה',
-    translit: 'sa-FA',
-    en: 'Language',
-    example: 'עִבְרִית הִיא שָׂפָה יָפָה.',
-    exampleEn: 'Hebrew is a beautiful language.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'שָׂפָה = language (F)\nשָׂפָה = lip (same word!)\nשָׂפָה עִבְרִית = Hebrew language\nשָׂפַת אֵם = mother tongue',
-    isReview: false
-  },
-  {
-    he: 'עָלִיתָ!',
-    translit: 'a-LEE-ta',
-    en: 'You (m) went up! / You succeeded!',
-    example: 'עָלִיתָ, דָּן! 500 מִלִּים!',
-    exampleEn: 'You did it, Dan! 500 words!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'עָלִיתָ = you (m) went up / you made aliyah\nAlso used as: you rose to the challenge!\nFrom עָלָה = to go up (L15)\nThe whole course = a personal aliyah',
-    isReview: false
-  },
-  {
-    he: 'גָּאֶה',
-    translit: 'ga-E',
-    en: 'Proud (m)',
-    example: 'דָּן גָּאֶה עַל הַהַצְלָחָה שֶׁלּוֹ.',
-    exampleEn: 'Dan is proud of his success.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: גָּאֶה / F: גֵּאָה\nגַּאֲוָה = pride (noun)\nאֲנִי גָּאֶה בְּךָ! = I am proud of you!',
-    isReview: false
-  },
-  {
-    he: 'הַצְלָחָה',
-    translit: 'hatz-la-KHA',
-    en: 'Success',
-    example: 'הַצְלָחָה בַּדֶּרֶךְ שֶׁלְּךָ, דָּן!',
-    exampleEn: 'Success on your journey, Dan!',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'הַצְלָחָה! = Congratulations! / Good luck! / Success!\nFrom verb לְהַצְלִיחַ = to succeed\nבְּהַצְלָחָה! = Good luck!',
-    isReview: false
-  },
-  {
-    he: 'עָתִיד',
-    translit: 'a-TID',
-    en: 'Future',
-    example: 'הָעָתִיד שֶׁל דָּן בְּיִשְׂרָאֵל מְבַטִּיחַ.',
-    exampleEn: 'Dan\'s future in Israel is promising.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'עָתִיד = future (noun AND tense name)\nזְמַן עָתִיד = future tense\nOpposite: עָבָר = past / הוֹוֶה = present',
-    isReview: false
-  },
-  {
-    he: 'עָבָר',
-    translit: 'a-VAR',
-    en: 'Past',
-    example: 'הָעָבָר שֶׁל דָּן בְּגֶרְמַנְיָה, הָעָתִיד בְּיִשְׂרָאֵל.',
-    exampleEn: 'Dan\'s past is in Germany, his future in Israel.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'עָבָר = past (noun AND tense name)\nזְמַן עָבָר = past tense\nהוֹוֶה = present\nAll 3 tenses: עָבָר / הוֹוֶה / עָתִיד',
-    isReview: false
-  }
-]
-  },
-  "shiur26_ex2":{
-    id:"shiur26_ex2",next:"shiur26_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 26 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'עִבְרִית',
-    translit: 'iv-RIT',
-    correct: 'Hebrew (language)',
-    options: ['Hebrew (language)', 'Israel', 'Hebrew (person)', 'Word'],
-    example: 'אֲנִי מְדַבֵּר עִבְרִית! 🎉',
-    hint: 'F noun / מִלָּה מִסְפַּר 500!'
-  },
-  {
-    he: 'יִכְתּוֹב',
-    translit: 'yikh-TOV',
-    correct: 'He will write',
-    options: ['He will write', 'He wrote', 'He writes', 'I will write'],
-    example: 'דָּן יִכְתּוֹב עוֹד מִכְתָּבִים.',
-    hint: 'יִ- prefix = he, future tense'
-  },
-  {
-    he: 'עָבָר',
-    translit: 'a-VAR',
-    correct: 'Past',
-    options: ['Past', 'Future', 'Present', 'Time'],
-    example: 'זְמַן עָבָר = past tense.',
-    hint: 'The tense name - also means "passed"'
-  },
-  {
-    he: 'עָתִיד',
-    translit: 'a-TID',
-    correct: 'Future',
-    options: ['Future', 'Past', 'Present', 'Time'],
-    example: 'הָעָתִיד מְבַטִּיחַ!',
-    hint: 'Opposite: עָבָר = past'
-  },
-  {
-    he: 'גָּאֶה',
-    translit: 'ga-E',
-    correct: 'Proud (m)',
-    options: ['Proud (m)', 'Happy (m)', 'Successful (m)', 'Proud (f)'],
-    example: 'דָּן גָּאֶה!',
-    hint: 'F: גֵּאָה / גַּאֲוָה = pride'
-  },
-  {
-    he: 'הַצְלָחָה',
-    translit: 'hatz-la-KHA',
-    correct: 'Success',
-    options: ['Success', 'Journey', 'Happiness', 'Achievement'],
-    example: 'בְּהַצְלָחָה!',
-    hint: 'Also = Good luck! / Congratulations!'
-  },
-  {
-    he: 'לְהִתְרָאוֹת',
-    translit: 'le-hit-ra-OT',
-    correct: 'See you / Goodbye',
-    options: ['See you / Goodbye', 'Hello', 'Good morning', 'Good night'],
-    example: 'לְהִתְרָאוֹת, חֲבֵרִים!',
-    hint: 'Lit. "to see each other again" - Hitpa\'el'
-  },
-  {
-    he: 'מַה נִּשְׁמָע?',
-    translit: 'ma nish-MA',
-    correct: 'What\'s up?',
-    options: ['What\'s up?', 'Where are you?', 'Who is there?', 'What happened?'],
-    example: 'מַה נִּשְׁמָע? - הַכֹּל בְּסֵדֶר!',
-    hint: 'Lit. "what is heard?" - very Israeli'
-  },
-  {
-    he: 'שָׂפָה',
-    translit: 'sa-FA',
-    correct: 'Language',
-    options: ['Language', 'Word', 'Letter', 'Speech'],
-    example: 'עִבְרִית הִיא שָׂפָה יָפָה.',
-    hint: 'Also means: lip! (same word)'
-  },
-  {
-    he: 'אֵין בְּעָיָה',
-    translit: 'ein be-a-YA',
-    correct: 'No problem',
-    options: ['No problem', 'No way', 'Not really', 'Nothing to say'],
-    example: 'אֵין בְּעָיָה! 😊',
-    hint: 'The most Israeli expression - from L16'
-  }
-]
-  },
-  "shiur26_ex3":{
-    id:"shiur26_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 26 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Yesterday Dan <em>wrote</em> a letter. (past)',
-    pre: 'אֶתְמוֹל דָּן',
-    post: 'מִכְתָּב.',
-    options: ['יִכְתּוֹב', 'כּוֹתֵב', 'כָּתַב'],
-    correct: 2,
-    hint: 'yesterday = past tense = <strong>כָּתַב</strong>',
-    feedback: {
-      rule: 'אֶתְמוֹל דָּן <strong>כָּתַב</strong> מִכְתָּב.<br>אֶתְמוֹל = yesterday → past tense<br>3 tenses: כָּתַב / כּוֹתֵב / יִכְתּוֹב',
-      sentence: 'אֶתְמוֹל דָּן כָּתַב מִכְתָּב.'
+ "shiur26_ex1": {
+  "id": "shiur26_ex1",
+  "next": "shiur26_ex2",
+  "name": "לָמַדְתִּי חֲמֵשׁ מֵאוֹת מִילִים",
+  "pill": "שיעור 26 · תרגיל 1",
+  "cards": [
+   {
+    "he": "שָׁלוֹם",
+    "translit": "sha-LOM",
+    "en": "Hello / Peace",
+    "example": "שָׁלוֹם! אֲנִי דָּן.",
+    "exampleEn": "Hello! I am Dan.",
+    "pos": "expression",
+    "gender": null,
+    "tip": "שָׁלוֹם = hello, goodbye AND peace\nUse it any time of day\nFrom lesson 1 (#1)",
+    "isReview": true
+   },
+   {
+    "he": "אֲנִי",
+    "translit": "a-NI",
+    "en": "I",
+    "example": "אֲנִי דָּן.",
+    "exampleEn": "I am Dan.",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": "אֲנִי = I (same for m and f)\nNo verb \"to be\" in the present: אֲנִי דָּן = I (am) Dan\nFrom lesson 1 (#4)",
+    "isReview": true
+   },
+   {
+    "he": "אֵיפֹה",
+    "translit": "e-FO",
+    "en": "Where?",
+    "example": "אֵיפֹה אַתָּה גָּר?",
+    "exampleEn": "Where do you (m) live?",
+    "pos": "adv",
+    "gender": null,
+    "tip": "From lesson 2 (#22)",
+    "isReview": true
+   },
+   {
+    "he": "מָה",
+    "translit": "ma",
+    "en": "What?",
+    "example": "מָה זֶה?",
+    "exampleEn": "What is this?",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": "מָה = what · מִי = who\nFrom lesson 3 (#43)",
+    "isReview": true
+   },
+   {
+    "he": "לוֹמֵד",
+    "translit": "lo-MED",
+    "en": "Learns / Studies (m)",
+    "example": "אֲנִי לוֹמֵד עִבְרִית.",
+    "exampleEn": "I am learning Hebrew.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ לוֹמֵד · ♀ לוֹמֶדֶת\nFrom lesson 4 (#71)",
+    "isReview": true
+   },
+   {
+    "he": "עִם",
+    "translit": "im",
+    "en": "With",
+    "example": "אֲנִי לוֹמֵד עִם דָּן.",
+    "exampleEn": "I study with Dan.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "From lesson 5 (#88)",
+    "isReview": true
+   },
+   {
+    "he": "בּוֹקֶר",
+    "translit": "BO-ker",
+    "en": "Morning",
+    "example": "בּוֹקֶר טוֹב!",
+    "exampleEn": "Good morning!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "From lesson 6 (#103)",
+    "isReview": true
+   },
+   {
+    "he": "תּוֹדָה",
+    "translit": "to-DA",
+    "en": "Thank you",
+    "example": "תּוֹדָה רַבָּה!",
+    "exampleEn": "Thank you very much!",
+    "pos": "expression",
+    "gender": null,
+    "tip": "From lesson 7 (#130)",
+    "isReview": true
+   },
+   {
+    "he": "אַבָּא (אָב)",
+    "translit": "A-ba (av)",
+    "en": "Dad (Father)",
+    "example": "אַבָּא עוֹבֵד בַּמִּשְׂרָד.",
+    "exampleEn": "Dad works at the office.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "אַבָּא = dad · אָב = father (formal)\nFrom lesson 8 (#146)",
+    "isReview": true
+   },
+   {
+    "he": "יֵשׁ",
+    "translit": "yesh",
+    "en": "There is / There are",
+    "example": "יֵשׁ לֶחֶם וְחֶמְאָה.",
+    "exampleEn": "There is bread and butter.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "יֵשׁ never changes (m, f, plural)\nיֵשׁ לִי = I have\nFrom lesson 9 (#179)",
+    "isReview": true
+   },
+   {
+    "he": "רוֹצֶה",
+    "translit": "ro-TSE",
+    "en": "Wants (m)",
+    "example": "אֲנִי רוֹצֶה קָפֶה.",
+    "exampleEn": "I want coffee.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ רוֹצֶה · ♀ רוֹצָה\nFrom lesson 10 (#191)",
+    "isReview": true
+   },
+   {
+    "he": "זְמַן",
+    "translit": "zman",
+    "en": "Time",
+    "example": "אֵין לִי זְמַן.",
+    "exampleEn": "I have no time.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "זְמַן = time (duration) · שָׁעָה = time on the clock\nFrom lesson 11 (#206)",
+    "isReview": true
+   },
+   {
+    "he": "מִסְעָדָה",
+    "translit": "mis-a-DA",
+    "en": "Restaurant",
+    "example": "זֹאת מִסְעָדָה טוֹבָה.",
+    "exampleEn": "This is a good restaurant.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "From lesson 12 (#222)",
+    "isReview": true
+   },
+   {
+    "he": "הָיָה",
+    "translit": "ha-YA",
+    "en": "Was / There was (m)",
+    "example": "הָאוֹכֶל הָיָה טוֹב.",
+    "exampleEn": "The food was good.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ הָיָה · ♀ הָיְתָה\nFrom lesson 12 (#239)",
+    "isReview": true
+   },
+   {
+    "he": "יָצָא",
+    "translit": "ya-TSA",
+    "en": "Went out / Left (m)",
+    "example": "הוּא יָצָא מִן הַבַּיִת.",
+    "exampleEn": "He left the house.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ יָצָא · ♀ יָצְאָה\nFrom lesson 13 (#257)",
+    "isReview": true
+   },
+   {
+    "he": "מָקוֹם",
+    "translit": "ma-KOM",
+    "en": "Place / Seat",
+    "example": "יֵשׁ פֹּה מָקוֹם?",
+    "exampleEn": "Is there a seat here?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "From lesson 14 (#267)",
+    "isReview": true
+   },
+   {
+    "he": "טִיּוּל",
+    "translit": "ti-YUL",
+    "en": "Trip / Hike",
+    "example": "זֶה טִיּוּל יָפֶה.",
+    "exampleEn": "This is a beautiful trip.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "From lesson 15 (#291)",
+    "isReview": true
+   },
+   {
+    "he": "רָעֵב",
+    "translit": "ra-EV",
+    "en": "Hungry (m)",
+    "example": "אֲנִי רָעֵב!",
+    "exampleEn": "I am hungry!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רָעֵב · ♀ רְעֵבָה\nFrom lesson 16 (#322)",
+    "isReview": true
+   },
+   {
+    "he": "יָכוֹל",
+    "translit": "ya-KHOL",
+    "en": "Can / Is able (m)",
+    "example": "אֲנִי לֹא יָכוֹל.",
+    "exampleEn": "I can't.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ יָכוֹל · ♀ יְכוֹלָה\nFrom lesson 17 (#345)",
+    "isReview": true
+   },
+   {
+    "he": "נוֹלַד",
+    "translit": "no-LAD",
+    "en": "Was born (m)",
+    "example": "הוּא נוֹלַד בְּיִשְׂרָאֵל.",
+    "exampleEn": "He was born in Israel.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ נוֹלַד · ♀ נוֹלְדָה\nA צַבָּר = someone born in Israel\nFrom lesson 18 (#363)",
+    "isReview": true
+   },
+   {
+    "he": "הִתְלַבֵּשׁ",
+    "translit": "hit-la-BESH",
+    "en": "Got dressed (m)",
+    "example": "הוּא הִתְלַבֵּשׁ מַהֵר.",
+    "exampleEn": "He got dressed quickly.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ הִתְלַבֵּשׁ · ♀ הִתְלַבְּשָׁה\nPresent: מִתְלַבֵּשׁ\nFrom lesson 19 (#382)",
+    "isReview": true
+   },
+   {
+    "he": "זוֹכֵר",
+    "translit": "zo-KHER",
+    "en": "Remembers (m)",
+    "example": "אַתָּה זוֹכֵר אוֹתִי?",
+    "exampleEn": "Do you (m) remember me?",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ זוֹכֵר · ♀ זוֹכֶרֶת\nFrom lesson 20 (#401)",
+    "isReview": true
+   },
+   {
+    "he": "מִכְתָּב",
+    "translit": "mikh-TAV",
+    "en": "Letter",
+    "example": "הוּא כּוֹתֵב מִכְתָּב.",
+    "exampleEn": "He writes a letter.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "From lesson 21 (#414)",
+    "isReview": true
+   },
+   {
+    "he": "דּוֹאַר",
+    "translit": "DO-ar",
+    "en": "Post / Mail",
+    "example": "יֵשׁ דּוֹאַר?",
+    "exampleEn": "Is there any mail?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "From lesson 22 (#428)",
+    "isReview": true
+   },
+   {
+    "he": "שִׂמְלָה",
+    "translit": "sim-LA",
+    "en": "Dress",
+    "example": "זֹאת שִׂמְלָה יָפָה.",
+    "exampleEn": "This is a beautiful dress.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "From lesson 23 (#447)",
+    "isReview": true
+   },
+   {
+    "he": "יוֹם הוּלֶּדֶת",
+    "translit": "yom hu-LE-det",
+    "en": "Birthday",
+    "example": "יוֹם הוּלֶּדֶת שָׂמֵחַ!",
+    "exampleEn": "Happy birthday!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "From lesson 24 (#480)",
+    "isReview": true
+   },
+   {
+    "he": "מִסְפָּרָה",
+    "translit": "mis-pa-RA",
+    "en": "Barbershop / Hair salon",
+    "example": "זֹאת מִסְפָּרָה חֲדָשָׁה.",
+    "exampleEn": "This is a new hair salon.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "From lesson 25 (#500)",
+    "isReview": true
+   }
+  ]
+ },
+ "shiur26_ex2": {
+  "id": "shiur26_ex2",
+  "next": "shiur26_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 26 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "שָׁלוֹם",
+    "translit": "sha-LOM",
+    "correct": "Hello / Peace",
+    "options": [
+     "Hello / Peace",
+     "Thank you",
+     "See you / Goodbye",
+     "It doesn't matter"
+    ],
+    "example": "שָׁלוֹם! אֲנִי דָּן.",
+    "hint": "שָׁלוֹם = hello, goodbye AND peace"
+   },
+   {
+    "he": "אֲנִי",
+    "translit": "a-NI",
+    "correct": "I",
+    "options": [
+     "I",
+     "What?",
+     "Me (object)",
+     "You (pl. m)"
+    ],
+    "example": "אֲנִי דָּן.",
+    "hint": "אֲנִי = I (same for m and f)"
+   },
+   {
+    "he": "אֵיפֹה",
+    "translit": "e-FO",
+    "correct": "Where?",
+    "options": [
+     "Where?",
+     "Down / Downstairs",
+     "Always",
+     "About / Approximately"
+    ],
+    "example": "אֵיפֹה אַתָּה גָּר?",
+    "hint": "From lesson 2 (#22)"
+   },
+   {
+    "he": "מָה",
+    "translit": "ma",
+    "correct": "What?",
+    "options": [
+     "What?",
+     "I",
+     "You (pl. f)",
+     "This / It (f)"
+    ],
+    "example": "מָה זֶה?",
+    "hint": "מָה = what · מִי = who"
+   },
+   {
+    "he": "לוֹמֵד",
+    "translit": "lo-MED",
+    "correct": "Learns / Studies (m)",
+    "options": [
+     "Learns / Studies (m)",
+     "Can / Is able (m)",
+     "Remembers (m)",
+     "Wants (m)"
+    ],
+    "example": "אֲנִי לוֹמֵד עִבְרִית.",
+    "hint": "♂ לוֹמֵד · ♀ לוֹמֶדֶת"
+   },
+   {
+    "he": "עִם",
+    "translit": "im",
+    "correct": "With",
+    "options": [
+     "With",
+     "From",
+     "To him / For him",
+     "At (someone's place)"
+    ],
+    "example": "אֲנִי לוֹמֵד עִם דָּן.",
+    "hint": "From lesson 5 (#88)"
+   },
+   {
+    "he": "בּוֹקֶר",
+    "translit": "BO-ker",
+    "correct": "Morning",
+    "options": [
+     "Morning",
+     "Post / Mail",
+     "Trip / Hike",
+     "Dad (Father)"
+    ],
+    "example": "בּוֹקֶר טוֹב!",
+    "hint": "From lesson 6 (#103)"
+   },
+   {
+    "he": "תּוֹדָה",
+    "translit": "to-DA",
+    "correct": "Thank you",
+    "options": [
+     "Thank you",
+     "Hello / Peace",
+     "Thank God",
+     "Regards"
+    ],
+    "example": "תּוֹדָה רַבָּה!",
+    "hint": "From lesson 7 (#130)"
+   },
+   {
+    "he": "אַבָּא (אָב)",
+    "translit": "A-ba (av)",
+    "correct": "Dad (Father)",
+    "options": [
+     "Dad (Father)",
+     "Birthday",
+     "Morning",
+     "Restaurant"
+    ],
+    "example": "אַבָּא עוֹבֵד בַּמִּשְׂרָד.",
+    "hint": "אַבָּא = dad · אָב = father (formal)"
+   },
+   {
+    "he": "יֵשׁ",
+    "translit": "yesh",
+    "correct": "There is / There are",
+    "options": [
+     "There is / There are",
+     "Yes",
+     "Or",
+     "(marks a definite object)"
+    ],
+    "example": "יֵשׁ לֶחֶם וְחֶמְאָה.",
+    "hint": "יֵשׁ never changes (m, f, plural)"
+   },
+   {
+    "he": "רוֹצֶה",
+    "translit": "ro-TSE",
+    "correct": "Wants (m)",
+    "options": [
+     "Wants (m)",
+     "Was / There was (m)",
+     "Learns / Studies (m)",
+     "Can / Is able (m)"
+    ],
+    "example": "אֲנִי רוֹצֶה קָפֶה.",
+    "hint": "♂ רוֹצֶה · ♀ רוֹצָה"
+   },
+   {
+    "he": "זְמַן",
+    "translit": "zman",
+    "correct": "Time",
+    "options": [
+     "Time",
+     "Dad (Father)",
+     "Post / Mail",
+     "Birthday"
+    ],
+    "example": "אֵין לִי זְמַן.",
+    "hint": "זְמַן = time (duration) · שָׁעָה = time on the clock"
+   },
+   {
+    "he": "מִסְעָדָה",
+    "translit": "mis-a-DA",
+    "correct": "Restaurant",
+    "options": [
+     "Restaurant",
+     "Dress",
+     "Trip / Hike",
+     "Letter"
+    ],
+    "example": "זֹאת מִסְעָדָה טוֹבָה.",
+    "hint": "From lesson 12 (#222)"
+   },
+   {
+    "he": "הָיָה",
+    "translit": "ha-YA",
+    "correct": "Was / There was (m)",
+    "options": [
+     "Was / There was (m)",
+     "Can / Is able (m)",
+     "Got dressed (m)",
+     "Went out / Left (m)"
+    ],
+    "example": "הָאוֹכֶל הָיָה טוֹב.",
+    "hint": "♂ הָיָה · ♀ הָיְתָה"
+   },
+   {
+    "he": "יָצָא",
+    "translit": "ya-TSA",
+    "correct": "Went out / Left (m)",
+    "options": [
+     "Went out / Left (m)",
+     "Can / Is able (m)",
+     "Remembers (m)",
+     "Got dressed (m)"
+    ],
+    "example": "הוּא יָצָא מִן הַבַּיִת.",
+    "hint": "Past tense · ♂ יָצָא · ♀ יָצְאָה"
+   },
+   {
+    "he": "מָקוֹם",
+    "translit": "ma-KOM",
+    "correct": "Place / Seat",
+    "options": [
+     "Place / Seat",
+     "Letter",
+     "Birthday",
+     "Dress"
+    ],
+    "example": "יֵשׁ פֹּה מָקוֹם?",
+    "hint": "From lesson 14 (#267)"
+   },
+   {
+    "he": "טִיּוּל",
+    "translit": "ti-YUL",
+    "correct": "Trip / Hike",
+    "options": [
+     "Trip / Hike",
+     "Place / Seat",
+     "Time",
+     "Restaurant"
+    ],
+    "example": "זֶה טִיּוּל יָפֶה.",
+    "hint": "From lesson 15 (#291)"
+   },
+   {
+    "he": "רָעֵב",
+    "translit": "ra-EV",
+    "correct": "Hungry (m)",
+    "options": [
+     "Hungry (m)",
+     "Beautiful / Nice (m)",
+     "Happy (m)",
+     "Stupid / Fool (m)"
+    ],
+    "example": "אֲנִי רָעֵב!",
+    "hint": "♂ רָעֵב · ♀ רְעֵבָה"
+   },
+   {
+    "he": "יָכוֹל",
+    "translit": "ya-KHOL",
+    "correct": "Can / Is able (m)",
+    "options": [
+     "Can / Is able (m)",
+     "Wants (m)",
+     "Got dressed (m)",
+     "Was born (m)"
+    ],
+    "example": "אֲנִי לֹא יָכוֹל.",
+    "hint": "♂ יָכוֹל · ♀ יְכוֹלָה"
+   },
+   {
+    "he": "נוֹלַד",
+    "translit": "no-LAD",
+    "correct": "Was born (m)",
+    "options": [
+     "Was born (m)",
+     "Can / Is able (m)",
+     "Wants (m)",
+     "Went out / Left (m)"
+    ],
+    "example": "הוּא נוֹלַד בְּיִשְׂרָאֵל.",
+    "hint": "♂ נוֹלַד · ♀ נוֹלְדָה"
+   },
+   {
+    "he": "הִתְלַבֵּשׁ",
+    "translit": "hit-la-BESH",
+    "correct": "Got dressed (m)",
+    "options": [
+     "Got dressed (m)",
+     "Wants (m)",
+     "Was / There was (m)",
+     "Can / Is able (m)"
+    ],
+    "example": "הוּא הִתְלַבֵּשׁ מַהֵר.",
+    "hint": "Past tense · ♂ הִתְלַבֵּשׁ · ♀ הִתְלַבְּשָׁה"
+   },
+   {
+    "he": "זוֹכֵר",
+    "translit": "zo-KHER",
+    "correct": "Remembers (m)",
+    "options": [
+     "Remembers (m)",
+     "Can / Is able (m)",
+     "Wants (m)",
+     "Went out / Left (m)"
+    ],
+    "example": "אַתָּה זוֹכֵר אוֹתִי?",
+    "hint": "♂ זוֹכֵר · ♀ זוֹכֶרֶת"
+   },
+   {
+    "he": "מִכְתָּב",
+    "translit": "mikh-TAV",
+    "correct": "Letter",
+    "options": [
+     "Letter",
+     "Place / Seat",
+     "Trip / Hike",
+     "Barbershop / Hair salon"
+    ],
+    "example": "הוּא כּוֹתֵב מִכְתָּב.",
+    "hint": "From lesson 21 (#414)"
+   },
+   {
+    "he": "דּוֹאַר",
+    "translit": "DO-ar",
+    "correct": "Post / Mail",
+    "options": [
+     "Post / Mail",
+     "Trip / Hike",
+     "Morning",
+     "Restaurant"
+    ],
+    "example": "יֵשׁ דּוֹאַר?",
+    "hint": "From lesson 22 (#428)"
+   },
+   {
+    "he": "שִׂמְלָה",
+    "translit": "sim-LA",
+    "correct": "Dress",
+    "options": [
+     "Dress",
+     "Morning",
+     "Time",
+     "Place / Seat"
+    ],
+    "example": "זֹאת שִׂמְלָה יָפָה.",
+    "hint": "From lesson 23 (#447)"
+   },
+   {
+    "he": "יוֹם הוּלֶּדֶת",
+    "translit": "yom hu-LE-det",
+    "correct": "Birthday",
+    "options": [
+     "Birthday",
+     "Morning",
+     "Post / Mail",
+     "Place / Seat"
+    ],
+    "example": "יוֹם הוּלֶּדֶת שָׂמֵחַ!",
+    "hint": "From lesson 24 (#480)"
+   },
+   {
+    "he": "מִסְפָּרָה",
+    "translit": "mis-pa-RA",
+    "correct": "Barbershop / Hair salon",
+    "options": [
+     "Barbershop / Hair salon",
+     "Trip / Hike",
+     "Letter",
+     "Post / Mail"
+    ],
+    "example": "זֹאת מִסְפָּרָה חֲדָשָׁה.",
+    "hint": "From lesson 25 (#500)"
+   }
+  ]
+ },
+ "shiur26_ex3": {
+  "id": "shiur26_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 26 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "Hello! I am Dan. <em>(Hello / Peace)</em>",
+    "pre": "",
+    "post": "! אֲנִי דָּן.",
+    "options": [
+     "תּוֹדָה",
+     "שָׁלוֹם",
+     "אֲנִי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Hello / Peace</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁלוֹם</strong> = Hello / Peace<br>שָׁלוֹם = hello, goodbye AND peace<br>Use it any time of day<br>From lesson 1 (#1)",
+     "sentence": "שָׁלוֹם! אֲנִי דָּן."
     }
-  },
-  {
-    en: 'Right now Dan <em>writes</em> every day. (present)',
-    pre: 'דָּן',
-    post: 'כָּל יוֹם.',
-    options: ['כָּתַב', 'יִכְתּוֹב', 'כּוֹתֵב'],
-    correct: 2,
-    hint: 'every day (habit) = present tense = <strong>כּוֹתֵב</strong>',
-    feedback: {
-      rule: 'דָּן <strong>כּוֹתֵב</strong> כָּל יוֹם.<br>Habitual action = present tense<br>כּוֹ- prefix = Pa\'al present (M)',
-      sentence: 'דָּן כּוֹתֵב כָּל יוֹם.'
+   },
+   {
+    "en": "I am Dan. <em>(I)</em>",
+    "pre": "",
+    "post": "דָּן.",
+    "options": [
+     "מָה",
+     "עִם",
+     "אֲנִי"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>I</strong>",
+    "feedback": {
+     "rule": "<strong>אֲנִי</strong> = I<br>אֲנִי = I (same for m and f)<br>No verb \"to be\" in the present: אֲנִי דָּן = I (am) Dan<br>From lesson 1 (#4)",
+     "sentence": "אֲנִי דָּן."
     }
-  },
-  {
-    en: 'Tomorrow Dan <em>will write</em> to Tamar. (future)',
-    pre: 'מָחָר דָּן',
-    post: 'לְתָמָר.',
-    options: ['כָּתַב', 'כּוֹתֵב', 'יִכְתּוֹב'],
-    correct: 2,
-    hint: 'tomorrow = future tense = <strong>יִכְתּוֹב</strong>',
-    feedback: {
-      rule: 'מָחָר דָּן <strong>יִכְתּוֹב</strong> לְתָמָר.<br>מָחָר = tomorrow → future tense<br>יִ- prefix = Pa\'al future (he)',
-      sentence: 'מָחָר דָּן יִכְתּוֹב לְתָמָר.'
+   },
+   {
+    "en": "Where do you (m) live? <em>(Where?)</em>",
+    "pre": "",
+    "post": "אַתָּה גָּר?",
+    "options": [
+     "אֵיפֹה",
+     "מָה",
+     "יָצָא"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Where?</strong>",
+    "feedback": {
+     "rule": "<strong>אֵיפֹה</strong> = Where?<br>From lesson 2 (#22)",
+     "sentence": "אֵיפֹה אַתָּה גָּר?"
     }
-  },
-  {
-    en: 'Dan <em>went</em> to the ulpan for a year. (past, irregular)',
-    pre: 'דָּן',
-    post: 'לָאוּלְפָּן שָׁנָה.',
-    options: ['יֵלֵךְ', 'הוֹלֵךְ', 'הָלַךְ'],
-    correct: 2,
-    hint: 'past tense + irregular הלך = <strong>הָלַךְ</strong>',
-    feedback: {
-      rule: 'דָּן <strong>הָלַךְ</strong> לָאוּלְפָּן שָׁנָה.<br>Irregular: Past הָלַךְ / Present הוֹלֵךְ / Future יֵלֵךְ<br>All 3 forms are different!',
-      sentence: 'דָּן הָלַךְ לָאוּלְפָּן שָׁנָה.'
+   },
+   {
+    "en": "What is this? <em>(What?)</em>",
+    "pre": "",
+    "post": "זֶה?",
+    "options": [
+     "אֲנִי",
+     "מָה",
+     "טִיּוּל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>What?</strong>",
+    "feedback": {
+     "rule": "<strong>מָה</strong> = What?<br>מָה = what · מִי = who<br>From lesson 3 (#43)",
+     "sentence": "מָה זֶה?"
     }
-  },
-  {
-    en: 'Dan <em>learned</em> 500 words! (past, first person)',
-    pre: 'דָּן אוֹמֵר: אֲנִי',
-    post: '500 מִלִּים!',
-    options: ['לָמַד', 'לָמַדְתִּי', 'אֶלְמַד'],
-    correct: 1,
-    hint: 'I (first person) past = <strong>לָמַדְתִּי</strong>',
-    feedback: {
-      rule: 'אֲנִי <strong>לָמַדְתִּי</strong> 500 מִלִּים!<br>I (first person) past: תִּי suffix<br>Full paradigm: לָמַדְתִּי / לָמַדְתָּ / לָמַד / לָמְדָה / לָמַדְנוּ...',
-      sentence: 'אֲנִי לָמַדְתִּי 500 מִלִּים!'
+   },
+   {
+    "en": "I am learning Hebrew. <em>(Learns / Studies (m))</em>",
+    "pre": "אֲנִי",
+    "post": "עִבְרִית.",
+    "options": [
+     "זוֹכֵר",
+     "לוֹמֵד",
+     "נוֹלַד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Learns / Studies (m)</strong>",
+    "feedback": {
+     "rule": "<strong>לוֹמֵד</strong> = Learns / Studies (m)<br>♂ לוֹמֵד · ♀ לוֹמֶדֶת<br>From lesson 4 (#71)",
+     "sentence": "אֲנִי לוֹמֵד עִבְרִית."
     }
-  },
-  {
-    en: 'Next year Dan <em>will continue</em> to learn. (future)',
-    pre: 'בַּשָּׁנָה הַבָּאָה דָּן',
-    post: 'לִלְמוֹד.',
-    options: ['מְמַשִּׁיךְ', 'הִמְשִׁיךְ', 'יַמְשִׁיךְ'],
-    correct: 2,
-    hint: 'future tense = <strong>יַמְשִׁיךְ</strong>',
-    feedback: {
-      rule: 'בַּשָּׁנָה הַבָּאָה דָּן <strong>יַמְשִׁיךְ</strong> לִלְמוֹד.<br>Hif\'il future (he): יַ + root + suffix<br>Present: מְמַשִּׁיךְ / Past: הִמְשִׁיךְ / Future: יַמְשִׁיךְ',
-      sentence: 'בַּשָּׁנָה הַבָּאָה דָּן יַמְשִׁיךְ לִלְמוֹד.'
+   },
+   {
+    "en": "I study with Dan. <em>(With)</em>",
+    "pre": "אֲנִי לוֹמֵד",
+    "post": "דָּן.",
+    "options": [
+     "מָה",
+     "עִם",
+     "תּוֹדָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>With</strong>",
+    "feedback": {
+     "rule": "<strong>עִם</strong> = With<br>From lesson 5 (#88)",
+     "sentence": "אֲנִי לוֹמֵד עִם דָּן."
     }
-  },
-  {
-    en: 'We all <em>studied</em> Hebrew together! (past, we)',
-    pre: 'כּוּלָּנוּ',
-    post: 'עִבְרִית יַחַד!',
-    options: ['לָמַדְתִּי', 'לָמְדוּ', 'לָמַדְנוּ'],
-    correct: 2,
-    hint: 'We = נוּ suffix = <strong>לָמַדְנוּ</strong>',
-    feedback: {
-      rule: 'כּוּלָּנוּ <strong>לָמַדְנוּ</strong> עִבְרִית יַחַד!<br>We (first person plural past): נוּ suffix<br>תִּי=I / תָּ=you(m) / לָמַד=he / לָמְדָה=she / <strong>לָמַדְנוּ</strong>=we',
-      sentence: 'כּוּלָּנוּ לָמַדְנוּ עִבְרִית יַחַד!'
+   },
+   {
+    "en": "Good morning! <em>(Morning)</em>",
+    "pre": "",
+    "post": "טוֹב!",
+    "options": [
+     "בּוֹקֶר",
+     "מִסְעָדָה",
+     "מִכְתָּב"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Morning</strong>",
+    "feedback": {
+     "rule": "<strong>בּוֹקֶר</strong> = Morning<br>From lesson 6 (#103)",
+     "sentence": "בּוֹקֶר טוֹב!"
     }
-  },
-  {
-    en: 'Dan says: "I am proud! I <em>will speak</em> Hebrew!"',
-    pre: 'דָּן: אֲנִי גָּאֶה! אֲנִי',
-    post: 'עִבְרִית!',
-    options: ['דִּבַּרְתִּי', 'מְדַבֵּר', 'אֲדַבֵּר'],
-    correct: 2,
-    hint: 'I + future = <strong>אֲדַבֵּר</strong> (Pi\'el: I will speak)',
-    feedback: {
-      rule: 'אֲנִי <strong>אֲדַבֵּר</strong> עִבְרִית! = I will speak Hebrew!<br>Pi\'el future I: אֲ + root<br>3 tenses: דִּבַּרְתִּי / מְדַבֵּר / אֲדַבֵּר 🎉',
-      sentence: 'אֲנִי גָּאֶה! אֲנִי אֲדַבֵּר עִבְרִית!'
+   },
+   {
+    "en": "Thank you very much! <em>(Thank you)</em>",
+    "pre": "",
+    "post": "רַבָּה!",
+    "options": [
+     "תּוֹדָה",
+     "שָׁלוֹם",
+     "רוֹצֶה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Thank you</strong>",
+    "feedback": {
+     "rule": "<strong>תּוֹדָה</strong> = Thank you<br>From lesson 7 (#130)",
+     "sentence": "תּוֹדָה רַבָּה!"
     }
-  },
-  {
-    en: '500 words! What do you say? 🎉 (<em>No problem!</em>)',
-    pre: '500 מִלִּים! מַה אוֹמְרִים?',
-    post: '! 🎉',
-    options: ['בְּהַצְלָחָה', 'לְהִתְרָאוֹת', 'אֵין בְּעָיָה'],
-    correct: 2,
-    hint: 'The most Israeli answer = <strong>אֵין בְּעָיָה</strong>!',
-    feedback: {
-      rule: '<strong>אֵין בְּעָיָה</strong>! 🎉<br>The most Israeli expression - and you earned it!<br>You learned 500 words.<br>שָׁלוֹם → עִבְרִית — The journey is complete.',
-      sentence: '500 מִלִּים? אֵין בְּעָיָה! 🎉'
+   },
+   {
+    "en": "Dad works at the office. <em>(Dad (Father))</em>",
+    "pre": "",
+    "post": "עוֹבֵד בַּמִּשְׂרָד.",
+    "options": [
+     "מִכְתָּב",
+     "אַבָּא",
+     "שִׂמְלָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Dad (Father)</strong>",
+    "feedback": {
+     "rule": "<strong>אַבָּא</strong> = Dad (Father)<br>אַבָּא = dad · אָב = father (formal)<br>From lesson 8 (#146)",
+     "sentence": "אַבָּא עוֹבֵד בַּמִּשְׂרָד."
     }
-  }
-]
-  }
-
-
-// ═══════════════════════════════════════════════════════
-//  LESSON METADATA
-// ═══════════════════════════════════════════════════════
+   },
+   {
+    "en": "There is bread and butter. <em>(There is / There are)</em>",
+    "pre": "",
+    "post": "לֶחֶם וְחֶמְאָה.",
+    "options": [
+     "אַבָּא",
+     "יֵשׁ",
+     "יָצָא"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>There is / There are</strong>",
+    "feedback": {
+     "rule": "<strong>יֵשׁ</strong> = There is / There are<br>יֵשׁ never changes (m, f, plural)<br>יֵשׁ לִי = I have<br>From lesson 9 (#179)",
+     "sentence": "יֵשׁ לֶחֶם וְחֶמְאָה."
+    }
+   },
+   {
+    "en": "I want coffee. <em>(Wants (m))</em>",
+    "pre": "אֲנִי",
+    "post": "קָפֶה.",
+    "options": [
+     "לוֹמֵד",
+     "רוֹצֶה",
+     "יָכוֹל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Wants (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רוֹצֶה</strong> = Wants (m)<br>♂ רוֹצֶה · ♀ רוֹצָה<br>From lesson 10 (#191)",
+     "sentence": "אֲנִי רוֹצֶה קָפֶה."
+    }
+   },
+   {
+    "en": "I have no time. <em>(Time)</em>",
+    "pre": "אֵין לִי",
+    "post": ".",
+    "options": [
+     "זְמַן",
+     "טִיּוּל",
+     "מִסְעָדָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Time</strong>",
+    "feedback": {
+     "rule": "<strong>זְמַן</strong> = Time<br>זְמַן = time (duration) · שָׁעָה = time on the clock<br>From lesson 11 (#206)",
+     "sentence": "אֵין לִי זְמַן."
+    }
+   },
+   {
+    "en": "This is a good restaurant. <em>(Restaurant)</em>",
+    "pre": "זֹאת",
+    "post": "טוֹבָה.",
+    "options": [
+     "דּוֹאַר",
+     "מִסְעָדָה",
+     "מָקוֹם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Restaurant</strong>",
+    "feedback": {
+     "rule": "<strong>מִסְעָדָה</strong> = Restaurant<br>From lesson 12 (#222)",
+     "sentence": "זֹאת מִסְעָדָה טוֹבָה."
+    }
+   },
+   {
+    "en": "The food was good. <em>(Was / There was (m))</em>",
+    "pre": "הָאוֹכֶל",
+    "post": "טוֹב.",
+    "options": [
+     "יָכוֹל",
+     "הָיָה",
+     "לוֹמֵד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Was / There was (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הָיָה</strong> = Was / There was (m)<br>♂ הָיָה · ♀ הָיְתָה<br>From lesson 12 (#239)",
+     "sentence": "הָאוֹכֶל הָיָה טוֹב."
+    }
+   },
+   {
+    "en": "He left the house. <em>(Went out / Left (m))</em>",
+    "pre": "הוּא",
+    "post": "מִן הַבַּיִת.",
+    "options": [
+     "זוֹכֵר",
+     "הָיָה",
+     "יָצָא"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Went out / Left (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָצָא</strong> = Went out / Left (m)<br>Past tense · ♂ יָצָא · ♀ יָצְאָה<br>From lesson 13 (#257)",
+     "sentence": "הוּא יָצָא מִן הַבַּיִת."
+    }
+   },
+   {
+    "en": "Is there a seat here? <em>(Place / Seat)</em>",
+    "pre": "יֵשׁ פֹּה",
+    "post": "?",
+    "options": [
+     "דּוֹאַר",
+     "מָקוֹם",
+     "שִׂמְלָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Place / Seat</strong>",
+    "feedback": {
+     "rule": "<strong>מָקוֹם</strong> = Place / Seat<br>From lesson 14 (#267)",
+     "sentence": "יֵשׁ פֹּה מָקוֹם?"
+    }
+   },
+   {
+    "en": "This is a beautiful trip. <em>(Trip / Hike)</em>",
+    "pre": "זֶה",
+    "post": "יָפֶה.",
+    "options": [
+     "מִסְעָדָה",
+     "טִיּוּל",
+     "מָקוֹם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Trip / Hike</strong>",
+    "feedback": {
+     "rule": "<strong>טִיּוּל</strong> = Trip / Hike<br>From lesson 15 (#291)",
+     "sentence": "זֶה טִיּוּל יָפֶה."
+    }
+   },
+   {
+    "en": "I am hungry! <em>(Hungry (m))</em>",
+    "pre": "אֲנִי",
+    "post": "!",
+    "options": [
+     "יוֹם הוּלֶּדֶת",
+     "תּוֹדָה",
+     "רָעֵב"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Hungry (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רָעֵב</strong> = Hungry (m)<br>♂ רָעֵב · ♀ רְעֵבָה<br>From lesson 16 (#322)",
+     "sentence": "אֲנִי רָעֵב!"
+    }
+   },
+   {
+    "en": "I can't. <em>(Can / Is able (m))</em>",
+    "pre": "אֲנִי לֹא",
+    "post": ".",
+    "options": [
+     "יָצָא",
+     "יָכוֹל",
+     "לוֹמֵד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Can / Is able (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָכוֹל</strong> = Can / Is able (m)<br>♂ יָכוֹל · ♀ יְכוֹלָה<br>From lesson 17 (#345)",
+     "sentence": "אֲנִי לֹא יָכוֹל."
+    }
+   },
+   {
+    "en": "He was born in Israel. <em>(Was born (m))</em>",
+    "pre": "הוּא",
+    "post": "בְּיִשְׂרָאֵל.",
+    "options": [
+     "יָכוֹל",
+     "לוֹמֵד",
+     "נוֹלַד"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Was born (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נוֹלַד</strong> = Was born (m)<br>♂ נוֹלַד · ♀ נוֹלְדָה<br>A צַבָּר = someone born in Israel<br>From lesson 18 (#363)",
+     "sentence": "הוּא נוֹלַד בְּיִשְׂרָאֵל."
+    }
+   },
+   {
+    "en": "He got dressed quickly. <em>(Got dressed (m))</em>",
+    "pre": "הוּא",
+    "post": "מַהֵר.",
+    "options": [
+     "הִתְלַבֵּשׁ",
+     "יָצָא",
+     "נוֹלַד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Got dressed (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הִתְלַבֵּשׁ</strong> = Got dressed (m)<br>Past tense · ♂ הִתְלַבֵּשׁ · ♀ הִתְלַבְּשָׁה<br>Present: מִתְלַבֵּשׁ<br>From lesson 19 (#382)",
+     "sentence": "הוּא הִתְלַבֵּשׁ מַהֵר."
+    }
+   },
+   {
+    "en": "Do you (m) remember me? <em>(Remembers (m))</em>",
+    "pre": "אַתָּה",
+    "post": "אוֹתִי?",
+    "options": [
+     "זוֹכֵר",
+     "לוֹמֵד",
+     "יָכוֹל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Remembers (m)</strong>",
+    "feedback": {
+     "rule": "<strong>זוֹכֵר</strong> = Remembers (m)<br>♂ זוֹכֵר · ♀ זוֹכֶרֶת<br>From lesson 20 (#401)",
+     "sentence": "אַתָּה זוֹכֵר אוֹתִי?"
+    }
+   },
+   {
+    "en": "He writes a letter. <em>(Letter)</em>",
+    "pre": "הוּא כּוֹתֵב",
+    "post": ".",
+    "options": [
+     "זְמַן",
+     "מִסְעָדָה",
+     "מִכְתָּב"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Letter</strong>",
+    "feedback": {
+     "rule": "<strong>מִכְתָּב</strong> = Letter<br>From lesson 21 (#414)",
+     "sentence": "הוּא כּוֹתֵב מִכְתָּב."
+    }
+   },
+   {
+    "en": "Is there any mail? <em>(Post / Mail)</em>",
+    "pre": "יֵשׁ",
+    "post": "?",
+    "options": [
+     "דּוֹאַר",
+     "יוֹם הוּלֶּדֶת",
+     "מִכְתָּב"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Post / Mail</strong>",
+    "feedback": {
+     "rule": "<strong>דּוֹאַר</strong> = Post / Mail<br>From lesson 22 (#428)",
+     "sentence": "יֵשׁ דּוֹאַר?"
+    }
+   },
+   {
+    "en": "This is a beautiful dress. <em>(Dress)</em>",
+    "pre": "זֹאת",
+    "post": "יָפָה.",
+    "options": [
+     "טִיּוּל",
+     "שִׂמְלָה",
+     "מִסְעָדָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Dress</strong>",
+    "feedback": {
+     "rule": "<strong>שִׂמְלָה</strong> = Dress<br>From lesson 23 (#447)",
+     "sentence": "זֹאת שִׂמְלָה יָפָה."
+    }
+   },
+   {
+    "en": "Happy birthday! <em>(Birthday)</em>",
+    "pre": "",
+    "post": "שָׂמֵחַ!",
+    "options": [
+     "מָקוֹם",
+     "יוֹם הוּלֶּדֶת",
+     "מִכְתָּב"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Birthday</strong>",
+    "feedback": {
+     "rule": "<strong>יוֹם הוּלֶּדֶת</strong> = Birthday<br>From lesson 24 (#480)",
+     "sentence": "יוֹם הוּלֶּדֶת שָׂמֵחַ!"
+    }
+   },
+   {
+    "en": "This is a new hair salon. <em>(Barbershop / Hair salon)</em>",
+    "pre": "זֹאת",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "מִסְפָּרָה",
+     "טִיּוּל",
+     "בּוֹקֶר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Barbershop / Hair salon</strong>",
+    "feedback": {
+     "rule": "<strong>מִסְפָּרָה</strong> = Barbershop / Hair salon<br>From lesson 25 (#500)",
+     "sentence": "זֹאת מִסְפָּרָה חֲדָשָׁה."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1273,7 +2014,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1517,7 +2258,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

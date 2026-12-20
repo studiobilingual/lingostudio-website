@@ -798,390 +798,794 @@ footer{
 <script>
 const LESSON_N = 20;
 const LESSON_DATA = {
-"shiur20_ex1":{
-    id:"shiur20_ex1",next:"shiur20_ex2",
-    name:"\u05d1\u05b7\u05bc\u05de\u05b8\u05bc\u05dc\u05d5\u05b9\u05df",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 20 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'מָלוֹן',
-    translit: 'ma-LON',
-    en: 'Hotel',
-    example: 'דָּן מְחַפֵּשׂ מָלוֹן קָרוֹב לַיָּם.',
-    exampleEn: 'Dan looks for a hotel near the sea.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מָלוֹן = hotel\nלַיְלָה = night (same root!)\nמָלוֹן from לַיְלָה - a place to spend the night\nחֶדֶר בְּמָלוֹן = hotel room',
-    isReview: false
-  },
-  {
-    he: 'הַזְמָנָה',
-    translit: 'haz-ma-NA',
-    en: 'Reservation / Order',
-    example: 'יֵשׁ לְדָן הַזְמָנָה לְשָׁלוֹשׁ לֵילוֹת.',
-    exampleEn: 'Dan has a reservation for three nights.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'הַזְמָנָה = reservation/order\nלְהַזְמִין = to order/reserve (Hif\'il)\nהִזְמַנְתִּי חֶדֶר = I reserved a room\nAlso: הַזְמָנָה לְמִסִּיבָּה = party invitation',
-    isReview: false
-  },
-  {
-    he: 'קַבָּלָה',
-    translit: 'ka-ba-LA',
-    en: 'Reception / Receipt',
-    example: 'דָּן עוֹמֵד בְּקַבָּלַת הַמָּלוֹן.',
-    exampleEn: 'Dan stands at the hotel reception.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'קַבָּלָה = reception desk OR receipt\nקַבָּלַת פָּנִים = welcoming guests\nלְקַבֵּל = to receive (Pi\'el)',
-    isReview: false
-  },
-  {
-    he: 'מַפְתֵּחַ',
-    translit: 'maf-TE-akh',
-    en: 'Key',
-    example: 'הַפְּקִיד נוֹתֵן לְדָן אֶת הַמַּפְתֵּחַ.',
-    exampleEn: 'The clerk gives Dan the key.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מַפְתֵּחַ = key\nמַפְתֵּחַ חֶדֶר = room key\nFrom root פתח = to open\nמַפְתֵּחַ also = clue/key (figurative)',
-    isReview: false
-  },
-  {
-    he: 'קוֹמָה',
-    translit: 'ko-MA',
-    en: 'Floor / Story',
-    example: 'דָּן גָּר בְּקוֹמָה שְׁלִישִׁית.',
-    exampleEn: 'Dan lives on the third floor.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'קוֹמָה = floor/story\nקוֹמַת קַרְקַע = ground floor\nקוֹמָה רִאשׁוֹנָה = first floor (= 2nd in US)\nIn Israel: קרקע = 0, ראשונה = 1',
-    isReview: false
-  },
-  {
-    he: 'מַעֲלִית',
-    translit: 'ma-a-LIT',
-    en: 'Elevator',
-    example: 'דָּן לוֹקֵחַ אֶת הַמַּעֲלִית לַקּוֹמָה הַחֲמִישִׁית.',
-    exampleEn: 'Dan takes the elevator to the fifth floor.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'מַעֲלִית = elevator (F)\nFrom עָלָה = to go up\nמַדְרֵגוֹת = stairs\nמַעֲלִית כְּבֵדָה = freight elevator',
-    isReview: false
-  },
-  {
-    he: 'מִקְלַחַת',
-    translit: 'mik-LA-khat',
-    en: 'Shower',
-    example: 'יֵשׁ מִקְלַחַת בְּחֶדֶר שֶׁל דָּן.',
-    exampleEn: 'There is a shower in Dan\'s room.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'מִקְלַחַת = shower (F)\nאַמְבַּטְיָה = bathtub\nלְהִתְרַחֵץ = to shower (verb from L19)',
-    isReview: false
-  },
-  {
-    he: 'מַזְגָּן',
-    translit: 'maz-GAN',
-    en: 'Air conditioner',
-    example: 'חַם מְאוֹד! דָּן מַדְלִיק אֶת הַמַּזְגָּן.',
-    exampleEn: 'It is very hot! Dan turns on the air conditioner.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מַזְגָּן = air conditioner (essential in Israel!)\nלְהַדְלִיק = to turn on\nלְכַבּוֹת = to turn off\nאֲוִויר מְזוּגָּן = air-conditioned air',
-    isReview: false
-  },
-  {
-    he: 'שֵׁרוּת',
-    translit: 'she-RUT',
-    en: 'Service',
-    example: 'הַשֵּׁרוּת בַּמָּלוֹן מְצוּיָּן!',
-    exampleEn: 'The service at the hotel is excellent!',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'שֵׁרוּת = service\nשֵׁרוּתִים = restrooms (plural - same word!)\nאֵיפֹה הַשֵּׁרוּתִים? = Where are the restrooms?\nThis dual meaning is very useful to know!',
-    isReview: false
-  },
-  {
-    he: 'חֶשְׁבּוֹן',
-    translit: 'khesh-BON',
-    en: 'Bill / Account',
-    example: 'דָּן מְבַקֵּשׁ אֶת הַחֶשְׁבּוֹן.',
-    exampleEn: 'Dan asks for the bill.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'חֶשְׁבּוֹן = bill/account/calculation\nחֶשְׁבּוֹן בַּנְק = bank account\nלְשַׁלֵּם אֶת הַחֶשְׁבּוֹן = to pay the bill\nחֶשְׁבּוֹן also = arithmetic (school)',
-    isReview: false
-  },
-  {
-    he: 'שֶׁקֶט',
-    translit: 'SHE-ket',
-    en: 'Quiet / Silence',
-    example: 'אֲנִי צָרִיךְ שֶׁקֶט - אֲנִי לוֹמֵד!',
-    exampleEn: 'I need quiet - I am studying!',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'שֶׁקֶט! = Quiet! (command)\nשֶׁקֶט! = Silence!\nשָׁקֵט = quiet (adjective)\nהַשֶּׁקֶט שֶׁל הַלַּיְלָה = the quiet of the night',
-    isReview: false
-  },
-  {
-    he: 'מְקַבֵּל',
-    translit: 'me-ka-BEL',
-    en: 'Receives / Accepts (m)',
-    example: 'הַפְּקִיד מְקַבֵּל אֶת הַהַזְמָנָה.',
-    exampleEn: 'The clerk accepts the reservation.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מְקַבֵּל / F: מְקַבֶּלֶת\nPi\'el from root קבל\nלְקַבֵּל = to receive\nקַבָּלָה = reception (noun from same root)',
-    isReview: false
-  },
-  {
-    he: 'מְבַקֵּשׁ',
-    translit: 'me-va-KESH',
-    en: 'Requests / Asks for (m)',
-    example: 'דָּן מְבַקֵּשׁ חֶדֶר שָׁקֵט.',
-    exampleEn: 'Dan requests a quiet room.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מְבַקֵּשׁ / F: מְבַקֶּשֶׁת\nPi\'el from root בקש\nבְּבַקָּשָׁה = please (lit. in my request)\nלְבַקֵּשׁ = to request',
-    isReview: false
-  },
-  {
-    he: 'מֵכִין',
-    translit: 'me-KHIN',
-    en: 'Prepares (m)',
-    example: 'הַמָּלוֹן מֵכִין אֶת הַחֶדֶר לַאוֹרֵחַ.',
-    exampleEn: 'The hotel prepares the room for the guest.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מֵכִין / F: מֵכִינָה\nHif\'il from root כון\nCompare: מִתְכּוֹנֵן (L19) = prepares himself\nמֵכִין = prepares someone/something else',
-    isReview: false
-  },
-  {
-    he: 'מִגֶּבֶת',
-    translit: 'mig-VET',
-    en: 'Towel',
-    example: 'הַמָּלוֹן נוֹתֵן שְׁתֵּי מִגְבּוֹת לְכָל חֶדֶר.',
-    exampleEn: 'The hotel gives two towels per room.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'מִגֶּבֶת (sg) / מִגְבּוֹת (pl)\nחֶדֶר אַמְבַּטְיָה = bathroom',
-    isReview: false
-  },
-  {
-    he: 'חֶדֶר אוֹכֶל',
-    translit: 'KHE-der O-khel',
-    en: 'Dining room',
-    example: 'אֲרוּחַת בּוֹקֶר בְּחֶדֶר הָאוֹכֶל בְּשֶׁבַע.',
-    exampleEn: 'Breakfast in the dining room at seven.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'חֶדֶר אוֹכֶל = dining room\nחֶדֶר = room / אוֹכֶל = food\nאֲרוּחַת בּוֹקֶר = breakfast\nאֲרוּחַת עֶרֶב = dinner',
-    isReview: false
-  }
-]
-  },
-  "shiur20_ex2":{
-    id:"shiur20_ex2",next:"shiur20_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 20 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'הַזְמָנָה',
-    translit: 'haz-ma-NA',
-    correct: 'Reservation',
-    options: ['Reservation', 'Key', 'Receipt', 'Service'],
-    example: 'יֵשׁ לְדָן הַזְמָנָה.',
-    hint: 'From לְהַזְמִין = to order/reserve'
-  },
-  {
-    he: 'מַפְתֵּחַ',
-    translit: 'maf-TE-akh',
-    correct: 'Key',
-    options: ['Key', 'Card', 'Lock', 'Room'],
-    example: 'הַמַּפְתֵּחַ לְחֶדֶר 305.',
-    hint: 'From root פתח = to open'
-  },
-  {
-    he: 'קוֹמָה',
-    translit: 'ko-MA',
-    correct: 'Floor / Story',
-    options: ['Floor / Story', 'Elevator', 'Stairs', 'Ceiling'],
-    example: 'דָּן בְּקוֹמָה שְׁלִישִׁית.',
-    hint: 'קוֹמַת קַרְקַע = ground floor'
-  },
-  {
-    he: 'שֵׁרוּת',
-    translit: 'she-RUT',
-    correct: 'Service',
-    options: ['Service', 'Room', 'Reception', 'Bill'],
-    example: 'הַשֵּׁרוּת מְצוּיָּן!',
-    hint: 'Double meaning: service AND restrooms!'
-  },
-  {
-    he: 'מְקַבֵּל',
-    translit: 'me-ka-BEL',
-    correct: 'Receives (m)',
-    options: ['Receives (m)', 'Sends (m)', 'Requests (m)', 'Pays (m)'],
-    example: 'הַפְּקִיד מְקַבֵּל הַזְמָנוֹת.',
-    hint: 'Pi\'el from קבל / F: מְקַבֶּלֶת'
-  },
-  {
-    he: 'מַזְגָּן',
-    translit: 'maz-GAN',
-    correct: 'Air conditioner',
-    options: ['Air conditioner', 'Heater', 'Fan', 'Window'],
-    example: 'דָּן מַדְלִיק אֶת הַמַּזְגָּן.',
-    hint: 'Essential in Israeli summer!'
-  },
-  {
-    he: 'חֶשְׁבּוֹן',
-    translit: 'khesh-BON',
-    correct: 'Bill / Account',
-    options: ['Bill / Account', 'Receipt', 'Money', 'Price'],
-    example: 'דָּן מְבַקֵּשׁ אֶת הַחֶשְׁבּוֹן.',
-    hint: 'Also = bank account / arithmetic'
-  },
-  {
-    he: 'מֵכִין',
-    translit: 'me-KHIN',
-    correct: 'Prepares (m)',
-    options: ['Prepares (m)', 'Prepares himself (m)', 'Cleans (m)', 'Organizes (m)'],
-    example: 'הַמָּלוֹן מֵכִין אֶת הַחֶדֶר.',
-    hint: 'Prepares others (Hif\'il) vs מִתְכּוֹנֵן = prepares himself'
-  },
-  {
-    he: 'מַעֲלִית',
-    translit: 'ma-a-LIT',
-    correct: 'Elevator',
-    options: ['Elevator', 'Stairs', 'Escalator', 'Entrance'],
-    example: 'דָּן לוֹקֵחַ אֶת הַמַּעֲלִית.',
-    hint: 'From עָלָה = to go up'
-  },
-  {
-    he: 'שֶׁקֶט',
-    translit: 'SHE-ket',
-    correct: 'Quiet / Silence',
-    options: ['Quiet / Silence', 'Noise', 'Rest', 'Peace'],
-    example: 'אֲנִי צָרִיךְ שֶׁקֶט!',
-    hint: 'שֶׁקֶט! = Quiet! (command)'
-  }
-]
-  },
-  "shiur20_ex3":{
-    id:"shiur20_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 20 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan <em>requests</em> a quiet room.',
-    pre: 'דָּן',
-    post: 'חֶדֶר שָׁקֵט.',
-    options: ['מְקַבֵּל', 'מְשַׁלֵּם', 'מְבַקֵּשׁ'],
-    correct: 2,
-    hint: 'requests = <strong>מְבַקֵּשׁ</strong>',
-    feedback: {
-      rule: 'דָּן <strong>מְבַקֵּשׁ</strong> חֶדֶר שָׁקֵט.<br>מְבַקֵּשׁ = requests / מְקַבֵּל = receives / מְשַׁלֵּם = pays',
-      sentence: 'דָּן מְבַקֵּשׁ חֶדֶר שָׁקֵט.'
+ "shiur20_ex1": {
+  "id": "shiur20_ex1",
+  "next": "shiur20_ex2",
+  "name": "בַּמַּכּוֹלֶת",
+  "pill": "שיעור 20 · תרגיל 1",
+  "cards": [
+   {
+    "he": "רֵיחַ",
+    "translit": "RE-akh",
+    "en": "Smell",
+    "example": "יֵשׁ פֹּה רֵיחַ טוֹב.",
+    "exampleEn": "It smells good here.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "טַעַם",
+    "translit": "TA-am",
+    "en": "Taste",
+    "example": "טַעַם טוֹב.",
+    "exampleEn": "A good taste.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מֶלַח",
+    "translit": "ME-lakh",
+    "en": "Salt",
+    "example": "אֵין מֶלַח בַּמָּרָק.",
+    "exampleEn": "There is no salt in the soup.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סַבְלָנוּת",
+    "translit": "sav-la-NUT",
+    "en": "Patience",
+    "example": "צָרִיךְ סַבְלָנוּת.",
+    "exampleEn": "You need patience.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כֵּלִים",
+    "translit": "ke-LIM",
+    "en": "Dishes / Utensils / Tools",
+    "example": "כֵּלִים חֲדָשִׁים.",
+    "exampleEn": "New dishes.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "כְּלֵי אוֹכֶל = dishes · כְּלֵי עֲבוֹדָה = tools",
+    "isReview": false
+   },
+   {
+    "he": "מְחִיר",
+    "translit": "me-KHIR",
+    "en": "Price",
+    "example": "מְחִיר טוֹב!",
+    "exampleEn": "A good price!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סַכִּין",
+    "translit": "sa-KIN",
+    "en": "Knife",
+    "example": "סַכִּין וּמַזְלֵג.",
+    "exampleEn": "A knife and a fork.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "צַלַּחַת",
+    "translit": "tsa-LA-khat",
+    "en": "Plate",
+    "example": "צַלַּחַת גְּדוֹלָה.",
+    "exampleEn": "A big plate.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַזְלֵג",
+    "translit": "maz-LEG",
+    "en": "Fork",
+    "example": "אֵין לִי מַזְלֵג.",
+    "exampleEn": "I don't have a fork.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "זוֹכֵר",
+    "translit": "zo-KHER",
+    "en": "Remembers (m)",
+    "example": "אַתָּה זוֹכֵר אוֹתִי?",
+    "exampleEn": "Do you (m) remember me?",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ זוֹכֵר · ♀ זוֹכֶרֶת",
+    "isReview": false
+   },
+   {
+    "he": "לִפְעָמִים",
+    "translit": "lif-a-MIM",
+    "en": "Sometimes",
+    "example": "לִפְעָמִים אֲנִי קוֹנֶה בַּשּׁוּק.",
+    "exampleEn": "Sometimes I buy at the market.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סַבּוֹן",
+    "translit": "sa-BON",
+    "en": "Soap",
+    "example": "אֵין סַבּוֹן.",
+    "exampleEn": "There is no soap.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לְמָחֳרָת",
+    "translit": "le-mo-kho-RAT",
+    "en": "The next day",
+    "example": "לְמָחֳרָת הוּא בָּא לַמַּכּוֹלֶת.",
+    "exampleEn": "The next day he came to the grocery store.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לְחַכּוֹת",
+    "translit": "le-kha-KOT",
+    "en": "To wait",
+    "example": "צָרִיךְ לְחַכּוֹת בַּתּוֹר.",
+    "exampleEn": "You have to wait in line.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל) · present: מְחַכֶּה",
+    "isReview": false
+   },
+   {
+    "he": "הַפַּעַם",
+    "translit": "ha-PA-am",
+    "en": "This time",
+    "example": "הַפַּעַם אֲנִי מְשַׁלֵּם.",
+    "exampleEn": "This time I pay.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כְּמוֹ",
+    "translit": "kmo",
+    "en": "Like / As",
+    "example": "הוּא מְדַבֵּר כְּמוֹ יִשְׂרְאֵלִי.",
+    "exampleEn": "He speaks like an Israeli.",
+    "pos": "particle",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַמָּשׁ",
+    "translit": "ma-MASH",
+    "en": "Really",
+    "example": "זֶה מַמָּשׁ טוֹב!",
+    "exampleEn": "It is really good!",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מָחָר",
+    "translit": "ma-KHAR",
+    "en": "Tomorrow",
+    "example": "מָחָר אֲנִי לֹא עוֹבֵד.",
+    "exampleEn": "Tomorrow I don't work.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בְּכָל־זֹאת",
+    "translit": "be-khol-ZOT",
+    "en": "Still / Nevertheless",
+    "example": "זֶה יָקָר, אֲבָל בְּכָל־זֹאת אֲנִי קוֹנֶה.",
+    "exampleEn": "It is expensive, but I am buying it anyway.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "From the book list of lesson 20",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur20_ex2": {
+  "id": "shiur20_ex2",
+  "next": "shiur20_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 20 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "רֵיחַ",
+    "translit": "RE-akh",
+    "correct": "Smell",
+    "options": [
+     "Smell",
+     "Dishes / Utensils / Tools",
+     "Patience",
+     "Knife"
+    ],
+    "example": "יֵשׁ פֹּה רֵיחַ טוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "טַעַם",
+    "translit": "TA-am",
+    "correct": "Taste",
+    "options": [
+     "Taste",
+     "Price",
+     "Patience",
+     "Plate"
+    ],
+    "example": "טַעַם טוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "מֶלַח",
+    "translit": "ME-lakh",
+    "correct": "Salt",
+    "options": [
+     "Salt",
+     "Smell",
+     "Taste",
+     "Price"
+    ],
+    "example": "אֵין מֶלַח בַּמָּרָק.",
+    "hint": "noun"
+   },
+   {
+    "he": "סַבְלָנוּת",
+    "translit": "sav-la-NUT",
+    "correct": "Patience",
+    "options": [
+     "Patience",
+     "Fork",
+     "Soap",
+     "Smell"
+    ],
+    "example": "צָרִיךְ סַבְלָנוּת.",
+    "hint": "noun"
+   },
+   {
+    "he": "כֵּלִים",
+    "translit": "ke-LIM",
+    "correct": "Dishes / Utensils / Tools",
+    "options": [
+     "Dishes / Utensils / Tools",
+     "Salt",
+     "Price",
+     "Fork"
+    ],
+    "example": "כֵּלִים חֲדָשִׁים.",
+    "hint": "כְּלֵי אוֹכֶל = dishes · כְּלֵי עֲבוֹדָה = tools"
+   },
+   {
+    "he": "מְחִיר",
+    "translit": "me-KHIR",
+    "correct": "Price",
+    "options": [
+     "Price",
+     "Salt",
+     "Soap",
+     "Fork"
+    ],
+    "example": "מְחִיר טוֹב!",
+    "hint": "noun"
+   },
+   {
+    "he": "סַכִּין",
+    "translit": "sa-KIN",
+    "correct": "Knife",
+    "options": [
+     "Knife",
+     "Salt",
+     "Soap",
+     "Patience"
+    ],
+    "example": "סַכִּין וּמַזְלֵג.",
+    "hint": "noun"
+   },
+   {
+    "he": "צַלַּחַת",
+    "translit": "tsa-LA-khat",
+    "correct": "Plate",
+    "options": [
+     "Plate",
+     "Soap",
+     "Fork",
+     "Salt"
+    ],
+    "example": "צַלַּחַת גְּדוֹלָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "מַזְלֵג",
+    "translit": "maz-LEG",
+    "correct": "Fork",
+    "options": [
+     "Fork",
+     "Patience",
+     "Taste",
+     "Smell"
+    ],
+    "example": "אֵין לִי מַזְלֵג.",
+    "hint": "noun"
+   },
+   {
+    "he": "זוֹכֵר",
+    "translit": "zo-KHER",
+    "correct": "Remembers (m)",
+    "options": [
+     "Remembers (m)",
+     "To wait",
+     "Pays (m)",
+     "Closed (m)"
+    ],
+    "example": "אַתָּה זוֹכֵר אוֹתִי?",
+    "hint": "♂ זוֹכֵר · ♀ זוֹכֶרֶת"
+   },
+   {
+    "he": "לִפְעָמִים",
+    "translit": "lif-a-MIM",
+    "correct": "Sometimes",
+    "options": [
+     "Sometimes",
+     "This time",
+     "Really",
+     "Tomorrow"
+    ],
+    "example": "לִפְעָמִים אֲנִי קוֹנֶה בַּשּׁוּק.",
+    "hint": "adv"
+   },
+   {
+    "he": "סַבּוֹן",
+    "translit": "sa-BON",
+    "correct": "Soap",
+    "options": [
+     "Soap",
+     "Plate",
+     "Fork",
+     "Dishes / Utensils / Tools"
+    ],
+    "example": "אֵין סַבּוֹן.",
+    "hint": "noun"
+   },
+   {
+    "he": "לְמָחֳרָת",
+    "translit": "le-mo-kho-RAT",
+    "correct": "The next day",
+    "options": [
+     "The next day",
+     "Sometimes",
+     "Tomorrow",
+     "This time"
+    ],
+    "example": "לְמָחֳרָת הוּא בָּא לַמַּכּוֹלֶת.",
+    "hint": "adv"
+   },
+   {
+    "he": "לְחַכּוֹת",
+    "translit": "le-kha-KOT",
+    "correct": "To wait",
+    "options": [
+     "To wait",
+     "Remembers (m)",
+     "Does / Makes (m)",
+     "Sits (m)"
+    ],
+    "example": "צָרִיךְ לְחַכּוֹת בַּתּוֹר.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל) · present: מְחַכֶּה"
+   },
+   {
+    "he": "הַפַּעַם",
+    "translit": "ha-PA-am",
+    "correct": "This time",
+    "options": [
+     "This time",
+     "The next day",
+     "Tomorrow",
+     "Really"
+    ],
+    "example": "הַפַּעַם אֲנִי מְשַׁלֵּם.",
+    "hint": "adv"
+   },
+   {
+    "he": "כְּמוֹ",
+    "translit": "kmo",
+    "correct": "Like / As",
+    "options": [
+     "Like / As",
+     "That / Who / Which",
+     "All / Every",
+     "The"
+    ],
+    "example": "הוּא מְדַבֵּר כְּמוֹ יִשְׂרְאֵלִי.",
+    "hint": "particle"
+   },
+   {
+    "he": "מַמָּשׁ",
+    "translit": "ma-MASH",
+    "correct": "Really",
+    "options": [
+     "Really",
+     "Sometimes",
+     "Tomorrow",
+     "The next day"
+    ],
+    "example": "זֶה מַמָּשׁ טוֹב!",
+    "hint": "adv"
+   },
+   {
+    "he": "מָחָר",
+    "translit": "ma-KHAR",
+    "correct": "Tomorrow",
+    "options": [
+     "Tomorrow",
+     "This time",
+     "The next day",
+     "Still / Nevertheless"
+    ],
+    "example": "מָחָר אֲנִי לֹא עוֹבֵד.",
+    "hint": "adv"
+   },
+   {
+    "he": "בְּכָל־זֹאת",
+    "translit": "be-khol-ZOT",
+    "correct": "Still / Nevertheless",
+    "options": [
+     "Still / Nevertheless",
+     "The next day",
+     "Sometimes",
+     "Really"
+    ],
+    "example": "זֶה יָקָר, אֲבָל בְּכָל־זֹאת אֲנִי קוֹנֶה.",
+    "hint": "From the book list of lesson 20"
+   }
+  ]
+ },
+ "shiur20_ex3": {
+  "id": "shiur20_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 20 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "It smells good here. <em>(Smell)</em>",
+    "pre": "יֵשׁ פֹּה",
+    "post": "טוֹב.",
+    "options": [
+     "סַכִּין",
+     "רֵיחַ",
+     "מַזְלֵג"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Smell</strong>",
+    "feedback": {
+     "rule": "<strong>רֵיחַ</strong> = Smell",
+     "sentence": "יֵשׁ פֹּה רֵיחַ טוֹב."
     }
-  },
-  {
-    en: 'The clerk <em>gives</em> Dan the key.',
-    pre: 'הַפְּקִיד',
-    post: 'לְדָן אֶת הַמַּפְתֵּחַ.',
-    options: ['מְקַבֵּל', 'נוֹתֵן', 'מְבַקֵּשׁ'],
-    correct: 1,
-    hint: 'gives = <strong>נוֹתֵן</strong> (present of נָתַן from L15)',
-    feedback: {
-      rule: 'הַפְּקִיד <strong>נוֹתֵן</strong> לְדָן אֶת הַמַּפְתֵּחַ.<br>Present: נוֹתֵן (m) / Past: נָתַן<br>Pattern: present נוֹ- / past נָ-',
-      sentence: 'הַפְּקִיד נוֹתֵן לְדָן אֶת הַמַּפְתֵּחַ.'
+   },
+   {
+    "en": "A good taste. <em>(Taste)</em>",
+    "pre": "",
+    "post": "טוֹב.",
+    "options": [
+     "טַעַם",
+     "רֵיחַ",
+     "צַלַּחַת"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Taste</strong>",
+    "feedback": {
+     "rule": "<strong>טַעַם</strong> = Taste",
+     "sentence": "טַעַם טוֹב."
     }
-  },
-  {
-    en: 'Dan is on the <em>third floor</em>.',
-    pre: 'דָּן בְּ',
-    post: '.',
-    options: ['קוֹמָה שְׁלִישִׁית', 'קוֹמָה שְׁנִיָּה', 'קוֹמַת קַרְקַע'],
-    correct: 0,
-    hint: 'third floor = <strong>קוֹמָה שְׁלִישִׁית</strong>',
-    feedback: {
-      rule: 'דָּן בְּ<strong>קוֹמָה שְׁלִישִׁית</strong>.<br>קוֹמָה = floor (F) / שְׁלִישִׁית = third (F adjective)<br>קוֹמַת קַרְקַע = ground floor / שְׁנִיָּה = second',
-      sentence: 'דָּן בְּקוֹמָה שְׁלִישִׁית.'
+   },
+   {
+    "en": "There is no salt in the soup. <em>(Salt)</em>",
+    "pre": "אֵין",
+    "post": "בַּמָּרָק.",
+    "options": [
+     "טַעַם",
+     "צַלַּחַת",
+     "מֶלַח"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Salt</strong>",
+    "feedback": {
+     "rule": "<strong>מֶלַח</strong> = Salt",
+     "sentence": "אֵין מֶלַח בַּמָּרָק."
     }
-  },
-  {
-    en: 'It is hot! Dan <em>turns on</em> the air conditioner.',
-    pre: 'חַם! דָּן מַדְלִיק אֶת',
-    post: '.',
-    options: ['הַמִּקְלַחַת', 'הַמַּפְתֵּחַ', 'הַמַּזְגָּן'],
-    correct: 2,
-    hint: 'air conditioner = <strong>מַזְגָּן</strong>',
-    feedback: {
-      rule: 'דָּן מַדְלִיק אֶת <strong>הַמַּזְגָּן</strong>.<br>מַזְגָּן = air conditioner<br>לְהַדְלִיק = to turn on / לְכַבּוֹת = to turn off',
-      sentence: 'חַם! דָּן מַדְלִיק אֶת הַמַּזְגָּן.'
+   },
+   {
+    "en": "You need patience. <em>(Patience)</em>",
+    "pre": "צָרִיךְ",
+    "post": ".",
+    "options": [
+     "טַעַם",
+     "סַבְלָנוּת",
+     "סַבּוֹן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Patience</strong>",
+    "feedback": {
+     "rule": "<strong>סַבְלָנוּת</strong> = Patience",
+     "sentence": "צָרִיךְ סַבְלָנוּת."
     }
-  },
-  {
-    en: 'Dan asks for the <em>bill</em>.',
-    pre: 'דָּן מְבַקֵּשׁ אֶת',
-    post: '.',
-    options: ['הַמַּפְתֵּחַ', 'הַחֶשְׁבּוֹן', 'הַקַּבָּלָה'],
-    correct: 1,
-    hint: 'bill = <strong>חֶשְׁבּוֹן</strong>',
-    feedback: {
-      rule: 'דָּן מְבַקֵּשׁ אֶת <strong>הַחֶשְׁבּוֹן</strong>.<br>חֶשְׁבּוֹן = bill (restaurant/hotel) or bank account<br>קַבָּלָה = receipt (after paying)',
-      sentence: 'דָּן מְבַקֵּשׁ אֶת הַחֶשְׁבּוֹן.'
+   },
+   {
+    "en": "New dishes. <em>(Dishes / Utensils / Tools)</em>",
+    "pre": "",
+    "post": "חֲדָשִׁים.",
+    "options": [
+     "צַלַּחַת",
+     "כֵּלִים",
+     "טַעַם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Dishes / Utensils / Tools</strong>",
+    "feedback": {
+     "rule": "<strong>כֵּלִים</strong> = Dishes / Utensils / Tools<br>כְּלֵי אוֹכֶל = dishes · כְּלֵי עֲבוֹדָה = tools",
+     "sentence": "כֵּלִים חֲדָשִׁים."
     }
-  },
-  {
-    en: 'The hotel <em>prepares</em> the room for the guest.',
-    pre: 'הַמָּלוֹן',
-    post: 'אֶת הַחֶדֶר לָאוֹרֵחַ.',
-    options: ['מִתְכּוֹנֵן', 'מֵכִין', 'מְקַבֵּל'],
-    correct: 1,
-    hint: 'Prepares something for others = <strong>מֵכִין</strong> (not reflexive)',
-    feedback: {
-      rule: 'הַמָּלוֹן <strong>מֵכִין</strong> אֶת הַחֶדֶר.<br>מֵכִין = prepares (transitive - something for someone)<br>מִתְכּוֹנֵן = prepares himself (reflexive, L19)',
-      sentence: 'הַמָּלוֹן מֵכִין אֶת הַחֶדֶר לָאוֹרֵחַ.'
+   },
+   {
+    "en": "A good price! <em>(Price)</em>",
+    "pre": "",
+    "post": "טוֹב!",
+    "options": [
+     "מְחִיר",
+     "סַבְלָנוּת",
+     "צַלַּחַת"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Price</strong>",
+    "feedback": {
+     "rule": "<strong>מְחִיר</strong> = Price",
+     "sentence": "מְחִיר טוֹב!"
     }
-  },
-  {
-    en: 'I need <em>quiet</em> - I am studying!',
-    pre: 'אֲנִי צָרִיךְ',
-    post: '- אֲנִי לוֹמֵד!',
-    options: ['מַזְגָּן', 'שֵׁרוּת', 'שֶׁקֶט'],
-    correct: 2,
-    hint: 'quiet = <strong>שֶׁקֶט</strong>',
-    feedback: {
-      rule: 'אֲנִי צָרִיךְ <strong>שֶׁקֶט</strong>!<br>שֶׁקֶט = quiet (noun) / שָׁקֵט = quiet (adjective)<br>שֶׁקֶט! as exclamation = Quiet! Silence!',
-      sentence: 'אֲנִי צָרִיךְ שֶׁקֶט - אֲנִי לוֹמֵד!'
+   },
+   {
+    "en": "A knife and a fork. <em>(Knife)</em>",
+    "pre": "",
+    "post": "וּמַזְלֵג.",
+    "options": [
+     "טַעַם",
+     "סַבְלָנוּת",
+     "סַכִּין"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Knife</strong>",
+    "feedback": {
+     "rule": "<strong>סַכִּין</strong> = Knife",
+     "sentence": "סַכִּין וּמַזְלֵג."
     }
-  },
-  {
-    en: 'Dan takes the <em>elevator</em> to his floor.',
-    pre: 'דָּן לוֹקֵחַ אֶת',
-    post: 'לַקּוֹמָה שֶׁלּוֹ.',
-    options: ['הַמַּדְרֵגוֹת', 'הַמַּעֲלִית', 'הַמִּסְדְּרוֹן'],
-    correct: 1,
-    hint: 'elevator = <strong>מַעֲלִית</strong> (from עָלָה = to go up)',
-    feedback: {
-      rule: 'דָּן לוֹקֵחַ אֶת <strong>הַמַּעֲלִית</strong>.<br>מַעֲלִית = elevator (from עָלָה = to go up)<br>מַדְרֵגוֹת = stairs / מִסְדְּרוֹן = corridor',
-      sentence: 'דָּן לוֹקֵחַ אֶת הַמַּעֲלִית לַקּוֹמָה שֶׁלּוֹ.'
+   },
+   {
+    "en": "A big plate. <em>(Plate)</em>",
+    "pre": "",
+    "post": "גְּדוֹלָה.",
+    "options": [
+     "צַלַּחַת",
+     "סַכִּין",
+     "רֵיחַ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Plate</strong>",
+    "feedback": {
+     "rule": "<strong>צַלַּחַת</strong> = Plate",
+     "sentence": "צַלַּחַת גְּדוֹלָה."
     }
-  },
-  {
-    en: 'Dan has a <em>reservation</em> for three nights.',
-    pre: 'יֵשׁ לְדָן',
-    post: 'לְשָׁלוֹשׁ לֵילוֹת.',
-    options: ['קַבָּלָה', 'חֶשְׁבּוֹן', 'הַזְמָנָה'],
-    correct: 2,
-    hint: 'reservation = <strong>הַזְמָנָה</strong>',
-    feedback: {
-      rule: 'יֵשׁ לְדָן <strong>הַזְמָנָה</strong> לְשָׁלוֹשׁ לֵילוֹת.<br>הַזְמָנָה = reservation (from לְהַזְמִין = to reserve)<br>קַבָּלָה = receipt (after payment) / חֶשְׁבּוֹן = bill',
-      sentence: 'יֵשׁ לְדָן הַזְמָנָה לְשָׁלוֹשׁ לֵילוֹת.'
+   },
+   {
+    "en": "I don't have a fork. <em>(Fork)</em>",
+    "pre": "אֵין לִי",
+    "post": ".",
+    "options": [
+     "מַזְלֵג",
+     "כֵּלִים",
+     "מֶלַח"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Fork</strong>",
+    "feedback": {
+     "rule": "<strong>מַזְלֵג</strong> = Fork",
+     "sentence": "אֵין לִי מַזְלֵג."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "Do you (m) remember me? <em>(Remembers (m))</em>",
+    "pre": "אַתָּה",
+    "post": "אוֹתִי?",
+    "options": [
+     "לְחַכּוֹת",
+     "רֵיחַ",
+     "זוֹכֵר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Remembers (m)</strong>",
+    "feedback": {
+     "rule": "<strong>זוֹכֵר</strong> = Remembers (m)<br>♂ זוֹכֵר · ♀ זוֹכֶרֶת",
+     "sentence": "אַתָּה זוֹכֵר אוֹתִי?"
+    }
+   },
+   {
+    "en": "Sometimes I buy at the market. <em>(Sometimes)</em>",
+    "pre": "",
+    "post": "אֲנִי קוֹנֶה בַּשּׁוּק.",
+    "options": [
+     "מַמָּשׁ",
+     "הַפַּעַם",
+     "לִפְעָמִים"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Sometimes</strong>",
+    "feedback": {
+     "rule": "<strong>לִפְעָמִים</strong> = Sometimes",
+     "sentence": "לִפְעָמִים אֲנִי קוֹנֶה בַּשּׁוּק."
+    }
+   },
+   {
+    "en": "There is no soap. <em>(Soap)</em>",
+    "pre": "אֵין",
+    "post": ".",
+    "options": [
+     "סַבְלָנוּת",
+     "סַבּוֹן",
+     "מְחִיר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Soap</strong>",
+    "feedback": {
+     "rule": "<strong>סַבּוֹן</strong> = Soap",
+     "sentence": "אֵין סַבּוֹן."
+    }
+   },
+   {
+    "en": "The next day he came to the grocery store. <em>(The next day)</em>",
+    "pre": "",
+    "post": "הוּא בָּא לַמַּכּוֹלֶת.",
+    "options": [
+     "בְּכָל־זֹאת",
+     "לִפְעָמִים",
+     "לְמָחֳרָת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>The next day</strong>",
+    "feedback": {
+     "rule": "<strong>לְמָחֳרָת</strong> = The next day",
+     "sentence": "לְמָחֳרָת הוּא בָּא לַמַּכּוֹלֶת."
+    }
+   },
+   {
+    "en": "You have to wait in line. <em>(To wait)</em>",
+    "pre": "צָרִיךְ",
+    "post": "בַּתּוֹר.",
+    "options": [
+     "זוֹכֵר",
+     "מֶלַח",
+     "לְחַכּוֹת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>To wait</strong>",
+    "feedback": {
+     "rule": "<strong>לְחַכּוֹת</strong> = To wait<br>Infinitive (שֵׁם הַפּוֹעַל) · present: מְחַכֶּה",
+     "sentence": "צָרִיךְ לְחַכּוֹת בַּתּוֹר."
+    }
+   },
+   {
+    "en": "This time I pay. <em>(This time)</em>",
+    "pre": "",
+    "post": "אֲנִי מְשַׁלֵּם.",
+    "options": [
+     "הַפַּעַם",
+     "לְמָחֳרָת",
+     "מָחָר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>This time</strong>",
+    "feedback": {
+     "rule": "<strong>הַפַּעַם</strong> = This time",
+     "sentence": "הַפַּעַם אֲנִי מְשַׁלֵּם."
+    }
+   },
+   {
+    "en": "He speaks like an Israeli. <em>(Like / As)</em>",
+    "pre": "הוּא מְדַבֵּר",
+    "post": "יִשְׂרְאֵלִי.",
+    "options": [
+     "כְּמוֹ",
+     "מְחִיר",
+     "מֶלַח"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Like / As</strong>",
+    "feedback": {
+     "rule": "<strong>כְּמוֹ</strong> = Like / As",
+     "sentence": "הוּא מְדַבֵּר כְּמוֹ יִשְׂרְאֵלִי."
+    }
+   },
+   {
+    "en": "It is really good! <em>(Really)</em>",
+    "pre": "זֶה",
+    "post": "טוֹב!",
+    "options": [
+     "הַפַּעַם",
+     "מָחָר",
+     "מַמָּשׁ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Really</strong>",
+    "feedback": {
+     "rule": "<strong>מַמָּשׁ</strong> = Really",
+     "sentence": "זֶה מַמָּשׁ טוֹב!"
+    }
+   },
+   {
+    "en": "Tomorrow I don't work. <em>(Tomorrow)</em>",
+    "pre": "",
+    "post": "אֲנִי לֹא עוֹבֵד.",
+    "options": [
+     "לְמָחֳרָת",
+     "מָחָר",
+     "הַפַּעַם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Tomorrow</strong>",
+    "feedback": {
+     "rule": "<strong>מָחָר</strong> = Tomorrow",
+     "sentence": "מָחָר אֲנִי לֹא עוֹבֵד."
+    }
+   },
+   {
+    "en": "It is expensive, but I am buying it anyway. <em>(Still / Nevertheless)</em>",
+    "pre": "זֶה יָקָר, אֲבָל",
+    "post": "אֲנִי קוֹנֶה.",
+    "options": [
+     "בְּכָל־זֹאת",
+     "לְמָחֳרָת",
+     "הַפַּעַם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Still / Nevertheless</strong>",
+    "feedback": {
+     "rule": "<strong>בְּכָל־זֹאת</strong> = Still / Nevertheless<br>From the book list of lesson 20",
+     "sentence": "זֶה יָקָר, אֲבָל בְּכָל־זֹאת אֲנִי קוֹנֶה."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1290,7 +1694,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1534,7 +1938,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';
