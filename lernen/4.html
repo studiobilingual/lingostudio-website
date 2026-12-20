@@ -1624,7 +1624,6 @@ function saveState(s){
   }
 }
 function markDone(id,xp){try{const _s=getState();const _d=new Date().toLocaleDateString('sv');_s.days=(_s.days||[]).filter(x=>x!==_d).concat(_d).slice(-60);saveState(_s);}catch(e){}
-  try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
 }
