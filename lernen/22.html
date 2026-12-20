@@ -751,12 +751,7 @@ footer{
       <div class="lesson-name" id="ex2-name">—</div>
     </div>
     <div class="topbar-right">
-      <div class="hearts">
-        <span class="heart" id="ex2-h1">❤️</span>
-        <span class="heart" id="ex2-h2">❤️</span>
-        <span class="heart" id="ex2-h3">❤️</span>
-      </div>
-      <div class="xp-badge">⭐ <span id="ex2-xp">0</span></div>
+      <span id="ex2-xp" hidden>0</span>
       <a class="home-btn" href="https://lingostudio.ch/lernen/curriculum/" target="_blank" style="text-decoration:none;font-size:13px;padding:4px 10px;">📚 ←</a>
     </div>
   </div>
@@ -782,12 +777,7 @@ footer{
       <div class="lesson-name" id="ex3-name">—</div>
     </div>
     <div class="topbar-right">
-      <div class="hearts">
-        <span class="heart" id="ex3-h1">❤️</span>
-        <span class="heart" id="ex3-h2">❤️</span>
-        <span class="heart" id="ex3-h3">❤️</span>
-      </div>
-      <div class="xp-badge">⭐ <span id="ex3-xp">0</span></div>
+      <span id="ex3-xp" hidden>0</span>
       <a class="home-btn" href="https://lingostudio.ch/lernen/curriculum/" target="_blank" style="text-decoration:none;font-size:13px;padding:4px 10px;">📚 ←</a>
     </div>
   </div>
@@ -1608,7 +1598,7 @@ function saveState(s){
     fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).catch(()=>{});
   }
 }
-function markDone(id,xp){
+function markDone(id,xp){try{const _s=getState();const _d=new Date().toLocaleDateString('sv');_s.days=(_s.days||[]).filter(x=>x!==_d).concat(_d).slice(-60);saveState(_s);}catch(e){}
   try{ if(window.zaraz) zaraz.track('step_done',{lesson:LESSON_N,step:id}); }catch(e){}
   const s=getState(); const done=s.done||[];
   if(!done.includes(id)){ done.push(id); s.done=done; s.xp=(s.xp||0)+xp; saveState(s); }
@@ -1655,7 +1645,7 @@ function launchConfetti(){
   setTimeout(()=>w.innerHTML='',4500);
 }
 
-function showXPPop(txt,el){
+function showXPPop(txt,el){return;
   const p=document.getElementById('xpPopup');
   const r=el.getBoundingClientRect();
   p.style.left=(r.left+r.width/2-30)+'px'; p.style.top=(r.top+window.scrollY-20)+'px';
@@ -1826,7 +1816,7 @@ function renderEx2Q(){
       <div class="inst-row">
         <div class="inst-he">ראה את המילה בעברית — בחר את התרגום הנכון</div>
       </div>
-      <div class="inst-en">👀 Look at the Hebrew word — choose the correct English translation. You have 3 lives ❤️. <strong>You need 70%+ to pass and unlock the next exercise.</strong></div>
+      <div class="inst-en">👀 Look at the Hebrew word — choose the correct English translation. <strong>You need 70%+ to pass and unlock the next exercise.</strong></div>
     </div>
     <div class="q-card" id="ex2-qcard">
       <div class="q-hebrew">${q.he}</div>
@@ -1866,12 +1856,10 @@ function ex2Check(btn,chosen,q){
     
     showXPPop('+'+earned+'⭐',btn);
   } else {
-    E2.combo=0;E2.hearts--;
+    E2.combo=0; E2.qs.push(q); (E2.missed=E2.missed||new Set()).add(q);
     btn.classList.add('sel-wrong');
     document.getElementById('ex2-qcard').classList.add('wrong');
     ex2Feedback(false,q.hint,q.example);
-    updateHearts(2,E2.hearts);
-    if(E2.hearts<=0){setTimeout(ex2Fail,1300);return;}
   }
   document.getElementById('ex2-xp').textContent=E2.xp;
   document.getElementById('ex2-cont').classList.add('show');
@@ -1889,9 +1877,9 @@ function ex2Feedback(ok,hint,example){
 function ex2Next(){E2.idx++;renderEx2Q();updateProgress(2,E2.idx,E2.qs.length);}
 
 function ex2Success(){
-  const bonus=E2.correct===E2.qs.length?20:0;
+  const bonus=!(E2.missed&&E2.missed.size)?20:0;
   if(bonus)E2.xp+=bonus;
-  const acc=Math.round(E2.correct/E2.qs.length*100);
+  const acc=Math.round((new Set(E2.qs).size-(E2.missed?E2.missed.size:0))/new Set(E2.qs).size*100);
   // ── 70% gate ──
   if(acc<70){
     document.getElementById('ex2-area').innerHTML=`
@@ -1902,7 +1890,7 @@ function ex2Success(){
         <div class="result-stats">
           <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Your score</div></div>
           <div class="rstat"><div class="rstat-n">70%</div><div class="rstat-l">Needed ✓</div></div>
-          <div class="rstat"><div class="rstat-n">${E2.correct}/${E2.qs.length}</div><div class="rstat-l">Correct</div></div>
+          <div class="rstat"><div class="rstat-n">${(new Set(E2.qs).size-(E2.missed?E2.missed.size:0))}/${new Set(E2.qs).size}</div><div class="rstat-l">Correct</div></div>
         </div>
         <div class="result-btns">
           <button class="btn-go-next" onclick="initEx2(E2.data)">Try again 🔄 · נסה שוב</button>
@@ -1918,9 +1906,8 @@ function ex2Success(){
       <div class="result-title">כל הכבוד! · Well done!</div>
       <div class="result-sub">סיימת את הבוחן · Quiz complete — ${acc}% ✓</div>
       <div class="result-stats">
-        <div class="rstat"><div class="rstat-n">${E2.xp}⭐</div><div class="rstat-l">XP earned</div></div>
+        <div class="rstat"><div class="rstat-n">${new Set(E2.qs).size}📖</div><div class="rstat-l">Words practiced</div></div>
         <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Accuracy · דיוק</div></div>
-        <div class="rstat"><div class="rstat-n">${E2.maxCombo}🔥</div><div class="rstat-l">Best combo</div></div>
       </div>
       <div class="result-btns">
         <button class="btn-go-next" onclick="goto('${E2.data.next}')">המשך לתרגיל 3 · Next: Grammar →</button>
@@ -1971,7 +1958,7 @@ function renderEx3Q(){
   const isTypeA    = !usePrePost && q.type==='A';
 
   let instHe = 'בחר את הצורה הנכונה להשלמת המשפט';
-  let instEn = '📖 Read the English hint — choose the correct missing Hebrew word. 3 lives ❤️ · <strong>70%+ to pass.</strong>';
+  let instEn = '📖 Read the English hint — choose the correct missing Hebrew word. <strong>70%+ to pass.</strong>';
 
   // Build sentence display
   let sentenceHtml='';
@@ -2049,13 +2036,11 @@ function ex3Check(btn,q){
     
     showXPPop('+'+earned+'⭐', btn);
   } else {
-    E3.combo=0; E3.hearts--;
+    E3.combo=0; E3.qs.push(q); (E3.missed=E3.missed||new Set()).add(q);
     btn.classList.add('sel-wrong');
     document.getElementById('ex3-qcard').classList.add('wrong');
     const ruleText = q.rule || (q.feedback && q.feedback.rule) || '';
     ex3Feedback(false, ruleText);
-    updateHearts(3,E3.hearts);
-    if(E3.hearts<=0){ setTimeout(ex3Fail,900); return; }
   }
 
   const cont=document.getElementById('ex3-cont');
@@ -2072,9 +2057,9 @@ function ex3Feedback(ok,rule){
 function ex3Next(){E3.idx++;renderEx3Q();updateProgress(3,E3.idx,E3.qs.length);}
 
 function ex3Success(){
-  const bonus=E3.correct===E3.qs.length?20:0;
+  const bonus=!(E3.missed&&E3.missed.size)?20:0;
   if(bonus)E3.xp+=bonus;
-  const acc=Math.round(E3.correct/E3.qs.length*100);
+  const acc=Math.round((new Set(E3.qs).size-(E3.missed?E3.missed.size:0))/new Set(E3.qs).size*100);
   const nextLesson=parseInt(E3.data.id.match(/shiur(\d+)/)[1])+1;
   const isLast=nextLesson>26;
   // ── 70% gate ──
@@ -2087,7 +2072,7 @@ function ex3Success(){
         <div class="result-stats">
           <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Your score</div></div>
           <div class="rstat"><div class="rstat-n">70%</div><div class="rstat-l">Needed ✓</div></div>
-          <div class="rstat"><div class="rstat-n">${E3.correct}/${E3.qs.length}</div><div class="rstat-l">Correct</div></div>
+          <div class="rstat"><div class="rstat-n">${(new Set(E3.qs).size-(E3.missed?E3.missed.size:0))}/${new Set(E3.qs).size}</div><div class="rstat-l">Correct</div></div>
         </div>
         <div class="result-btns">
           <button class="btn-go-next" onclick="initEx3(E3.data)">Try again 🔄 · נסה שוב</button>
@@ -2103,9 +2088,8 @@ function ex3Success(){
       <div class="result-title">שיעור הושלם! · Lesson Complete!</div>
       <div class="result-sub">סיימת את כל 3 התרגילים · All 3 exercises done — ${acc}% ✓</div>
       <div class="result-stats">
-        <div class="rstat"><div class="rstat-n">${E3.xp}⭐</div><div class="rstat-l">XP</div></div>
+        <div class="rstat"><div class="rstat-n">${new Set(E3.qs).size}📖</div><div class="rstat-l">Sentences practiced</div></div>
         <div class="rstat"><div class="rstat-n">${acc}%</div><div class="rstat-l">Accuracy</div></div>
-        <div class="rstat"><div class="rstat-n">${E3.maxCombo}🔥</div><div class="rstat-l">Combo</div></div>
       </div>
       <div class="result-btns">
         ${isLast
