@@ -808,361 +808,794 @@ footer{
 <script>
 const LESSON_N = 9;
 const LESSON_DATA = {
-"shiur9_ex1":{
-    id:"shiur9_ex1",next:"shiur9_ex2",
-    name:"\u05db\u05b8\u05bc\u05dc \u05d3\u05b8\u05bc\u05d1\u05b8\u05e8 + \u05d4\u05b7\u05e8\u05b0\u05d2\u05b8\u05bc\u05e9\u05c1\u05d5\u05b9\u05ea",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 9 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-
-  // ── KEY EXPRESSIONS — 4 cards ─────────────────────────────────────
-  {
-    he: 'כָּל דָּבָר', translit: 'kol da-VAR', en: 'Everything / Anything',
-    example: 'אֲנִי אוֹכֵל כָּל דָּבָר.', exampleEn: 'I eat everything.',
-    pos: 'expression', gender: null,
-    tip: '3 expressions with דָּבָר (thing):\n<span class="tip-he">כָּל דָּבָר</span> = everything/anything\n<span class="tip-he">שׁוּם דָּבָר</span> = nothing\n<span class="tip-he">אֵין דָּבָר</span> = never mind / no problem',
-    isReview: false
-  },
-  {
-    he: 'שׁוּם דָּבָר', translit: 'shum da-VAR', en: 'Nothing',
-    example: 'הוּא לֹא אוֹכֵל שׁוּם דָּבָר.', exampleEn: 'He does not eat anything.',
-    pos: 'expression', gender: null,
-    tip: '⚠️ German speakers: <span class="tip-he">שׁוּם</span> = kein (not any)\nNOT אֵין!\nשׁוּם דָּבָר = nothing (lit. no thing)\nלֹא + verb + <span class="tip-he">שׁוּם</span> = not any...',
-    isReview: false
-  },
-  {
-    he: 'אֵין דָּבָר', translit: 'ein da-VAR', en: 'Never mind / No problem',
-    example: 'סְלִיחָה! אֵין דָּבָר, בְּסֵדֶר.', exampleEn: 'Sorry! Never mind, it\'s fine.',
-    pos: 'expression', gender: null,
-    tip: '<span class="tip-he">אֵין דָּבָר</span> = never mind / it\'s nothing\n≠ <span class="tip-he">שׁוּם דָּבָר</span> = nothing (negation)\n<span class="tip-he">בְּסֵדֶר</span> = OK / fine',
-    isReview: false
-  },
-  {
-    he: 'בְּסֵדֶר', translit: 'be-SE-der', en: 'OK / Fine / Alright',
-    example: 'הַכֹּל בְּסֵדֶר? כֵּן, בְּסֵדֶר גָּמוּר.', exampleEn: 'Is everything alright? Yes, perfectly fine.',
-    pos: 'expression', gender: null,
-    tip: 'בְּסֵדֶר = OK, in order\nבְּסֵדֶר גָּמוּר = perfectly fine\nלֹא בְּסֵדֶר = not OK\nOne of the most used expressions in Hebrew!',
-    isReview: false
-  },
-
-  // ── ADVERBS — 3 cards ─────────────────────────────────────────────
-  {
-    he: 'כְּבָר', translit: 'ke-VAR', en: 'Already',
-    example: 'הוּא כְּבָר אָכַל.', exampleEn: 'He already ate.',
-    pos: 'adv', gender: null,
-    tip: '<span class="tip-he">כְּבָר</span> = already · goes before the verb\nהוּא <span class="tip-he">כְּבָר</span> בָּא = He already came\nContrast: <span class="tip-he">עוֹד לֹא</span> = not yet',
-    isReview: false
-  },
-  {
-    he: 'עוֹד', translit: 'od', en: 'More / Still / Yet',
-    example: 'יֵשׁ עוֹד מָרָק? לֹא, אֵין עוֹד.', exampleEn: 'Is there more soup? No, there is no more.',
-    pos: 'adv', gender: null,
-    tip: '<span class="tip-he">עוֹד</span> has 3 meanings:\n1. more: יֵשׁ <span class="tip-he">עוֹד</span> לֶחֶם? = more bread?\n2. still: הוּא <span class="tip-he">עוֹד</span> עוֹבֵד = still working\n3. עוֹד לֹא = not yet',
-    isReview: false
-  },
-  {
-    he: 'רַק', translit: 'rak', en: 'Only / Just',
-    example: 'אֲנִי רַק שׁוֹתֶה קָפֶה, לֹא תֵּה.', exampleEn: 'I only drink coffee, not tea.',
-    pos: 'adv', gender: null,
-    tip: '<span class="tip-he">רַק</span> = only/just · goes before the word it limits\nאֲנִי רַק רוֹצֶה מַיִם = I just want water',
-    isReview: false
-  },
-
-  // ── FEELINGS — 7 M/F pairs as 7 M cards (F in tip) ───────────────
-  {
-    he: 'רָעֵב', translit: 'ra-EV', en: 'Hungry (m)',
-    example: 'אֲנִי רָעֵב — יֵשׁ מַשֶּׁהוּ לֶאֱכוֹל?', exampleEn: 'I am hungry — is there something to eat?',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">רָעֵב</span> · ♀ <span class="tip-he">רְעֵבָה</span>\nPattern: most feeling adjectives follow this:\n♂ vowel pattern · ♀ adds ָה with vowel shift',
-    isReview: false
-  },
-  {
-    he: 'צָמֵא', translit: 'tza-ME', en: 'Thirsty (m)',
-    example: 'הוּא צָמֵא מְאוֹד — בְּבַקָּשָׁה מַיִם!', exampleEn: 'He is very thirsty — water please!',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">צָמֵא</span> · ♀ <span class="tip-he">צְמֵאָה</span>',
-    isReview: false
-  },
-  {
-    he: 'עָיֵף', translit: 'a-YEF', en: 'Tired (m)',
-    example: 'הוּא עָיֵף אַחֲרֵי הָעֲבוֹדָה.', exampleEn: 'He is tired after work.',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">עָיֵף</span> · ♀ <span class="tip-he">עֲיֵפָה</span>',
-    isReview: false
-  },
-  {
-    he: 'שָׂמֵחַ', translit: 'sa-ME-akh', en: 'Happy (m)',
-    example: 'הוּא שָׂמֵחַ הַיּוֹם — יוֹם הוּלֶּדֶת שֶׁלּוֹ!', exampleEn: 'He is happy today — his birthday!',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">שָׂמֵחַ</span> · ♀ <span class="tip-he">שְׂמֵחָה</span>\n⚠️ the ח at end is guttural — no vowel added, just ָה\nAlso: <span class="tip-he">שַׁבָּת שָׁלוֹם וּמְבוֹרָךְ!</span>',
-    isReview: false
-  },
-  {
-    he: 'עָצוּב', translit: 'a-TZUV', en: 'Sad (m)',
-    example: 'הוּא עָצוּב כִּי הַחֲבֵרָה שֶׁלּוֹ חוֹלָה.', exampleEn: 'He is sad because his girlfriend is sick.',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">עָצוּב</span> · ♀ <span class="tip-he">עֲצוּבָה</span>',
-    isReview: false
-  },
-  {
-    he: 'בָּרִיא', translit: 'ba-RI', en: 'Healthy (m)',
-    example: 'הוּא בָּרִיא וְשָׂמֵחַ.', exampleEn: 'He is healthy and happy.',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">בָּרִיא</span> · ♀ <span class="tip-he">בְּרִיאָה</span>\nAlso used as a greeting after sneezing:\n<span class="tip-he">לִבְרִיאוּת!</span> = To your health! (like Gesundheit)',
-    isReview: false
-  },
-  {
-    he: 'חוֹלֶה', translit: 'kho-LE', en: 'Sick (m)',
-    example: 'הוּא חוֹלֶה וְלֹא בָּא לָעֲבוֹדָה.', exampleEn: 'He is sick and not coming to work.',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">חוֹלֶה</span> · ♀ <span class="tip-he">חוֹלָה</span>\n⚠️ Both end in ה — vowel changes:\n♂ חוֹלֶ<strong>ה</strong> (tsere) · ♀ חוֹלָ<strong>ה</strong> (kamatz)\nSame pattern as רוֹצֶה/רוֹצָה!',
-    isReview: false
-  },
-
-  // ── PARTICLES + ONE MORE NOUN ─────────────────────────────────────
-  {
-    he: 'כָּל', translit: 'kol', en: 'All / Every / Each',
-    example: 'כָּל יוֹם הוּא הוֹלֵךְ לָעֲבוֹדָה.', exampleEn: 'Every day he goes to work.',
-    pos: 'particle', gender: null,
-    tip: '<span class="tip-he">כָּל</span> + noun = every/all\nכָּל יוֹם = every day\nכָּל אֶחָד = everyone\nכָּל דָּבָר = everything\nכָּל הַזְּמַן = all the time',
-    isReview: false
-  },
-  {
-    he: 'שׁוּם', translit: 'shum', en: 'No / Not any (negation)',
-    example: 'אֵין לִי שׁוּם בְּעָיָה.', exampleEn: 'I have no problem at all.',
-    pos: 'particle', gender: null,
-    tip: '⚠️ שׁוּם = kein (German) — negates nouns\n<span class="tip-he">שׁוּם דָּבָר</span> = nothing\n<span class="tip-he">שׁוּם מָקוֹם</span> = nowhere\n<span class="tip-he">שׁוּם אֶחָד</span> = nobody\nAlways: לֹא + verb + שׁוּם + noun',
-    isReview: false
-  },
-  {
-    he: 'לֹא כָּל כָּךְ', translit: 'lo kol kakh', en: 'Not so much / Not really',
-    example: 'אַתָּה שָׂמֵחַ? לֹא כָּל כָּךְ.', exampleEn: 'Are you happy? Not really.',
-    pos: 'expression', gender: null,
-    tip: 'Polite Hebrew understatement:\n<span class="tip-he">לֹא כָּל כָּךְ</span> = not that much\nMore polite than simply לֹא\nUsed for feelings, food, anything.',
-    isReview: true
-  },
-  {
-    he: 'גַּרְגֶּרֶת', translit: 'gar-GE-ret', en: 'Throat',
-    example: 'הַגַּרְגֶּרֶת שֶׁלִּי כּוֹאֶבֶת — אֲנִי חוֹלֶה.', exampleEn: 'My throat hurts — I am sick.',
-    pos: 'noun', gender: 'F',
-    tip: 'שימושי אצל הרופא:\n<span class="tip-he">הַגַּרְגֶּרֶת כּוֹאֶבֶת</span> = my throat hurts\n<span class="tip-he">כּוֹאֵב לִי</span> = it hurts me\nRelated: <span class="tip-he">חוֹלֶה</span> = sick',
-    isReview: false
-  },
-
-
-]
-  },
-  "shiur9_ex2":{
-    id:"shiur9_ex2",next:"shiur9_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 9 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  // מוסחים משיעורים 1-8 בלבד ✓
-
-  {
-    he: 'רָעֵב', translit: 'ra-EV',
-    correct: 'Hungry (m)',
-    options: ['Hungry (m)', 'Thirsty (m)', 'Tired (m)', 'Sick (m)'],
-    example: 'אֲנִי רָעֵב — יֵשׁ מַשֶּׁהוּ לֶאֱכוֹל?',
-    hint: '♂ רָעֵב · ♀ רְעֵבָה — feeling adjective'
-  },
-  {
-    he: 'שׁוּם דָּבָר', translit: 'shum da-VAR',
-    correct: 'Nothing',
-    options: ['Nothing', 'Everything', 'Never mind', 'Something'],
-    example: 'הוּא לֹא אוֹכֵל שׁוּם דָּבָר.',
-    hint: 'שׁוּם = not any (kein) · שׁוּם דָּבָר = no thing = nothing'
-  },
-  {
-    he: 'עָיֵף', translit: 'a-YEF',
-    correct: 'Tired (m)',
-    options: ['Tired (m)', 'Sad (m)', 'Sick (m)', 'Hungry (m)'],
-    example: 'הוּא עָיֵף אַחֲרֵי הָעֲבוֹדָה.',
-    hint: '♂ עָיֵף · ♀ עֲיֵפָה'
-  },
-  {
-    he: 'בְּסֵדֶר', translit: 'be-SE-der',
-    correct: 'OK / Fine',
-    options: ['OK / Fine', 'Never mind', 'Nothing', 'Already'],
-    example: 'הַכֹּל בְּסֵדֶר?',
-    hint: 'One of the most common Hebrew expressions'
-  },
-  {
-    he: 'כְּבָר', translit: 'ke-VAR',
-    correct: 'Already',
-    options: ['Already', 'Still', 'Only', 'Not yet'],
-    example: 'הוּא כְּבָר אָכַל.',
-    hint: 'כְּבָר = already · עוֹד לֹא = not yet'
-  },
-  {
-    he: 'אֵין דָּבָר', translit: 'ein da-VAR',
-    correct: 'Never mind / No problem',
-    options: ['Never mind / No problem', 'Nothing', 'Not anything', 'No thing'],
-    example: 'סְלִיחָה! אֵין דָּבָר.',
-    hint: 'Social expression — response to an apology'
-  },
-  {
-    he: 'שָׂמֵחַ', translit: 'sa-ME-akh',
-    correct: 'Happy (m)',
-    options: ['Happy (m)', 'Healthy (m)', 'Sad (m)', 'Fine (m)'],
-    example: 'הוּא שָׂמֵחַ הַיּוֹם.',
-    hint: '♂ שָׂמֵחַ · ♀ שְׂמֵחָה · ח at end = guttural, no vowel added'
-  },
-  {
-    he: 'עָצוּב', translit: 'a-TZUV',
-    correct: 'Sad (m)',
-    options: ['Sad (m)', 'Tired (m)', 'Sick (m)', 'Hungry (m)'],
-    example: 'הוּא עָצוּב כִּי הוּא חוֹלֶה.',
-    hint: '♂ עָצוּב · ♀ עֲצוּבָה'
-  },
-  {
-    he: 'רַק', translit: 'rak',
-    correct: 'Only / Just',
-    options: ['Only / Just', 'Already', 'Still', 'More'],
-    example: 'אֲנִי רַק רוֹצֶה מַיִם.',
-    hint: 'Goes before the word it limits: רַק קָפֶה = only coffee'
-  },
-  {
-    he: 'חוֹלֶה', translit: 'kho-LE',
-    correct: 'Sick (m)',
-    options: ['Sick (m)', 'Tired (m)', 'Sad (m)', 'Healthy (m)'],
-    example: 'הוּא חוֹלֶה וְלֹא בָּא לָעֲבוֹדָה.',
-    hint: '♂ חוֹלֶה (tsere) · ♀ חוֹלָה (kamatz) — same pattern as רוֹצֶה/רוֹצָה!'
-  },
-]
-  },
-  "shiur9_ex3":{
-    id:"shiur9_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 9 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-
-  // 1 — כָּל דָּבָר (everything) vs שׁוּם דָּבָר (nothing)
-  {
-    en:      'He eats <em>everything</em>.',
-    pre:     'הוּא אוֹכֵל',
-    post:    '.',
-    options: ['שׁוּם דָּבָר', 'אֵין דָּבָר', 'כָּל דָּבָר'],
-    correct: 2,
-    hint: 'He eats everything = positive · <strong>כָּל דָּבָר</strong>',
-    feedback: {
-      rule: '<strong>כָּל דָּבָר</strong> = everything/anything (positive).<br>שׁוּם דָּבָר = nothing (negative)<br>אֵין דָּבָר = never mind (social expression)',
-      sentence: 'הוּא אוֹכֵל כָּל דָּבָר.'
+ "shiur9_ex1": {
+  "id": "shiur9_ex1",
+  "next": "shiur9_ex2",
+  "name": "אֲרוּחַת בֹּקֶר",
+  "pill": "שיעור 9 · תרגיל 1",
+  "cards": [
+   {
+    "he": "מוֹשָׁב",
+    "translit": "mo-SHAV",
+    "en": "Moshav (farming village)",
+    "example": "זֶה מוֹשָׁב יָפֶה.",
+    "exampleEn": "This is a beautiful moshav.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חֶמְאָה",
+    "translit": "khem-A",
+    "en": "Butter",
+    "example": "חֶמְאָה עַל לֶחֶם.",
+    "exampleEn": "Butter on bread.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לֶחֶם",
+    "translit": "LE-khem",
+    "en": "Bread",
+    "example": "לֶחֶם עִם גְּבִינָה.",
+    "exampleEn": "Bread with cheese.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גְּבִינָה",
+    "translit": "gvi-NA",
+    "en": "Cheese",
+    "example": "גְּבִינָה לְבָנָה.",
+    "exampleEn": "White cheese.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רִיבָּה",
+    "translit": "ri-BA",
+    "en": "Jam",
+    "example": "לֶחֶם עִם רִיבָּה.",
+    "exampleEn": "Bread with jam.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לָמָּה?",
+    "translit": "LA-ma",
+    "en": "Why?",
+    "example": "לָמָּה אַתָּה פֹּה?",
+    "exampleEn": "Why are you (m) here?",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "קוֹלְנוֹעַ",
+    "translit": "kol-NO-a",
+    "en": "Cinema",
+    "example": "זֶה קוֹלְנוֹעַ חָדָשׁ.",
+    "exampleEn": "This is a new cinema.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׁנָה",
+    "translit": "sha-NA",
+    "en": "Year",
+    "example": "שָׁנָה טוֹבָה!",
+    "exampleEn": "Happy New Year!",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לָבָן",
+    "translit": "la-VAN",
+    "en": "White (m)",
+    "example": "לֶחֶם לָבָן.",
+    "exampleEn": "White bread.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ לָבָן · ♀ לְבָנָה",
+    "isReview": false
+   },
+   {
+    "he": "שָׁחוֹר",
+    "translit": "sha-KHOR",
+    "en": "Black (m)",
+    "example": "קָפֶה שָׁחוֹר.",
+    "exampleEn": "Black coffee.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ שָׁחוֹר · ♀ שְׁחוֹרָה",
+    "isReview": false
+   },
+   {
+    "he": "אוֹכֶל",
+    "translit": "O-khel",
+    "en": "Food",
+    "example": "אֲנִי אוֹהֵב אוֹכֶל יִשְׂרְאֵלִי.",
+    "exampleEn": "I love Israeli food.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שׁוֹתֶה",
+    "translit": "sho-TE",
+    "en": "Drinks (m)",
+    "example": "הוּא שׁוֹתֶה קָפֶה.",
+    "exampleEn": "He drinks coffee.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ שׁוֹתֶה · ♀ שׁוֹתָה",
+    "isReview": false
+   },
+   {
+    "he": "אוֹהֵב",
+    "translit": "o-HEV",
+    "en": "Loves / Likes (m)",
+    "example": "אֲנִי אוֹהֵב גְּבִינָה.",
+    "exampleEn": "I like cheese.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ אוֹהֵב · ♀ אוֹהֶבֶת",
+    "isReview": false
+   },
+   {
+    "he": "בְּלִי",
+    "translit": "bli",
+    "en": "Without",
+    "example": "קָפֶה בְּלִי חָלָב.",
+    "exampleEn": "Coffee without milk.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כְּלוּם",
+    "translit": "klum",
+    "en": "Nothing",
+    "example": "מָה יֵשׁ? כְּלוּם.",
+    "exampleEn": "What is there? Nothing.",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְאוֹד",
+    "translit": "me-OD",
+    "en": "Very",
+    "example": "טוֹב מְאוֹד!",
+    "exampleEn": "Very good!",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "יֵשׁ",
+    "translit": "yesh",
+    "en": "There is / There are",
+    "example": "יֵשׁ לֶחֶם וְחֶמְאָה.",
+    "exampleEn": "There is bread and butter.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "יֵשׁ never changes (m, f, plural)\nיֵשׁ לִי = I have",
+    "isReview": false
+   },
+   {
+    "he": "אֵין",
+    "translit": "ein",
+    "en": "There isn't / There aren't",
+    "example": "אֵין חֶמְאָה.",
+    "exampleEn": "There is no butter.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "אֵין never changes\nאֵין לִי = I don't have",
+    "isReview": false
+   },
+   {
+    "he": "דָּבָר",
+    "translit": "da-VAR",
+    "en": "Thing / Word",
+    "example": "זֶה דָּבָר טוֹב.",
+    "exampleEn": "This is a good thing.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "Also in the book list:\nאֵין דָּבָר = never mind (לֹא חָשׁוּב)\nשׁוּם דָּבָר = nothing (כְּלוּם)\nכָּל דָּבָר = everything (הַכֹּל)",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur9_ex2": {
+  "id": "shiur9_ex2",
+  "next": "shiur9_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 9 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "מוֹשָׁב",
+    "translit": "mo-SHAV",
+    "correct": "Moshav (farming village)",
+    "options": [
+     "Moshav (farming village)",
+     "Cinema",
+     "Bread",
+     "Cheese"
+    ],
+    "example": "זֶה מוֹשָׁב יָפֶה.",
+    "hint": "noun"
+   },
+   {
+    "he": "חֶמְאָה",
+    "translit": "khem-A",
+    "correct": "Butter",
+    "options": [
+     "Butter",
+     "Jam",
+     "Cinema",
+     "Moshav (farming village)"
+    ],
+    "example": "חֶמְאָה עַל לֶחֶם.",
+    "hint": "noun"
+   },
+   {
+    "he": "לֶחֶם",
+    "translit": "LE-khem",
+    "correct": "Bread",
+    "options": [
+     "Bread",
+     "Cheese",
+     "Butter",
+     "Moshav (farming village)"
+    ],
+    "example": "לֶחֶם עִם גְּבִינָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "גְּבִינָה",
+    "translit": "gvi-NA",
+    "correct": "Cheese",
+    "options": [
+     "Cheese",
+     "Moshav (farming village)",
+     "Food",
+     "Thing / Word"
+    ],
+    "example": "גְּבִינָה לְבָנָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "רִיבָּה",
+    "translit": "ri-BA",
+    "correct": "Jam",
+    "options": [
+     "Jam",
+     "Moshav (farming village)",
+     "Year",
+     "Bread"
+    ],
+    "example": "לֶחֶם עִם רִיבָּה.",
+    "hint": "noun"
+   },
+   {
+    "he": "לָמָּה?",
+    "translit": "LA-ma",
+    "correct": "Why?",
+    "options": [
+     "Why?",
+     "Very",
+     "Also / Too",
+     "From where?"
+    ],
+    "example": "לָמָּה אַתָּה פֹּה?",
+    "hint": "adv"
+   },
+   {
+    "he": "קוֹלְנוֹעַ",
+    "translit": "kol-NO-a",
+    "correct": "Cinema",
+    "options": [
+     "Cinema",
+     "Bread",
+     "Thing / Word",
+     "Jam"
+    ],
+    "example": "זֶה קוֹלְנוֹעַ חָדָשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "שָׁנָה",
+    "translit": "sha-NA",
+    "correct": "Year",
+    "options": [
+     "Year",
+     "Cheese",
+     "Moshav (farming village)",
+     "Thing / Word"
+    ],
+    "example": "שָׁנָה טוֹבָה!",
+    "hint": "noun"
+   },
+   {
+    "he": "לָבָן",
+    "translit": "la-VAN",
+    "correct": "White (m)",
+    "options": [
+     "White (m)",
+     "Black (m)",
+     "Young (m)",
+     "Big (m)"
+    ],
+    "example": "לֶחֶם לָבָן.",
+    "hint": "♂ לָבָן · ♀ לְבָנָה"
+   },
+   {
+    "he": "שָׁחוֹר",
+    "translit": "sha-KHOR",
+    "correct": "Black (m)",
+    "options": [
+     "Black (m)",
+     "White (m)",
+     "Young (m)",
+     "Third (m)"
+    ],
+    "example": "קָפֶה שָׁחוֹר.",
+    "hint": "♂ שָׁחוֹר · ♀ שְׁחוֹרָה"
+   },
+   {
+    "he": "אוֹכֶל",
+    "translit": "O-khel",
+    "correct": "Food",
+    "options": [
+     "Food",
+     "Cinema",
+     "Jam",
+     "Butter"
+    ],
+    "example": "אֲנִי אוֹהֵב אוֹכֶל יִשְׂרְאֵלִי.",
+    "hint": "noun"
+   },
+   {
+    "he": "שׁוֹתֶה",
+    "translit": "sho-TE",
+    "correct": "Drinks (m)",
+    "options": [
+     "Drinks (m)",
+     "Loves / Likes (m)",
+     "Goes / Walks (m)",
+     "Asks (m)"
+    ],
+    "example": "הוּא שׁוֹתֶה קָפֶה.",
+    "hint": "♂ שׁוֹתֶה · ♀ שׁוֹתָה"
+   },
+   {
+    "he": "אוֹהֵב",
+    "translit": "o-HEV",
+    "correct": "Loves / Likes (m)",
+    "options": [
+     "Loves / Likes (m)",
+     "Drinks (m)",
+     "Asks (m)",
+     "Knows (m)"
+    ],
+    "example": "אֲנִי אוֹהֵב גְּבִינָה.",
+    "hint": "♂ אוֹהֵב · ♀ אוֹהֶבֶת"
+   },
+   {
+    "he": "בְּלִי",
+    "translit": "bli",
+    "correct": "Without",
+    "options": [
+     "Without",
+     "To / Toward",
+     "On / About",
+     "To / For"
+    ],
+    "example": "קָפֶה בְּלִי חָלָב.",
+    "hint": "prep"
+   },
+   {
+    "he": "כְּלוּם",
+    "translit": "klum",
+    "correct": "Nothing",
+    "options": [
+     "Nothing",
+     "What?",
+     "You (pl. m)",
+     "She"
+    ],
+    "example": "מָה יֵשׁ? כְּלוּם.",
+    "hint": "pronoun"
+   },
+   {
+    "he": "מְאוֹד",
+    "translit": "me-OD",
+    "correct": "Very",
+    "options": [
+     "Very",
+     "Why?",
+     "Where to?",
+     "How many / How much"
+    ],
+    "example": "טוֹב מְאוֹד!",
+    "hint": "adv"
+   },
+   {
+    "he": "יֵשׁ",
+    "translit": "yesh",
+    "correct": "There is / There are",
+    "options": [
+     "There is / There are",
+     "There isn't / There aren't",
+     "Yes",
+     "And"
+    ],
+    "example": "יֵשׁ לֶחֶם וְחֶמְאָה.",
+    "hint": "יֵשׁ never changes (m, f, plural)"
+   },
+   {
+    "he": "אֵין",
+    "translit": "ein",
+    "correct": "There isn't / There aren't",
+    "options": [
+     "There isn't / There aren't",
+     "There is / There are",
+     "All / Every",
+     "No / Not"
+    ],
+    "example": "אֵין חֶמְאָה.",
+    "hint": "אֵין never changes"
+   },
+   {
+    "he": "דָּבָר",
+    "translit": "da-VAR",
+    "correct": "Thing / Word",
+    "options": [
+     "Thing / Word",
+     "Cheese",
+     "Cinema",
+     "Food"
+    ],
+    "example": "זֶה דָּבָר טוֹב.",
+    "hint": "Also in the book list:"
+   }
+  ]
+ },
+ "shiur9_ex3": {
+  "id": "shiur9_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 9 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a beautiful moshav. <em>(Moshav (farming village))</em>",
+    "pre": "זֶה",
+    "post": "יָפֶה.",
+    "options": [
+     "אוֹכֶל",
+     "מוֹשָׁב",
+     "שָׁנָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Moshav (farming village)</strong>",
+    "feedback": {
+     "rule": "<strong>מוֹשָׁב</strong> = Moshav (farming village)",
+     "sentence": "זֶה מוֹשָׁב יָפֶה."
     }
-  },
-
-  // 2 — שׁוּם דָּבָר (nothing) — negation
-  {
-    en:      'She does <em>not</em> eat <em>anything</em>.',
-    pre:     'הִיא לֹא אוֹכֶלֶת',
-    post:    '.',
-    options: ['כָּל דָּבָר', 'שׁוּם דָּבָר', 'אֵין דָּבָר'],
-    correct: 1,
-    hint: 'Negative sentence + no thing → <strong>שׁוּם דָּבָר</strong>',
-    feedback: {
-      rule: 'לֹא + verb + <strong>שׁוּם דָּבָר</strong> = not anything / nothing.<br>⚠️ German speakers: שׁוּם = kein — NOT אֵין here!<br>אֵין is only for "there is no", not for verbal negation.',
-      sentence: 'הִיא לֹא אוֹכֶלֶת שׁוּם דָּבָר.'
+   },
+   {
+    "en": "Butter on bread. <em>(Butter)</em>",
+    "pre": "",
+    "post": "עַל לֶחֶם.",
+    "options": [
+     "שָׁנָה",
+     "קוֹלְנוֹעַ",
+     "חֶמְאָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Butter</strong>",
+    "feedback": {
+     "rule": "<strong>חֶמְאָה</strong> = Butter",
+     "sentence": "חֶמְאָה עַל לֶחֶם."
     }
-  },
-
-  // 3 — אֵין דָּבָר (social — never mind)
-  {
-    en:      '— Sorry! — <em>Never mind</em>, no problem.',
-    pre:     '— סְלִיחָה! —',
-    post:    ', בְּסֵדֶר.',
-    options: ['שׁוּם דָּבָר', 'בְּסֵדֶר', 'אֵין דָּבָר'],
-    correct: 2,
-    hint: 'Response to an apology = social expression <strong>אֵין דָּבָר</strong>',
-    feedback: {
-      rule: '<strong>אֵין דָּבָר</strong> = never mind / it\'s nothing (social).<br>Used to accept an apology — like "no worries".<br>≠ שׁוּם דָּבָר = nothing (grammatical negation)',
-      sentence: '— סְלִיחָה! — אֵין דָּבָר, בְּסֵדֶר.'
+   },
+   {
+    "en": "Bread with cheese. <em>(Bread)</em>",
+    "pre": "",
+    "post": "עִם גְּבִינָה.",
+    "options": [
+     "קוֹלְנוֹעַ",
+     "לֶחֶם",
+     "חֶמְאָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Bread</strong>",
+    "feedback": {
+     "rule": "<strong>לֶחֶם</strong> = Bread",
+     "sentence": "לֶחֶם עִם גְּבִינָה."
     }
-  },
-
-  // 4 — feeling adjective F agreement
-  {
-    en:      '<em>She</em> is tired after work.',
-    pre:     '<span class="subject-hl">הִיא</span>',
-    post:    'אַחֲרֵי הָעֲבוֹדָה.',
-    options: ['עָיֵף', 'עֲיֵפִים', 'עֲיֵפָה'],
-    correct: 2,
-    hint: '<span class="hint-he">הִיא</span> = She · ♀ → adjective must be feminine',
-    feedback: {
-      rule: 'הִיא → <strong>עֲיֵפָה</strong>.<br>♂ עָיֵף · ♀ עֲיֵפָ<strong>ה</strong><br>Feeling adjectives agree with the subject in gender.',
-      sentence: 'הִיא עֲיֵפָה אַחֲרֵי הָעֲבוֹדָה.'
+   },
+   {
+    "en": "White cheese. <em>(Cheese)</em>",
+    "pre": "",
+    "post": "לְבָנָה.",
+    "options": [
+     "מוֹשָׁב",
+     "גְּבִינָה",
+     "דָּבָר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Cheese</strong>",
+    "feedback": {
+     "rule": "<strong>גְּבִינָה</strong> = Cheese",
+     "sentence": "גְּבִינָה לְבָנָה."
     }
-  },
-
-  // 5 — feeling adjective M agreement
-  {
-    en:      '<em>He</em> is happy today.',
-    pre:     '<span class="subject-hl">הוּא</span>',
-    post:    'הַיּוֹם.',
-    options: ['שְׂמֵחָה', 'שְׂמֵחִים', 'שָׂמֵחַ'],
-    correct: 2,
-    hint: '<span class="hint-he">הוּא</span> = He · ♂ → masculine adjective',
-    feedback: {
-      rule: 'הוּא → <strong>שָׂמֵחַ</strong>.<br>♂ שָׂמֵחַ · ♀ שְׂמֵחָה<br>⚠️ ends in ח (guttural) — no schwa added in feminine, just ָה.',
-      sentence: 'הוּא שָׂמֵחַ הַיּוֹם.'
+   },
+   {
+    "en": "Bread with jam. <em>(Jam)</em>",
+    "pre": "לֶחֶם עִם",
+    "post": ".",
+    "options": [
+     "רִיבָּה",
+     "אוֹכֶל",
+     "דָּבָר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Jam</strong>",
+    "feedback": {
+     "rule": "<strong>רִיבָּה</strong> = Jam",
+     "sentence": "לֶחֶם עִם רִיבָּה."
     }
-  },
-
-  // 6 — כְּבָר vs עוֹד
-  {
-    en:      'He <em>already</em> came home.',
-    pre:     'הוּא',
-    post:    'חָזַר הַבַּיְתָה.',
-    options: ['עוֹד', 'רַק', 'כְּבָר'],
-    correct: 2,
-    hint: 'Action completed before expected = <strong>כְּבָר</strong> = already',
-    feedback: {
-      rule: 'הוּא <strong>כְּבָר</strong> חָזַר = He already came back.<br>כְּבָר = already · עוֹד = still/yet/more<br>עוֹד לֹא = not yet',
-      sentence: 'הוּא כְּבָר חָזַר הַבַּיְתָה.'
+   },
+   {
+    "en": "Why are you (m) here? <em>(Why?)</em>",
+    "pre": "",
+    "post": "אַתָּה פֹּה?",
+    "options": [
+     "מְאוֹד",
+     "שׁוֹתֶה",
+     "לָמָּה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Why?</strong>",
+    "feedback": {
+     "rule": "<strong>לָמָּה</strong> = Why?",
+     "sentence": "לָמָּה אַתָּה פֹּה?"
     }
-  },
-
-  // 7 — חוֹלֶה/חוֹלָה pattern (same as רוֹצֶה/רוֹצָה)
-  {
-    en:      '<em>She</em> is sick and not coming to work.',
-    pre:     '<span class="subject-hl">הִיא</span>',
-    post:    'וְלֹא בָּאָה לָעֲבוֹדָה.',
-    options: ['חוֹלֶה', 'חוֹלִים', 'חוֹלָה'],
-    correct: 2,
-    hint: '<span class="hint-he">הִיא</span> = She · ♀ · same vowel pattern as רוֹצָה!',
-    feedback: {
-      rule: 'הִיא → <strong>חוֹלָה</strong> (kamatz).<br>♂ חוֹלֶה (tsere) · ♀ חוֹלָה (kamatz)<br>Same pattern: ♂ רוֹצֶה · ♀ רוֹצָה · ♂ חוֹלֶה · ♀ חוֹלָה',
-      sentence: 'הִיא חוֹלָה וְלֹא בָּאָה לָעֲבוֹדָה.'
+   },
+   {
+    "en": "This is a new cinema. <em>(Cinema)</em>",
+    "pre": "זֶה",
+    "post": "חָדָשׁ.",
+    "options": [
+     "רִיבָּה",
+     "קוֹלְנוֹעַ",
+     "לֶחֶם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Cinema</strong>",
+    "feedback": {
+     "rule": "<strong>קוֹלְנוֹעַ</strong> = Cinema",
+     "sentence": "זֶה קוֹלְנוֹעַ חָדָשׁ."
     }
-  },
-
-  // 8 — שׁוּם vs אֵין (common German-speaker error)
-  {
-    en:      'There is <em>no</em> bread today.',
-    pre:     '',
-    post:    'לֶחֶם הַיּוֹם.',
-    options: ['שׁוּם', 'לֹא', 'אֵין'],
-    correct: 2,
-    hint: '"There is no bread" = existence negation → <strong>אֵין</strong>',
-    feedback: {
-      rule: '<strong>אֵין</strong> לֶחֶם = There is no bread.<br>⚠️ Key distinction for German speakers:<br>אֵין = es gibt kein (existential: there is no)<br>שׁוּם = kein (within a sentence: I eat no...)<br>הוּא לֹא אוֹכֵל שׁוּם לֶחֶם = He eats no bread',
-      sentence: 'אֵין לֶחֶם הַיּוֹם.'
+   },
+   {
+    "en": "Happy New Year! <em>(Year)</em>",
+    "pre": "",
+    "post": "טוֹבָה!",
+    "options": [
+     "שָׁנָה",
+     "דָּבָר",
+     "מוֹשָׁב"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Year</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁנָה</strong> = Year",
+     "sentence": "שָׁנָה טוֹבָה!"
     }
-  },
-
-  // 9 — בָּרִיא/בְּרִיאָה
-  {
-    en:      '<em>She</em> is healthy and happy.',
-    pre:     '<span class="subject-hl">הִיא</span>',
-    post:    'וּשְׂמֵחָה.',
-    options: ['בָּרִיא', 'בְּרִיאִים', 'בְּרִיאָה'],
-    correct: 2,
-    hint: '<span class="hint-he">הִיא</span> = She · ♀ → feminine adjective',
-    feedback: {
-      rule: 'הִיא → <strong>בְּרִיאָה</strong>.<br>♂ בָּרִיא · ♀ בְּרִיאָ<strong>ה</strong><br>The vowel under ב shifts: בָּ (kamatz) → בְּ (shva) in feminine.',
-      sentence: 'הִיא בְּרִיאָה וּשְׂמֵחָה.'
+   },
+   {
+    "en": "White bread. <em>(White (m))</em>",
+    "pre": "לֶחֶם",
+    "post": ".",
+    "options": [
+     "שָׁחוֹר",
+     "מוֹשָׁב",
+     "לָבָן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>White (m)</strong>",
+    "feedback": {
+     "rule": "<strong>לָבָן</strong> = White (m)<br>♂ לָבָן · ♀ לְבָנָה",
+     "sentence": "לֶחֶם לָבָן."
     }
-  },
-
-]
-  }
+   },
+   {
+    "en": "Black coffee. <em>(Black (m))</em>",
+    "pre": "קָפֶה",
+    "post": ".",
+    "options": [
+     "לָבָן",
+     "שָׁחוֹר",
+     "יֵשׁ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Black (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁחוֹר</strong> = Black (m)<br>♂ שָׁחוֹר · ♀ שְׁחוֹרָה",
+     "sentence": "קָפֶה שָׁחוֹר."
+    }
+   },
+   {
+    "en": "I love Israeli food. <em>(Food)</em>",
+    "pre": "אֲנִי אוֹהֵב",
+    "post": "יִשְׂרְאֵלִי.",
+    "options": [
+     "לֶחֶם",
+     "אוֹכֶל",
+     "חֶמְאָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Food</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹכֶל</strong> = Food",
+     "sentence": "אֲנִי אוֹהֵב אוֹכֶל יִשְׂרְאֵלִי."
+    }
+   },
+   {
+    "en": "He drinks coffee. <em>(Drinks (m))</em>",
+    "pre": "הוּא",
+    "post": "קָפֶה.",
+    "options": [
+     "אוֹהֵב",
+     "לָמָּה",
+     "שׁוֹתֶה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Drinks (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שׁוֹתֶה</strong> = Drinks (m)<br>♂ שׁוֹתֶה · ♀ שׁוֹתָה",
+     "sentence": "הוּא שׁוֹתֶה קָפֶה."
+    }
+   },
+   {
+    "en": "I like cheese. <em>(Loves / Likes (m))</em>",
+    "pre": "אֲנִי",
+    "post": "גְּבִינָה.",
+    "options": [
+     "אוֹהֵב",
+     "שׁוֹתֶה",
+     "לֶחֶם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Loves / Likes (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹהֵב</strong> = Loves / Likes (m)<br>♂ אוֹהֵב · ♀ אוֹהֶבֶת",
+     "sentence": "אֲנִי אוֹהֵב גְּבִינָה."
+    }
+   },
+   {
+    "en": "Coffee without milk. <em>(Without)</em>",
+    "pre": "קָפֶה",
+    "post": "חָלָב.",
+    "options": [
+     "בְּלִי",
+     "שָׁנָה",
+     "שׁוֹתֶה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Without</strong>",
+    "feedback": {
+     "rule": "<strong>בְּלִי</strong> = Without",
+     "sentence": "קָפֶה בְּלִי חָלָב."
+    }
+   },
+   {
+    "en": "What is there? Nothing. <em>(Nothing)</em>",
+    "pre": "מָה יֵשׁ?",
+    "post": ".",
+    "options": [
+     "שׁוֹתֶה",
+     "לָבָן",
+     "כְּלוּם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Nothing</strong>",
+    "feedback": {
+     "rule": "<strong>כְּלוּם</strong> = Nothing",
+     "sentence": "מָה יֵשׁ? כְּלוּם."
+    }
+   },
+   {
+    "en": "Very good! <em>(Very)</em>",
+    "pre": "טוֹב",
+    "post": "!",
+    "options": [
+     "לָמָּה",
+     "מְאוֹד",
+     "אוֹכֶל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Very</strong>",
+    "feedback": {
+     "rule": "<strong>מְאוֹד</strong> = Very",
+     "sentence": "טוֹב מְאוֹד!"
+    }
+   },
+   {
+    "en": "There is bread and butter. <em>(There is / There are)</em>",
+    "pre": "",
+    "post": "לֶחֶם וְחֶמְאָה.",
+    "options": [
+     "אֵין",
+     "יֵשׁ",
+     "לָמָּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>There is / There are</strong>",
+    "feedback": {
+     "rule": "<strong>יֵשׁ</strong> = There is / There are<br>יֵשׁ never changes (m, f, plural)<br>יֵשׁ לִי = I have",
+     "sentence": "יֵשׁ לֶחֶם וְחֶמְאָה."
+    }
+   },
+   {
+    "en": "There is no butter. <em>(There isn't / There aren't)</em>",
+    "pre": "",
+    "post": "חֶמְאָה.",
+    "options": [
+     "אֵין",
+     "יֵשׁ",
+     "גְּבִינָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>There isn't / There aren't</strong>",
+    "feedback": {
+     "rule": "<strong>אֵין</strong> = There isn't / There aren't<br>אֵין never changes<br>אֵין לִי = I don't have",
+     "sentence": "אֵין חֶמְאָה."
+    }
+   },
+   {
+    "en": "This is a good thing. <em>(Thing / Word)</em>",
+    "pre": "זֶה",
+    "post": "טוֹב.",
+    "options": [
+     "קוֹלְנוֹעַ",
+     "דָּבָר",
+     "רִיבָּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Thing / Word</strong>",
+    "feedback": {
+     "rule": "<strong>דָּבָר</strong> = Thing / Word<br>Also in the book list:<br>אֵין דָּבָר = never mind (לֹא חָשׁוּב)<br>שׁוּם דָּבָר = nothing (כְּלוּם)<br>כָּל דָּבָר = everything (הַכֹּל)",
+     "sentence": "זֶה דָּבָר טוֹב."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1271,7 +1704,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1518,7 +1951,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

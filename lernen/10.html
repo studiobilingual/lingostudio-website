@@ -808,344 +808,778 @@ footer{
 <script>
 const LESSON_N = 10;
 const LESSON_DATA = {
-"shiur10_ex1":{
-    id:"shiur10_ex1",next:"shiur10_ex2",
-    name:"\u05dc\u05b4\u05d9, \u05dc\u05b0\u05da\u05b8, \u05dc\u05d5\u05b9, \u05dc\u05b8\u05d4\u05bc",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 10 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-
-  // ── INDIRECT OBJECT PRONOUNS — 9 cards ───────────────────────────
-  {
-    he: 'לִי', translit: 'li', en: 'To me / For me',
-    example: 'הוּא נוֹתֵן לִי סֵפֶר.', exampleEn: 'He gives me a book.',
-    pos: 'prep', gender: null,
-    tip: 'לְ + pronouns = to/for me/you/him...\nFull table:\n<span class="tip-he">לִי · לְךָ · לָךְ · לוֹ · לָהּ</span>\n<span class="tip-he">לָנוּ · לָכֶם · לָהֶם · לָהֶן</span>',
-    isReview: false
-  },
-  {
-    he: 'לְךָ', translit: 'le-KHA', en: 'To you (m)',
-    example: 'אֲנִי אוֹמֵר לְךָ מַשֶּׁהוּ חָשׁוּב.', exampleEn: 'I am telling you something important.',
-    pos: 'prep', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'לָךְ', translit: 'lakh', en: 'To you (f)',
-    example: 'הִיא שׁוֹלַחַת לָךְ מַתָּנָה.', exampleEn: 'She is sending you a gift.',
-    pos: 'prep', gender: 'F',
-    tip: '⚠️ לְךָ (m) vs לָךְ (f)\n♂ לְ<strong>ךָ</strong> (with kamatz under ך)\n♀ לָ<strong>ךְ</strong> (kamatz under ל, ך with no vowel)\nListen carefully — sounds similar!',
-    isReview: false
-  },
-  {
-    he: 'לוֹ', translit: 'lo', en: 'To him',
-    example: 'הִיא כּוֹתֶבֶת לוֹ מִכְתָּב.', exampleEn: 'She writes him a letter.',
-    pos: 'prep', gender: 'M',
-    tip: '⚠️ לוֹ = to him · לֹא = no/not\nSame sound! Context tells them apart:\nהִיא אוֹמֶרֶת <span class="tip-he">לוֹ</span> שָׁלוֹם = She says hello to him\nהִיא <span class="tip-he">לֹא</span> בָּאָה = She is not coming',
-    isReview: false
-  },
-  {
-    he: 'לָהּ', translit: 'la', en: 'To her',
-    example: 'הוּא מְסַפֵּר לָהּ סִיפּוּר.', exampleEn: 'He tells her a story.',
-    pos: 'prep', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'לָנוּ', translit: 'la-NU', en: 'To us',
-    example: 'הַמּוֹרָה מַרְאָה לָנוּ תְּמוּנוֹת.', exampleEn: 'The teacher shows us pictures.',
-    pos: 'prep', gender: null, tip: null, isReview: false
-  },
-  {
-    he: 'לָכֶם', translit: 'la-KHEM', en: 'To you (m.pl)',
-    example: 'אֲנִי שׁוֹלֵחַ לָכֶם אֶת הַחוֹבֶרֶת.', exampleEn: 'I am sending you (pl) the booklet.',
-    pos: 'prep', gender: 'M',
-    tip: 'Plural forms:\n<span class="tip-he">לָכֶם</span> = to you (m.pl)\n<span class="tip-he">לָכֶן</span> = to you (f.pl)\n<span class="tip-he">לָהֶם</span> = to them (m)\n<span class="tip-he">לָהֶן</span> = to them (f)',
-    isReview: false
-  },
-  {
-    he: 'לָהֶם', translit: 'la-HEM', en: 'To them (m)',
-    example: 'הִיא נוֹתֶנֶת לָהֶם עֲצָה טוֹבָה.', exampleEn: 'She gives them good advice.',
-    pos: 'prep', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'לָהֶן', translit: 'la-HEN', en: 'To them (f)',
-    example: 'הוּא אוֹמֵר לָהֶן שָׁלוֹם.', exampleEn: 'He says hello to them (f).',
-    pos: 'prep', gender: 'F', tip: null, isReview: false
-  },
-
-  // ── VERBS OF TRANSFER — 6 cards ──────────────────────────────────
-  {
-    he: 'נוֹתֵן', translit: 'no-TEN', en: 'Gives (m)',
-    example: 'הוּא נוֹתֵן לִי מַתָּנָה.', exampleEn: 'He gives me a gift.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">נוֹתֵן</span> · ♀ <span class="tip-he">נוֹתֶנֶת</span>\nVerbs of transfer always take לְ + pronoun:\nהוּא נוֹתֵן <span class="tip-he">לִי</span> = he gives <span class="tip-he">me</span>',
-    isReview: false
-  },
-  {
-    he: 'שׁוֹלֵחַ', translit: 'sho-LE-akh', en: 'Sends (m)',
-    example: 'אֲנִי שׁוֹלֵחַ לְךָ הוֹדָעָה.', exampleEn: 'I am sending you a message.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">שׁוֹלֵחַ</span> · ♀ <span class="tip-he">שׁוֹלַחַת</span>',
-    isReview: false
-  },
-  {
-    he: 'אוֹמֵר', translit: 'o-MER', en: 'Says / Tells (m)',
-    example: 'הִיא אוֹמֶרֶת לוֹ שָׁלוֹם.', exampleEn: 'She says hello to him.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">אוֹמֵר</span> · ♀ <span class="tip-he">אוֹמֶרֶת</span>\nאוֹמֵר ל = says to (someone)\nאוֹמֵר שֶׁ = says that...',
-    isReview: false
-  },
-  {
-    he: 'מְסַפֵּר', translit: 'me-sa-PER', en: 'Tells / Narrates (m)',
-    example: 'הוּא מְסַפֵּר לָנוּ סִיפּוּר.', exampleEn: 'He tells us a story.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">מְסַפֵּר</span> · ♀ <span class="tip-he">מְסַפֶּרֶת</span>\nPi\'el binyan — note dagesh in פּ\nמְסַפֵּר ל = tells (to) someone',
-    isReview: false
-  },
-  {
-    he: 'כּוֹתֵב', translit: 'ko-TEV', en: 'Writes (m)',
-    example: 'הִיא כּוֹתֶבֶת לָהּ מִכְתָּב.', exampleEn: 'She writes her a letter.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">כּוֹתֵב</span> · ♀ <span class="tip-he">כּוֹתֶבֶת</span>',
-    isReview: false
-  },
-  {
-    he: 'מַרְאֶה', translit: 'mar-E', en: 'Shows (m)',
-    example: 'הוּא מַרְאֶה לָהֶם אֶת הַמָּקוֹם.', exampleEn: 'He shows them the place.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">מַרְאֶה</span> · ♀ <span class="tip-he">מַרְאָה</span>\n⚠️ Hif\'il binyan from root ראה\nSame pattern as irregular: ends in ה',
-    isReview: false
-  },
-
-  // ── USEFUL NOUNS — 3 cards ────────────────────────────────────────
-  {
-    he: 'מַתָּנָה', translit: 'ma-ta-NA', en: 'Gift / Present',
-    example: 'הוּא קוֹנֶה לָהּ מַתָּנָה יָפָה.', exampleEn: 'He buys her a beautiful gift.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'מִכְתָּב', translit: 'mikh-TAV', en: 'Letter',
-    example: 'הִיא שׁוֹלַחַת לִי מִכְתָּב.', exampleEn: 'She sends me a letter.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'סִיפּוּר', translit: 'si-PUR', en: 'Story',
-    example: 'הוּא מְסַפֵּר לָהֶן סִיפּוּר יָפֶה.', exampleEn: 'He tells them a beautiful story.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-
-
-]
-  },
-  "shiur10_ex2":{
-    id:"shiur10_ex2",next:"shiur10_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 10 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  // מוסחים משיעורים 1-9 בלבד ✓ — מוסחים קרובים בקטגוריה
-
-  {
-    he: 'לִי', translit: 'li',
-    correct: 'To me / For me',
-    options: ['To me / For me', 'To you (m)', 'To him', 'To her'],
-    example: 'הוּא נוֹתֵן לִי מַתָּנָה.',
-    hint: 'First person singular indirect object'
-  },
-  {
-    he: 'לָהּ', translit: 'la',
-    correct: 'To her',
-    options: ['To her', 'To him', 'To you (f)', 'To them (f)'],
-    example: 'הוּא שׁוֹלֵחַ לָהּ מִכְתָּב.',
-    hint: 'לוֹ = to him · לָהּ = to her — one letter difference!'
-  },
-  {
-    he: 'נוֹתֵן', translit: 'no-TEN',
-    correct: 'Gives (m)',
-    options: ['Gives (m)', 'Sends (m)', 'Shows (m)', 'Tells (m)'],
-    example: 'הוּא נוֹתֵן לָהּ מַתָּנָה.',
-    hint: '♂ נוֹתֵן · ♀ נוֹתֶנֶת'
-  },
-  {
-    he: 'לְךָ', translit: 'le-KHA',
-    correct: 'To you (m)',
-    options: ['To you (m)', 'To you (f)', 'To me', 'To him'],
-    example: 'אֲנִי אוֹמֵר לְךָ מַשֶּׁהוּ.',
-    hint: '⚠️ לְךָ (m) vs לָךְ (f) — vowel under ל changes'
-  },
-  {
-    he: 'אוֹמֵר', translit: 'o-MER',
-    correct: 'Says / Tells (m)',
-    options: ['Says / Tells (m)', 'Narrates (m)', 'Writes (m)', 'Sends (m)'],
-    example: 'הוּא אוֹמֵר לִי שָׁלוֹם.',
-    hint: '♂ אוֹמֵר · ♀ אוֹמֶרֶת'
-  },
-  {
-    he: 'לָנוּ', translit: 'la-NU',
-    correct: 'To us',
-    options: ['To us', 'To them (m)', 'To you (m.pl)', 'To me'],
-    example: 'הַמּוֹרָה מַרְאָה לָנוּ תְּמוּנוֹת.',
-    hint: 'נוּ suffix = us · like אֲנַחְנוּ'
-  },
-  {
-    he: 'מְסַפֵּר', translit: 'me-sa-PER',
-    correct: 'Tells / Narrates (m)',
-    options: ['Tells / Narrates (m)', 'Says (m)', 'Writes (m)', 'Shows (m)'],
-    example: 'הוּא מְסַפֵּר לָנוּ סִיפּוּר.',
-    hint: 'Pi\'el binyan — dagesh in פּ · ♀ מְסַפֶּרֶת'
-  },
-  {
-    he: 'לָהֶם', translit: 'la-HEM',
-    correct: 'To them (m)',
-    options: ['To them (m)', 'To them (f)', 'To you (m.pl)', 'To us'],
-    example: 'הִיא נוֹתֶנֶת לָהֶם עֲצָה.',
-    hint: 'לָהֶם (m.pl) · לָהֶן (f.pl) — ם vs ן'
-  },
-  {
-    he: 'שׁוֹלֵחַ', translit: 'sho-LE-akh',
-    correct: 'Sends (m)',
-    options: ['Sends (m)', 'Gives (m)', 'Shows (m)', 'Brings (m)'],
-    example: 'אֲנִי שׁוֹלֵחַ לְךָ הוֹדָעָה.',
-    hint: '♂ שׁוֹלֵחַ · ♀ שׁוֹלַחַת'
-  },
-  {
-    he: 'מַרְאֶה', translit: 'mar-E',
-    correct: 'Shows (m)',
-    options: ['Shows (m)', 'Gives (m)', 'Tells (m)', 'Sends (m)'],
-    example: 'הוּא מַרְאֶה לָהֶן אֶת הַמָּקוֹם.',
-    hint: 'Hif\'il from root ראה · ♀ מַרְאָה — ends in ה like an irregular'
-  },
-]
-  },
-  "shiur10_ex3":{
-    id:"shiur10_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 10 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  // פורמט חדש: "מי מקבל?" — בחירת מושא עקיף לפי הקשר
-
-  // 1 — לִי (I receive)
-  {
-    en:      'He gives <em>me</em> a gift.',
-    pre:     'הוּא נוֹתֵן',
-    post:    'מַתָּנָה.',
-    options: ['לוֹ', 'לִי', 'לָהּ'],
-    correct: 1,
-    hint: '"gives me" → I receive → <strong>לִי</strong>',
-    feedback: {
-      rule: 'הוּא נוֹתֵן <strong>לִי</strong> מַתָּנָה = He gives me a gift.<br>לִי = to me / for me (1st person singular)<br>Pattern: verb + לְ-pronoun + object',
-      sentence: 'הוּא נוֹתֵן לִי מַתָּנָה.'
+ "shiur10_ex1": {
+  "id": "shiur10_ex1",
+  "next": "shiur10_ex2",
+  "name": "בְּבֵית הַקָּפֶה",
+  "pill": "שיעור 10 · תרגיל 1",
+  "cards": [
+   {
+    "he": "מֶלְצַר",
+    "translit": "mel-TSAR",
+    "en": "Waiter",
+    "example": "סְלִיחָה, מֶלְצַר!",
+    "exampleEn": "Excuse me, waiter!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ מֶלְצַר · ♀ מֶלְצָרִית",
+    "isReview": false
+   },
+   {
+    "he": "בְּבַקָּשָׁה",
+    "translit": "be-va-ka-SHA",
+    "en": "Please / You're welcome",
+    "example": "קָפֶה, בְּבַקָּשָׁה.",
+    "exampleEn": "Coffee, please.",
+    "pos": "expression",
+    "gender": null,
+    "tip": "בְּבַקָּשָׁה = please, and also \"here you go\"",
+    "isReview": false
+   },
+   {
+    "he": "חָלָב",
+    "translit": "kha-LAV",
+    "en": "Milk",
+    "example": "קָפֶה עִם חָלָב.",
+    "exampleEn": "Coffee with milk.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִיץ",
+    "translit": "mits",
+    "en": "Juice",
+    "example": "מִיץ, בְּבַקָּשָׁה.",
+    "exampleEn": "Juice, please.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תַּפּוּז",
+    "translit": "ta-PUZ",
+    "en": "Orange",
+    "example": "זֶה תַּפּוּז מִיִּשְׂרָאֵל.",
+    "exampleEn": "This is an orange from Israel.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "מִיץ תַּפּוּזִים = orange juice",
+    "isReview": false
+   },
+   {
+    "he": "אֶשְׁכּוֹלִית",
+    "translit": "esh-ko-LIT",
+    "en": "Grapefruit",
+    "example": "אֲנִי אוֹהֵב אֶשְׁכּוֹלִית.",
+    "exampleEn": "I like grapefruit.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סֵדֶר",
+    "translit": "SE-der",
+    "en": "Order",
+    "example": "פֹּה יֵשׁ סֵדֶר.",
+    "exampleEn": "There is order here.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "בְּסֵדֶר = OK\nAlso in the book list: הַכֹּל בְּסֵדֶר = everything is fine",
+    "isReview": false
+   },
+   {
+    "he": "חוֹדֶשׁ",
+    "translit": "KHO-desh",
+    "en": "Month",
+    "example": "חוֹדֶשׁ טוֹב!",
+    "exampleEn": "Have a good month!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תַּאֲרִיךְ",
+    "translit": "ta-a-RIKH",
+    "en": "Date (calendar)",
+    "example": "מָה הַתַּאֲרִיךְ הַיּוֹם?",
+    "exampleEn": "What is the date today?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רוֹצֶה",
+    "translit": "ro-TSE",
+    "en": "Wants (m)",
+    "example": "אֲנִי רוֹצֶה קָפֶה.",
+    "exampleEn": "I want coffee.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ רוֹצֶה · ♀ רוֹצָה",
+    "isReview": false
+   },
+   {
+    "he": "אַחֵר",
+    "translit": "a-KHER",
+    "en": "Other / Different (m)",
+    "example": "אֲנִי רוֹצֶה מִיץ אַחֵר.",
+    "exampleEn": "I want a different juice.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ אַחֵר · ♀ אַחֶרֶת",
+    "isReview": false
+   },
+   {
+    "he": "קַר",
+    "translit": "kar",
+    "en": "Cold (m)",
+    "example": "הֶחָלָב קַר.",
+    "exampleEn": "The milk is cold.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ קַר · ♀ קָרָה",
+    "isReview": false
+   },
+   {
+    "he": "חַם",
+    "translit": "kham",
+    "en": "Hot / Warm (m)",
+    "example": "קָפֶה חַם.",
+    "exampleEn": "Hot coffee.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ חַם · ♀ חַמָּה",
+    "isReview": false
+   },
+   {
+    "he": "אֵיזֶה",
+    "translit": "E-ze",
+    "en": "Which? (m)",
+    "example": "אֵיזֶה מִיץ אַתָּה רוֹצֶה?",
+    "exampleEn": "Which juice do you (m) want?",
+    "pos": "pronoun",
+    "gender": "M",
+    "tip": "♂ אֵיזֶה · ♀ אֵיזוֹ",
+    "isReview": false
+   },
+   {
+    "he": "אוֹ",
+    "translit": "o",
+    "en": "Or",
+    "example": "קָפֶה אוֹ תֵּה?",
+    "exampleEn": "Coffee or tea?",
+    "pos": "particle",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לִי",
+    "translit": "li",
+    "en": "To me / For me",
+    "example": "זֶה לִי?",
+    "exampleEn": "Is this for me?",
+    "pos": "prep",
+    "gender": null,
+    "tip": "Also in the book list: תֵּן לִי = give me",
+    "isReview": false
+   },
+   {
+    "he": "לְךָ",
+    "translit": "le-KHA",
+    "en": "To you / For you (m)",
+    "example": "זֶה לְךָ.",
+    "exampleEn": "This is for you (m).",
+    "pos": "prep",
+    "gender": "M",
+    "tip": "♂ לְךָ · ♀ לָךְ",
+    "isReview": false
+   },
+   {
+    "he": "לוֹ",
+    "translit": "lo",
+    "en": "To him / For him",
+    "example": "תֵּן לוֹ מִיץ.",
+    "exampleEn": "Give him juice.",
+    "pos": "prep",
+    "gender": "M",
+    "tip": "♂ לוֹ · ♀ לָהּ\n⚠️ לוֹ (to him) sounds like לֹא (no)",
+    "isReview": false
+   },
+   {
+    "he": "זֶה לֹא מְשַׁנֶּה",
+    "translit": "ze lo me-sha-NE",
+    "en": "It doesn't matter",
+    "example": "קַר אוֹ חַם? זֶה לֹא מְשַׁנֶּה.",
+    "exampleEn": "Cold or hot? It doesn't matter.",
+    "pos": "expression",
+    "gender": null,
+    "tip": "From the book list of lesson 10",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur10_ex2": {
+  "id": "shiur10_ex2",
+  "next": "shiur10_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 10 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "מֶלְצַר",
+    "translit": "mel-TSAR",
+    "correct": "Waiter",
+    "options": [
+     "Waiter",
+     "Juice",
+     "Milk",
+     "Month"
+    ],
+    "example": "סְלִיחָה, מֶלְצַר!",
+    "hint": "♂ מֶלְצַר · ♀ מֶלְצָרִית"
+   },
+   {
+    "he": "בְּבַקָּשָׁה",
+    "translit": "be-va-ka-SHA",
+    "correct": "Please / You're welcome",
+    "options": [
+     "Please / You're welcome",
+     "It doesn't matter",
+     "Excuse me / Sorry",
+     "Thank God"
+    ],
+    "example": "קָפֶה, בְּבַקָּשָׁה.",
+    "hint": "בְּבַקָּשָׁה = please, and also \"here you go\""
+   },
+   {
+    "he": "חָלָב",
+    "translit": "kha-LAV",
+    "correct": "Milk",
+    "options": [
+     "Milk",
+     "Order",
+     "Month",
+     "Grapefruit"
+    ],
+    "example": "קָפֶה עִם חָלָב.",
+    "hint": "noun"
+   },
+   {
+    "he": "מִיץ",
+    "translit": "mits",
+    "correct": "Juice",
+    "options": [
+     "Juice",
+     "Waiter",
+     "Grapefruit",
+     "Month"
+    ],
+    "example": "מִיץ, בְּבַקָּשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "תַּפּוּז",
+    "translit": "ta-PUZ",
+    "correct": "Orange",
+    "options": [
+     "Orange",
+     "Waiter",
+     "Month",
+     "Juice"
+    ],
+    "example": "זֶה תַּפּוּז מִיִּשְׂרָאֵל.",
+    "hint": "מִיץ תַּפּוּזִים = orange juice"
+   },
+   {
+    "he": "אֶשְׁכּוֹלִית",
+    "translit": "esh-ko-LIT",
+    "correct": "Grapefruit",
+    "options": [
+     "Grapefruit",
+     "Month",
+     "Waiter",
+     "Juice"
+    ],
+    "example": "אֲנִי אוֹהֵב אֶשְׁכּוֹלִית.",
+    "hint": "noun"
+   },
+   {
+    "he": "סֵדֶר",
+    "translit": "SE-der",
+    "correct": "Order",
+    "options": [
+     "Order",
+     "Waiter",
+     "Date (calendar)",
+     "Milk"
+    ],
+    "example": "פֹּה יֵשׁ סֵדֶר.",
+    "hint": "בְּסֵדֶר = OK"
+   },
+   {
+    "he": "חוֹדֶשׁ",
+    "translit": "KHO-desh",
+    "correct": "Month",
+    "options": [
+     "Month",
+     "Orange",
+     "Waiter",
+     "Milk"
+    ],
+    "example": "חוֹדֶשׁ טוֹב!",
+    "hint": "noun"
+   },
+   {
+    "he": "תַּאֲרִיךְ",
+    "translit": "ta-a-RIKH",
+    "correct": "Date (calendar)",
+    "options": [
+     "Date (calendar)",
+     "Milk",
+     "Juice",
+     "Waiter"
+    ],
+    "example": "מָה הַתַּאֲרִיךְ הַיּוֹם?",
+    "hint": "noun"
+   },
+   {
+    "he": "רוֹצֶה",
+    "translit": "ro-TSE",
+    "correct": "Wants (m)",
+    "options": [
+     "Wants (m)",
+     "Lives (m)",
+     "Stands (m)",
+     "Gets up (m)"
+    ],
+    "example": "אֲנִי רוֹצֶה קָפֶה.",
+    "hint": "♂ רוֹצֶה · ♀ רוֹצָה"
+   },
+   {
+    "he": "אַחֵר",
+    "translit": "a-KHER",
+    "correct": "Other / Different (m)",
+    "options": [
+     "Other / Different (m)",
+     "Hot / Warm (m)",
+     "Cold (m)",
+     "Right / Correct (m)"
+    ],
+    "example": "אֲנִי רוֹצֶה מִיץ אַחֵר.",
+    "hint": "♂ אַחֵר · ♀ אַחֶרֶת"
+   },
+   {
+    "he": "קַר",
+    "translit": "kar",
+    "correct": "Cold (m)",
+    "options": [
+     "Cold (m)",
+     "Other / Different (m)",
+     "Hot / Warm (m)",
+     "Young (m)"
+    ],
+    "example": "הֶחָלָב קַר.",
+    "hint": "♂ קַר · ♀ קָרָה"
+   },
+   {
+    "he": "חַם",
+    "translit": "kham",
+    "correct": "Hot / Warm (m)",
+    "options": [
+     "Hot / Warm (m)",
+     "Other / Different (m)",
+     "Cold (m)",
+     "Big (m)"
+    ],
+    "example": "קָפֶה חַם.",
+    "hint": "♂ חַם · ♀ חַמָּה"
+   },
+   {
+    "he": "אֵיזֶה",
+    "translit": "E-ze",
+    "correct": "Which? (m)",
+    "options": [
+     "Which? (m)",
+     "You (f)",
+     "These",
+     "You (pl. f)"
+    ],
+    "example": "אֵיזֶה מִיץ אַתָּה רוֹצֶה?",
+    "hint": "♂ אֵיזֶה · ♀ אֵיזוֹ"
+   },
+   {
+    "he": "אוֹ",
+    "translit": "o",
+    "correct": "Or",
+    "options": [
+     "Or",
+     "The",
+     "But",
+     "(marks a definite object)"
+    ],
+    "example": "קָפֶה אוֹ תֵּה?",
+    "hint": "particle"
+   },
+   {
+    "he": "לִי",
+    "translit": "li",
+    "correct": "To me / For me",
+    "options": [
+     "To me / For me",
+     "To him / For him",
+     "To you / For you (m)",
+     "After"
+    ],
+    "example": "זֶה לִי?",
+    "hint": "Also in the book list: תֵּן לִי = give me"
+   },
+   {
+    "he": "לְךָ",
+    "translit": "le-KHA",
+    "correct": "To you / For you (m)",
+    "options": [
+     "To you / For you (m)",
+     "To me / For me",
+     "To him / For him",
+     "To / For"
+    ],
+    "example": "זֶה לְךָ.",
+    "hint": "♂ לְךָ · ♀ לָךְ"
+   },
+   {
+    "he": "לוֹ",
+    "translit": "lo",
+    "correct": "To him / For him",
+    "options": [
+     "To him / For him",
+     "To me / For me",
+     "To you / For you (m)",
+     "To / Toward"
+    ],
+    "example": "תֵּן לוֹ מִיץ.",
+    "hint": "♂ לוֹ · ♀ לָהּ"
+   },
+   {
+    "he": "זֶה לֹא מְשַׁנֶּה",
+    "translit": "ze lo me-sha-NE",
+    "correct": "It doesn't matter",
+    "options": [
+     "It doesn't matter",
+     "Please / You're welcome",
+     "Thank you",
+     "Hello / Peace"
+    ],
+    "example": "קַר אוֹ חַם? זֶה לֹא מְשַׁנֶּה.",
+    "hint": "From the book list of lesson 10"
+   }
+  ]
+ },
+ "shiur10_ex3": {
+  "id": "shiur10_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 10 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "Excuse me, waiter! <em>(Waiter)</em>",
+    "pre": "סְלִיחָה,",
+    "post": "!",
+    "options": [
+     "מִיץ",
+     "מֶלְצַר",
+     "תַּפּוּז"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Waiter</strong>",
+    "feedback": {
+     "rule": "<strong>מֶלְצַר</strong> = Waiter<br>♂ מֶלְצַר · ♀ מֶלְצָרִית",
+     "sentence": "סְלִיחָה, מֶלְצַר!"
     }
-  },
-
-  // 2 — לְךָ (you m receive)
-  {
-    en:      'I am telling <em>you (m)</em> something important.',
-    pre:     'אֲנִי אוֹמֵר',
-    post:    'מַשֶּׁהוּ חָשׁוּב.',
-    options: ['לְךָ', 'לָךְ', 'לָנוּ'],
-    correct: 0,
-    hint: '"telling you" — you are male → <strong>לְךָ</strong>',
-    feedback: {
-      rule: 'אֲנִי אוֹמֵר <strong>לְךָ</strong> = I am telling you (m).<br>⚠️ לְךָ (m) vs לָךְ (f) — listen to the vowel under ל:<br>לְ (shva) = masculine · לָ (kamatz) = feminine',
-      sentence: 'אֲנִי אוֹמֵר לְךָ מַשֶּׁהוּ חָשׁוּב.'
+   },
+   {
+    "en": "Coffee, please. <em>(Please / You're welcome)</em>",
+    "pre": "קָפֶה,",
+    "post": ".",
+    "options": [
+     "זֶה לֹא מְשַׁנֶּה",
+     "בְּבַקָּשָׁה",
+     "מִיץ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Please / You're welcome</strong>",
+    "feedback": {
+     "rule": "<strong>בְּבַקָּשָׁה</strong> = Please / You're welcome<br>בְּבַקָּשָׁה = please, and also \"here you go\"",
+     "sentence": "קָפֶה, בְּבַקָּשָׁה."
     }
-  },
-
-  // 3 — לָךְ (you f receive)
-  {
-    en:      'She is sending <em>you (f)</em> a gift.',
-    pre:     'הִיא שׁוֹלַחַת',
-    post:    'מַתָּנָה.',
-    options: ['לְךָ', 'לִי', 'לָךְ'],
-    correct: 2,
-    hint: '"sending you" — you are female → <strong>לָךְ</strong>',
-    feedback: {
-      rule: 'הִיא שׁוֹלַחַת <strong>לָךְ</strong> מַתָּנָה = She sends you (f) a gift.<br>לָךְ = kamatz under ל + ך with no vowel<br>לְךָ = shva under ל + ך with kamatz',
-      sentence: 'הִיא שׁוֹלַחַת לָךְ מַתָּנָה.'
+   },
+   {
+    "en": "Coffee with milk. <em>(Milk)</em>",
+    "pre": "קָפֶה עִם",
+    "post": ".",
+    "options": [
+     "מֶלְצַר",
+     "חָלָב",
+     "מִיץ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Milk</strong>",
+    "feedback": {
+     "rule": "<strong>חָלָב</strong> = Milk",
+     "sentence": "קָפֶה עִם חָלָב."
     }
-  },
-
-  // 4 — לוֹ vs לֹא (homophone trap)
-  {
-    en:      'She writes <em>him</em> a letter.',
-    pre:     'הִיא כּוֹתֶבֶת',
-    post:    'מִכְתָּב.',
-    options: ['לָהּ', 'לֹא', 'לוֹ'],
-    correct: 2,
-    hint: '"writes him" → he receives → <strong>לוֹ</strong> (not לֹא = no!)',
-    feedback: {
-      rule: 'הִיא כּוֹתֶבֶת <strong>לוֹ</strong> מִכְתָּב = She writes him a letter.<br>⚠️ לוֹ (to him) vs לֹא (no/not) — same sound, different meaning!<br>לוֹ has holam · לֹא has holam + alef — context always clarifies.',
-      sentence: 'הִיא כּוֹתֶבֶת לוֹ מִכְתָּב.'
+   },
+   {
+    "en": "Juice, please. <em>(Juice)</em>",
+    "pre": "",
+    "post": ", בְּבַקָּשָׁה.",
+    "options": [
+     "חָלָב",
+     "מִיץ",
+     "חוֹדֶשׁ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Juice</strong>",
+    "feedback": {
+     "rule": "<strong>מִיץ</strong> = Juice",
+     "sentence": "מִיץ, בְּבַקָּשָׁה."
     }
-  },
-
-  // 5 — לָהּ (her)
-  {
-    en:      'He tells <em>her</em> a story.',
-    pre:     'הוּא מְסַפֵּר',
-    post:    'סִיפּוּר.',
-    options: ['לָהֶן', 'לָהּ', 'לָנוּ'],
-    correct: 1,
-    hint: '"tells her" — singular female → <strong>לָהּ</strong>',
-    feedback: {
-      rule: 'הוּא מְסַפֵּר <strong>לָהּ</strong> סִיפּוּר = He tells her a story.<br>לָהּ = to her (f. singular) · לָהֶן = to them (f. plural)<br>Both start with לָ — ה alone vs הֶן makes the difference.',
-      sentence: 'הוּא מְסַפֵּר לָהּ סִיפּוּר.'
+   },
+   {
+    "en": "This is an orange from Israel. <em>(Orange)</em>",
+    "pre": "זֶה",
+    "post": "מִיִּשְׂרָאֵל.",
+    "options": [
+     "תַּפּוּז",
+     "מֶלְצַר",
+     "חוֹדֶשׁ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Orange</strong>",
+    "feedback": {
+     "rule": "<strong>תַּפּוּז</strong> = Orange<br>מִיץ תַּפּוּזִים = orange juice",
+     "sentence": "זֶה תַּפּוּז מִיִּשְׂרָאֵל."
     }
-  },
-
-  // 6 — לָנוּ (us)
-  {
-    en:      'The teacher shows <em>us</em> pictures.',
-    pre:     'הַמּוֹרָה מַרְאָה',
-    post:    'תְּמוּנוֹת.',
-    options: ['לָהֶם', 'לִי', 'לָנוּ'],
-    correct: 2,
-    hint: '"shows us" → we receive → <strong>לָנוּ</strong>',
-    feedback: {
-      rule: 'הַמּוֹרָה מַרְאָה <strong>לָנוּ</strong> תְּמוּנוֹת = The teacher shows us pictures.<br>לָנוּ = to us · the נוּ suffix = us (like אֲנַחְנוּ)',
-      sentence: 'הַמּוֹרָה מַרְאָה לָנוּ תְּמוּנוֹת.'
+   },
+   {
+    "en": "I like grapefruit. <em>(Grapefruit)</em>",
+    "pre": "אֲנִי אוֹהֵב",
+    "post": ".",
+    "options": [
+     "מֶלְצַר",
+     "סֵדֶר",
+     "אֶשְׁכּוֹלִית"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Grapefruit</strong>",
+    "feedback": {
+     "rule": "<strong>אֶשְׁכּוֹלִית</strong> = Grapefruit",
+     "sentence": "אֲנִי אוֹהֵב אֶשְׁכּוֹלִית."
     }
-  },
-
-  // 7 — לָהֶם vs לָהֶן
-  {
-    en:      'She gives <em>them (m)</em> advice.',
-    pre:     'הִיא נוֹתֶנֶת',
-    post:    'עֲצָה טוֹבָה.',
-    options: ['לָהֶן', 'לָכֶם', 'לָהֶם'],
-    correct: 2,
-    hint: '"gives them" — group is male → <strong>לָהֶם</strong>',
-    feedback: {
-      rule: 'הִיא נוֹתֶנֶת <strong>לָהֶם</strong> עֲצָה = She gives them (m) advice.<br>לָהֶם (m.pl) · לָהֶן (f.pl) · לָכֶם (you m.pl)<br>The ם/ן distinction marks gender in plurals throughout Hebrew.',
-      sentence: 'הִיא נוֹתֶנֶת לָהֶם עֲצָה טוֹבָה.'
+   },
+   {
+    "en": "There is order here. <em>(Order)</em>",
+    "pre": "פֹּה יֵשׁ",
+    "post": ".",
+    "options": [
+     "מִיץ",
+     "אֶשְׁכּוֹלִית",
+     "סֵדֶר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Order</strong>",
+    "feedback": {
+     "rule": "<strong>סֵדֶר</strong> = Order<br>בְּסֵדֶר = OK<br>Also in the book list: הַכֹּל בְּסֵדֶר = everything is fine",
+     "sentence": "פֹּה יֵשׁ סֵדֶר."
     }
-  },
-
-  // 8 — verb choice: אוֹמֵר vs כּוֹתֵב
-  {
-    en:      'He <em>says</em> to me: "Shalom!"',
-    pre:     'הוּא',
-    post:    'לִי: "שָׁלוֹם!"',
-    options: ['כּוֹתֵב', 'מַרְאֶה', 'אוֹמֵר'],
-    correct: 2,
-    hint: 'Spoken words → <strong>אוֹמֵר</strong> = says',
-    feedback: {
-      rule: 'הוּא <strong>אוֹמֵר</strong> לִי "שָׁלוֹם" = He says "Shalom" to me.<br>אוֹמֵר = says/tells (spoken) · כּוֹתֵב = writes · מְסַפֵּר = narrates/tells a story<br>All take לְ + pronoun for the recipient.',
-      sentence: 'הוּא אוֹמֵר לִי: "שָׁלוֹם!"'
+   },
+   {
+    "en": "Have a good month! <em>(Month)</em>",
+    "pre": "",
+    "post": "טוֹב!",
+    "options": [
+     "חָלָב",
+     "חוֹדֶשׁ",
+     "אֶשְׁכּוֹלִית"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Month</strong>",
+    "feedback": {
+     "rule": "<strong>חוֹדֶשׁ</strong> = Month",
+     "sentence": "חוֹדֶשׁ טוֹב!"
     }
-  },
-
-  // 9 — full sentence: verb + indirect object + direct object
-  {
-    en:      'I am sending <em>them (f)</em> the booklet.',
-    pre:     'אֲנִי שׁוֹלֵחַ',
-    post:    'אֶת הַחוֹבֶרֶת.',
-    options: ['לָהֶם', 'לָכֶן', 'לָהֶן'],
-    correct: 2,
-    hint: '"sending them" — group is female → <strong>לָהֶן</strong>',
-    feedback: {
-      rule: 'אֲנִי שׁוֹלֵחַ <strong>לָהֶן</strong> אֶת הַחוֹבֶרֶת = I send them (f) the booklet.<br>Full table of 3rd person:<br>לוֹ (m.sg) · לָהּ (f.sg) · לָהֶם (m.pl) · לָהֶן (f.pl)',
-      sentence: 'אֲנִי שׁוֹלֵחַ לָהֶן אֶת הַחוֹבֶרֶת.'
+   },
+   {
+    "en": "I want coffee. <em>(Wants (m))</em>",
+    "pre": "אֲנִי",
+    "post": "קָפֶה.",
+    "options": [
+     "רוֹצֶה",
+     "אוֹ",
+     "אַחֵר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Wants (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רוֹצֶה</strong> = Wants (m)<br>♂ רוֹצֶה · ♀ רוֹצָה",
+     "sentence": "אֲנִי רוֹצֶה קָפֶה."
     }
-  },
-
-]
-  }
+   },
+   {
+    "en": "I want a different juice. <em>(Other / Different (m))</em>",
+    "pre": "אֲנִי רוֹצֶה מִיץ",
+    "post": ".",
+    "options": [
+     "קַר",
+     "אַחֵר",
+     "חַם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Other / Different (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אַחֵר</strong> = Other / Different (m)<br>♂ אַחֵר · ♀ אַחֶרֶת",
+     "sentence": "אֲנִי רוֹצֶה מִיץ אַחֵר."
+    }
+   },
+   {
+    "en": "The milk is cold. <em>(Cold (m))</em>",
+    "pre": "הֶחָלָב",
+    "post": ".",
+    "options": [
+     "חַם",
+     "קַר",
+     "אַחֵר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Cold (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קַר</strong> = Cold (m)<br>♂ קַר · ♀ קָרָה",
+     "sentence": "הֶחָלָב קַר."
+    }
+   },
+   {
+    "en": "Hot coffee. <em>(Hot / Warm (m))</em>",
+    "pre": "קָפֶה",
+    "post": ".",
+    "options": [
+     "אַחֵר",
+     "קַר",
+     "חַם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Hot / Warm (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חַם</strong> = Hot / Warm (m)<br>♂ חַם · ♀ חַמָּה",
+     "sentence": "קָפֶה חַם."
+    }
+   },
+   {
+    "en": "Which juice do you (m) want? <em>(Which? (m))</em>",
+    "pre": "",
+    "post": "מִיץ אַתָּה רוֹצֶה?",
+    "options": [
+     "בְּבַקָּשָׁה",
+     "חָלָב",
+     "אֵיזֶה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Which? (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אֵיזֶה</strong> = Which? (m)<br>♂ אֵיזֶה · ♀ אֵיזוֹ",
+     "sentence": "אֵיזֶה מִיץ אַתָּה רוֹצֶה?"
+    }
+   },
+   {
+    "en": "Coffee or tea? <em>(Or)</em>",
+    "pre": "קָפֶה",
+    "post": "תֵּה?",
+    "options": [
+     "לְךָ",
+     "זֶה לֹא מְשַׁנֶּה",
+     "אוֹ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Or</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹ</strong> = Or",
+     "sentence": "קָפֶה אוֹ תֵּה?"
+    }
+   },
+   {
+    "en": "Is this for me? <em>(To me / For me)</em>",
+    "pre": "זֶה",
+    "post": "?",
+    "options": [
+     "לוֹ",
+     "לְךָ",
+     "לִי"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>To me / For me</strong>",
+    "feedback": {
+     "rule": "<strong>לִי</strong> = To me / For me<br>Also in the book list: תֵּן לִי = give me",
+     "sentence": "זֶה לִי?"
+    }
+   },
+   {
+    "en": "This is for you (m). <em>(To you / For you (m))</em>",
+    "pre": "זֶה",
+    "post": ".",
+    "options": [
+     "לְךָ",
+     "לוֹ",
+     "לִי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>To you / For you (m)</strong>",
+    "feedback": {
+     "rule": "<strong>לְךָ</strong> = To you / For you (m)<br>♂ לְךָ · ♀ לָךְ",
+     "sentence": "זֶה לְךָ."
+    }
+   },
+   {
+    "en": "Give him juice. <em>(To him / For him)</em>",
+    "pre": "תֵּן",
+    "post": "מִיץ.",
+    "options": [
+     "לִי",
+     "לוֹ",
+     "לְךָ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>To him / For him</strong>",
+    "feedback": {
+     "rule": "<strong>לוֹ</strong> = To him / For him<br>♂ לוֹ · ♀ לָהּ<br>⚠️ לוֹ (to him) sounds like לֹא (no)",
+     "sentence": "תֵּן לוֹ מִיץ."
+    }
+   },
+   {
+    "en": "Cold or hot? It doesn't matter. <em>(It doesn't matter)</em>",
+    "pre": "קַר אוֹ חַם?",
+    "post": ".",
+    "options": [
+     "בְּבַקָּשָׁה",
+     "זֶה לֹא מְשַׁנֶּה",
+     "לִי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>It doesn't matter</strong>",
+    "feedback": {
+     "rule": "<strong>זֶה לֹא מְשַׁנֶּה</strong> = It doesn't matter<br>From the book list of lesson 10",
+     "sentence": "קַר אוֹ חַם? זֶה לֹא מְשַׁנֶּה."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1254,7 +1688,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1501,7 +1935,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

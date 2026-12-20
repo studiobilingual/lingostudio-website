@@ -808,401 +808,658 @@ footer{
 <script>
 const LESSON_N = 18;
 const LESSON_DATA = {
-"shiur18_ex1":{
-    id:"shiur18_ex1",next:"shiur18_ex2",
-    name:"\u05d9\u05b4\u05e9\u05b0\u05c2\u05e8\u05b0\u05d0\u05b5\u05dc\u05b4\u05d9\u05dd",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 18 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'חָכָם',
-    translit: 'kha-KHAM',
-    en: 'Smart / Wise (m)',
-    example: 'דָּן חָכָם - הוּא לוֹמֵד מַהֵר.',
-    exampleEn: 'Dan is smart - he learns fast.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: חָכָם / F: חֲכָמָה / pl: חֲכָמִים\nOpposite: טִיפֵּשׁ = foolish\nחֶכְמָה = wisdom (noun)',
-    isReview: false
-  },
-  {
-    he: 'גָּבוֹהַּ',
-    translit: 'ga-VO-ah',
-    en: 'Tall / High (m)',
-    example: 'דָּן גָּבוֹהַּ - הוּא מֵאָה וּשְׁמוֹנִים סֶנְטִימֶטֶר.',
-    exampleEn: 'Dan is tall - he is 180 cm.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: גָּבוֹהַּ / F: גְּבוֹהָה / pl: גְּבוֹהִים\nOpposite: נָמוּךְ = short\nגּוֹבַהּ = height (noun)',
-    isReview: false
-  },
-  {
-    he: 'נָמוּךְ',
-    translit: 'na-MUKH',
-    en: 'Short / Low (m)',
-    example: 'הַוִּילוֹן נָמוּךְ - לֹא מְכַסֶּה אֶת הַחַלּוֹן.',
-    exampleEn: 'The curtain is short - it does not cover the window.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: נָמוּךְ / F: נְמוּכָה\nOpposite: גָּבוֹהַּ = tall/high',
-    isReview: false
-  },
-  {
-    he: 'רָחוֹק',
-    translit: 'ra-KHOK',
-    en: 'Far (m)',
-    example: 'הַקִּיבּוּץ רָחוֹק מִתֵּל אָבִיב.',
-    exampleEn: 'The kibbutz is far from Tel Aviv.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: רָחוֹק / F: רְחוֹקָה\nOpposite: קָרוֹב = near\nמֵרָחוֹק = from afar',
-    isReview: false
-  },
-  {
-    he: 'קָרוֹב',
-    translit: 'ka-ROV',
-    en: 'Near / Close (m)',
-    example: 'הַחַוָּה קְרוֹבָה לַכְּפָר.',
-    exampleEn: 'The farm is close to the village.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: קָרוֹב / F: קְרוֹבָה / pl: קְרוֹבִים\nקְרוֹבַת מִשְׁפָּחָה = relative\nOpposite: רָחוֹק',
-    isReview: false
-  },
-  {
-    he: 'חַם',
-    translit: 'kham',
-    en: 'Hot (m)',
-    example: 'הַקָּפֶה חַם מְאוֹד - זְהִירוּת!',
-    exampleEn: 'The coffee is very hot - careful!',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: חַם / F: חַמָּה / pl: חַמִּים\nOpposite: קַר = cold\nחוֹם = heat (noun)',
-    isReview: false
-  },
-  {
-    he: 'קַר',
-    translit: 'kar',
-    en: 'Cold (m)',
-    example: 'הַלַּיְלָה קַר בַּחוּץ - קַח מְעִיל.',
-    exampleEn: 'It is cold outside tonight - take a coat.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: קַר / F: קָרָה\nOpposite: חַם\nקוֹר = cold/frost (noun)',
-    isReview: false
-  },
-  {
-    he: 'חָדָשׁ',
-    translit: 'kha-DASH',
-    en: 'New (m)',
-    example: 'דָּן קָנָה מְכוֹנִית חֲדָשָׁה.',
-    exampleEn: 'Dan bought a new car.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: חָדָשׁ / F: חֲדָשָׁה / pl: חֲדָשִׁים\nOpposite: יָשָׁן = old\nחֲדָשׁוֹת = news (lit. new things)',
-    isReview: false
-  },
-  {
-    he: 'יָשָׁן',
-    translit: 'ya-SHAN',
-    en: 'Old (m) (objects)',
-    example: 'הַבַּיִת שֶׁל דָּן יָשָׁן אֲבָל יָפֶה.',
-    exampleEn: 'Dan\'s house is old but beautiful.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: יָשָׁן / F: יְשָׁנָה\nFor objects/things (not people!)\nFor old person: זָקֵן (m) / זְקֵנָה (f)\nOpposite: חָדָשׁ',
-    isReview: false
-  },
-  {
-    he: 'אֶפְשָׁר',
-    translit: 'ef-SHAR',
-    en: 'It is possible / Can (impersonal)',
-    example: 'אֶפְשָׁר לִשְׁתּוֹת כָּאן?',
-    exampleEn: 'Is it possible to drink here? / Can I drink here?',
-    pos: 'particle',
-    gender: null,
-    tip: 'אֶפְשָׁר = impersonal "it is possible"\nאֶפְשָׁר לָבוֹא? = Can I come? (polite)\nאִי אֶפְשָׁר = impossible / cannot\nMore polite than יָכוֹל when asking permission',
-    isReview: false
-  },
-  {
-    he: 'אִי אֶפְשָׁר',
-    translit: 'i ef-SHAR',
-    en: 'Impossible / Cannot',
-    example: 'אִי אֶפְשָׁר לִישׁוֹן עִם כָּל הָרַעַשׁ הַזֶּה!',
-    exampleEn: 'It is impossible to sleep with all this noise!',
-    pos: 'particle',
-    gender: null,
-    tip: 'אִי = negation prefix (literary)\nאֶפְשָׁר = possible\nאִי אֶפְשָׁר = impossible/not possible\nVery common in daily speech',
-    isReview: false
-  },
-  {
-    he: 'לִפְעָמִים',
-    translit: 'lif-a-MIM',
-    en: 'Sometimes',
-    example: 'לִפְעָמִים דָּן מְדַבֵּר עִבְרִית בַּחֲלוֹם!',
-    exampleEn: 'Sometimes Dan speaks Hebrew in his dreams!',
-    pos: 'adv',
-    gender: null,
-    tip: 'לִפְעָמִים = sometimes\nפַּעַם = once/time (noun)\nכָּל פַּעַם = every time\nפַּעַם אַחַת = once\nהַרְבֵּה פְּעָמִים = many times',
-    isReview: false
-  },
-  {
-    he: 'צַבָּר',
-    translit: 'tza-BAR',
-    en: 'Sabra (native Israeli)',
-    example: 'תָּמָר הִיא צַבָּרִית - נוֹלְדָה בְּיִשְׂרָאֵל.',
-    exampleEn: 'Tamar is a sabra - she was born in Israel.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'צַבָּר = native Israeli (M)\nצַבָּרִית = native Israeli (F)\nFrom the prickly pear cactus:\nHard outside, sweet inside\nA famous Israeli self-image',
-    isReview: false
-  },
-  {
-    he: 'בְּכָל זֹאת',
-    translit: 'be-KHOL zot',
-    en: 'Nevertheless / Even so',
-    example: 'קָשֶׁה, אֲבָל בְּכָל זֹאת דָּן מְנַסֶּה.',
-    exampleEn: 'It is hard, but nevertheless Dan tries.',
-    pos: 'expression',
-    gender: null,
-    tip: 'בְּכָל זֹאת = nevertheless/even so\nSimilar to: אֲבָל (but) / עֲדַיִן (still)\nUsed to show persistence despite difficulty',
-    isReview: false
-  },
-  {
-    he: 'בֶּן אָדָם',
-    translit: 'ben a-DAM',
-    en: 'Person / Human being',
-    example: 'דָּן הוּא בֶּן אָדָם טוֹב מְאוֹד.',
-    exampleEn: 'Dan is a very good person.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'בֶּן אָדָם = person (lit. son of man)\nבְּנֵי אָדָם = people\nUsed to describe character\nאָדָם = Adam/person (from אֲדָמָה = earth)',
-    isReview: false
-  },
-  {
-    he: 'בַּחוּץ / פְּנִימָה',
-    translit: 'ba-KHUTZ / pe-ni-MA',
-    en: 'Outside / Inside',
-    example: 'בַּחוּץ קַר - בּוֹא פְּנִימָה!',
-    exampleEn: 'It is cold outside - come inside!',
-    pos: 'adv',
-    gender: null,
-    tip: 'בַּחוּץ = outside (location)\nפְּנִימָה = inside/inward (direction)\nבִּפְנִים = inside (location)\nHebrew distinguishes location vs direction',
-    isReview: false
-  },
-  {
-    he: 'טִיפֵּשׁ',
-    translit: 'ti-PESH',
-    en: 'Foolish / Stupid (m)',
-    example: 'דָּן שׁוֹאֵל: אֲנִי טִיפֵּשׁ? תָּמָר: לֹא! אַתָּה חָכָם!',
-    exampleEn: 'Dan asks: Am I stupid? Tamar: No! You are smart!',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: טִיפֵּשׁ / F: טִיפְּשָׁה\nOpposite: חָכָם = smart\nOften used humorously in Israeli speech',
-    isReview: false
-  }
-]
-  },
-  "shiur18_ex2":{
-    id:"shiur18_ex2",next:"shiur18_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 18 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'חָכָם',
-    translit: 'kha-KHAM',
-    correct: 'Smart (m)',
-    options: ['Smart (m)', 'Foolish (m)', 'Tall (m)', 'Strong (m)'],
-    example: 'דָּן חָכָם.',
-    hint: 'Opposite: טִיפֵּשׁ / F: חֲכָמָה'
-  },
-  {
-    he: 'גְּבוֹהָה',
-    translit: 'ge-vo-HA',
-    correct: 'Tall / High (f)',
-    options: ['Tall / High (f)', 'Short (f)', 'Big (f)', 'Strong (f)'],
-    example: 'הִיא גְּבוֹהָה מְאוֹד.',
-    hint: 'F form of גָּבוֹהַּ'
-  },
-  {
-    he: 'חַם',
-    translit: 'kham',
-    correct: 'Hot (m)',
-    options: ['Hot (m)', 'Cold (m)', 'Wet (m)', 'Cool (m)'],
-    example: 'הַקָּפֶה חַם.',
-    hint: 'Opposite: קַר / F: חַמָּה'
-  },
-  {
-    he: 'אֶפְשָׁר',
-    translit: 'ef-SHAR',
-    correct: 'It is possible / Can',
-    options: ['It is possible / Can', 'It is impossible', 'It is necessary', 'It is enough'],
-    example: 'אֶפְשָׁר לָשֶׁבֶת פֹּה?',
-    hint: 'Impersonal polite form / opposite: אִי אֶפְשָׁר'
-  },
-  {
-    he: 'לִפְעָמִים',
-    translit: 'lif-a-MIM',
-    correct: 'Sometimes',
-    options: ['Sometimes', 'Always', 'Never', 'Often'],
-    example: 'לִפְעָמִים דָּן שׁוֹכֵחַ.',
-    hint: 'פַּעַם = time/once / לִפְעָמִים = sometimes'
-  },
-  {
-    he: 'צַבָּר',
-    translit: 'tza-BAR',
-    correct: 'Sabra (native Israeli)',
-    options: ['Sabra (native Israeli)', 'New immigrant', 'Tourist', 'Foreigner'],
-    example: 'תָּמָר צַבָּרִית.',
-    hint: 'Named after a cactus: tough outside, sweet inside'
-  },
-  {
-    he: 'חָדָשׁ',
-    translit: 'kha-DASH',
-    correct: 'New (m)',
-    options: ['New (m)', 'Old (m)', 'Modern (m)', 'Fresh (m)'],
-    example: 'דָּן קָנָה טֵלֵפוֹן חָדָשׁ.',
-    hint: 'Opposite: יָשָׁן / חֲדָשׁוֹת = news'
-  },
-  {
-    he: 'בְּכָל זֹאת',
-    translit: 'be-KHOL zot',
-    correct: 'Nevertheless',
-    options: ['Nevertheless', 'Because of that', 'In any case', 'As a result'],
-    example: 'קָשֶׁה, בְּכָל זֹאת דָּן לוֹמֵד.',
-    hint: 'Shows persistence despite difficulty'
-  },
-  {
-    he: 'רָחוֹק',
-    translit: 'ra-KHOK',
-    correct: 'Far (m)',
-    options: ['Far (m)', 'Near (m)', 'Long (m)', 'Wide (m)'],
-    example: 'יְרוּשָׁלַיִם רְחוֹקָה מֵחֵיפָה.',
-    hint: 'Opposite: קָרוֹב / F: רְחוֹקָה'
-  },
-  {
-    he: 'בֶּן אָדָם',
-    translit: 'ben a-DAM',
-    correct: 'Person / Human being',
-    options: ['Person / Human being', 'Son', 'Man', 'Boy'],
-    example: 'דָּן בֶּן אָדָם טוֹב.',
-    hint: 'Lit. "son of Adam" - describes character'
-  }
-]
-  },
-  "shiur18_ex3":{
-    id:"shiur18_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 18 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'The coffee is <em>hot</em>.',
-    pre: 'הַקָּפֶה',
-    post: '.',
-    options: ['חַמָּה', 'קַר', 'חַם'],
-    correct: 2,
-    hint: 'קָפֶה = masculine',
-    feedback: {
-      rule: 'הַקָּפֶה <strong>חַם</strong>.<br>קָפֶה is masculine - adjective must be M: חַם<br>F would be: חַמָּה (e.g. הַשֶּׁמֶשׁ חַמָּה)',
-      sentence: 'הַקָּפֶה חַם.'
+ "shiur18_ex1": {
+  "id": "shiur18_ex1",
+  "next": "shiur18_ex2",
+  "name": "צַבָּרִים",
+  "pill": "שיעור 18 · תרגיל 1",
+  "cards": [
+   {
+    "he": "רֹאשׁ",
+    "translit": "rosh",
+    "en": "Head",
+    "example": "יֵשׁ לִי כְּאֵב רֹאשׁ.",
+    "exampleEn": "I have a headache.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "רֹאשׁ = head, and also chief/leader",
+    "isReview": false
+   },
+   {
+    "he": "קוּפְסָה",
+    "translit": "kuf-SA",
+    "en": "Box",
+    "example": "זֹאת קוּפְסָה קְטַנָּה.",
+    "exampleEn": "This is a small box.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בַּחוּץ / בִּפְנִים",
+    "translit": "ba-KHUTS / bif-NIM",
+    "en": "Outside / Inside",
+    "example": "קַר בַּחוּץ.",
+    "exampleEn": "It is cold outside.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בְּדִיחָה",
+    "translit": "bdi-KHA",
+    "en": "Joke",
+    "example": "זֹאת בְּדִיחָה!",
+    "exampleEn": "It's a joke!",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גַּפְרוּר",
+    "translit": "gaf-RUR",
+    "en": "Match (for fire)",
+    "example": "יֵשׁ לְךָ גַּפְרוּר?",
+    "exampleEn": "Do you (m) have a match?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חָסֵר",
+    "translit": "kha-SER",
+    "en": "Missing / Lacking (m)",
+    "example": "מָה חָסֵר?",
+    "exampleEn": "What is missing?",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ חָסֵר · ♀ חֲסֵרָה",
+    "isReview": false
+   },
+   {
+    "he": "לְמַטָּה",
+    "translit": "le-MA-ta",
+    "en": "Down / Downstairs",
+    "example": "הוּא לְמַטָּה.",
+    "exampleEn": "He is downstairs.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "לְמַטָּה = down · לְמַעְלָה = up",
+    "isReview": false
+   },
+   {
+    "he": "לְמַעְלָה",
+    "translit": "le-MA-la",
+    "en": "Up / Upstairs",
+    "example": "הִיא לְמַעְלָה.",
+    "exampleEn": "She is upstairs.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׁמַיִם",
+    "translit": "sha-MA-yim",
+    "en": "Sky / Heaven",
+    "example": "בַּשָּׁמַיִם יֵשׁ שֶׁמֶשׁ.",
+    "exampleEn": "There is sun in the sky.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "שָׁמַיִם is always plural",
+    "isReview": false
+   },
+   {
+    "he": "נוֹלַד",
+    "translit": "no-LAD",
+    "en": "Was born (m)",
+    "example": "הוּא נוֹלַד בְּיִשְׂרָאֵל.",
+    "exampleEn": "He was born in Israel.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ נוֹלַד · ♀ נוֹלְדָה\nA צַבָּר = someone born in Israel",
+    "isReview": false
+   },
+   {
+    "he": "מֵת",
+    "translit": "met",
+    "en": "Died / Dead (m)",
+    "example": "הַגִּיבּוֹר מֵת בְּתֵל חַי.",
+    "exampleEn": "The hero died at Tel Hai.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מֵת · ♀ מֵתָה",
+    "isReview": false
+   },
+   {
+    "he": "דִּקְדּוּק",
+    "translit": "dik-DUK",
+    "en": "Grammar",
+    "example": "דִּקְדּוּק זֶה לֹא קָשֶׁה.",
+    "exampleEn": "Grammar is not hard.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "נִכְנַס",
+    "translit": "nikh-NAS",
+    "en": "Entered (m)",
+    "example": "הוּא נִכְנַס לַבַּיִת.",
+    "exampleEn": "He went into the house.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ נִכְנַס · ♀ נִכְנְסָה\nOpposite: יָצָא (lesson 13)",
+    "isReview": false
+   },
+   {
+    "he": "מַדּוּעַ",
+    "translit": "ma-DU-a",
+    "en": "Why?",
+    "example": "מַדּוּעַ לֹא?",
+    "exampleEn": "Why not?",
+    "pos": "adv",
+    "gender": null,
+    "tip": "מַדּוּעַ = לָמָּה (lesson 9), more formal",
+    "isReview": false
+   },
+   {
+    "he": "חָכָם",
+    "translit": "kha-KHAM",
+    "en": "Wise / Smart (m)",
+    "example": "הוּא יֶלֶד חָכָם.",
+    "exampleEn": "He is a smart boy.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ חָכָם · ♀ חֲכָמָה",
+    "isReview": false
+   },
+   {
+    "he": "טִיפֵּשׁ",
+    "translit": "ti-PESH",
+    "en": "Stupid / Fool (m)",
+    "example": "אֲנִי לֹא טִיפֵּשׁ!",
+    "exampleEn": "I am not stupid!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ טִיפֵּשׁ · ♀ טִיפְּשָׁה",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur18_ex2": {
+  "id": "shiur18_ex2",
+  "next": "shiur18_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 18 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "רֹאשׁ",
+    "translit": "rosh",
+    "correct": "Head",
+    "options": [
+     "Head",
+     "Match (for fire)",
+     "Box",
+     "Joke"
+    ],
+    "example": "יֵשׁ לִי כְּאֵב רֹאשׁ.",
+    "hint": "רֹאשׁ = head, and also chief/leader"
+   },
+   {
+    "he": "קוּפְסָה",
+    "translit": "kuf-SA",
+    "correct": "Box",
+    "options": [
+     "Box",
+     "Sky / Heaven",
+     "Head",
+     "Grammar"
+    ],
+    "example": "זֹאת קוּפְסָה קְטַנָּה.",
+    "hint": "noun"
+   },
+   {
+    "he": "בַּחוּץ / בִּפְנִים",
+    "translit": "ba-KHUTS / bif-NIM",
+    "correct": "Outside / Inside",
+    "options": [
+     "Outside / Inside",
+     "Up / Upstairs",
+     "Down / Downstairs",
+     "Why?"
+    ],
+    "example": "קַר בַּחוּץ.",
+    "hint": "adv"
+   },
+   {
+    "he": "בְּדִיחָה",
+    "translit": "bdi-KHA",
+    "correct": "Joke",
+    "options": [
+     "Joke",
+     "Grammar",
+     "Sky / Heaven",
+     "Box"
+    ],
+    "example": "זֹאת בְּדִיחָה!",
+    "hint": "noun"
+   },
+   {
+    "he": "גַּפְרוּר",
+    "translit": "gaf-RUR",
+    "correct": "Match (for fire)",
+    "options": [
+     "Match (for fire)",
+     "Joke",
+     "Box",
+     "Sky / Heaven"
+    ],
+    "example": "יֵשׁ לְךָ גַּפְרוּר?",
+    "hint": "noun"
+   },
+   {
+    "he": "חָסֵר",
+    "translit": "kha-SER",
+    "correct": "Missing / Lacking (m)",
+    "options": [
+     "Missing / Lacking (m)",
+     "Stupid / Fool (m)",
+     "Wise / Smart (m)",
+     "Hard / Difficult (m)"
+    ],
+    "example": "מָה חָסֵר?",
+    "hint": "♂ חָסֵר · ♀ חֲסֵרָה"
+   },
+   {
+    "he": "לְמַטָּה",
+    "translit": "le-MA-ta",
+    "correct": "Down / Downstairs",
+    "options": [
+     "Down / Downstairs",
+     "Up / Upstairs",
+     "Outside / Inside",
+     "Why?"
+    ],
+    "example": "הוּא לְמַטָּה.",
+    "hint": "לְמַטָּה = down · לְמַעְלָה = up"
+   },
+   {
+    "he": "לְמַעְלָה",
+    "translit": "le-MA-la",
+    "correct": "Up / Upstairs",
+    "options": [
+     "Up / Upstairs",
+     "Outside / Inside",
+     "Why?",
+     "Down / Downstairs"
+    ],
+    "example": "הִיא לְמַעְלָה.",
+    "hint": "adv"
+   },
+   {
+    "he": "שָׁמַיִם",
+    "translit": "sha-MA-yim",
+    "correct": "Sky / Heaven",
+    "options": [
+     "Sky / Heaven",
+     "Box",
+     "Head",
+     "Grammar"
+    ],
+    "example": "בַּשָּׁמַיִם יֵשׁ שֶׁמֶשׁ.",
+    "hint": "שָׁמַיִם is always plural"
+   },
+   {
+    "he": "נוֹלַד",
+    "translit": "no-LAD",
+    "correct": "Was born (m)",
+    "options": [
+     "Was born (m)",
+     "Died / Dead (m)",
+     "Entered (m)",
+     "Went out / Left (m)"
+    ],
+    "example": "הוּא נוֹלַד בְּיִשְׂרָאֵל.",
+    "hint": "♂ נוֹלַד · ♀ נוֹלְדָה"
+   },
+   {
+    "he": "מֵת",
+    "translit": "met",
+    "correct": "Died / Dead (m)",
+    "options": [
+     "Died / Dead (m)",
+     "Entered (m)",
+     "Was born (m)",
+     "Calls (on the phone) (m)"
+    ],
+    "example": "הַגִּיבּוֹר מֵת בְּתֵל חַי.",
+    "hint": "♂ מֵת · ♀ מֵתָה"
+   },
+   {
+    "he": "דִּקְדּוּק",
+    "translit": "dik-DUK",
+    "correct": "Grammar",
+    "options": [
+     "Grammar",
+     "Box",
+     "Sky / Heaven",
+     "Match (for fire)"
+    ],
+    "example": "דִּקְדּוּק זֶה לֹא קָשֶׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "נִכְנַס",
+    "translit": "nikh-NAS",
+    "correct": "Entered (m)",
+    "options": [
+     "Entered (m)",
+     "Was born (m)",
+     "Died / Dead (m)",
+     "Calls (on the phone) (m)"
+    ],
+    "example": "הוּא נִכְנַס לַבַּיִת.",
+    "hint": "♂ נִכְנַס · ♀ נִכְנְסָה"
+   },
+   {
+    "he": "מַדּוּעַ",
+    "translit": "ma-DU-a",
+    "correct": "Why?",
+    "options": [
+     "Why?",
+     "Up / Upstairs",
+     "Outside / Inside",
+     "Down / Downstairs"
+    ],
+    "example": "מַדּוּעַ לֹא?",
+    "hint": "מַדּוּעַ = לָמָּה (lesson 9), more formal"
+   },
+   {
+    "he": "חָכָם",
+    "translit": "kha-KHAM",
+    "correct": "Wise / Smart (m)",
+    "options": [
+     "Wise / Smart (m)",
+     "Stupid / Fool (m)",
+     "Missing / Lacking (m)",
+     "Other / Different (m)"
+    ],
+    "example": "הוּא יֶלֶד חָכָם.",
+    "hint": "♂ חָכָם · ♀ חֲכָמָה"
+   },
+   {
+    "he": "טִיפֵּשׁ",
+    "translit": "ti-PESH",
+    "correct": "Stupid / Fool (m)",
+    "options": [
+     "Stupid / Fool (m)",
+     "Missing / Lacking (m)",
+     "Wise / Smart (m)",
+     "Expensive / Dear (m)"
+    ],
+    "example": "אֲנִי לֹא טִיפֵּשׁ!",
+    "hint": "♂ טִיפֵּשׁ · ♀ טִיפְּשָׁה"
+   }
+  ]
+ },
+ "shiur18_ex3": {
+  "id": "shiur18_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 18 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "I have a headache. <em>(Head)</em>",
+    "pre": "יֵשׁ לִי כְּאֵב",
+    "post": ".",
+    "options": [
+     "דִּקְדּוּק",
+     "רֹאשׁ",
+     "קוּפְסָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Head</strong>",
+    "feedback": {
+     "rule": "<strong>רֹאשׁ</strong> = Head<br>רֹאשׁ = head, and also chief/leader",
+     "sentence": "יֵשׁ לִי כְּאֵב רֹאשׁ."
     }
-  },
-  {
-    en: 'The sun is <em>hot</em>.',
-    pre: 'הַשֶּׁמֶשׁ',
-    post: '.',
-    options: ['חַם', 'חַמָּה', 'חַמִּים'],
-    correct: 1,
-    hint: 'שֶׁמֶשׁ = feminine',
-    feedback: {
-      rule: 'הַשֶּׁמֶשׁ <strong>חַמָּה</strong>.<br>שֶׁמֶשׁ is feminine - adjective: חַמָּה (F)<br>Same root: חַם (M) / חַמָּה (F)',
-      sentence: 'הַשֶּׁמֶשׁ חַמָּה.'
+   },
+   {
+    "en": "This is a small box. <em>(Box)</em>",
+    "pre": "זֹאת",
+    "post": "קְטַנָּה.",
+    "options": [
+     "דִּקְדּוּק",
+     "קוּפְסָה",
+     "בְּדִיחָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Box</strong>",
+    "feedback": {
+     "rule": "<strong>קוּפְסָה</strong> = Box",
+     "sentence": "זֹאת קוּפְסָה קְטַנָּה."
     }
-  },
-  {
-    en: 'Dan bought a <em>new</em> car.',
-    pre: 'דָּן קָנָה מְכוֹנִית',
-    post: '.',
-    options: ['חָדָשׁ', 'יְשָׁנָה', 'חֲדָשָׁה'],
-    correct: 2,
-    hint: 'מְכוֹנִית = feminine',
-    feedback: {
-      rule: 'דָּן קָנָה מְכוֹנִית <strong>חֲדָשָׁה</strong>.<br>מְכוֹנִית is feminine - adjective: חֲדָשָׁה (F)',
-      sentence: 'דָּן קָנָה מְכוֹנִית חֲדָשָׁה.'
+   },
+   {
+    "en": "It is cold outside. <em>(Outside / Inside)</em>",
+    "pre": "קַר",
+    "post": ".",
+    "options": [
+     "מַדּוּעַ",
+     "בַּחוּץ",
+     "לְמַטָּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Outside / Inside</strong>",
+    "feedback": {
+     "rule": "<strong>בַּחוּץ</strong> = Outside / Inside",
+     "sentence": "קַר בַּחוּץ."
     }
-  },
-  {
-    en: 'Is it <em>possible</em> to sit here?',
-    pre: '',
-    post: 'לָשֶׁבֶת פֹּה?',
-    options: ['יָכוֹל', 'אִי אֶפְשָׁר', 'אֶפְשָׁר'],
-    correct: 2,
-    hint: 'Polite impersonal = <strong>אֶפְשָׁר</strong>',
-    feedback: {
-      rule: '<strong>אֶפְשָׁר</strong> לָשֶׁבֶת פֹּה? = Is it possible to sit here?<br>אֶפְשָׁר = polite impersonal / יָכוֹל agrees with subject gender<br>Opposite: אִי אֶפְשָׁר = impossible',
-      sentence: 'אֶפְשָׁר לָשֶׁבֶת פֹּה?'
+   },
+   {
+    "en": "It's a joke! <em>(Joke)</em>",
+    "pre": "זֹאת",
+    "post": "!",
+    "options": [
+     "בְּדִיחָה",
+     "קוּפְסָה",
+     "רֹאשׁ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Joke</strong>",
+    "feedback": {
+     "rule": "<strong>בְּדִיחָה</strong> = Joke",
+     "sentence": "זֹאת בְּדִיחָה!"
     }
-  },
-  {
-    en: 'Tamar is <em>tall</em>.',
-    pre: 'תָּמָר',
-    post: '.',
-    options: ['גָּבוֹהַּ', 'גְּבוֹהָה', 'גְּבוֹהִים'],
-    correct: 1,
-    hint: 'Tamar = female',
-    feedback: {
-      rule: 'תָּמָר <strong>גְּבוֹהָה</strong>.<br>F adjective: גְּבוֹהָה / M: גָּבוֹהַּ',
-      sentence: 'תָּמָר גְּבוֹהָה.'
+   },
+   {
+    "en": "Do you (m) have a match? <em>(Match (for fire))</em>",
+    "pre": "יֵשׁ לְךָ",
+    "post": "?",
+    "options": [
+     "רֹאשׁ",
+     "בְּדִיחָה",
+     "גַּפְרוּר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Match (for fire)</strong>",
+    "feedback": {
+     "rule": "<strong>גַּפְרוּר</strong> = Match (for fire)",
+     "sentence": "יֵשׁ לְךָ גַּפְרוּר?"
     }
-  },
-  {
-    en: 'It is cold outside - come inside!',
-    pre: '',
-    post: 'בַּחוּץ - בּוֹא פְּנִימָה!',
-    options: ['חַם', 'נָמוּךְ', 'קַר'],
-    correct: 2,
-    hint: 'cold = <strong>קַר</strong>',
-    feedback: {
-      rule: '<strong>קַר</strong> בַּחוּץ - בּוֹא פְּנִימָה!<br>קַר = cold / חַם = hot<br>בַּחוּץ = outside / פְּנִימָה = inside (direction)',
-      sentence: 'קַר בַּחוּץ - בּוֹא פְּנִימָה!'
+   },
+   {
+    "en": "What is missing? <em>(Missing / Lacking (m))</em>",
+    "pre": "מָה",
+    "post": "?",
+    "options": [
+     "טִיפֵּשׁ",
+     "חָסֵר",
+     "חָכָם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Missing / Lacking (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חָסֵר</strong> = Missing / Lacking (m)<br>♂ חָסֵר · ♀ חֲסֵרָה",
+     "sentence": "מָה חָסֵר?"
     }
-  },
-  {
-    en: '<em>Sometimes</em> Dan speaks Hebrew in his dreams!',
-    pre: '',
-    post: 'דָּן מְדַבֵּר עִבְרִית בַּחֲלוֹם!',
-    options: ['תָּמִיד', 'לִפְעָמִים', 'כְּבָר'],
-    correct: 1,
-    hint: 'sometimes = <strong>לִפְעָמִים</strong>',
-    feedback: {
-      rule: '<strong>לִפְעָמִים</strong> דָּן מְדַבֵּר עִבְרִית בַּחֲלוֹם!<br>לִפְעָמִים = sometimes / תָּמִיד = always',
-      sentence: 'לִפְעָמִים דָּן מְדַבֵּר עִבְרִית בַּחֲלוֹם!'
+   },
+   {
+    "en": "He is downstairs. <em>(Down / Downstairs)</em>",
+    "pre": "הוּא",
+    "post": ".",
+    "options": [
+     "לְמַטָּה",
+     "לְמַעְלָה",
+     "בַּחוּץ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Down / Downstairs</strong>",
+    "feedback": {
+     "rule": "<strong>לְמַטָּה</strong> = Down / Downstairs<br>לְמַטָּה = down · לְמַעְלָה = up",
+     "sentence": "הוּא לְמַטָּה."
     }
-  },
-  {
-    en: 'It is hard, but <em>nevertheless</em> Dan tries.',
-    pre: 'קָשֶׁה, אֲבָל',
-    post: 'דָּן מְנַסֶּה.',
-    options: ['כִּי', 'לָכֵן', 'בְּכָל זֹאת'],
-    correct: 2,
-    hint: 'despite difficulty = <strong>בְּכָל זֹאת</strong>',
-    feedback: {
-      rule: 'קָשֶׁה, אֲבָל <strong>בְּכָל זֹאת</strong> דָּן מְנַסֶּה.<br>בְּכָל זֹאת = nevertheless / לָכֵן = therefore',
-      sentence: 'קָשֶׁה, אֲבָל בְּכָל זֹאת דָּן מְנַסֶּה.'
+   },
+   {
+    "en": "She is upstairs. <em>(Up / Upstairs)</em>",
+    "pre": "הִיא",
+    "post": ".",
+    "options": [
+     "מַדּוּעַ",
+     "לְמַעְלָה",
+     "לְמַטָּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Up / Upstairs</strong>",
+    "feedback": {
+     "rule": "<strong>לְמַעְלָה</strong> = Up / Upstairs",
+     "sentence": "הִיא לְמַעְלָה."
     }
-  },
-  {
-    en: 'Dan is a very good <em>man</em>.',
-    pre: 'דָּן הוּא',
-    post: 'טוֹב מְאוֹד.',
-    options: ['אִישׁ', 'שׁוּלְחָן', 'כִּסֵּא'],
-    correct: 0,
-    hint: 'man = <strong>אִישׁ</strong>',
-    feedback: {
-      rule: 'דָּן הוּא <strong>אִישׁ</strong> טוֹב מְאוֹד.<br>אִישׁ = man<br>בֶּן אָדָם = person (character context)',
-      sentence: 'דָּן הוּא אִישׁ טוֹב מְאוֹד.'
+   },
+   {
+    "en": "He was born in Israel. <em>(Was born (m))</em>",
+    "pre": "הוּא",
+    "post": "בְּיִשְׂרָאֵל.",
+    "options": [
+     "נִכְנַס",
+     "מֵת",
+     "נוֹלַד"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Was born (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נוֹלַד</strong> = Was born (m)<br>♂ נוֹלַד · ♀ נוֹלְדָה<br>A צַבָּר = someone born in Israel",
+     "sentence": "הוּא נוֹלַד בְּיִשְׂרָאֵל."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "The hero died at Tel Hai. <em>(Died / Dead (m))</em>",
+    "pre": "הַגִּיבּוֹר",
+    "post": "בְּתֵל חַי.",
+    "options": [
+     "מֵת",
+     "נוֹלַד",
+     "נִכְנַס"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Died / Dead (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מֵת</strong> = Died / Dead (m)<br>♂ מֵת · ♀ מֵתָה",
+     "sentence": "הַגִּיבּוֹר מֵת בְּתֵל חַי."
+    }
+   },
+   {
+    "en": "Grammar is not hard. <em>(Grammar)</em>",
+    "pre": "",
+    "post": "זֶה לֹא קָשֶׁה.",
+    "options": [
+     "קוּפְסָה",
+     "דִּקְדּוּק",
+     "בְּדִיחָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Grammar</strong>",
+    "feedback": {
+     "rule": "<strong>דִּקְדּוּק</strong> = Grammar",
+     "sentence": "דִּקְדּוּק זֶה לֹא קָשֶׁה."
+    }
+   },
+   {
+    "en": "He went into the house. <em>(Entered (m))</em>",
+    "pre": "הוּא",
+    "post": "לַבַּיִת.",
+    "options": [
+     "מֵת",
+     "נוֹלַד",
+     "נִכְנַס"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Entered (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נִכְנַס</strong> = Entered (m)<br>♂ נִכְנַס · ♀ נִכְנְסָה<br>Opposite: יָצָא (lesson 13)",
+     "sentence": "הוּא נִכְנַס לַבַּיִת."
+    }
+   },
+   {
+    "en": "Why not? <em>(Why?)</em>",
+    "pre": "",
+    "post": "לֹא?",
+    "options": [
+     "מַדּוּעַ",
+     "בַּחוּץ",
+     "לְמַטָּה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Why?</strong>",
+    "feedback": {
+     "rule": "<strong>מַדּוּעַ</strong> = Why?<br>מַדּוּעַ = לָמָּה (lesson 9), more formal",
+     "sentence": "מַדּוּעַ לֹא?"
+    }
+   },
+   {
+    "en": "He is a smart boy. <em>(Wise / Smart (m))</em>",
+    "pre": "הוּא יֶלֶד",
+    "post": ".",
+    "options": [
+     "טִיפֵּשׁ",
+     "חָסֵר",
+     "חָכָם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Wise / Smart (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חָכָם</strong> = Wise / Smart (m)<br>♂ חָכָם · ♀ חֲכָמָה",
+     "sentence": "הוּא יֶלֶד חָכָם."
+    }
+   },
+   {
+    "en": "I am not stupid! <em>(Stupid / Fool (m))</em>",
+    "pre": "אֲנִי לֹא",
+    "post": "!",
+    "options": [
+     "חָסֵר",
+     "טִיפֵּשׁ",
+     "חָכָם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Stupid / Fool (m)</strong>",
+    "feedback": {
+     "rule": "<strong>טִיפֵּשׁ</strong> = Stupid / Fool (m)<br>♂ טִיפֵּשׁ · ♀ טִיפְּשָׁה",
+     "sentence": "אֲנִי לֹא טִיפֵּשׁ!"
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1311,7 +1568,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1558,7 +1815,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

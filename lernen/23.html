@@ -808,357 +808,818 @@ footer{
 <script>
 const LESSON_N = 23;
 const LESSON_DATA = {
-"shiur23_ex1":{
-    id:"shiur23_ex1",next:"shiur23_ex2",
-    name:"\u05d1\u05b7\u05bc\u05d7\u05b2\u05e0\u05d5\u05bc\u05ea \u05d4\u05b7\u05d1\u05b0\u05bc\u05d2\u05b8\u05d3\u05b4\u05d9\u05dd",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 23 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'בֶּגֶד',
-    translit: 'BE-ged',
-    en: 'Garment / Clothing',
-    example: 'דָּן קוֹנֶה בְּגָדִים חֲדָשִׁים לַקַּיִץ.',
-    exampleEn: 'Dan buys new clothes for the summer.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'בֶּגֶד (sg) / בְּגָדִים (pl)\nחֲנוּת בְּגָדִים = clothes shop\nבֶּגֶד יָם = swimsuit (lit. sea clothing)',
-    isReview: false
-  },
-  {
-    he: 'חוּלְצָה',
-    translit: 'khul-TZA',
-    en: 'Shirt',
-    example: 'דָּן אוֹהֵב חוּלְצוֹת כְּחוּלּוֹת.',
-    exampleEn: 'Dan likes blue shirts.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'חוּלְצָה (F) / חוּלְצוֹת (pl)\nחוּלְצַת טִי = T-shirt\nחוּלְצַת כַּפְתּוֹרִים = button-down shirt',
-    isReview: false
-  },
-  {
-    he: 'מִכְנָסַיִם',
-    translit: 'mikh-na-SA-yim',
-    en: 'Pants / Trousers',
-    example: 'דָּן לוֹבֵשׁ מִכְנָסַיִם שְׁחוֹרִים.',
-    exampleEn: 'Dan wears black pants.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מִכְנָסַיִם = always dual/plural form!\nמִכְנְסֵי גִ\'ינס = jeans\nמִכְנָסַיִם קְצָרִים = shorts',
-    isReview: false
-  },
-  {
-    he: 'מְעִיל',
-    translit: 'me-IL',
-    en: 'Coat',
-    example: 'קַר בַּחוּץ - לְבַשׁ מְעִיל!',
-    exampleEn: 'It is cold outside - wear a coat!',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'שִׂמְלָה',
-    translit: 'sim-LA',
-    en: 'Dress',
-    example: 'תָּמָר לוֹבֶשֶׁת שִׂמְלָה יָפָה לַחֲתוּנָּה.',
-    exampleEn: 'Tamar wears a beautiful dress to the wedding.',
-    pos: 'noun',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'כּוֹבַע',
-    translit: 'ko-VA',
-    en: 'Hat',
-    example: 'דָּן קוֹנֶה כּוֹבַע לְהָגֵן מֵהַשֶּׁמֶשׁ.',
-    exampleEn: 'Dan buys a hat to protect from the sun.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'נַעֲלַיִם',
-    translit: 'na-a-LA-yim',
-    en: 'Shoes',
-    example: 'דָּן קוֹנֶה נַעֲלַיִם נוֹחוֹת לַהֲלִיכָה.',
-    exampleEn: 'Dan buys comfortable shoes for walking.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'נַעֲלַיִם = always dual/plural!\nנַעַל = one shoe (rarely used alone)\nנַעֲלֵי ספּוֹרט = sports shoes',
-    isReview: false
-  },
-  {
-    he: 'לָבָן / שָׁחוֹר',
-    translit: 'la-VAN / sha-KHOR',
-    en: 'White / Black',
-    example: 'דָּן לוֹבֵשׁ חוּלְצָה לְבָנָה וּמִכְנָסַיִם שְׁחוֹרִים.',
-    exampleEn: 'Dan wears a white shirt and black pants.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'Colors agree with noun M/F:\nלָבָן(M) / לְבָנָה(F) = white\nשָׁחוֹר(M) / שְׁחוֹרָה(F) = black\nכָּחוֹל(M) / כְּחוּלָּה(F) = blue\nיָרוֹק(M) / יְרוּקָּה(F) = green',
-    isReview: false
-  },
-  {
-    he: 'כָּחוֹל / יָרוֹק',
-    translit: 'ka-KHOL / ya-ROK',
-    en: 'Blue / Green',
-    example: 'הַדֶּגֶל שֶׁל יִשְׂרָאֵל כָּחוֹל וְלָבָן.',
-    exampleEn: 'Israel\'s flag is blue and white.',
-    pos: 'adj',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'צָהוֹב / כָּתוֹם',
-    translit: 'tza-HOV / ka-TOM',
-    en: 'Yellow / Orange',
-    example: 'דָּן קוֹנֶה כּוֹבַע צָהוֹב לַשֶּׁמֶשׁ.',
-    exampleEn: 'Dan buys a yellow hat for the sun.',
-    pos: 'adj',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אָרוֹךְ / קָצָר',
-    translit: 'a-ROKH / ka-TZAR',
-    en: 'Long / Short',
-    example: 'תָּמָר לוֹבֶשֶׁת שִׂמְלָה אֲרוּכָּה.',
-    exampleEn: 'Tamar wears a long dress.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: אָרוֹךְ / F: אֲרוּכָּה = long\nM: קָצָר / F: קְצָרָה = short\nNote: F forms change significantly!\nאָרוֹךְ → אֲרוּכָּה (irregular)',
-    isReview: false
-  },
-  {
-    he: 'רָחָב',
-    translit: 'ra-KHAV',
-    en: 'Wide (m)',
-    example: 'הַמְּעִיל רָחָב מִדַּי לְדָן.',
-    exampleEn: 'The coat is too wide for Dan.',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: רָחָב / F: רְחָבָה\nOpposite: צַר = narrow\nרָחָב also = wide/spacious (street, room)',
-    isReview: false
-  },
-  {
-    he: 'יוֹתֵר מִדַּי',
-    translit: 'yo-TER mi-DAI',
-    en: 'Too much / Too (adj)',
-    example: 'הַנַּעֲלַיִם יוֹתֵר מִדַּי קְטַנּוֹת לְדָן.',
-    exampleEn: 'The shoes are too small for Dan.',
-    pos: 'adv',
-    gender: null,
-    tip: 'יוֹתֵר מִדַּי = too much/too\nיוֹתֵר מִדַּי קָר = too cold\nיוֹתֵר מִדַּי גָּדוֹל = too big\nCompare: דַּי = enough / יוֹתֵר = more',
-    isReview: false
-  }
-]
-  },
-  "shiur23_ex2":{
-    id:"shiur23_ex2",next:"shiur23_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 23 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'חוּלְצָה',
-    translit: 'khul-TZA',
-    correct: 'Shirt',
-    options: ['Shirt', 'Dress', 'Coat', 'Pants'],
-    example: 'דָּן אוֹהֵב חוּלְצוֹת כְּחוּלּוֹת.',
-    hint: 'F noun / חוּלְצַת טִי = T-shirt'
-  },
-  {
-    he: 'כָּחוֹל',
-    translit: 'ka-KHOL',
-    correct: 'Blue',
-    options: ['Blue', 'Green', 'Black', 'White'],
-    example: 'הַדֶּגֶל כָּחוֹל וְלָבָן.',
-    hint: 'Color of Israeli flag / F: כְּחוּלָּה'
-  },
-  {
-    he: 'אָרוֹךְ',
-    translit: 'a-ROKH',
-    correct: 'Long',
-    options: ['Long', 'Short', 'Wide', 'Narrow'],
-    example: 'שִׂמְלָה אֲרוּכָּה.',
-    hint: 'M: אָרוֹךְ / F: אֲרוּכָּה (irregular!)'
-  },
-  {
-    he: 'מִכְנָסַיִם',
-    translit: 'mikh-na-SA-yim',
-    correct: 'Pants',
-    options: ['Pants', 'Shorts', 'Dress', 'Shirt'],
-    example: 'דָּן לוֹבֵשׁ מִכְנָסַיִם שְׁחוֹרִים.',
-    hint: 'Always plural form in Hebrew'
-  },
-  {
-    he: 'יוֹתֵר מִדַּי',
-    translit: 'yo-TER mi-DAI',
-    correct: 'Too much / Too',
-    options: ['Too much / Too', 'Enough', 'More', 'Very'],
-    example: 'זֶה יוֹתֵר מִדַּי יָקָר!',
-    hint: 'דַּי = enough / יוֹתֵר מִדַּי = too much'
-  },
-  {
-    he: 'לָבָן',
-    translit: 'la-VAN',
-    correct: 'White',
-    options: ['White', 'Black', 'Light', 'Pale'],
-    example: 'דָּן לוֹבֵשׁ חוּלְצָה לְבָנָה.',
-    hint: 'M: לָבָן / F: לְבָנָה / Opposite: שָׁחוֹר'
-  },
-  {
-    he: 'שִׂמְלָה',
-    translit: 'sim-LA',
-    correct: 'Dress',
-    options: ['Dress', 'Skirt', 'Blouse', 'Coat'],
-    example: 'תָּמָר לוֹבֶשֶׁת שִׂמְלָה יָפָה.',
-    hint: 'F noun / women\'s garment'
-  },
-  {
-    he: 'נַעֲלַיִם',
-    translit: 'na-a-LA-yim',
-    correct: 'Shoes',
-    options: ['Shoes', 'Sandals', 'Boots', 'Socks'],
-    example: 'דָּן קוֹנֶה נַעֲלַיִם נוֹחוֹת.',
-    hint: 'Always dual/plural form!'
-  },
-  {
-    he: 'צָהוֹב',
-    translit: 'tza-HOV',
-    correct: 'Yellow',
-    options: ['Yellow', 'Orange', 'Gold', 'Beige'],
-    example: 'דָּן קוֹנֶה כּוֹבַע צָהוֹב.',
-    hint: 'Bright color / F: צְהוּבָּה'
-  },
-  {
-    he: 'רָחָב',
-    translit: 'ra-KHAV',
-    correct: 'Wide',
-    options: ['Wide', 'Narrow', 'Long', 'Short'],
-    example: 'הַמְּעִיל רָחָב מִדַּי.',
-    hint: 'Opposite: צַר = narrow / F: רְחָבָה'
-  }
-]
-  },
-  "shiur23_ex3":{
-    id:"shiur23_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 23 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan wears a <em>white</em> shirt. (shirt = F)',
-    pre: 'דָּן לוֹבֵשׁ חוּלְצָה',
-    post: '.',
-    options: ['לָבָן', 'לְבָנִים', 'לְבָנָה'],
-    correct: 2,
-    hint: 'חוּלְצָה = F → adjective must be F: <strong>לְבָנָה</strong>',
-    feedback: {
-      rule: 'חוּלְצָה <strong>לְבָנָה</strong> = white shirt.<br>חוּלְצָה is F → adjective agrees: לְבָנָה (F)<br>M: לָבָן / F: לְבָנָה',
-      sentence: 'דָּן לוֹבֵשׁ חוּלְצָה לְבָנָה.'
+ "shiur23_ex1": {
+  "id": "shiur23_ex1",
+  "next": "shiur23_ex2",
+  "name": "הַשִּׂמְלָה",
+  "pill": "שיעור 23 · תרגיל 1",
+  "cards": [
+   {
+    "he": "שִׂמְלָה",
+    "translit": "sim-LA",
+    "en": "Dress",
+    "example": "זֹאת שִׂמְלָה יָפָה.",
+    "exampleEn": "This is a beautiful dress.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כּוֹבַע",
+    "translit": "KO-va",
+    "en": "Hat",
+    "example": "כּוֹבַע לַשֶּׁמֶשׁ.",
+    "exampleEn": "A sun hat.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בֶּגֶד",
+    "translit": "BE-ged",
+    "en": "Garment / Piece of clothing",
+    "example": "בֶּגֶד חָדָשׁ.",
+    "exampleEn": "A new piece of clothing.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "plural: בְּגָדִים = clothes",
+    "isReview": false
+   },
+   {
+    "he": "מְעִיל",
+    "translit": "me-IL",
+    "en": "Coat",
+    "example": "מְעִיל חַם לַחוֹרֶף.",
+    "exampleEn": "A warm coat for the winter.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִכְנָסַיִים",
+    "translit": "mikh-na-SA-yim",
+    "en": "Trousers",
+    "example": "מִכְנָסַיִים שְׁחוֹרִים.",
+    "exampleEn": "Black trousers.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "Always plural",
+    "isReview": false
+   },
+   {
+    "he": "אָרוֹךְ",
+    "translit": "a-ROKH",
+    "en": "Long (m)",
+    "example": "יוֹם אָרוֹךְ.",
+    "exampleEn": "A long day.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ אָרוֹךְ · ♀ אֲרוּכָּה",
+    "isReview": false
+   },
+   {
+    "he": "קָצָר",
+    "translit": "ka-TSAR",
+    "en": "Short (m)",
+    "example": "הַמְּעִיל קָצָר.",
+    "exampleEn": "The coat is short.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ קָצָר · ♀ קְצָרָה",
+    "isReview": false
+   },
+   {
+    "he": "רָחָב",
+    "translit": "ra-KHAV",
+    "en": "Wide (m)",
+    "example": "רְחוֹב רָחָב.",
+    "exampleEn": "A wide street.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רָחָב · ♀ רְחָבָה",
+    "isReview": false
+   },
+   {
+    "he": "צַר",
+    "translit": "tsar",
+    "en": "Narrow / Tight (m)",
+    "example": "הַמְּעִיל צַר.",
+    "exampleEn": "The coat is tight.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ צַר · ♀ צָרָה\nצַר לִי = I am sorry",
+    "isReview": false
+   },
+   {
+    "he": "לָבַשׁ",
+    "translit": "la-VASH",
+    "en": "Wore / Put on (m)",
+    "example": "הוּא לָבַשׁ מְעִיל.",
+    "exampleEn": "He put on a coat.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ לָבַשׁ · ♀ לָבְשָׁה",
+    "isReview": false
+   },
+   {
+    "he": "כַּעַס",
+    "translit": "KA-as",
+    "en": "Anger",
+    "example": "הוּא אָמַר אֶת זֶה בְּכַעַס.",
+    "exampleEn": "He said it in anger.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "כּוֹעֵס = is angry",
+    "isReview": false
+   },
+   {
+    "he": "קַיִץ",
+    "translit": "KA-yits",
+    "en": "Summer",
+    "example": "קַיִץ חַם.",
+    "exampleEn": "A hot summer.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "Also in the book list: חוֹרֶף = winter (lesson 17)",
+    "isReview": false
+   },
+   {
+    "he": "מִתְבַּיֵּישׁ",
+    "translit": "mit-ba-YESH",
+    "en": "Is shy / Is ashamed (m)",
+    "example": "הַיֶּלֶד מִתְבַּיֵּישׁ.",
+    "exampleEn": "The child is shy.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מִתְבַּיֵּישׁ · ♀ מִתְבַּיֶּישֶׁת",
+    "isReview": false
+   },
+   {
+    "he": "צֶבַע",
+    "translit": "TSE-va",
+    "en": "Color / Paint",
+    "example": "אֵיזֶה צֶבַע?",
+    "exampleEn": "Which color?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "יָרוֹק",
+    "translit": "ya-ROK",
+    "en": "Green (m)",
+    "example": "כּוֹבַע יָרוֹק.",
+    "exampleEn": "A green hat.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ יָרוֹק · ♀ יְרוּקָּה",
+    "isReview": false
+   },
+   {
+    "he": "כָּחוֹל",
+    "translit": "ka-KHOL",
+    "en": "Blue (m)",
+    "example": "מְעִיל כָּחוֹל.",
+    "exampleEn": "A blue coat.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ כָּחוֹל · ♀ כְּחוּלָּה",
+    "isReview": false
+   },
+   {
+    "he": "צָהוֹב",
+    "translit": "tsa-HOV",
+    "en": "Yellow (m)",
+    "example": "עִיפָּרוֹן צָהוֹב.",
+    "exampleEn": "A yellow pencil.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ צָהוֹב · ♀ צְהוּבָּה",
+    "isReview": false
+   },
+   {
+    "he": "לְהַחְזִיר",
+    "translit": "le-hakh-ZIR",
+    "en": "To return (something)",
+    "example": "אֲנִי רוֹצֶה לְהַחְזִיר אֶת הַשִּׂמְלָה.",
+    "exampleEn": "I want to return the dress.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל)",
+    "isReview": false
+   },
+   {
+    "he": "יוֹתֵר מִדַּי",
+    "translit": "yo-TER mi-DAI",
+    "en": "Too (much)",
+    "example": "זֶה יָקָר יוֹתֵר מִדַּי.",
+    "exampleEn": "It is too expensive.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "From the book list of lesson 23",
+    "isReview": false
+   },
+   {
+    "he": "כָּל־כָּךְ",
+    "translit": "kol-KAKH",
+    "en": "So (very)",
+    "example": "הַשִּׂמְלָה כָּל־כָּךְ יָפָה!",
+    "exampleEn": "The dress is so beautiful!",
+    "pos": "adv",
+    "gender": null,
+    "tip": "From the book list of lesson 23",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur23_ex2": {
+  "id": "shiur23_ex2",
+  "next": "shiur23_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 23 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "שִׂמְלָה",
+    "translit": "sim-LA",
+    "correct": "Dress",
+    "options": [
+     "Dress",
+     "Trousers",
+     "Garment / Piece of clothing",
+     "Color / Paint"
+    ],
+    "example": "זֹאת שִׂמְלָה יָפָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "כּוֹבַע",
+    "translit": "KO-va",
+    "correct": "Hat",
+    "options": [
+     "Hat",
+     "Dress",
+     "Garment / Piece of clothing",
+     "Color / Paint"
+    ],
+    "example": "כּוֹבַע לַשֶּׁמֶשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "בֶּגֶד",
+    "translit": "BE-ged",
+    "correct": "Garment / Piece of clothing",
+    "options": [
+     "Garment / Piece of clothing",
+     "Hat",
+     "Anger",
+     "Color / Paint"
+    ],
+    "example": "בֶּגֶד חָדָשׁ.",
+    "hint": "plural: בְּגָדִים = clothes"
+   },
+   {
+    "he": "מְעִיל",
+    "translit": "me-IL",
+    "correct": "Coat",
+    "options": [
+     "Coat",
+     "Garment / Piece of clothing",
+     "Dress",
+     "Anger"
+    ],
+    "example": "מְעִיל חַם לַחוֹרֶף.",
+    "hint": "noun"
+   },
+   {
+    "he": "מִכְנָסַיִים",
+    "translit": "mikh-na-SA-yim",
+    "correct": "Trousers",
+    "options": [
+     "Trousers",
+     "Anger",
+     "Color / Paint",
+     "Summer"
+    ],
+    "example": "מִכְנָסַיִים שְׁחוֹרִים.",
+    "hint": "Always plural"
+   },
+   {
+    "he": "אָרוֹךְ",
+    "translit": "a-ROKH",
+    "correct": "Long (m)",
+    "options": [
+     "Long (m)",
+     "Wide (m)",
+     "Blue (m)",
+     "Narrow / Tight (m)"
+    ],
+    "example": "יוֹם אָרוֹךְ.",
+    "hint": "♂ אָרוֹךְ · ♀ אֲרוּכָּה"
+   },
+   {
+    "he": "קָצָר",
+    "translit": "ka-TSAR",
+    "correct": "Short (m)",
+    "options": [
+     "Short (m)",
+     "Yellow (m)",
+     "Blue (m)",
+     "Long (m)"
+    ],
+    "example": "הַמְּעִיל קָצָר.",
+    "hint": "♂ קָצָר · ♀ קְצָרָה"
+   },
+   {
+    "he": "רָחָב",
+    "translit": "ra-KHAV",
+    "correct": "Wide (m)",
+    "options": [
+     "Wide (m)",
+     "Short (m)",
+     "Long (m)",
+     "Narrow / Tight (m)"
+    ],
+    "example": "רְחוֹב רָחָב.",
+    "hint": "♂ רָחָב · ♀ רְחָבָה"
+   },
+   {
+    "he": "צַר",
+    "translit": "tsar",
+    "correct": "Narrow / Tight (m)",
+    "options": [
+     "Narrow / Tight (m)",
+     "Short (m)",
+     "Blue (m)",
+     "Green (m)"
+    ],
+    "example": "הַמְּעִיל צַר.",
+    "hint": "♂ צַר · ♀ צָרָה"
+   },
+   {
+    "he": "לָבַשׁ",
+    "translit": "la-VASH",
+    "correct": "Wore / Put on (m)",
+    "options": [
+     "Wore / Put on (m)",
+     "Is shy / Is ashamed (m)",
+     "To return (something)",
+     "Lives (m)"
+    ],
+    "example": "הוּא לָבַשׁ מְעִיל.",
+    "hint": "Past tense · ♂ לָבַשׁ · ♀ לָבְשָׁה"
+   },
+   {
+    "he": "כַּעַס",
+    "translit": "KA-as",
+    "correct": "Anger",
+    "options": [
+     "Anger",
+     "Coat",
+     "Summer",
+     "Hat"
+    ],
+    "example": "הוּא אָמַר אֶת זֶה בְּכַעַס.",
+    "hint": "כּוֹעֵס = is angry"
+   },
+   {
+    "he": "קַיִץ",
+    "translit": "KA-yits",
+    "correct": "Summer",
+    "options": [
+     "Summer",
+     "Coat",
+     "Anger",
+     "Garment / Piece of clothing"
+    ],
+    "example": "קַיִץ חַם.",
+    "hint": "Also in the book list: חוֹרֶף = winter (lesson 17)"
+   },
+   {
+    "he": "מִתְבַּיֵּישׁ",
+    "translit": "mit-ba-YESH",
+    "correct": "Is shy / Is ashamed (m)",
+    "options": [
+     "Is shy / Is ashamed (m)",
+     "Wore / Put on (m)",
+     "To return (something)",
+     "Asks (m)"
+    ],
+    "example": "הַיֶּלֶד מִתְבַּיֵּישׁ.",
+    "hint": "♂ מִתְבַּיֵּישׁ · ♀ מִתְבַּיֶּישֶׁת"
+   },
+   {
+    "he": "צֶבַע",
+    "translit": "TSE-va",
+    "correct": "Color / Paint",
+    "options": [
+     "Color / Paint",
+     "Garment / Piece of clothing",
+     "Trousers",
+     "Hat"
+    ],
+    "example": "אֵיזֶה צֶבַע?",
+    "hint": "noun"
+   },
+   {
+    "he": "יָרוֹק",
+    "translit": "ya-ROK",
+    "correct": "Green (m)",
+    "options": [
+     "Green (m)",
+     "Wide (m)",
+     "Narrow / Tight (m)",
+     "Short (m)"
+    ],
+    "example": "כּוֹבַע יָרוֹק.",
+    "hint": "♂ יָרוֹק · ♀ יְרוּקָּה"
+   },
+   {
+    "he": "כָּחוֹל",
+    "translit": "ka-KHOL",
+    "correct": "Blue (m)",
+    "options": [
+     "Blue (m)",
+     "Narrow / Tight (m)",
+     "Long (m)",
+     "Green (m)"
+    ],
+    "example": "מְעִיל כָּחוֹל.",
+    "hint": "♂ כָּחוֹל · ♀ כְּחוּלָּה"
+   },
+   {
+    "he": "צָהוֹב",
+    "translit": "tsa-HOV",
+    "correct": "Yellow (m)",
+    "options": [
+     "Yellow (m)",
+     "Wide (m)",
+     "Short (m)",
+     "Long (m)"
+    ],
+    "example": "עִיפָּרוֹן צָהוֹב.",
+    "hint": "♂ צָהוֹב · ♀ צְהוּבָּה"
+   },
+   {
+    "he": "לְהַחְזִיר",
+    "translit": "le-hakh-ZIR",
+    "correct": "To return (something)",
+    "options": [
+     "To return (something)",
+     "Is shy / Is ashamed (m)",
+     "Wore / Put on (m)",
+     "Begins / Starts (m)"
+    ],
+    "example": "אֲנִי רוֹצֶה לְהַחְזִיר אֶת הַשִּׂמְלָה.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל)"
+   },
+   {
+    "he": "יוֹתֵר מִדַּי",
+    "translit": "yo-TER mi-DAI",
+    "correct": "Too (much)",
+    "options": [
+     "Too (much)",
+     "So (very)",
+     "Very",
+     "There"
+    ],
+    "example": "זֶה יָקָר יוֹתֵר מִדַּי.",
+    "hint": "From the book list of lesson 23"
+   },
+   {
+    "he": "כָּל־כָּךְ",
+    "translit": "kol-KAKH",
+    "correct": "So (very)",
+    "options": [
+     "So (very)",
+     "Too (much)",
+     "Outside / Inside",
+     "This time"
+    ],
+    "example": "הַשִּׂמְלָה כָּל־כָּךְ יָפָה!",
+    "hint": "From the book list of lesson 23"
+   }
+  ]
+ },
+ "shiur23_ex3": {
+  "id": "shiur23_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 23 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a beautiful dress. <em>(Dress)</em>",
+    "pre": "זֹאת",
+    "post": "יָפָה.",
+    "options": [
+     "מְעִיל",
+     "שִׂמְלָה",
+     "בֶּגֶד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Dress</strong>",
+    "feedback": {
+     "rule": "<strong>שִׂמְלָה</strong> = Dress",
+     "sentence": "זֹאת שִׂמְלָה יָפָה."
     }
-  },
-  {
-    en: 'Dan wears <em>black</em> pants. (pants = M)',
-    pre: 'דָּן לוֹבֵשׁ מִכְנָסַיִם',
-    post: '.',
-    options: ['שְׁחוֹרִים', 'שְׁחוֹרָה', 'שָׁחוֹר'],
-    correct: 0,
-    hint: 'מִכְנָסַיִם = M plural → adjective must be M plural: <strong>שְׁחוֹרִים</strong>',
-    feedback: {
-      rule: 'מִכְנָסַיִם <strong>שְׁחוֹרִים</strong> = black pants.<br>מִכְנָסַיִם is M plural → adjective: שְׁחוֹרִים<br>M sg: שָׁחוֹר / M pl: שְׁחוֹרִים / F sg: שְׁחוֹרָה',
-      sentence: 'דָּן לוֹבֵשׁ מִכְנָסַיִם שְׁחוֹרִים.'
+   },
+   {
+    "en": "A sun hat. <em>(Hat)</em>",
+    "pre": "",
+    "post": "לַשֶּׁמֶשׁ.",
+    "options": [
+     "מְעִיל",
+     "צֶבַע",
+     "כּוֹבַע"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Hat</strong>",
+    "feedback": {
+     "rule": "<strong>כּוֹבַע</strong> = Hat",
+     "sentence": "כּוֹבַע לַשֶּׁמֶשׁ."
     }
-  },
-  {
-    en: 'Tamar wears a <em>long</em> dress. (dress = F)',
-    pre: 'תָּמָר לוֹבֶשֶׁת שִׂמְלָה',
-    post: '.',
-    options: ['אָרוֹךְ', 'אֲרוּכָּה', 'אֲרוּכִּים'],
-    correct: 1,
-    hint: 'שִׂמְלָה = F → <strong>אֲרוּכָּה</strong> (F form - irregular!)',
-    feedback: {
-      rule: 'שִׂמְלָה <strong>אֲרוּכָּה</strong> = long dress.<br>Irregular pair: M אָרוֹךְ → F אֲרוּכָּה<br>The F form changes significantly - memorize it!',
-      sentence: 'תָּמָר לוֹבֶשֶׁת שִׂמְלָה אֲרוּכָּה.'
+   },
+   {
+    "en": "A new piece of clothing. <em>(Garment / Piece of clothing)</em>",
+    "pre": "",
+    "post": "חָדָשׁ.",
+    "options": [
+     "בֶּגֶד",
+     "קַיִץ",
+     "שִׂמְלָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Garment / Piece of clothing</strong>",
+    "feedback": {
+     "rule": "<strong>בֶּגֶד</strong> = Garment / Piece of clothing<br>plural: בְּגָדִים = clothes",
+     "sentence": "בֶּגֶד חָדָשׁ."
     }
-  },
-  {
-    en: 'The coat is <em>too wide</em> for Dan.',
-    pre: 'הַמְּעִיל',
-    post: 'לְדָן.',
-    options: ['רָחָב דַּי', 'רָחָב מְאוֹד', 'רָחָב יוֹתֵר מִדַּי'],
-    correct: 2,
-    hint: 'too wide = <strong>רָחָב יוֹתֵר מִדַּי</strong>',
-    feedback: {
-      rule: 'הַמְּעִיל <strong>רָחָב יוֹתֵר מִדַּי</strong>.<br>יוֹתֵר מִדַּי = too + adjective<br>מְאוֹד = very / דַּי = enough',
-      sentence: 'הַמְּעִיל רָחָב יוֹתֵר מִדַּי לְדָן.'
+   },
+   {
+    "en": "A warm coat for the winter. <em>(Coat)</em>",
+    "pre": "",
+    "post": "חַם לַחוֹרֶף.",
+    "options": [
+     "צֶבַע",
+     "שִׂמְלָה",
+     "מְעִיל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Coat</strong>",
+    "feedback": {
+     "rule": "<strong>מְעִיל</strong> = Coat",
+     "sentence": "מְעִיל חַם לַחוֹרֶף."
     }
-  },
-  {
-    en: 'Dan likes <em>blue</em> shirts. (shirt = F)',
-    pre: 'דָּן אוֹהֵב חוּלְצוֹת',
-    post: '.',
-    options: ['כָּחוֹל', 'כְּחוּלּוֹת', 'כְּחוּלָּה'],
-    correct: 1,
-    hint: 'חוּלְצוֹת = F plural → adjective F plural: <strong>כְּחוּלּוֹת</strong>',
-    feedback: {
-      rule: 'חוּלְצוֹת <strong>כְּחוּלּוֹת</strong> = blue shirts.<br>F plural: כְּחוּלּוֹת<br>M sg: כָּחוֹל / F sg: כְּחוּלָּה / F pl: כְּחוּלּוֹת',
-      sentence: 'דָּן אוֹהֵב חוּלְצוֹת כְּחוּלּוֹת.'
+   },
+   {
+    "en": "Black trousers. <em>(Trousers)</em>",
+    "pre": "",
+    "post": "שְׁחוֹרִים.",
+    "options": [
+     "מְעִיל",
+     "כּוֹבַע",
+     "מִכְנָסַיִים"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Trousers</strong>",
+    "feedback": {
+     "rule": "<strong>מִכְנָסַיִים</strong> = Trousers<br>Always plural",
+     "sentence": "מִכְנָסַיִים שְׁחוֹרִים."
     }
-  },
-  {
-    en: 'The shoes are <em>too small</em> for Dan. (shoes = F pl)',
-    pre: 'הַנַּעֲלַיִם',
-    post: 'לְדָן.',
-    options: ['קְטַנּוֹת יוֹתֵר מִדַּי', 'קָטָן יוֹתֵר מִדַּי', 'קְטַנּוֹת מְאוֹד'],
-    correct: 0,
-    hint: 'נַעֲלַיִם = F pl → <strong>קְטַנּוֹת</strong> + too = יוֹתֵר מִדַּי',
-    feedback: {
-      rule: 'הַנַּעֲלַיִם <strong>קְטַנּוֹת יוֹתֵר מִדַּי</strong>.<br>נַעֲלַיִם = F pl → קְטַנּוֹת (F pl adjective)<br>M sg: קָטָן / F sg: קְטַנָּה / F pl: קְטַנּוֹת',
-      sentence: 'הַנַּעֲלַיִם קְטַנּוֹת יוֹתֵר מִדַּי לְדָן.'
+   },
+   {
+    "en": "A long day. <em>(Long (m))</em>",
+    "pre": "יוֹם",
+    "post": ".",
+    "options": [
+     "כָּחוֹל",
+     "אָרוֹךְ",
+     "צָהוֹב"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Long (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אָרוֹךְ</strong> = Long (m)<br>♂ אָרוֹךְ · ♀ אֲרוּכָּה",
+     "sentence": "יוֹם אָרוֹךְ."
     }
-  },
-  {
-    en: 'Dan buys a <em>yellow</em> hat. (hat = M)',
-    pre: 'דָּן קוֹנֶה כּוֹבַע',
-    post: '.',
-    options: ['צְהוּבָּה', 'צָהוֹב', 'צְהוּבִּים'],
-    correct: 1,
-    hint: 'כּוֹבַע = M → adjective M: <strong>צָהוֹב</strong>',
-    feedback: {
-      rule: 'כּוֹבַע <strong>צָהוֹב</strong> = yellow hat.<br>כּוֹבַע is M → adjective: צָהוֹב (M)<br>F: צְהוּבָּה / pl M: צְהוּבִּים',
-      sentence: 'דָּן קוֹנֶה כּוֹבַע צָהוֹב.'
+   },
+   {
+    "en": "The coat is short. <em>(Short (m))</em>",
+    "pre": "הַמְּעִיל",
+    "post": ".",
+    "options": [
+     "קָצָר",
+     "צָהוֹב",
+     "כָּחוֹל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Short (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קָצָר</strong> = Short (m)<br>♂ קָצָר · ♀ קְצָרָה",
+     "sentence": "הַמְּעִיל קָצָר."
     }
-  },
-  {
-    en: 'Dan wears a <em>short</em> coat. (coat = M)',
-    pre: 'דָּן לוֹבֵשׁ מְעִיל',
-    post: '.',
-    options: ['קָצָר', 'קְצָרָה', 'קְצָרִים'],
-    correct: 0,
-    hint: 'מְעִיל = M → adjective M: <strong>קָצָר</strong>',
-    feedback: {
-      rule: 'מְעִיל <strong>קָצָר</strong> = short coat.<br>מְעִיל is M → adjective: קָצָר (M)<br>F: קְצָרָה / long: אָרוֹךְ (M) / אֲרוּכָּה (F)',
-      sentence: 'דָּן לוֹבֵשׁ מְעִיל קָצָר.'
+   },
+   {
+    "en": "A wide street. <em>(Wide (m))</em>",
+    "pre": "רְחוֹב",
+    "post": ".",
+    "options": [
+     "קָצָר",
+     "רָחָב",
+     "אָרוֹךְ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Wide (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רָחָב</strong> = Wide (m)<br>♂ רָחָב · ♀ רְחָבָה",
+     "sentence": "רְחוֹב רָחָב."
     }
-  },
-  {
-    en: 'Israel\'s flag is <em>blue</em> and white. (flag = M)',
-    pre: 'הַדֶּגֶל שֶׁל יִשְׂרָאֵל',
-    post: 'וְלָבָן.',
-    options: ['כְּחוּלָּה', 'כְּחוּלּוֹת', 'כָּחוֹל'],
-    correct: 2,
-    hint: 'דֶּגֶל = M → adjective M: <strong>כָּחוֹל</strong>',
-    feedback: {
-      rule: 'הַדֶּגֶל <strong>כָּחוֹל</strong> וְלָבָן.<br>דֶּגֶל is M → כָּחוֹל (M)<br>Israel\'s national colors!',
-      sentence: 'הַדֶּגֶל שֶׁל יִשְׂרָאֵל כָּחוֹל וְלָבָן.'
+   },
+   {
+    "en": "The coat is tight. <em>(Narrow / Tight (m))</em>",
+    "pre": "הַמְּעִיל",
+    "post": ".",
+    "options": [
+     "יָרוֹק",
+     "כָּחוֹל",
+     "צַר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Narrow / Tight (m)</strong>",
+    "feedback": {
+     "rule": "<strong>צַר</strong> = Narrow / Tight (m)<br>♂ צַר · ♀ צָרָה<br>צַר לִי = I am sorry",
+     "sentence": "הַמְּעִיל צַר."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "He put on a coat. <em>(Wore / Put on (m))</em>",
+    "pre": "הוּא",
+    "post": "מְעִיל.",
+    "options": [
+     "לְהַחְזִיר",
+     "לָבַשׁ",
+     "מִתְבַּיֵּישׁ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Wore / Put on (m)</strong>",
+    "feedback": {
+     "rule": "<strong>לָבַשׁ</strong> = Wore / Put on (m)<br>Past tense · ♂ לָבַשׁ · ♀ לָבְשָׁה",
+     "sentence": "הוּא לָבַשׁ מְעִיל."
+    }
+   },
+   {
+    "en": "A hot summer. <em>(Summer)</em>",
+    "pre": "",
+    "post": "חַם.",
+    "options": [
+     "קַיִץ",
+     "בֶּגֶד",
+     "שִׂמְלָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Summer</strong>",
+    "feedback": {
+     "rule": "<strong>קַיִץ</strong> = Summer<br>Also in the book list: חוֹרֶף = winter (lesson 17)",
+     "sentence": "קַיִץ חַם."
+    }
+   },
+   {
+    "en": "The child is shy. <em>(Is shy / Is ashamed (m))</em>",
+    "pre": "הַיֶּלֶד",
+    "post": ".",
+    "options": [
+     "מִתְבַּיֵּישׁ",
+     "לָבַשׁ",
+     "לְהַחְזִיר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Is shy / Is ashamed (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מִתְבַּיֵּישׁ</strong> = Is shy / Is ashamed (m)<br>♂ מִתְבַּיֵּישׁ · ♀ מִתְבַּיֶּישֶׁת",
+     "sentence": "הַיֶּלֶד מִתְבַּיֵּישׁ."
+    }
+   },
+   {
+    "en": "Which color? <em>(Color / Paint)</em>",
+    "pre": "אֵיזֶה",
+    "post": "?",
+    "options": [
+     "בֶּגֶד",
+     "כּוֹבַע",
+     "צֶבַע"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Color / Paint</strong>",
+    "feedback": {
+     "rule": "<strong>צֶבַע</strong> = Color / Paint",
+     "sentence": "אֵיזֶה צֶבַע?"
+    }
+   },
+   {
+    "en": "A green hat. <em>(Green (m))</em>",
+    "pre": "כּוֹבַע",
+    "post": ".",
+    "options": [
+     "יָרוֹק",
+     "כָּחוֹל",
+     "צַר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Green (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָרוֹק</strong> = Green (m)<br>♂ יָרוֹק · ♀ יְרוּקָּה",
+     "sentence": "כּוֹבַע יָרוֹק."
+    }
+   },
+   {
+    "en": "A blue coat. <em>(Blue (m))</em>",
+    "pre": "מְעִיל",
+    "post": ".",
+    "options": [
+     "כָּחוֹל",
+     "קָצָר",
+     "אָרוֹךְ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Blue (m)</strong>",
+    "feedback": {
+     "rule": "<strong>כָּחוֹל</strong> = Blue (m)<br>♂ כָּחוֹל · ♀ כְּחוּלָּה",
+     "sentence": "מְעִיל כָּחוֹל."
+    }
+   },
+   {
+    "en": "A yellow pencil. <em>(Yellow (m))</em>",
+    "pre": "עִיפָּרוֹן",
+    "post": ".",
+    "options": [
+     "צַר",
+     "קָצָר",
+     "צָהוֹב"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Yellow (m)</strong>",
+    "feedback": {
+     "rule": "<strong>צָהוֹב</strong> = Yellow (m)<br>♂ צָהוֹב · ♀ צְהוּבָּה",
+     "sentence": "עִיפָּרוֹן צָהוֹב."
+    }
+   },
+   {
+    "en": "I want to return the dress. <em>(To return (something))</em>",
+    "pre": "אֲנִי רוֹצֶה",
+    "post": "אֶת הַשִּׂמְלָה.",
+    "options": [
+     "לְהַחְזִיר",
+     "לָבַשׁ",
+     "מִתְבַּיֵּישׁ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>To return (something)</strong>",
+    "feedback": {
+     "rule": "<strong>לְהַחְזִיר</strong> = To return (something)<br>Infinitive (שֵׁם הַפּוֹעַל)",
+     "sentence": "אֲנִי רוֹצֶה לְהַחְזִיר אֶת הַשִּׂמְלָה."
+    }
+   },
+   {
+    "en": "It is too expensive. <em>(Too (much))</em>",
+    "pre": "זֶה יָקָר",
+    "post": ".",
+    "options": [
+     "כָּל־כָּךְ",
+     "יוֹתֵר מִדַּי",
+     "שִׂמְלָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Too (much)</strong>",
+    "feedback": {
+     "rule": "<strong>יוֹתֵר מִדַּי</strong> = Too (much)<br>From the book list of lesson 23",
+     "sentence": "זֶה יָקָר יוֹתֵר מִדַּי."
+    }
+   },
+   {
+    "en": "The dress is so beautiful! <em>(So (very))</em>",
+    "pre": "הַשִּׂמְלָה",
+    "post": "יָפָה!",
+    "options": [
+     "יוֹתֵר מִדַּי",
+     "מְעִיל",
+     "כָּל־כָּךְ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>So (very)</strong>",
+    "feedback": {
+     "rule": "<strong>כָּל־כָּךְ</strong> = So (very)<br>From the book list of lesson 23",
+     "sentence": "הַשִּׂמְלָה כָּל־כָּךְ יָפָה!"
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1267,7 +1728,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1514,7 +1975,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

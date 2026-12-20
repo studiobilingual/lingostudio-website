@@ -808,412 +808,794 @@ footer{
 <script>
 const LESSON_N = 17;
 const LESSON_DATA = {
-"shiur17_ex1":{
-    id:"shiur17_ex1",next:"shiur17_ex2",
-    name:"\u05e2\u05d5\u05b9\u05dc\u05b4\u05d9\u05dd \u05d7\u05b2\u05d3\u05b8\u05e9\u05b4\u05c1\u05d9\u05dd",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 17 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'אֲדָמָה',
-    translit: 'a-da-MA',
-    en: 'Land / Earth / Soil',
-    example: 'דָּן נוֹגֵעַ בָּאֲדָמָה וּמְחַיֵּךְ.',
-    exampleEn: 'Dan touches the soil and smiles.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'אֲדָמָה = earth/soil (F)\nיִשְׂרָאֵל = Land of Israel\nאָדָם = human (from אֲדָמָה = made of earth)\nאֶרֶץ אֲדָמָה = land',
-    isReview: false
-  },
-  {
-    he: 'עֵץ',
-    translit: 'etz',
-    en: 'Tree',
-    example: 'בַּחַוָּה יֵשׁ הַרְבֵּה עֵצִים.',
-    exampleEn: 'On the farm there are many trees.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'עֵץ (sg) / עֵצִים (pl)\nעֵץ פְּרִי = fruit tree\nעֵץ זַיִת = olive tree\nיַעַר = forest (many trees)',
-    isReview: false
-  },
-  {
-    he: 'פֶּרַח',
-    translit: 'PE-rakh',
-    en: 'Flower',
-    example: 'תָּמָר קוֹנָה פְּרָחִים לַסַּלּוֹן.',
-    exampleEn: 'Tamar buys flowers for the living room.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'פֶּרַח (sg) / פְּרָחִים (pl)\nלָתֵת פְּרָחִים = to give flowers',
-    isReview: false
-  },
-  {
-    he: 'חַיָּה',
-    translit: 'kha-YA',
-    en: 'Animal',
-    example: 'בַּחַוָּה יֵשׁ הַרְבֵּה חַיּוֹת.',
-    exampleEn: 'On the farm there are many animals.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'חַיָּה (sg) / חַיּוֹת (pl)\nגַּן חַיּוֹת = zoo\nחַי = alive (adj) / חַיָּה = living creature',
-    isReview: false
-  },
-  {
-    he: 'פָּרָה',
-    translit: 'pa-RA',
-    en: 'Cow',
-    example: 'דָּן רוֹאֶה פָּרָה לָבָנָה בַּשָּׂדֶה.',
-    exampleEn: 'Dan sees a white cow in the field.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'פָּרָה (cow, F) / פָּרוֹת (pl)\nחָלָב מִפָּרָה = milk from a cow\nCommon Israeli expression: פָּרָה = "cash cow"',
-    isReview: false
-  },
-  {
-    he: 'חָלָב',
-    translit: 'kha-LAV',
-    en: 'Milk',
-    example: 'דָּן שׁוֹתֶה חָלָב כָּל בּוֹקֶר.',
-    exampleEn: 'Dan drinks milk every morning.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'חָלָב חֲלֵב = dairy (kosher term)\nחָלָב מָלֵא = full fat / חָלָב דַּל שׁוּמָן = low fat',
-    isReview: false
-  },
-  {
-    he: 'בֵּיצָה',
-    translit: 'bei-TZA',
-    en: 'Egg',
-    example: 'תָּמָר מְבַשֶּׁלֶת בֵּיצָה לַבּוֹקֶר.',
-    exampleEn: 'Tamar cooks an egg in the morning.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'בֵּיצָה (sg) / בֵּיצִים (pl)\nבֵּיצָה קָשָׁה = hard boiled\nבֵּיצָה רַכָּה = soft boiled\nחֲבֵיתָה = omelette',
-    isReview: false
-  },
-  {
-    he: 'לֶחֶם',
-    translit: 'LE-khem',
-    en: 'Bread',
-    example: 'דָּן אוֹכֵל לֶחֶם עִם חֶמְאָה.',
-    exampleEn: 'Dan eats bread with butter.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'לֶחֶם = bread (general)\nחַלָּה = braided bread (Shabbat)\nפִּיתָה = pita bread\nלֶחֶם חַרּוּב = rye bread',
-    isReview: false
-  },
-  {
-    he: 'יָכוֹל',
-    translit: 'ya-KHOL',
-    en: 'Can / Is able to (m)',
-    example: 'דָּן יָכוֹל לִרְאוֹת אֶת הַיָּם מֵהָהָר.',
-    exampleEn: 'Dan can see the sea from the mountain.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: יָכוֹל / F: יְכוֹלָה / pl: יְכוֹלִים\nיָכוֹל + infinitive = can + verb\nדָּן יָכוֹל לָבוֹא = Dan can come\nאֶפְשָׁר is the impersonal: it is possible',
-    isReview: false
-  },
-  {
-    he: 'יְכוֹלָה',
-    translit: 'ye-kho-LA',
-    en: 'Can / Is able to (f)',
-    example: 'תָּמָר יְכוֹלָה לְדַבֵּר עִבְרִית מְצוּיָּן.',
-    exampleEn: 'Tamar can speak Hebrew excellently.',
-    pos: 'verb',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'כִּי',
-    translit: 'ki',
-    en: 'Because / That',
-    example: 'דָּן אוֹהֵב אֶת הַחַוָּה כִּי הָאֲוִויר צָח.',
-    exampleEn: 'Dan loves the farm because the air is fresh.',
-    pos: 'conj',
-    gender: null,
-    tip: 'כִּי has 2 meanings:\n1. because: הוּא עָיֵף כִּי עָבַד הַרְבֵּה\n2. that (after say/think): הוּא אוֹמֵר כִּי הוּא בָּא\nContext tells you which!',
-    isReview: false
-  },
-  {
-    he: 'יוֹתֵר',
-    translit: 'yo-TER',
-    en: 'More',
-    example: 'דָּן רוֹצֶה יוֹתֵר חָלָב.',
-    exampleEn: 'Dan wants more milk.',
-    pos: 'adv',
-    gender: null,
-    tip: 'יוֹתֵר = more (quantity)\nיוֹתֵר טוֹב = better (lit. more good)\nיוֹתֵר מִ = more than\nהֲכִי = the most (superlative)',
-    isReview: false
-  },
-  {
-    he: 'בְּלִי',
-    translit: 'be-LI',
-    en: 'Without',
-    example: 'דָּן שׁוֹתֶה קָפֶה בְּלִי סוּכָּר.',
-    exampleEn: 'Dan drinks coffee without sugar.',
-    pos: 'prep',
-    gender: null,
-    tip: 'בְּלִי + noun = without + noun\nבְּלִי סוּכָּר = without sugar\nבְּלִי בְּעָיָה = without a problem\nOpposite: עִם = with',
-    isReview: false
-  },
-  {
-    he: 'כְּמוֹ',
-    translit: 'ke-MO',
-    en: 'Like / As',
-    example: 'דָּן רָץ כְּמוֹ הָרוּחַ.',
-    exampleEn: 'Dan runs like the wind.',
-    pos: 'prep',
-    gender: null,
-    tip: 'כְּמוֹ = like/as (comparison)\nהוּא שָׁר כְּמוֹ פָּבָרוֹטִי!\nהִיא חֲכָמָה כְּמוֹ תָּמָר\nכְּמוֹ כֵּן = likewise',
-    isReview: false
-  },
-  {
-    he: 'כָּל כָּךְ',
-    translit: 'kol KAKH',
-    en: 'So much / So',
-    example: 'הָאֲוִויר כָּאן כָּל כָּךְ טוֹב!',
-    exampleEn: 'The air here is so good!',
-    pos: 'adv',
-    gender: null,
-    tip: 'כָּל כָּךְ = so/so much (intensifier)\nהוּא כָּל כָּךְ עָיֵף = He is so tired\nלָמָּה כָּל כָּךְ? = Why so much?',
-    isReview: false
-  },
-  {
-    he: 'דַּי',
-    translit: 'dai',
-    en: 'Enough',
-    example: 'דַּי! אֲנִי לֹא יָכוֹל לֶאֱכוֹל יוֹתֵר!',
-    exampleEn: 'Enough! I cannot eat any more!',
-    pos: 'adv',
-    gender: null,
-    tip: 'דַּי! = Enough! (exclamation)\nדַּי עִם זֶה = enough of this\nדַּי טוֹב = good enough\nCommon Israeli: דַּי!',
-    isReview: false
-  },
-  {
-    he: 'לְפָחוֹת',
-    translit: 'le-fa-KHOT',
-    en: 'At least',
-    example: 'דָּן אוֹכֵל לְפָחוֹת פַּעַם אַחַת בַּיּוֹם.',
-    exampleEn: 'Dan eats at least once a day.',
-    pos: 'adv',
-    gender: null,
-    tip: 'לְפָחוֹת = at least\nOpposite: לְכָל הַיּוֹתֵר = at most\nלְפָחוֹת תַּגִּיד תּוֹדָה = at least say thank you',
-    isReview: false
-  },
-  {
-    he: 'בִּגְלַל',
-    translit: 'bi-GLAL',
-    en: 'Because of',
-    example: 'דָּן עָיֵף בִּגְלַל הָעֲבוֹדָה הַקָּשָׁה.',
-    exampleEn: 'Dan is tired because of the hard work.',
-    pos: 'prep',
-    gender: null,
-    tip: 'בִּגְלַל + noun = because of + noun\nבִּגְלַל הַגֶּשֶׁם = because of the rain\nCompare: כִּי = because (+ full sentence)',
-    isReview: false
-  }
-]
-  },
-  "shiur17_ex2":{
-    id:"shiur17_ex2",next:"shiur17_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 17 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'יָכוֹל',
-    translit: 'ya-KHOL',
-    correct: 'Can / Is able to (m)',
-    options: ['Can / Is able to (m)', 'Wants (m)', 'Needs (m)', 'Is allowed (m)'],
-    example: 'דָּן יָכוֹל לָרוּץ מַהֵר.',
-    hint: 'M: יָכוֹל / F: יְכוֹלָה / + infinitive'
-  },
-  {
-    he: 'כִּי',
-    translit: 'ki',
-    correct: 'Because / That',
-    options: ['Because / That', 'If', 'When', 'So that'],
-    example: 'הוּא לֹא בָּא כִּי הוּא עָיֵף.',
-    hint: '2 meanings: because OR that (after speech verbs)'
-  },
-  {
-    he: 'בְּלִי',
-    translit: 'be-LI',
-    correct: 'Without',
-    options: ['Without', 'With', 'Instead of', 'Because of'],
-    example: 'קָפֶה בְּלִי סוּכָּר.',
-    hint: 'Opposite: עִם = with'
-  },
-  {
-    he: 'כְּמוֹ',
-    translit: 'ke-MO',
-    correct: 'Like / As',
-    options: ['Like / As', 'Because', 'More than', 'Almost'],
-    example: 'הוּא רָץ כְּמוֹ הָרוּחַ.',
-    hint: 'Used for comparison'
-  },
-  {
-    he: 'יוֹתֵר',
-    translit: 'yo-TER',
-    correct: 'More',
-    options: ['More', 'Less', 'Enough', 'Too much'],
-    example: 'עוֹד קְצָת? כֵּן, יוֹתֵר בְּבַקָּשָׁה!',
-    hint: 'יוֹתֵר טוֹב = better / יוֹתֵר מִ = more than'
-  },
-  {
-    he: 'דַּי',
-    translit: 'dai',
-    correct: 'Enough',
-    options: ['Enough', 'More', 'Less', 'A lot'],
-    example: 'דַּי! אֲנִי מָלֵא!',
-    hint: 'Common exclamation in Israeli Hebrew'
-  },
-  {
-    he: 'לְפָחוֹת',
-    translit: 'le-fa-KHOT',
-    correct: 'At least',
-    options: ['At least', 'At most', 'Almost', 'Barely'],
-    example: 'לְפָחוֹת תּוֹדָה!',
-    hint: 'Opposite: לְכָל הַיּוֹתֵר = at most'
-  },
-  {
-    he: 'בִּגְלַל',
-    translit: 'bi-GLAL',
-    correct: 'Because of',
-    options: ['Because of', 'Instead of', 'Without', 'Like'],
-    example: 'בִּגְלַל הַגֶּשֶׁם לֹא יָצָאנוּ.',
-    hint: 'בִּגְלַל + noun / כִּי + full sentence'
-  },
-  {
-    he: 'כָּל כָּךְ',
-    translit: 'kol KAKH',
-    correct: 'So much / So',
-    options: ['So much / So', 'Very', 'A lot', 'Too much'],
-    example: 'הַיּוֹם כָּל כָּךְ חַם!',
-    hint: 'Intensifier: כָּל כָּךְ + adjective'
-  },
-  {
-    he: 'בֵּיצָה',
-    translit: 'bei-TZA',
-    correct: 'Egg',
-    options: ['Egg', 'Milk', 'Bread', 'Chicken'],
-    example: 'בֵּיצָה קָשָׁה לַבּוֹקֶר.',
-    hint: 'קָשָׁה = hard / רַכָּה = soft'
-  }
-]
-  },
-  "shiur17_ex3":{
-    id:"shiur17_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 17 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan <em>can</em> speak a little Hebrew.',
-    pre: 'דָּן',
-    post: 'לְדַבֵּר קְצָת עִבְרִית.',
-    options: ['יְכוֹלָה', 'צָרִיךְ', 'יָכוֹל'],
-    correct: 2,
-    hint: 'Dan = male / can = <strong>יָכוֹל</strong>',
-    feedback: {
-      rule: 'דָּן <strong>יָכוֹל</strong> לְדַבֵּר עִבְרִית.<br>M: יָכוֹל / F: יְכוֹלָה<br>יָכוֹל + infinitive = can + verb',
-      sentence: 'דָּן יָכוֹל לְדַבֵּר קְצָת עִבְרִית.'
+ "shiur17_ex1": {
+  "id": "shiur17_ex1",
+  "next": "shiur17_ex2",
+  "name": "הַיָּמִים הָרִאשׁוֹנִים",
+  "pill": "שיעור 17 · תרגיל 1",
+  "cards": [
+   {
+    "he": "אָדָם",
+    "translit": "a-DAM",
+    "en": "Person / Human",
+    "example": "הוּא אָדָם טוֹב.",
+    "exampleEn": "He is a good person.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "בֶּן אָדָם = a person",
+    "isReview": false
+   },
+   {
+    "he": "גֶּשֶׁם",
+    "translit": "GE-shem",
+    "en": "Rain",
+    "example": "יֵשׁ גֶּשֶׁם.",
+    "exampleEn": "It is raining.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בַּעַל",
+    "translit": "BA-al",
+    "en": "Husband / Owner",
+    "example": "זֶה בַּעַל הַבַּיִת.",
+    "exampleEn": "This is the owner of the house.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "בַּעַל = husband, and also owner",
+    "isReview": false
+   },
+   {
+    "he": "מַדְרִיךְ",
+    "translit": "mad-RIKH",
+    "en": "Guide / Instructor (m)",
+    "example": "הוּא מַדְרִיךְ טִיּוּלִים.",
+    "exampleEn": "He is a tour guide.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ מַדְרִיךְ · ♀ מַדְרִיכָה",
+    "isReview": false
+   },
+   {
+    "he": "כְּבִישׁ",
+    "translit": "kvish",
+    "en": "Road (paved)",
+    "example": "זֶה כְּבִישׁ חָדָשׁ.",
+    "exampleEn": "This is a new road.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חַקְלָאוּת",
+    "translit": "khak-la-UT",
+    "en": "Agriculture",
+    "example": "חַקְלָאוּת זֹאת עֲבוֹדָה קָשָׁה.",
+    "exampleEn": "Agriculture is hard work.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חַשְׁמַל",
+    "translit": "khash-MAL",
+    "en": "Electricity",
+    "example": "אֵין חַשְׁמַל!",
+    "exampleEn": "There is no electricity!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לְהַדְלִיק",
+    "translit": "le-had-LIK",
+    "en": "To turn on / To light",
+    "example": "צָרִיךְ לְהַדְלִיק אֶת הָאוֹר.",
+    "exampleEn": "We need to turn on the light.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל)",
+    "isReview": false
+   },
+   {
+    "he": "בֵּין",
+    "translit": "bein",
+    "en": "Between",
+    "example": "בֵּין הַבַּיִת וְהַכְּבִישׁ.",
+    "exampleEn": "Between the house and the road.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אָז",
+    "translit": "az",
+    "en": "Then / So",
+    "example": "אָז לֹא הָיָה חַשְׁמַל.",
+    "exampleEn": "Back then there was no electricity.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "יָכוֹל",
+    "translit": "ya-KHOL",
+    "en": "Can / Is able (m)",
+    "example": "אֲנִי לֹא יָכוֹל.",
+    "exampleEn": "I can't.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ יָכוֹל · ♀ יְכוֹלָה",
+    "isReview": false
+   },
+   {
+    "he": "יוֹתֵר",
+    "translit": "yo-TER",
+    "en": "More",
+    "example": "הַבַּיִת הַזֶּה יוֹתֵר גָּדוֹל.",
+    "exampleEn": "This house is bigger.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "יוֹתֵר גָּדוֹל = bigger (lit. more big)",
+    "isReview": false
+   },
+   {
+    "he": "אֲדָמָה",
+    "translit": "a-da-MA",
+    "en": "Earth / Soil",
+    "example": "אֲדָמָה טוֹבָה.",
+    "exampleEn": "Good soil.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חוֹרֶף",
+    "translit": "KHO-ref",
+    "en": "Winter",
+    "example": "חוֹרֶף קַר.",
+    "exampleEn": "A cold winter.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְנוֹרָה",
+    "translit": "me-no-RA",
+    "en": "Lamp",
+    "example": "זֹאת מְנוֹרָה חֲדָשָׁה.",
+    "exampleEn": "This is a new lamp.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כָּאן",
+    "translit": "kan",
+    "en": "Here",
+    "example": "כָּאן אֲנַחְנוּ גָּרִים.",
+    "exampleEn": "We live here.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "כָּאן = פֹּה",
+    "isReview": false
+   },
+   {
+    "he": "כִּי",
+    "translit": "ki",
+    "en": "Because",
+    "example": "אֲנִי לֹא בָּא, כִּי יֵשׁ גֶּשֶׁם.",
+    "exampleEn": "I'm not coming, because it is raining.",
+    "pos": "particle",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חוֹשֶׁךְ",
+    "translit": "KHO-shekh",
+    "en": "Darkness",
+    "example": "יֵשׁ חוֹשֶׁךְ בַּבַּיִת.",
+    "exampleEn": "It is dark in the house.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "דַּי",
+    "translit": "dai",
+    "en": "Enough / Quite",
+    "example": "זֶה דַּי טוֹב.",
+    "exampleEn": "It is quite good.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "דַּי! = enough!",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur17_ex2": {
+  "id": "shiur17_ex2",
+  "next": "shiur17_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 17 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "אָדָם",
+    "translit": "a-DAM",
+    "correct": "Person / Human",
+    "options": [
+     "Person / Human",
+     "Road (paved)",
+     "Winter",
+     "Husband / Owner"
+    ],
+    "example": "הוּא אָדָם טוֹב.",
+    "hint": "בֶּן אָדָם = a person"
+   },
+   {
+    "he": "גֶּשֶׁם",
+    "translit": "GE-shem",
+    "correct": "Rain",
+    "options": [
+     "Rain",
+     "Lamp",
+     "Person / Human",
+     "Darkness"
+    ],
+    "example": "יֵשׁ גֶּשֶׁם.",
+    "hint": "noun"
+   },
+   {
+    "he": "בַּעַל",
+    "translit": "BA-al",
+    "correct": "Husband / Owner",
+    "options": [
+     "Husband / Owner",
+     "Agriculture",
+     "Lamp",
+     "Winter"
+    ],
+    "example": "זֶה בַּעַל הַבַּיִת.",
+    "hint": "בַּעַל = husband, and also owner"
+   },
+   {
+    "he": "מַדְרִיךְ",
+    "translit": "mad-RIKH",
+    "correct": "Guide / Instructor (m)",
+    "options": [
+     "Guide / Instructor (m)",
+     "Earth / Soil",
+     "Rain",
+     "Road (paved)"
+    ],
+    "example": "הוּא מַדְרִיךְ טִיּוּלִים.",
+    "hint": "♂ מַדְרִיךְ · ♀ מַדְרִיכָה"
+   },
+   {
+    "he": "כְּבִישׁ",
+    "translit": "kvish",
+    "correct": "Road (paved)",
+    "options": [
+     "Road (paved)",
+     "Winter",
+     "Lamp",
+     "Person / Human"
+    ],
+    "example": "זֶה כְּבִישׁ חָדָשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "חַקְלָאוּת",
+    "translit": "khak-la-UT",
+    "correct": "Agriculture",
+    "options": [
+     "Agriculture",
+     "Electricity",
+     "Darkness",
+     "Person / Human"
+    ],
+    "example": "חַקְלָאוּת זֹאת עֲבוֹדָה קָשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "חַשְׁמַל",
+    "translit": "khash-MAL",
+    "correct": "Electricity",
+    "options": [
+     "Electricity",
+     "Rain",
+     "Person / Human",
+     "Agriculture"
+    ],
+    "example": "אֵין חַשְׁמַל!",
+    "hint": "noun"
+   },
+   {
+    "he": "לְהַדְלִיק",
+    "translit": "le-had-LIK",
+    "correct": "To turn on / To light",
+    "options": [
+     "To turn on / To light",
+     "Can / Is able (m)",
+     "Passed / Crossed (m)",
+     "Speaks (m)"
+    ],
+    "example": "צָרִיךְ לְהַדְלִיק אֶת הָאוֹר.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל)"
+   },
+   {
+    "he": "בֵּין",
+    "translit": "bein",
+    "correct": "Between",
+    "options": [
+     "Between",
+     "For (the sake of)",
+     "Of / Belonging to",
+     "After"
+    ],
+    "example": "בֵּין הַבַּיִת וְהַכְּבִישׁ.",
+    "hint": "prep"
+   },
+   {
+    "he": "אָז",
+    "translit": "az",
+    "correct": "Then / So",
+    "options": [
+     "Then / So",
+     "More",
+     "Enough / Quite",
+     "Here"
+    ],
+    "example": "אָז לֹא הָיָה חַשְׁמַל.",
+    "hint": "adv"
+   },
+   {
+    "he": "יָכוֹל",
+    "translit": "ya-KHOL",
+    "correct": "Can / Is able (m)",
+    "options": [
+     "Can / Is able (m)",
+     "To turn on / To light",
+     "Rings / Calls (m)",
+     "Knows (m)"
+    ],
+    "example": "אֲנִי לֹא יָכוֹל.",
+    "hint": "♂ יָכוֹל · ♀ יְכוֹלָה"
+   },
+   {
+    "he": "יוֹתֵר",
+    "translit": "yo-TER",
+    "correct": "More",
+    "options": [
+     "More",
+     "Enough / Quite",
+     "Then / So",
+     "Here"
+    ],
+    "example": "הַבַּיִת הַזֶּה יוֹתֵר גָּדוֹל.",
+    "hint": "יוֹתֵר גָּדוֹל = bigger (lit. more big)"
+   },
+   {
+    "he": "אֲדָמָה",
+    "translit": "a-da-MA",
+    "correct": "Earth / Soil",
+    "options": [
+     "Earth / Soil",
+     "Husband / Owner",
+     "Person / Human",
+     "Winter"
+    ],
+    "example": "אֲדָמָה טוֹבָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "חוֹרֶף",
+    "translit": "KHO-ref",
+    "correct": "Winter",
+    "options": [
+     "Winter",
+     "Electricity",
+     "Earth / Soil",
+     "Lamp"
+    ],
+    "example": "חוֹרֶף קַר.",
+    "hint": "noun"
+   },
+   {
+    "he": "מְנוֹרָה",
+    "translit": "me-no-RA",
+    "correct": "Lamp",
+    "options": [
+     "Lamp",
+     "Darkness",
+     "Husband / Owner",
+     "Earth / Soil"
+    ],
+    "example": "זֹאת מְנוֹרָה חֲדָשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "כָּאן",
+    "translit": "kan",
+    "correct": "Here",
+    "options": [
+     "Here",
+     "Enough / Quite",
+     "Then / So",
+     "More"
+    ],
+    "example": "כָּאן אֲנַחְנוּ גָּרִים.",
+    "hint": "כָּאן = פֹּה"
+   },
+   {
+    "he": "כִּי",
+    "translit": "ki",
+    "correct": "Because",
+    "options": [
+     "Because",
+     "There is / There are",
+     "That / Who / Which",
+     "(marks a definite object)"
+    ],
+    "example": "אֲנִי לֹא בָּא, כִּי יֵשׁ גֶּשֶׁם.",
+    "hint": "particle"
+   },
+   {
+    "he": "חוֹשֶׁךְ",
+    "translit": "KHO-shekh",
+    "correct": "Darkness",
+    "options": [
+     "Darkness",
+     "Rain",
+     "Person / Human",
+     "Earth / Soil"
+    ],
+    "example": "יֵשׁ חוֹשֶׁךְ בַּבַּיִת.",
+    "hint": "noun"
+   },
+   {
+    "he": "דַּי",
+    "translit": "dai",
+    "correct": "Enough / Quite",
+    "options": [
+     "Enough / Quite",
+     "Here",
+     "Then / So",
+     "More"
+    ],
+    "example": "זֶה דַּי טוֹב.",
+    "hint": "דַּי! = enough!"
+   }
+  ]
+ },
+ "shiur17_ex3": {
+  "id": "shiur17_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 17 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "He is a good person. <em>(Person / Human)</em>",
+    "pre": "הוּא",
+    "post": "טוֹב.",
+    "options": [
+     "מְנוֹרָה",
+     "אָדָם",
+     "מַדְרִיךְ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Person / Human</strong>",
+    "feedback": {
+     "rule": "<strong>אָדָם</strong> = Person / Human<br>בֶּן אָדָם = a person",
+     "sentence": "הוּא אָדָם טוֹב."
     }
-  },
-  {
-    en: 'Tamar <em>can</em> help Dan.',
-    pre: 'תָּמָר',
-    post: 'לַעֲזוֹר לְדָן.',
-    options: ['יָכוֹל', 'יְכוֹלָה', 'יְכוֹלִים'],
-    correct: 1,
-    hint: 'Tamar = female / can = <strong>יְכוֹלָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>יְכוֹלָה</strong> לַעֲזוֹר לְדָן.<br>F: יְכוֹלָה / M: יָכוֹל',
-      sentence: 'תָּמָר יְכוֹלָה לַעֲזוֹר לְדָן.'
+   },
+   {
+    "en": "It is raining. <em>(Rain)</em>",
+    "pre": "יֵשׁ",
+    "post": ".",
+    "options": [
+     "חוֹשֶׁךְ",
+     "גֶּשֶׁם",
+     "כְּבִישׁ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Rain</strong>",
+    "feedback": {
+     "rule": "<strong>גֶּשֶׁם</strong> = Rain",
+     "sentence": "יֵשׁ גֶּשֶׁם."
     }
-  },
-  {
-    en: 'Dan is tired <em>because</em> he worked a lot.',
-    pre: 'דָּן עָיֵף',
-    post: 'הוּא עָבַד הַרְבֵּה.',
-    options: ['בִּגְלַל', 'כִּי', 'אִם'],
-    correct: 1,
-    hint: 'followed by a full sentence = <strong>כִּי</strong>',
-    feedback: {
-      rule: 'דָּן עָיֵף <strong>כִּי</strong> הוּא עָבַד הַרְבֵּה.<br>כִּי + full sentence = because<br>בִּגְלַל + noun = because of',
-      sentence: 'דָּן עָיֵף כִּי הוּא עָבַד הַרְבֵּה.'
+   },
+   {
+    "en": "This is the owner of the house. <em>(Husband / Owner)</em>",
+    "pre": "זֶה",
+    "post": "הַבַּיִת.",
+    "options": [
+     "בַּעַל",
+     "אֲדָמָה",
+     "חַשְׁמַל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Husband / Owner</strong>",
+    "feedback": {
+     "rule": "<strong>בַּעַל</strong> = Husband / Owner<br>בַּעַל = husband, and also owner",
+     "sentence": "זֶה בַּעַל הַבַּיִת."
     }
-  },
-  {
-    en: 'Dan is tired <em>because of</em> the hard work.',
-    pre: 'דָּן עָיֵף',
-    post: 'הָעֲבוֹדָה הַקָּשָׁה.',
-    options: ['כִּי', 'בִּגְלַל', 'בְּלִי'],
-    correct: 1,
-    hint: 'followed by a noun = <strong>בִּגְלַל</strong>',
-    feedback: {
-      rule: 'דָּן עָיֵף <strong>בִּגְלַל</strong> הָעֲבוֹדָה.<br>בִּגְלַל + noun / כִּי + full sentence',
-      sentence: 'דָּן עָיֵף בִּגְלַל הָעֲבוֹדָה הַקָּשָׁה.'
+   },
+   {
+    "en": "He is a tour guide. <em>(Guide / Instructor (m))</em>",
+    "pre": "הוּא",
+    "post": "טִיּוּלִים.",
+    "options": [
+     "מַדְרִיךְ",
+     "כְּבִישׁ",
+     "מְנוֹרָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Guide / Instructor (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מַדְרִיךְ</strong> = Guide / Instructor (m)<br>♂ מַדְרִיךְ · ♀ מַדְרִיכָה",
+     "sentence": "הוּא מַדְרִיךְ טִיּוּלִים."
     }
-  },
-  {
-    en: 'Dan drinks coffee <em>without</em> sugar.',
-    pre: 'דָּן שׁוֹתֶה קָפֶה',
-    post: 'סוּכָּר.',
-    options: ['עִם', 'בִּגְלַל', 'בְּלִי'],
-    correct: 2,
-    hint: 'without = <strong>בְּלִי</strong>',
-    feedback: {
-      rule: 'דָּן שׁוֹתֶה קָפֶה <strong>בְּלִי</strong> סוּכָּר.<br>בְּלִי = without / עִם = with',
-      sentence: 'דָּן שׁוֹתֶה קָפֶה בְּלִי סוּכָּר.'
+   },
+   {
+    "en": "This is a new road. <em>(Road (paved))</em>",
+    "pre": "זֶה",
+    "post": "חָדָשׁ.",
+    "options": [
+     "כְּבִישׁ",
+     "חוֹרֶף",
+     "מַדְרִיךְ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Road (paved)</strong>",
+    "feedback": {
+     "rule": "<strong>כְּבִישׁ</strong> = Road (paved)",
+     "sentence": "זֶה כְּבִישׁ חָדָשׁ."
     }
-  },
-  {
-    en: 'Dan runs <em>like</em> the wind.',
-    pre: 'דָּן רָץ',
-    post: 'הָרוּחַ.',
-    options: ['יוֹתֵר', 'כִּי', 'כְּמוֹ'],
-    correct: 2,
-    hint: 'comparison = <strong>כְּמוֹ</strong>',
-    feedback: {
-      rule: 'דָּן רָץ <strong>כְּמוֹ</strong> הָרוּחַ.<br>כְּמוֹ = like/as (comparison)',
-      sentence: 'דָּן רָץ כְּמוֹ הָרוּחַ.'
+   },
+   {
+    "en": "Agriculture is hard work. <em>(Agriculture)</em>",
+    "pre": "",
+    "post": "זֹאת עֲבוֹדָה קָשָׁה.",
+    "options": [
+     "חוֹשֶׁךְ",
+     "חַקְלָאוּת",
+     "אָדָם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Agriculture</strong>",
+    "feedback": {
+     "rule": "<strong>חַקְלָאוּת</strong> = Agriculture",
+     "sentence": "חַקְלָאוּת זֹאת עֲבוֹדָה קָשָׁה."
     }
-  },
-  {
-    en: 'The air here is <em>so</em> good!',
-    pre: 'הָאֲוִויר כָּאן',
-    post: 'טוֹב!',
-    options: ['דַּי', 'יוֹתֵר', 'כָּל כָּךְ'],
-    correct: 2,
-    hint: 'intensifier before adjective = <strong>כָּל כָּךְ</strong>',
-    feedback: {
-      rule: 'הָאֲוִויר כָּאן <strong>כָּל כָּךְ</strong> טוֹב!<br>כָּל כָּךְ + adjective = so + adjective',
-      sentence: 'הָאֲוִויר כָּאן כָּל כָּךְ טוֹב!'
+   },
+   {
+    "en": "There is no electricity! <em>(Electricity)</em>",
+    "pre": "אֵין",
+    "post": "!",
+    "options": [
+     "חוֹשֶׁךְ",
+     "אָדָם",
+     "חַשְׁמַל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Electricity</strong>",
+    "feedback": {
+     "rule": "<strong>חַשְׁמַל</strong> = Electricity",
+     "sentence": "אֵין חַשְׁמַל!"
     }
-  },
-  {
-    en: 'Enough! Dan cannot eat any more.',
-    pre: '',
-    post: '! דָּן לֹא יָכוֹל לֶאֱכוֹל יוֹתֵר.',
-    options: ['לְפָחוֹת', 'דַּי', 'כְּמוֹ'],
-    correct: 1,
-    hint: 'Enough! = <strong>דַּי</strong>!',
-    feedback: {
-      rule: '<strong>דַּי</strong>! = Enough!<br>Very common Israeli exclamation.',
-      sentence: 'דַּי! דָּן לֹא יָכוֹל לֶאֱכוֹל יוֹתֵר.'
+   },
+   {
+    "en": "We need to turn on the light. <em>(To turn on / To light)</em>",
+    "pre": "צָרִיךְ",
+    "post": "אֶת הָאוֹר.",
+    "options": [
+     "יָכוֹל",
+     "לְהַדְלִיק",
+     "אָז"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>To turn on / To light</strong>",
+    "feedback": {
+     "rule": "<strong>לְהַדְלִיק</strong> = To turn on / To light<br>Infinitive (שֵׁם הַפּוֹעַל)",
+     "sentence": "צָרִיךְ לְהַדְלִיק אֶת הָאוֹר."
     }
-  },
-  {
-    en: 'Dan eats <em>at least</em> one egg every morning.',
-    pre: 'דָּן אוֹכֵל',
-    post: 'בֵּיצָה אַחַת כָּל בּוֹקֶר.',
-    options: ['דַּי', 'יוֹתֵר', 'לְפָחוֹת'],
-    correct: 2,
-    hint: 'at least = <strong>לְפָחוֹת</strong>',
-    feedback: {
-      rule: 'דָּן אוֹכֵל <strong>לְפָחוֹת</strong> בֵּיצָה אַחַת כָּל בּוֹקֶר.<br>לְפָחוֹת = at least',
-      sentence: 'דָּן אוֹכֵל לְפָחוֹת בֵּיצָה אַחַת כָּל בּוֹקֶר.'
+   },
+   {
+    "en": "Between the house and the road. <em>(Between)</em>",
+    "pre": "",
+    "post": "הַבַּיִת וְהַכְּבִישׁ.",
+    "options": [
+     "בֵּין",
+     "מְנוֹרָה",
+     "בַּעַל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Between</strong>",
+    "feedback": {
+     "rule": "<strong>בֵּין</strong> = Between",
+     "sentence": "בֵּין הַבַּיִת וְהַכְּבִישׁ."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "Back then there was no electricity. <em>(Then / So)</em>",
+    "pre": "",
+    "post": "לֹא הָיָה חַשְׁמַל.",
+    "options": [
+     "אָז",
+     "יוֹתֵר",
+     "דַּי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Then / So</strong>",
+    "feedback": {
+     "rule": "<strong>אָז</strong> = Then / So",
+     "sentence": "אָז לֹא הָיָה חַשְׁמַל."
+    }
+   },
+   {
+    "en": "I can't. <em>(Can / Is able (m))</em>",
+    "pre": "אֲנִי לֹא",
+    "post": ".",
+    "options": [
+     "יָכוֹל",
+     "לְהַדְלִיק",
+     "כְּבִישׁ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Can / Is able (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָכוֹל</strong> = Can / Is able (m)<br>♂ יָכוֹל · ♀ יְכוֹלָה",
+     "sentence": "אֲנִי לֹא יָכוֹל."
+    }
+   },
+   {
+    "en": "This house is bigger. <em>(More)</em>",
+    "pre": "הַבַּיִת הַזֶּה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "כָּאן",
+     "אָז",
+     "יוֹתֵר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>More</strong>",
+    "feedback": {
+     "rule": "<strong>יוֹתֵר</strong> = More<br>יוֹתֵר גָּדוֹל = bigger (lit. more big)",
+     "sentence": "הַבַּיִת הַזֶּה יוֹתֵר גָּדוֹל."
+    }
+   },
+   {
+    "en": "Good soil. <em>(Earth / Soil)</em>",
+    "pre": "",
+    "post": "טוֹבָה.",
+    "options": [
+     "אֲדָמָה",
+     "חַשְׁמַל",
+     "מְנוֹרָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Earth / Soil</strong>",
+    "feedback": {
+     "rule": "<strong>אֲדָמָה</strong> = Earth / Soil",
+     "sentence": "אֲדָמָה טוֹבָה."
+    }
+   },
+   {
+    "en": "A cold winter. <em>(Winter)</em>",
+    "pre": "",
+    "post": "קַר.",
+    "options": [
+     "מְנוֹרָה",
+     "אֲדָמָה",
+     "חוֹרֶף"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Winter</strong>",
+    "feedback": {
+     "rule": "<strong>חוֹרֶף</strong> = Winter",
+     "sentence": "חוֹרֶף קַר."
+    }
+   },
+   {
+    "en": "This is a new lamp. <em>(Lamp)</em>",
+    "pre": "זֹאת",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "גֶּשֶׁם",
+     "כְּבִישׁ",
+     "מְנוֹרָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Lamp</strong>",
+    "feedback": {
+     "rule": "<strong>מְנוֹרָה</strong> = Lamp",
+     "sentence": "זֹאת מְנוֹרָה חֲדָשָׁה."
+    }
+   },
+   {
+    "en": "We live here. <em>(Here)</em>",
+    "pre": "",
+    "post": "אֲנַחְנוּ גָּרִים.",
+    "options": [
+     "אָז",
+     "יוֹתֵר",
+     "כָּאן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Here</strong>",
+    "feedback": {
+     "rule": "<strong>כָּאן</strong> = Here<br>כָּאן = פֹּה",
+     "sentence": "כָּאן אֲנַחְנוּ גָּרִים."
+    }
+   },
+   {
+    "en": "I'm not coming, because it is raining. <em>(Because)</em>",
+    "pre": "אֲנִי לֹא בָּא,",
+    "post": "יֵשׁ גֶּשֶׁם.",
+    "options": [
+     "כִּי",
+     "כְּבִישׁ",
+     "אָז"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Because</strong>",
+    "feedback": {
+     "rule": "<strong>כִּי</strong> = Because",
+     "sentence": "אֲנִי לֹא בָּא, כִּי יֵשׁ גֶּשֶׁם."
+    }
+   },
+   {
+    "en": "It is dark in the house. <em>(Darkness)</em>",
+    "pre": "יֵשׁ",
+    "post": "בַּבַּיִת.",
+    "options": [
+     "אֲדָמָה",
+     "בַּעַל",
+     "חוֹשֶׁךְ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Darkness</strong>",
+    "feedback": {
+     "rule": "<strong>חוֹשֶׁךְ</strong> = Darkness",
+     "sentence": "יֵשׁ חוֹשֶׁךְ בַּבַּיִת."
+    }
+   },
+   {
+    "en": "It is quite good. <em>(Enough / Quite)</em>",
+    "pre": "זֶה",
+    "post": "טוֹב.",
+    "options": [
+     "דַּי",
+     "כָּאן",
+     "אָז"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Enough / Quite</strong>",
+    "feedback": {
+     "rule": "<strong>דַּי</strong> = Enough / Quite<br>דַּי! = enough!",
+     "sentence": "זֶה דַּי טוֹב."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1322,7 +1704,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1569,7 +1951,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

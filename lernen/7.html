@@ -808,337 +808,1034 @@ footer{
 <script>
 const LESSON_N = 7;
 const LESSON_DATA = {
-"shiur7_ex1":{
-    id:"shiur7_ex1",next:"shiur7_ex2",
-    name:"\u05e9\u05b8\u05c1\u05e2\u05b8\u05d4 + \u05d9\u05b8\u05de\u05b4\u05d9\u05dd + \u05de\u05b4\u05e1\u05b0\u05e4\u05b8\u05bc\u05e8\u05b4\u05d9\u05dd",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 7 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-
-  // ── DAYS OF THE WEEK — 7 cards ────────────────────────────────────
-  {
-    he: 'יוֹם רִאשׁוֹן', translit: 'yom ri-SHON', en: 'Sunday (Day 1)',
-    example: 'יוֹם רִאשׁוֹן הוּא הַיּוֹם הָרִאשׁוֹן בַּשָּׁבוּעַ.', exampleEn: 'Sunday is the first day of the week.',
-    pos: 'noun', gender: 'M',
-    tip: 'בישראל השבוע מתחיל ביום ראשון!\nIn Israel, the week starts on Sunday.\nרִאשׁוֹן = first · שֵׁנִי = second · שְׁלִישִׁי = third...',
-    isReview: false
-  },
-  {
-    he: 'יוֹם שֵׁנִי', translit: 'yom SHE-ni', en: 'Monday (Day 2)',
-    example: 'בְּיוֹם שֵׁנִי הוּא הוֹלֵךְ לָעֲבוֹדָה.', exampleEn: 'On Monday he goes to work.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'יוֹם שְׁלִישִׁי', translit: 'yom shli-SHI', en: 'Tuesday (Day 3)',
-    example: 'בְּיוֹם שְׁלִישִׁי יֵשׁ פְּגִישָׁה.', exampleEn: 'On Tuesday there is a meeting.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'יוֹם רְבִיעִי', translit: 'yom rvi-I', en: 'Wednesday (Day 4)',
-    example: 'בְּיוֹם רְבִיעִי הִיא גּוֹמֶרֶת מוּקְדָּם.', exampleEn: 'On Wednesday she finishes early.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'יוֹם חֲמִישִׁי', translit: 'yom kha-mi-SHI', en: 'Thursday (Day 5)',
-    example: 'בְּיוֹם חֲמִישִׁי הֵם עוֹבְדִים עַד שֵׁשׁ.', exampleEn: 'On Thursday they work until six.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'יוֹם שִׁישִּׁי', translit: 'yom shi-SHI', en: 'Friday (Day 6)',
-    example: 'בְּיוֹם שִׁישִּׁי הָעֲבוֹדָה נִגְמֶרֶת מוּקְדָּם.', exampleEn: 'On Friday work ends early.',
-    pos: 'noun', gender: 'M',
-    tip: '⚠️ יוֹם שִׁישִּׁי = Friday (Day 6) — work ends early!\nשַׁבָּת begins Friday at sunset.',
-    isReview: false
-  },
-  {
-    he: 'שַׁבָּת', translit: 'sha-BAT', en: 'Saturday / Shabbat',
-    example: 'בְּשַׁבָּת לֹא עוֹבְדִים בְּיִשְׂרָאֵל.', exampleEn: 'On Shabbat people do not work in Israel.',
-    pos: 'noun', gender: 'F',
-    tip: 'שַׁבָּת = Saturday + day of rest.\n<span class="tip-he">שַׁבָּת שָׁלוֹם!</span> = Shabbat greeting\nOnly day that is F gender — שַׁבָּת is special!',
-    isReview: false
-  },
-
-  // ── TIME WORDS — 7 cards ──────────────────────────────────────────
-  {
-    he: 'מָה הַשָּׁעָה?', translit: 'ma ha-sha-A', en: 'What time is it?',
-    example: 'סְלִיחָה, מָה הַשָּׁעָה?', exampleEn: 'Excuse me, what time is it?',
-    pos: 'expression', gender: null,
-    tip: 'שאלה חשובה:\n<span class="tip-he">מָה הַשָּׁעָה?</span> = What time is it?\n<span class="tip-he">הַשָּׁעָה שֶׁבַע.</span> = It is seven o\'clock.',
-    isReview: false
-  },
-  {
-    he: 'רֶבַע', translit: 'RE-va', en: 'Quarter (15 min)',
-    example: 'הַשָּׁעָה שֶׁבַע וָרֶבַע.', exampleEn: 'It is seven fifteen.',
-    pos: 'noun', gender: 'M',
-    tip: 'שעות חלקיות:\n<span class="tip-he">וָרֶבַע</span> = quarter past (:15)\n<span class="tip-he">וָחֵצִי</span> = half past (:30)\n<span class="tip-he">שָׁלוֹשׁ רֶבַע</span> = three quarters (:45)',
-    isReview: false
-  },
-  {
-    he: 'חֲצִי', translit: 'kha-TZI', en: 'Half (30 min)',
-    example: 'הַשָּׁעָה שְׁמוֹנֶה וָחֵצִי.', exampleEn: 'It is eight thirty.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'בְּדִיּוּק', translit: 'be-di-YUK', en: 'Exactly / On the dot',
-    example: 'הַשָּׁעָה תֵּשַׁע בְּדִיּוּק.', exampleEn: 'It is exactly nine o\'clock.',
-    pos: 'adv', gender: null,
-    tip: '<span class="tip-he">בְּדִיּוּק</span> = exactly/precisely\nUsed after time: הַשָּׁעָה שֵׁשׁ בְּדִיּוּק = six on the dot.',
-    isReview: false
-  },
-  {
-    he: 'פָּחוֹת רֶבַע', translit: 'pa-KHOT RE-va', en: 'Quarter to (minus 15)',
-    example: 'הַשָּׁעָה עֶשֶׂר פָּחוֹת רֶבַע.', exampleEn: 'It is a quarter to ten (9:45).',
-    pos: 'expression', gender: null,
-    tip: '<span class="tip-he">פָּחוֹת</span> = less/minus\nהַשָּׁעָה עֶשֶׂר פָּחוֹת רֶבַע = 9:45\nהַשָּׁעָה שֶׁבַע פָּחוֹת עֶשֶׂר = 6:50',
-    isReview: false
-  },
-  {
-    he: 'מָתַי?', translit: 'ma-TAI', en: 'When?',
-    example: 'מָתַי אַתָּה בָּא?', exampleEn: 'When are you coming?',
-    pos: 'adv', gender: null,
-    tip: 'שאלות זמן:\n<span class="tip-he">מָתַי?</span> = When?\n<span class="tip-he">מָה הַשָּׁעָה?</span> = What time?\n<span class="tip-he">אֵיזֶה יוֹם הַיּוֹם?</span> = What day is today?',
-    isReview: false
-  },
-  {
-    he: 'לִפְנֵי', translit: 'lif-NEI', en: 'Before / In front of',
-    example: 'הוּא בָּא לִפְנֵי הַמְּנַהֵל.', exampleEn: 'He comes before the manager.',
-    pos: 'prep', gender: null,
-    tip: '<span class="tip-he">לִפְנֵי</span> = before (time) / in front of (place)\nלִפְנֵי תֵּשַׁע = before nine\nלִפְנֵי הַלּוּחַ = in front of the board',
-    isReview: false
-  },
-
-  // ── ROUND NUMBERS — 5 cards ───────────────────────────────────────
-  {
-    he: 'עֶשְׂרִים', translit: 'es-RIM', en: 'Twenty (20)',
-    example: 'הַשָּׁעָה שֶׁבַע וְעֶשְׂרִים דַּקּוֹת.', exampleEn: 'It is seven twenty.',
-    pos: 'num', gender: null,
-    tip: 'Round numbers in Hebrew:\n<span class="tip-he">20 עֶשְׂרִים · 30 שְׁלוֹשִׁים · 40 אַרְבָּעִים</span>\n<span class="tip-he">50 חֲמִשִּׁים · 60 שִׁשִּׁים · 100 מֵאָה</span>',
-    isReview: false
-  },
-  {
-    he: 'שְׁלוֹשִׁים', translit: 'shlo-SHIM', en: 'Thirty (30)',
-    example: 'הַשָּׁעָה שֵׁשׁ וּשְׁלוֹשִׁים.', exampleEn: 'It is six thirty.',
-    pos: 'num', gender: null, tip: null, isReview: false
-  },
-  {
-    he: 'חֲמִשִּׁים', translit: 'kha-mi-SHIM', en: 'Fifty (50)',
-    example: 'הַשָּׁעָה שֵׁשׁ וַחֲמִשִּׁים.', exampleEn: 'It is six fifty.',
-    pos: 'num', gender: null, tip: null, isReview: false
-  },
-
-]
-  },
-  "shiur7_ex2":{
-    id:"shiur7_ex2",next:"shiur7_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 7 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  // מוסחים משיעורים 1–6 בלבד ✓
-
-  {
-    he: 'יוֹם רִאשׁוֹן', translit: 'yom ri-SHON',
-    correct: 'Sunday',
-    options: ['Sunday', 'Monday', 'Saturday', 'Friday'],
-    example: 'בְּיוֹם רִאשׁוֹן הוּא הוֹלֵךְ לָעֲבוֹדָה.',
-    hint: 'רִאשׁוֹן = first · In Israel the week starts on Sunday!'
-  },
-  {
-    he: 'שַׁבָּת', translit: 'sha-BAT',
-    correct: 'Saturday / Shabbat',
-    options: ['Saturday / Shabbat', 'Friday', 'Sunday', 'Holiday'],
-    example: 'בְּשַׁבָּת לֹא עוֹבְדִים.',
-    hint: 'The only day of the week with its own name, not a number · ♀ gender'
-  },
-  {
-    he: 'מָה הַשָּׁעָה?', translit: 'ma ha-sha-A',
-    correct: 'What time is it?',
-    options: ['What time is it?', 'When?', 'What day is it?', 'How much?'],
-    example: 'סְלִיחָה, מָה הַשָּׁעָה?',
-    hint: 'הַשָּׁעָה = the hour/time · מָה = what'
-  },
-  {
-    he: 'רֶבַע', translit: 'RE-va',
-    correct: 'Quarter (15 min)',
-    options: ['Quarter (15 min)', 'Half (30 min)', 'Minute', 'Hour'],
-    example: 'הַשָּׁעָה שֶׁבַע וָרֶבַע.',
-    hint: 'וָרֶבַע = and a quarter · שְׁלוֹשׁ רְבָעִים = three quarters'
-  },
-  {
-    he: 'בְּדִיּוּק', translit: 'be-di-YUK',
-    correct: 'Exactly / On the dot',
-    options: ['Exactly / On the dot', 'Almost', 'Approximately', 'Early'],
-    example: 'הַשָּׁעָה תֵּשַׁע בְּדִיּוּק.',
-    hint: 'goes AFTER the time: הַשָּׁעָה שֵׁשׁ בְּדִיּוּק = six on the dot'
-  },
-  {
-    he: 'פָּחוֹת', translit: 'pa-KHOT',
-    correct: 'Less / Minus',
-    options: ['Less / Minus', 'More', 'Before', 'After'],
-    example: 'הַשָּׁעָה עֶשֶׂר פָּחוֹת רֶבַע.',
-    hint: 'פָּחוֹת רֶבַע = minus a quarter (9:45 when said with 10)'
-  },
-  {
-    he: 'יוֹם חֲמִישִׁי', translit: 'yom kha-mi-SHI',
-    correct: 'Thursday',
-    options: ['Thursday', 'Wednesday', 'Tuesday', 'Friday'],
-    example: 'בְּיוֹם חֲמִישִׁי אֲנִי גּוֹמֵר מוּקְדָּם.',
-    hint: 'חֲמִישִׁי = fifth · Day 5 of the Israeli week'
-  },
-  {
-    he: 'מָתַי?', translit: 'ma-TAI',
-    correct: 'When?',
-    options: ['When?', 'Where?', 'What time?', 'How?'],
-    example: 'מָתַי אַתָּה בָּא?',
-    hint: 'מָתַי = when (general) · מָה הַשָּׁעָה = what time (specific clock)'
-  },
-  {
-    he: 'חֲצִי', translit: 'kha-TZI',
-    correct: 'Half (30 min)',
-    options: ['Half (30 min)', 'Quarter', 'Hour', 'Minute'],
-    example: 'הַשָּׁעָה שְׁמוֹנֶה וָחֵצִי.',
-    hint: 'וָחֵצִי = and a half · הַשָּׁעָה שֵׁשׁ וָחֵצִי = 6:30'
-  },
-  {
-    he: 'יוֹם שִׁישִּׁי', translit: 'yom shi-SHI',
-    correct: 'Friday',
-    options: ['Friday', 'Thursday', 'Saturday', 'Sunday'],
-    example: 'בְּיוֹם שִׁישִּׁי הָעֲבוֹדָה נִגְמֶרֶת מוּקְדָּם.',
-    hint: 'שִׁישִּׁי = sixth · Last workday before Shabbat'
-  },
-]
-  },
-  "shiur7_ex3":{
-    id:"shiur7_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 7 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-
-  // 1 — שעה שלמה: בְּדִיּוּק
-  {
-    en:      'It is <em>exactly</em> nine o\'clock.',
-    pre:     'הַשָּׁעָה תֵּשַׁע',
-    post:    '.',
-    options: ['וָחֵצִי', 'בְּדִיּוּק', 'פָּחוֹת רֶבַע'],
-    correct: 1,
-    hint: 'A whole hour with no fractions → use <strong>בְּדִיּוּק</strong> (on the dot)',
-    feedback: {
-      rule: 'הַשָּׁעָה תֵּשַׁע <strong>בְּדִיּוּק</strong> = It is exactly nine.<br>בְּדִיּוּק goes AFTER the hour, not before.',
-      sentence: 'הַשָּׁעָה תֵּשַׁע בְּדִיּוּק.'
+ "shiur7_ex1": {
+  "id": "shiur7_ex1",
+  "next": "shiur7_ex2",
+  "name": "הַמַּזְכִּירָה",
+  "pill": "שיעור 7 · תרגיל 1",
+  "cards": [
+   {
+    "he": "מִשְׂרָד",
+    "translit": "mis-RAD",
+    "en": "Office",
+    "example": "זֶה מִשְׂרָד גָּדוֹל.",
+    "exampleEn": "This is a big office.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "פָּקִיד",
+    "translit": "pa-KID",
+    "en": "Clerk / Official (m)",
+    "example": "הוּא פָּקִיד.",
+    "exampleEn": "He is a clerk.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ פָּקִיד · ♀ פְּקִידָה",
+    "isReview": false
+   },
+   {
+    "he": "מַזְכִּירָה",
+    "translit": "maz-ki-RA",
+    "en": "Secretary (f)",
+    "example": "הִיא מַזְכִּירָה.",
+    "exampleEn": "She is a secretary.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "♀ מַזְכִּירָה · ♂ מַזְכִּיר",
+    "isReview": false
+   },
+   {
+    "he": "מַחְשֵׁב",
+    "translit": "makh-SHEV",
+    "en": "Computer",
+    "example": "הַמַּזְכִּירָה עוֹבֶדֶת עִם מַחְשֵׁב.",
+    "exampleEn": "The secretary works with a computer.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַדְפֶּסֶת",
+    "translit": "mad-PE-set",
+    "en": "Printer",
+    "example": "זֹאת מַדְפֶּסֶת חֲדָשָׁה.",
+    "exampleEn": "This is a new printer.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "From the book list (with מַחְשֵׁב)",
+    "isReview": false
+   },
+   {
+    "he": "מַדְפִּיס",
+    "translit": "mad-PIS",
+    "en": "Prints (m)",
+    "example": "הוּא מַדְפִּיס מִכְתָּב.",
+    "exampleEn": "He prints a letter.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מַדְפִּיס · ♀ מַדְפִּיסָה\nFrom the book list (with מַחְשֵׁב)",
+    "isReview": false
+   },
+   {
+    "he": "גּוֹלֵשׁ",
+    "translit": "go-LESH",
+    "en": "Surfs (the web) (m)",
+    "example": "הוּא גּוֹלֵשׁ בָּאִינְטֶרְנֶט.",
+    "exampleEn": "He surfs the internet.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ גּוֹלֵשׁ · ♀ גּוֹלֶשֶׁת\nFrom the book list (with מַחְשֵׁב)",
+    "isReview": false
+   },
+   {
+    "he": "מָתַי",
+    "translit": "ma-TAI",
+    "en": "When?",
+    "example": "מָתַי אַתָּה בַּמִּשְׂרָד?",
+    "exampleEn": "When are you (m) at the office?",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אָדוֹן",
+    "translit": "a-DON",
+    "en": "Mister / Sir",
+    "example": "אָדוֹן כֹּהֵן בַּמִּשְׂרָד.",
+    "exampleEn": "Mr. Cohen is at the office.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תּוֹדָה",
+    "translit": "to-DA",
+    "en": "Thank you",
+    "example": "תּוֹדָה רַבָּה!",
+    "exampleEn": "Thank you very much!",
+    "pos": "expression",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "סְלִיחָה",
+    "translit": "sli-KHA",
+    "en": "Excuse me / Sorry",
+    "example": "סְלִיחָה, מָה הַשָּׁעָה?",
+    "exampleEn": "Excuse me, what time is it?",
+    "pos": "expression",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׁעוֹן",
+    "translit": "sha-ON",
+    "en": "Clock / Watch",
+    "example": "זֶה שָׁעוֹן יָפֶה.",
+    "exampleEn": "This is a nice watch.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "דַּקָּה",
+    "translit": "da-KA",
+    "en": "Minute",
+    "example": "רַק דַּקָּה!",
+    "exampleEn": "Just a minute!",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׁבוּעַ",
+    "translit": "sha-VU-a",
+    "en": "Week",
+    "example": "שָׁבוּעַ טוֹב!",
+    "exampleEn": "Have a good week!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "שָׁבוּעַ טוֹב = the greeting after Shabbat",
+    "isReview": false
+   },
+   {
+    "he": "רֶבַע",
+    "translit": "RE-va",
+    "en": "Quarter",
+    "example": "רֶבַע שָׁעָה.",
+    "exampleEn": "A quarter of an hour.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "שָׁלוֹשׁ וָרֶבַע = 3:15 · רֶבַע לְאַרְבַּע = 3:45",
+    "isReview": false
+   },
+   {
+    "he": "חֵצִי",
+    "translit": "KHE-tsi",
+    "en": "Half",
+    "example": "חֵצִי שָׁעָה.",
+    "exampleEn": "Half an hour.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "שָׁלוֹשׁ וָחֵצִי = 3:30",
+    "isReview": false
+   },
+   {
+    "he": "מַתְחִיל",
+    "translit": "mat-KHIL",
+    "en": "Begins / Starts (m)",
+    "example": "הַשִּׁיעוּר מַתְחִיל בְּשָׁעָה שְׁמוֹנֶה.",
+    "exampleEn": "The lesson starts at eight o'clock.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מַתְחִיל · ♀ מַתְחִילָה",
+    "isReview": false
+   },
+   {
+    "he": "מְצַלְצֵל",
+    "translit": "me-tsal-TSEL",
+    "en": "Rings / Calls (m)",
+    "example": "הַטֶּלֶפוֹן מְצַלְצֵל.",
+    "exampleEn": "The phone is ringing.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מְצַלְצֵל · ♀ מְצַלְצֶלֶת",
+    "isReview": false
+   },
+   {
+    "he": "מִתְקַשֵּׁר",
+    "translit": "mit-ka-SHER",
+    "en": "Calls (on the phone) (m)",
+    "example": "אֲנִי מִתְקַשֵּׁר לַמִּשְׂרָד.",
+    "exampleEn": "I call the office.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מִתְקַשֵּׁר · ♀ מִתְקַשֶּׁרֶת\nFrom the book list (with מְצַלְצֵל)",
+    "isReview": false
+   },
+   {
+    "he": "טֶלֶפוֹן נַיָּיד",
+    "translit": "TE-le-fon na-YAD",
+    "en": "Mobile phone",
+    "example": "זֶה טֶלֶפוֹן נַיָּיד חָדָשׁ.",
+    "exampleEn": "This is a new mobile phone.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "From the book list (with מְצַלְצֵל)",
+    "isReview": false
+   },
+   {
+    "he": "בְּדִיּוּק",
+    "translit": "be-di-YUK",
+    "en": "Exactly",
+    "example": "בְּשָׁעָה שֵׁשׁ בְּדִיּוּק.",
+    "exampleEn": "At exactly six o'clock.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "פָּחוֹת",
+    "translit": "pa-KHOT",
+    "en": "Less / Minus",
+    "example": "שֶׁבַע פָּחוֹת רֶבַע.",
+    "exampleEn": "A quarter to seven.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "הַרְבֵּה",
+    "translit": "har-BE",
+    "en": "A lot / Many",
+    "example": "אֲנִי עוֹבֵד הַרְבֵּה.",
+    "exampleEn": "I work a lot.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "לִפְנֵי",
+    "translit": "lif-NEI",
+    "en": "Before",
+    "example": "לִפְנֵי הָעֲבוֹדָה אֲנִי קוֹרֵא עִיתּוֹן.",
+    "exampleEn": "Before work I read a newspaper.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "לִפְנֵי = before · אַחֲרֵי = after",
+    "isReview": false
+   },
+   {
+    "he": "חֶשְׁבּוֹן",
+    "translit": "khesh-BON",
+    "en": "Bill / Account",
+    "example": "זֶה חֶשְׁבּוֹן גָּדוֹל.",
+    "exampleEn": "This is a big bill.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "Also in the book list: קַבָּלָה = receipt (lesson 6)",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur7_ex2": {
+  "id": "shiur7_ex2",
+  "next": "shiur7_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 7 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "מִשְׂרָד",
+    "translit": "mis-RAD",
+    "correct": "Office",
+    "options": [
+     "Office",
+     "Printer",
+     "Bill / Account",
+     "Clock / Watch"
+    ],
+    "example": "זֶה מִשְׂרָד גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "פָּקִיד",
+    "translit": "pa-KID",
+    "correct": "Clerk / Official (m)",
+    "options": [
+     "Clerk / Official (m)",
+     "Bill / Account",
+     "Minute",
+     "Quarter"
+    ],
+    "example": "הוּא פָּקִיד.",
+    "hint": "♂ פָּקִיד · ♀ פְּקִידָה"
+   },
+   {
+    "he": "מַזְכִּירָה",
+    "translit": "maz-ki-RA",
+    "correct": "Secretary (f)",
+    "options": [
+     "Secretary (f)",
+     "Half",
+     "Mister / Sir",
+     "Office"
+    ],
+    "example": "הִיא מַזְכִּירָה.",
+    "hint": "♀ מַזְכִּירָה · ♂ מַזְכִּיר"
+   },
+   {
+    "he": "מַחְשֵׁב",
+    "translit": "makh-SHEV",
+    "correct": "Computer",
+    "options": [
+     "Computer",
+     "Clock / Watch",
+     "Quarter",
+     "Mobile phone"
+    ],
+    "example": "הַמַּזְכִּירָה עוֹבֶדֶת עִם מַחְשֵׁב.",
+    "hint": "noun"
+   },
+   {
+    "he": "מַדְפֶּסֶת",
+    "translit": "mad-PE-set",
+    "correct": "Printer",
+    "options": [
+     "Printer",
+     "Clock / Watch",
+     "Quarter",
+     "Secretary (f)"
+    ],
+    "example": "זֹאת מַדְפֶּסֶת חֲדָשָׁה.",
+    "hint": "From the book list (with מַחְשֵׁב)"
+   },
+   {
+    "he": "מַדְפִּיס",
+    "translit": "mad-PIS",
+    "correct": "Prints (m)",
+    "options": [
+     "Prints (m)",
+     "Rings / Calls (m)",
+     "Surfs (the web) (m)",
+     "Begins / Starts (m)"
+    ],
+    "example": "הוּא מַדְפִּיס מִכְתָּב.",
+    "hint": "♂ מַדְפִּיס · ♀ מַדְפִּיסָה"
+   },
+   {
+    "he": "גּוֹלֵשׁ",
+    "translit": "go-LESH",
+    "correct": "Surfs (the web) (m)",
+    "options": [
+     "Surfs (the web) (m)",
+     "Prints (m)",
+     "Begins / Starts (m)",
+     "Rings / Calls (m)"
+    ],
+    "example": "הוּא גּוֹלֵשׁ בָּאִינְטֶרְנֶט.",
+    "hint": "♂ גּוֹלֵשׁ · ♀ גּוֹלֶשֶׁת"
+   },
+   {
+    "he": "מָתַי",
+    "translit": "ma-TAI",
+    "correct": "When?",
+    "options": [
+     "When?",
+     "Exactly",
+     "A lot / Many",
+     "Less / Minus"
+    ],
+    "example": "מָתַי אַתָּה בַּמִּשְׂרָד?",
+    "hint": "adv"
+   },
+   {
+    "he": "אָדוֹן",
+    "translit": "a-DON",
+    "correct": "Mister / Sir",
+    "options": [
+     "Mister / Sir",
+     "Bill / Account",
+     "Office",
+     "Quarter"
+    ],
+    "example": "אָדוֹן כֹּהֵן בַּמִּשְׂרָד.",
+    "hint": "noun"
+   },
+   {
+    "he": "תּוֹדָה",
+    "translit": "to-DA",
+    "correct": "Thank you",
+    "options": [
+     "Thank you",
+     "Excuse me / Sorry",
+     "Thank God",
+     "See you / Goodbye"
+    ],
+    "example": "תּוֹדָה רַבָּה!",
+    "hint": "expression"
+   },
+   {
+    "he": "סְלִיחָה",
+    "translit": "sli-KHA",
+    "correct": "Excuse me / Sorry",
+    "options": [
+     "Excuse me / Sorry",
+     "Thank you",
+     "Hello / Peace",
+     "Thank God (lit. blessed is the Name)"
+    ],
+    "example": "סְלִיחָה, מָה הַשָּׁעָה?",
+    "hint": "expression"
+   },
+   {
+    "he": "שָׁעוֹן",
+    "translit": "sha-ON",
+    "correct": "Clock / Watch",
+    "options": [
+     "Clock / Watch",
+     "Mobile phone",
+     "Clerk / Official (m)",
+     "Quarter"
+    ],
+    "example": "זֶה שָׁעוֹן יָפֶה.",
+    "hint": "noun"
+   },
+   {
+    "he": "דַּקָּה",
+    "translit": "da-KA",
+    "correct": "Minute",
+    "options": [
+     "Minute",
+     "Mobile phone",
+     "Bill / Account",
+     "Half"
+    ],
+    "example": "רַק דַּקָּה!",
+    "hint": "noun"
+   },
+   {
+    "he": "שָׁבוּעַ",
+    "translit": "sha-VU-a",
+    "correct": "Week",
+    "options": [
+     "Week",
+     "Mobile phone",
+     "Bill / Account",
+     "Minute"
+    ],
+    "example": "שָׁבוּעַ טוֹב!",
+    "hint": "שָׁבוּעַ טוֹב = the greeting after Shabbat"
+   },
+   {
+    "he": "רֶבַע",
+    "translit": "RE-va",
+    "correct": "Quarter",
+    "options": [
+     "Quarter",
+     "Half",
+     "Minute",
+     "Week"
+    ],
+    "example": "רֶבַע שָׁעָה.",
+    "hint": "שָׁלוֹשׁ וָרֶבַע = 3:15 · רֶבַע לְאַרְבַּע = 3:45"
+   },
+   {
+    "he": "חֵצִי",
+    "translit": "KHE-tsi",
+    "correct": "Half",
+    "options": [
+     "Half",
+     "Computer",
+     "Mobile phone",
+     "Clock / Watch"
+    ],
+    "example": "חֵצִי שָׁעָה.",
+    "hint": "שָׁלוֹשׁ וָחֵצִי = 3:30"
+   },
+   {
+    "he": "מַתְחִיל",
+    "translit": "mat-KHIL",
+    "correct": "Begins / Starts (m)",
+    "options": [
+     "Begins / Starts (m)",
+     "Calls (on the phone) (m)",
+     "Prints (m)",
+     "Rings / Calls (m)"
+    ],
+    "example": "הַשִּׁיעוּר מַתְחִיל בְּשָׁעָה שְׁמוֹנֶה.",
+    "hint": "♂ מַתְחִיל · ♀ מַתְחִילָה"
+   },
+   {
+    "he": "מְצַלְצֵל",
+    "translit": "me-tsal-TSEL",
+    "correct": "Rings / Calls (m)",
+    "options": [
+     "Rings / Calls (m)",
+     "Prints (m)",
+     "Calls (on the phone) (m)",
+     "Surfs (the web) (m)"
+    ],
+    "example": "הַטֶּלֶפוֹן מְצַלְצֵל.",
+    "hint": "♂ מְצַלְצֵל · ♀ מְצַלְצֶלֶת"
+   },
+   {
+    "he": "מִתְקַשֵּׁר",
+    "translit": "mit-ka-SHER",
+    "correct": "Calls (on the phone) (m)",
+    "options": [
+     "Calls (on the phone) (m)",
+     "Surfs (the web) (m)",
+     "Prints (m)",
+     "Begins / Starts (m)"
+    ],
+    "example": "אֲנִי מִתְקַשֵּׁר לַמִּשְׂרָד.",
+    "hint": "♂ מִתְקַשֵּׁר · ♀ מִתְקַשֶּׁרֶת"
+   },
+   {
+    "he": "טֶלֶפוֹן נַיָּיד",
+    "translit": "TE-le-fon na-YAD",
+    "correct": "Mobile phone",
+    "options": [
+     "Mobile phone",
+     "Clock / Watch",
+     "Half",
+     "Clerk / Official (m)"
+    ],
+    "example": "זֶה טֶלֶפוֹן נַיָּיד חָדָשׁ.",
+    "hint": "From the book list (with מְצַלְצֵל)"
+   },
+   {
+    "he": "בְּדִיּוּק",
+    "translit": "be-di-YUK",
+    "correct": "Exactly",
+    "options": [
+     "Exactly",
+     "A lot / Many",
+     "When?",
+     "Less / Minus"
+    ],
+    "example": "בְּשָׁעָה שֵׁשׁ בְּדִיּוּק.",
+    "hint": "adv"
+   },
+   {
+    "he": "פָּחוֹת",
+    "translit": "pa-KHOT",
+    "correct": "Less / Minus",
+    "options": [
+     "Less / Minus",
+     "A lot / Many",
+     "When?",
+     "Exactly"
+    ],
+    "example": "שֶׁבַע פָּחוֹת רֶבַע.",
+    "hint": "adv"
+   },
+   {
+    "he": "הַרְבֵּה",
+    "translit": "har-BE",
+    "correct": "A lot / Many",
+    "options": [
+     "A lot / Many",
+     "Exactly",
+     "Less / Minus",
+     "When?"
+    ],
+    "example": "אֲנִי עוֹבֵד הַרְבֵּה.",
+    "hint": "adv"
+   },
+   {
+    "he": "לִפְנֵי",
+    "translit": "lif-NEI",
+    "correct": "Before",
+    "options": [
+     "Before",
+     "With",
+     "On / About",
+     "From"
+    ],
+    "example": "לִפְנֵי הָעֲבוֹדָה אֲנִי קוֹרֵא עִיתּוֹן.",
+    "hint": "לִפְנֵי = before · אַחֲרֵי = after"
+   },
+   {
+    "he": "חֶשְׁבּוֹן",
+    "translit": "khesh-BON",
+    "correct": "Bill / Account",
+    "options": [
+     "Bill / Account",
+     "Mobile phone",
+     "Clock / Watch",
+     "Computer"
+    ],
+    "example": "זֶה חֶשְׁבּוֹן גָּדוֹל.",
+    "hint": "Also in the book list: קַבָּלָה = receipt (lesson 6)"
+   }
+  ]
+ },
+ "shiur7_ex3": {
+  "id": "shiur7_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 7 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a big office. <em>(Office)</em>",
+    "pre": "זֶה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "מִשְׂרָד",
+     "אָדוֹן",
+     "מַזְכִּירָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Office</strong>",
+    "feedback": {
+     "rule": "<strong>מִשְׂרָד</strong> = Office",
+     "sentence": "זֶה מִשְׂרָד גָּדוֹל."
     }
-  },
-
-  // 2 — וָרֶבַע (:15)
-  {
-    en:      'It is <em>seven fifteen</em> (seven and a quarter).',
-    pre:     'הַשָּׁעָה שֶׁבַע',
-    post:    '.',
-    options: ['וָרֶבַע', 'וָחֵצִי', 'פָּחוֹת רֶבַע'],
-    correct: 0,
-    hint: ':15 = and a quarter → <strong>וָרֶבַע</strong>',
-    feedback: {
-      rule: 'שֶׁבַע <strong>וָרֶבַע</strong> = 7:15.<br>וָ = and (contracted from וְ before ר)<br>:15 → וָרֶבַע · :30 → וָחֵצִי · :45 → פָּחוֹת רֶבַע',
-      sentence: 'הַשָּׁעָה שֶׁבַע וָרֶבַע.'
+   },
+   {
+    "en": "He is a clerk. <em>(Clerk / Official (m))</em>",
+    "pre": "הוּא",
+    "post": ".",
+    "options": [
+     "מַחְשֵׁב",
+     "פָּקִיד",
+     "חֶשְׁבּוֹן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Clerk / Official (m)</strong>",
+    "feedback": {
+     "rule": "<strong>פָּקִיד</strong> = Clerk / Official (m)<br>♂ פָּקִיד · ♀ פְּקִידָה",
+     "sentence": "הוּא פָּקִיד."
     }
-  },
-
-  // 3 — וָחֵצִי (:30)
-  {
-    en:      'It is <em>eight thirty</em> (eight and a half).',
-    pre:     'הַשָּׁעָה שְׁמוֹנֶה',
-    post:    '.',
-    options: ['וָרֶבַע', 'בְּדִיּוּק', 'וָחֵצִי'],
-    correct: 2,
-    hint: ':30 = and a half → <strong>וָחֵצִי</strong>',
-    feedback: {
-      rule: 'שְׁמוֹנֶה <strong>וָחֵצִי</strong> = 8:30.<br>חֲצִי = half · וָ = and<br>Pattern: הַשָּׁעָה [hour] וָחֵצִי',
-      sentence: 'הַשָּׁעָה שְׁמוֹנֶה וָחֵצִי.'
+   },
+   {
+    "en": "She is a secretary. <em>(Secretary (f))</em>",
+    "pre": "הִיא",
+    "post": ".",
+    "options": [
+     "חֶשְׁבּוֹן",
+     "מַזְכִּירָה",
+     "מַדְפֶּסֶת"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Secretary (f)</strong>",
+    "feedback": {
+     "rule": "<strong>מַזְכִּירָה</strong> = Secretary (f)<br>♀ מַזְכִּירָה · ♂ מַזְכִּיר",
+     "sentence": "הִיא מַזְכִּירָה."
     }
-  },
-
-  // 4 — פָּחוֹת רֶבַע (:45)
-  {
-    en:      'It is <em>a quarter to ten</em> (9:45).',
-    pre:     'הַשָּׁעָה עֶשֶׂר',
-    post:    '.',
-    options: ['וָרֶבַע', 'פָּחוֹת רֶבַע', 'וָחֵצִי'],
-    correct: 1,
-    hint: ':45 = the NEXT hour minus a quarter → <strong>פָּחוֹת רֶבַע</strong>',
-    feedback: {
-      rule: 'עֶשֶׂר <strong>פָּחוֹת רֶבַע</strong> = 9:45.<br>⚠️ Hebrew says the NEXT hour minus a quarter!<br>So 9:45 = "ten minus a quarter"',
-      sentence: 'הַשָּׁעָה עֶשֶׂר פָּחוֹת רֶבַע.'
+   },
+   {
+    "en": "The secretary works with a computer. <em>(Computer)</em>",
+    "pre": "הַמַּזְכִּירָה עוֹבֶדֶת עִם",
+    "post": ".",
+    "options": [
+     "מַחְשֵׁב",
+     "טֶלֶפוֹן נַיָּיד",
+     "שָׁעוֹן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Computer</strong>",
+    "feedback": {
+     "rule": "<strong>מַחְשֵׁב</strong> = Computer",
+     "sentence": "הַמַּזְכִּירָה עוֹבֶדֶת עִם מַחְשֵׁב."
     }
-  },
-
-  // 5 — מָתַי + יום
-  {
-    en:      '<em>When</em> does he come? On Monday.',
-    pre:     '',
-    post:    'הוּא בָּא? בְּיוֹם שֵׁנִי.',
-    options: ['אֵיפֹה', 'מָתַי', 'מִי'],
-    correct: 1,
-    hint: 'Asking about time/day → <strong>מָתַי?</strong> = When?',
-    feedback: {
-      rule: '<strong>מָתַי</strong> הוּא בָּא? = When does he come?<br>מָתַי = when (for day/time)<br>מָה הַשָּׁעָה = what time (for clock time)',
-      sentence: 'מָתַי הוּא בָּא? בְּיוֹם שֵׁנִי.'
+   },
+   {
+    "en": "This is a new printer. <em>(Printer)</em>",
+    "pre": "זֹאת",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "שָׁעוֹן",
+     "מַדְפֶּסֶת",
+     "דַּקָּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Printer</strong>",
+    "feedback": {
+     "rule": "<strong>מַדְפֶּסֶת</strong> = Printer<br>From the book list (with מַחְשֵׁב)",
+     "sentence": "זֹאת מַדְפֶּסֶת חֲדָשָׁה."
     }
-  },
-
-  // 6 — day of week: שישי vs שבת
-  {
-    en:      'On <em>Saturday</em> we do not work.',
-    pre:     'בְּ',
-    post:    'לֹא עוֹבְדִים.',
-    options: ['יוֹם שִׁישִּׁי', 'שַׁבָּת', 'יוֹם רִאשׁוֹן'],
-    correct: 1,
-    hint: 'The day of rest in Israel — not numbered, has its own name',
-    feedback: {
-      rule: 'בְּ<strong>שַׁבָּת</strong> לֹא עוֹבְדִים = On Saturday we do not work.<br>שַׁבָּת is the only day with its own name (not a number).<br>יוֹם שִׁישִּׁי = Friday (last workday)',
-      sentence: 'בְּשַׁבָּת לֹא עוֹבְדִים.'
+   },
+   {
+    "en": "He prints a letter. <em>(Prints (m))</em>",
+    "pre": "הוּא",
+    "post": "מִכְתָּב.",
+    "options": [
+     "מִתְקַשֵּׁר",
+     "מְצַלְצֵל",
+     "מַדְפִּיס"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Prints (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מַדְפִּיס</strong> = Prints (m)<br>♂ מַדְפִּיס · ♀ מַדְפִּיסָה<br>From the book list (with מַחְשֵׁב)",
+     "sentence": "הוּא מַדְפִּיס מִכְתָּב."
     }
-  },
-
-  // 7 — לִפְנֵי vs אַחֲרֵי
-  {
-    en:      'He arrives <em>before</em> the manager.',
-    pre:     'הוּא מַגִּיעַ',
-    post:    'הַמְּנַהֵל.',
-    options: ['אַחֲרֵי', 'עִם', 'לִפְנֵי'],
-    correct: 2,
-    hint: '<strong>לִפְנֵי</strong> = before (time) / in front of (place)',
-    feedback: {
-      rule: 'הוּא מַגִּיעַ <strong>לִפְנֵי</strong> הַמְּנַהֵל = He arrives before the manager.<br>לִפְנֵי = before / in front of<br>אַחֲרֵי = after',
-      sentence: 'הוּא מַגִּיעַ לִפְנֵי הַמְּנַהֵל.'
+   },
+   {
+    "en": "He surfs the internet. <em>(Surfs (the web) (m))</em>",
+    "pre": "הוּא",
+    "post": "בָּאִינְטֶרְנֶט.",
+    "options": [
+     "מַתְחִיל",
+     "גּוֹלֵשׁ",
+     "מַדְפִּיס"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Surfs (the web) (m)</strong>",
+    "feedback": {
+     "rule": "<strong>גּוֹלֵשׁ</strong> = Surfs (the web) (m)<br>♂ גּוֹלֵשׁ · ♀ גּוֹלֶשֶׁת<br>From the book list (with מַחְשֵׁב)",
+     "sentence": "הוּא גּוֹלֵשׁ בָּאִינְטֶרְנֶט."
     }
-  },
-
-  // 8 — שעה עם דקות: וְעֶשְׂרִים
-  {
-    en:      'It is <em>seven twenty</em>.',
-    pre:     'הַשָּׁעָה שֶׁבַע',
-    post:    'דַּקּוֹת.',
-    options: ['וְחֲמִשִּׁים', 'וְעֶשְׂרִים', 'וּשְׁלוֹשִׁים'],
-    correct: 1,
-    hint: '20 = עֶשְׂרִים · connects with וְ to the hour',
-    feedback: {
-      rule: 'שֶׁבַע <strong>וְעֶשְׂרִים</strong> דַּקּוֹת = 7:20.<br>Pattern: הַשָּׁעָה [hour] וְ[minutes] דַּקּוֹת<br>עֶשְׂרִים=20 · שְׁלוֹשִׁים=30 · חֲמִשִּׁים=50',
-      sentence: 'הַשָּׁעָה שֶׁבַע וְעֶשְׂרִים דַּקּוֹת.'
+   },
+   {
+    "en": "When are you (m) at the office? <em>(When?)</em>",
+    "pre": "",
+    "post": "אַתָּה בַּמִּשְׂרָד?",
+    "options": [
+     "פָּחוֹת",
+     "מָתַי",
+     "הַרְבֵּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>When?</strong>",
+    "feedback": {
+     "rule": "<strong>מָתַי</strong> = When?",
+     "sentence": "מָתַי אַתָּה בַּמִּשְׂרָד?"
     }
-  },
-
-  // 9 — אֵיזֶה יוֹם + context
-  {
-    en:      'Today is <em>Wednesday</em>.',
-    pre:     'הַיּוֹם',
-    post:    '.',
-    options: ['יוֹם שְׁלִישִׁי', 'יוֹם חֲמִישִׁי', 'יוֹם רְבִיעִי'],
-    correct: 2,
-    hint: 'רְבִיעִי = fourth · Day 4 of the Israeli week',
-    feedback: {
-      rule: 'הַיּוֹם <strong>יוֹם רְבִיעִי</strong> = Today is Wednesday.<br>Israeli week: ראשון=Sun · שני=Mon · שלישי=Tue · <strong>רביעי=Wed</strong> · חמישי=Thu · שישי=Fri · שבת=Sat',
-      sentence: 'הַיּוֹם יוֹם רְבִיעִי.'
+   },
+   {
+    "en": "Mr. Cohen is at the office. <em>(Mister / Sir)</em>",
+    "pre": "",
+    "post": "כֹּהֵן בַּמִּשְׂרָד.",
+    "options": [
+     "אָדוֹן",
+     "מַדְפֶּסֶת",
+     "מִשְׂרָד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Mister / Sir</strong>",
+    "feedback": {
+     "rule": "<strong>אָדוֹן</strong> = Mister / Sir",
+     "sentence": "אָדוֹן כֹּהֵן בַּמִּשְׂרָד."
     }
-  },
-
-]
-  }
+   },
+   {
+    "en": "Thank you very much! <em>(Thank you)</em>",
+    "pre": "",
+    "post": "רַבָּה!",
+    "options": [
+     "סְלִיחָה",
+     "תּוֹדָה",
+     "מַזְכִּירָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Thank you</strong>",
+    "feedback": {
+     "rule": "<strong>תּוֹדָה</strong> = Thank you",
+     "sentence": "תּוֹדָה רַבָּה!"
+    }
+   },
+   {
+    "en": "Excuse me, what time is it? <em>(Excuse me / Sorry)</em>",
+    "pre": "",
+    "post": ", מָה הַשָּׁעָה?",
+    "options": [
+     "תּוֹדָה",
+     "סְלִיחָה",
+     "מְצַלְצֵל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Excuse me / Sorry</strong>",
+    "feedback": {
+     "rule": "<strong>סְלִיחָה</strong> = Excuse me / Sorry",
+     "sentence": "סְלִיחָה, מָה הַשָּׁעָה?"
+    }
+   },
+   {
+    "en": "This is a nice watch. <em>(Clock / Watch)</em>",
+    "pre": "זֶה",
+    "post": "יָפֶה.",
+    "options": [
+     "מַזְכִּירָה",
+     "שָׁעוֹן",
+     "טֶלֶפוֹן נַיָּיד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Clock / Watch</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁעוֹן</strong> = Clock / Watch",
+     "sentence": "זֶה שָׁעוֹן יָפֶה."
+    }
+   },
+   {
+    "en": "Just a minute! <em>(Minute)</em>",
+    "pre": "רַק",
+    "post": "!",
+    "options": [
+     "חֵצִי",
+     "רֶבַע",
+     "דַּקָּה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Minute</strong>",
+    "feedback": {
+     "rule": "<strong>דַּקָּה</strong> = Minute",
+     "sentence": "רַק דַּקָּה!"
+    }
+   },
+   {
+    "en": "Have a good week! <em>(Week)</em>",
+    "pre": "",
+    "post": "טוֹב!",
+    "options": [
+     "שָׁעוֹן",
+     "שָׁבוּעַ",
+     "חֵצִי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Week</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁבוּעַ</strong> = Week<br>שָׁבוּעַ טוֹב = the greeting after Shabbat",
+     "sentence": "שָׁבוּעַ טוֹב!"
+    }
+   },
+   {
+    "en": "A quarter of an hour. <em>(Quarter)</em>",
+    "pre": "",
+    "post": "שָׁעָה.",
+    "options": [
+     "רֶבַע",
+     "מַזְכִּירָה",
+     "אָדוֹן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Quarter</strong>",
+    "feedback": {
+     "rule": "<strong>רֶבַע</strong> = Quarter<br>שָׁלוֹשׁ וָרֶבַע = 3:15 · רֶבַע לְאַרְבַּע = 3:45",
+     "sentence": "רֶבַע שָׁעָה."
+    }
+   },
+   {
+    "en": "Half an hour. <em>(Half)</em>",
+    "pre": "",
+    "post": "שָׁעָה.",
+    "options": [
+     "שָׁבוּעַ",
+     "שָׁעוֹן",
+     "חֵצִי"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Half</strong>",
+    "feedback": {
+     "rule": "<strong>חֵצִי</strong> = Half<br>שָׁלוֹשׁ וָחֵצִי = 3:30",
+     "sentence": "חֵצִי שָׁעָה."
+    }
+   },
+   {
+    "en": "The lesson starts at eight o'clock. <em>(Begins / Starts (m))</em>",
+    "pre": "הַשִּׁיעוּר",
+    "post": "בְּשָׁעָה שְׁמוֹנֶה.",
+    "options": [
+     "מִתְקַשֵּׁר",
+     "מַתְחִיל",
+     "מְצַלְצֵל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Begins / Starts (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מַתְחִיל</strong> = Begins / Starts (m)<br>♂ מַתְחִיל · ♀ מַתְחִילָה",
+     "sentence": "הַשִּׁיעוּר מַתְחִיל בְּשָׁעָה שְׁמוֹנֶה."
+    }
+   },
+   {
+    "en": "The phone is ringing. <em>(Rings / Calls (m))</em>",
+    "pre": "הַטֶּלֶפוֹן",
+    "post": ".",
+    "options": [
+     "מִתְקַשֵּׁר",
+     "מְצַלְצֵל",
+     "גּוֹלֵשׁ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Rings / Calls (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְצַלְצֵל</strong> = Rings / Calls (m)<br>♂ מְצַלְצֵל · ♀ מְצַלְצֶלֶת",
+     "sentence": "הַטֶּלֶפוֹן מְצַלְצֵל."
+    }
+   },
+   {
+    "en": "I call the office. <em>(Calls (on the phone) (m))</em>",
+    "pre": "אֲנִי",
+    "post": "לַמִּשְׂרָד.",
+    "options": [
+     "גּוֹלֵשׁ",
+     "מִתְקַשֵּׁר",
+     "מַתְחִיל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Calls (on the phone) (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מִתְקַשֵּׁר</strong> = Calls (on the phone) (m)<br>♂ מִתְקַשֵּׁר · ♀ מִתְקַשֶּׁרֶת<br>From the book list (with מְצַלְצֵל)",
+     "sentence": "אֲנִי מִתְקַשֵּׁר לַמִּשְׂרָד."
+    }
+   },
+   {
+    "en": "This is a new mobile phone. <em>(Mobile phone)</em>",
+    "pre": "זֶה",
+    "post": "חָדָשׁ.",
+    "options": [
+     "חֶשְׁבּוֹן",
+     "טֶלֶפוֹן נַיָּיד",
+     "אָדוֹן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Mobile phone</strong>",
+    "feedback": {
+     "rule": "<strong>טֶלֶפוֹן נַיָּיד</strong> = Mobile phone<br>From the book list (with מְצַלְצֵל)",
+     "sentence": "זֶה טֶלֶפוֹן נַיָּיד חָדָשׁ."
+    }
+   },
+   {
+    "en": "At exactly six o'clock. <em>(Exactly)</em>",
+    "pre": "בְּשָׁעָה שֵׁשׁ",
+    "post": ".",
+    "options": [
+     "הַרְבֵּה",
+     "פָּחוֹת",
+     "בְּדִיּוּק"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Exactly</strong>",
+    "feedback": {
+     "rule": "<strong>בְּדִיּוּק</strong> = Exactly",
+     "sentence": "בְּשָׁעָה שֵׁשׁ בְּדִיּוּק."
+    }
+   },
+   {
+    "en": "A quarter to seven. <em>(Less / Minus)</em>",
+    "pre": "שֶׁבַע",
+    "post": "רֶבַע.",
+    "options": [
+     "פָּחוֹת",
+     "מָתַי",
+     "בְּדִיּוּק"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Less / Minus</strong>",
+    "feedback": {
+     "rule": "<strong>פָּחוֹת</strong> = Less / Minus",
+     "sentence": "שֶׁבַע פָּחוֹת רֶבַע."
+    }
+   },
+   {
+    "en": "I work a lot. <em>(A lot / Many)</em>",
+    "pre": "אֲנִי עוֹבֵד",
+    "post": ".",
+    "options": [
+     "הַרְבֵּה",
+     "בְּדִיּוּק",
+     "מָתַי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>A lot / Many</strong>",
+    "feedback": {
+     "rule": "<strong>הַרְבֵּה</strong> = A lot / Many",
+     "sentence": "אֲנִי עוֹבֵד הַרְבֵּה."
+    }
+   },
+   {
+    "en": "Before work I read a newspaper. <em>(Before)</em>",
+    "pre": "",
+    "post": "הָעֲבוֹדָה אֲנִי קוֹרֵא עִיתּוֹן.",
+    "options": [
+     "לִפְנֵי",
+     "פָּקִיד",
+     "מִשְׂרָד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Before</strong>",
+    "feedback": {
+     "rule": "<strong>לִפְנֵי</strong> = Before<br>לִפְנֵי = before · אַחֲרֵי = after",
+     "sentence": "לִפְנֵי הָעֲבוֹדָה אֲנִי קוֹרֵא עִיתּוֹן."
+    }
+   },
+   {
+    "en": "This is a big bill. <em>(Bill / Account)</em>",
+    "pre": "זֶה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "אָדוֹן",
+     "מַדְפֶּסֶת",
+     "חֶשְׁבּוֹן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Bill / Account</strong>",
+    "feedback": {
+     "rule": "<strong>חֶשְׁבּוֹן</strong> = Bill / Account<br>Also in the book list: קַבָּלָה = receipt (lesson 6)",
+     "sentence": "זֶה חֶשְׁבּוֹן גָּדוֹל."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1247,7 +1944,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1494,7 +2191,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

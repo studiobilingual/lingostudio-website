@@ -808,390 +808,794 @@ footer{
 <script>
 const LESSON_N = 25;
 const LESSON_DATA = {
-"shiur25_ex1":{
-    id:"shiur25_ex1",next:"shiur25_ex2",
-    name:"\u05d1\u05b0\u05bc\u05de\u05b4\u05e1\u05b0\u05e4\u05b8\u05bc\u05e8\u05b8\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 25 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'מִסְפָּרָה',
-    translit: 'mis-pa-RA',
-    en: 'Barbershop / Hairdresser',
-    example: 'דָּן הוֹלֵךְ לַמִּסְפָּרָה כָּל חוֹדֶשׁ.',
-    exampleEn: 'Dan goes to the barbershop every month.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'מִסְפָּרָה = barbershop/hairdresser\nסַפָּר = barber (M) / סַפֶּרֶת = hairdresser (F)\nלְהִסְתַּפֵּר = to get a haircut',
-    isReview: false
-  },
-  {
-    he: 'שֶׁלֶט',
-    translit: 'SHE-let',
-    en: 'Sign',
-    example: 'עַל הַדֶּלֶת יֵשׁ שֶׁלֶט: "מִסְפָּרָה".',
-    exampleEn: 'On the door there is a sign: "Barbershop".',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'מְנַגֵּן',
-    translit: 'me-na-GEN',
-    en: 'Plays music (m)',
-    example: 'דָּן מְנַגֵּן גִּיטָרָה בִּשְׁעוֹת הַפְּנַאי.',
-    exampleEn: 'Dan plays guitar in his free time.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מְנַגֵּן / F: מְנַגֶּנֶת\nPi\'el binyan\nנְגִינָה = music playing (noun)\nנַגָּן = musician',
-    isReview: false
-  },
-  {
-    he: 'מְסַיֵּם',
-    translit: 'me-sa-YEM',
-    en: 'Finishes / Completes (m)',
-    example: 'דָּן מְסַיֵּם אֶת הָאוּלְפָּן הַחוֹדֶשׁ!',
-    exampleEn: 'Dan finishes the ulpan this month!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מְסַיֵּם / F: מְסַיֶּמֶת\nסִיּוּם = completion ceremony\nמְסַיֵּם לִלְמוֹד = finishes studying',
-    isReview: false
-  },
-  {
-    he: 'מְמַשִּׁיךְ',
-    translit: 'me-ma-SHIKH',
-    en: 'Continues (m)',
-    example: 'דָּן מְמַשִּׁיךְ לִלְמוֹד עִבְרִית אַחֲרֵי הָאוּלְפָּן.',
-    exampleEn: 'Dan continues to study Hebrew after the ulpan.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מְמַשִּׁיךְ / F: מְמַשִּׁיכָה\nהֶמְשֵׁךְ = continuation\nמְמַשִּׁיךְ + לְ + infinitive = continues to...',
-    isReview: false
-  },
-  {
-    he: 'מַעֲרִיךְ',
-    translit: 'ma-a-RIKH',
-    en: 'Appreciates (m)',
-    example: 'דָּן מַעֲרִיךְ אֶת עֶזְרַת תָּמָר.',
-    exampleEn: 'Dan appreciates Tamar\'s help.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: מַעֲרִיךְ / F: מַעֲרִיכָה\nהֶרֶךְ / עֵרֶךְ = value\nמַעֲרִיךְ also = estimates value',
-    isReview: false
-  },
-  {
-    he: 'שׁוֹרֶשׁ',
-    translit: 'SHO-resh',
-    en: 'Root (of a word)',
-    example: 'הַשּׁוֹרֶשׁ שֶׁל "כּוֹתֵב" הוּא כ-ת-ב.',
-    exampleEn: 'The root of "writes" is k-t-v.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'שׁוֹרֶשׁ = root\nHebrew roots = 3 (sometimes 4) letters\nExample: כתב = write family\nכָּתַב / כּוֹתֵב / יִכְתּוֹב / מִכְתָּב',
-    isReview: false
-  },
-  {
-    he: 'בִּנְיָן',
-    translit: 'bin-YAN',
-    en: 'Binyan (verb pattern)',
-    example: 'הַפּוֹעֵל "מְדַבֵּר" בְּבִנְיַן פִּעֵל.',
-    exampleEn: 'The verb "speaks" is in Pi\'el binyan.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'בִּנְיָן = verb pattern (lit. building)\n7 binyanim in Hebrew:\nPa\'al, Nif\'al, Pi\'el, Pu\'al,\nHitpa\'el, Hif\'il, Huf\'al\nYou have learned Pa\'al, Pi\'el, Hitpa\'el, Hif\'il',
-    isReview: false
-  },
-  {
-    he: 'מִלּוֹן',
-    translit: 'mi-LON',
-    en: 'Dictionary',
-    example: 'דָּן מִשְׁתַּמֵּשׁ בְּמִלּוֹן כָּל יוֹם.',
-    exampleEn: 'Dan uses a dictionary every day.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מִלּוֹן = dictionary\nמִלּוֹן אִינְטֶרְנֶט = online dictionary\nFrom מִלָּה = word + ון pattern',
-    isReview: false
-  },
-  {
-    he: 'דִּקְדּוּק',
-    translit: 'dik-DUK',
-    en: 'Grammar',
-    example: 'דָּן לָמַד הַרְבֵּה דִּקְדּוּק בָּאוּלְפָּן.',
-    exampleEn: 'Dan learned a lot of grammar at the ulpan.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'דִּקְדּוּק = grammar\nמְדַקְדֵּק = grammatically precise\nFrom root דקק = to be precise',
-    isReview: false
-  },
-  {
-    he: 'מִשְׁפָּט',
-    translit: 'mish-PAT',
-    en: 'Sentence',
-    example: 'כְּתוֹב מִשְׁפָּט בְּעִבְרִית!',
-    exampleEn: 'Write a sentence in Hebrew!',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מִשְׁפָּט = sentence (grammar)\nAlso: trial / judgment (law!)\nבֵּית מִשְׁפָּט = court\nSame word - two completely different meanings',
-    isReview: false
-  },
-  {
-    he: 'לִמּוּד',
-    translit: 'li-MUD',
-    en: 'Learning / Study',
-    example: 'לִמּוּד עִבְרִית שִׁנָּה אֶת חַיֵּי דָּן.',
-    exampleEn: 'Learning Hebrew changed Dan\'s life.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'צֵא!',
-    translit: 'tze',
-    en: 'Go out! (m)',
-    example: 'צֵא מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצוּיָּן!',
-    exampleEn: 'Come out of the barbershop - you look excellent!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: צֵא / F: צְאִי\nIrregular from root יצא\nPresent: יוֹצֵא / Past: יָצָאתִי / Future: אֵצֵא',
-    isReview: false
-  },
-  {
-    he: 'קַח!',
-    translit: 'kakh',
-    en: 'Take! (m)',
-    example: 'קַח כַּרְטִיס הַבִּקּוּר שֶׁלִּי!',
-    exampleEn: 'Take my business card!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: קַח / F: קְחִי\nVery irregular from root לקח\nPast: לָקַחְתִּי / Present: לוֹקֵחַ\nImperative: קַח (drops the ל entirely!)',
-    isReview: false
-  },
-  {
-    he: 'הַמְשֵׁךְ!',
-    translit: 'ham-SHEKH',
-    en: 'Continue! (m)',
-    example: 'הַמְשֵׁךְ לִלְמוֹד עִבְרִית, דָּן!',
-    exampleEn: 'Continue to study Hebrew, Dan!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: הַמְשֵׁךְ / F: הַמְשִׁיכִי\nHif\'il imperative\nהֶמְשֵׁךְ = continuation (noun)',
-    isReview: false
-  },
-  {
-    he: 'חֲזוֹר!',
-    translit: 'kha-ZOR',
-    en: 'Return! (m)',
-    example: 'חֲזוֹר מָחָר לַמִּסְפָּרָה!',
-    exampleEn: 'Come back to the barbershop tomorrow!',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: חֲזוֹר / F: חִזְרִי\nPast: חָזַרְתִּי / Present: חוֹזֵר / Future: אֶחְזוֹר',
-    isReview: false
-  }
-]
-  },
-  "shiur25_ex2":{
-    id:"shiur25_ex2",next:"shiur25_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 25 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'מְסַיֵּם',
-    translit: 'me-sa-YEM',
-    correct: 'Finishes (m)',
-    options: ['Finishes (m)', 'Starts (m)', 'Continues (m)', 'Finishes (f)'],
-    example: 'דָּן מְסַיֵּם אֶת הָאוּלְפָּן.',
-    hint: 'F: מְסַיֶּמֶת / סִיּוּם = completion'
-  },
-  {
-    he: 'שׁוֹרֶשׁ',
-    translit: 'SHO-resh',
-    correct: 'Root',
-    options: ['Root', 'Pattern', 'Suffix', 'Prefix'],
-    example: 'שׁוֹרֶשׁ כ-ת-ב.',
-    hint: '3 letters that form a word family'
-  },
-  {
-    he: 'בִּנְיָן',
-    translit: 'bin-YAN',
-    correct: 'Binyan (verb pattern)',
-    options: ['Binyan (verb pattern)', 'Root', 'Tense', 'Conjugation'],
-    example: 'פִּעֵל הוּא בִּנְיָן.',
-    hint: 'Lit. "building" - 7 patterns in Hebrew'
-  },
-  {
-    he: 'מִשְׁפָּט',
-    translit: 'mish-PAT',
-    correct: 'Sentence / Trial',
-    options: ['Sentence / Trial', 'Word', 'Letter', 'Paragraph'],
-    example: 'כְּתוֹב מִשְׁפָּט!',
-    hint: 'Same word = sentence (grammar) AND trial (law)!'
-  },
-  {
-    he: 'קַח',
-    translit: 'kakh',
-    correct: 'Take! (m)',
-    options: ['Take! (m)', 'Give! (m)', 'Bring! (m)', 'Take! (f)'],
-    example: 'קַח אֶת הַמִּלּוֹן!',
-    hint: 'Irregular! Root לקח / F: קְחִי'
-  },
-  {
-    he: 'צֵא',
-    translit: 'tze',
-    correct: 'Go out! (m)',
-    options: ['Go out! (m)', 'Come in! (m)', 'Go! (m)', 'Go out! (f)'],
-    example: 'צֵא מֵהַבַּיִת!',
-    hint: 'Irregular from יצא / F: צְאִי'
-  },
-  {
-    he: 'מַעֲרִיךְ',
-    translit: 'ma-a-RIKH',
-    correct: 'Appreciates (m)',
-    options: ['Appreciates (m)', 'Respects (m)', 'Likes (m)', 'Appreciates (f)'],
-    example: 'דָּן מַעֲרִיךְ אֶת תָּמָר.',
-    hint: 'F: מַעֲרִיכָה / also = estimates value'
-  },
-  {
-    he: 'מְמַשִּׁיךְ',
-    translit: 'me-ma-SHIKH',
-    correct: 'Continues (m)',
-    options: ['Continues (m)', 'Starts (m)', 'Finishes (m)', 'Continues (f)'],
-    example: 'דָּן מְמַשִּׁיךְ לִלְמוֹד.',
-    hint: 'F: מְמַשִּׁיכָה / הֶמְשֵׁךְ = continuation'
-  },
-  {
-    he: 'הַמְשֵׁךְ',
-    translit: 'ham-SHEKH',
-    correct: 'Continue! (m)',
-    options: ['Continue! (m)', 'Stop! (m)', 'Return! (m)', 'Continue! (f)'],
-    example: 'הַמְשֵׁךְ לִלְמוֹד!',
-    hint: 'Hif\'il imperative / F: הַמְשִׁיכִי'
-  },
-  {
-    he: 'מִלּוֹן',
-    translit: 'mi-LON',
-    correct: 'Dictionary',
-    options: ['Dictionary', 'Word', 'Book', 'Grammar'],
-    example: 'דָּן מִשְׁתַּמֵּשׁ בְּמִלּוֹן.',
-    hint: 'From מִלָּה = word'
-  }
-]
-  },
-  "shiur25_ex3":{
-    id:"shiur25_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 25 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan <em>finishes</em> the ulpan this month.',
-    pre: 'דָּן',
-    post: 'אֶת הָאוּלְפָּן הַחוֹדֶשׁ.',
-    options: ['מְסַיֶּמֶת', 'מְסַיֵּם', 'סִיֵּם'],
-    correct: 1,
-    hint: 'Dan = M, present = <strong>מְסַיֵּם</strong>',
-    feedback: {
-      rule: 'דָּן <strong>מְסַיֵּם</strong> אֶת הָאוּלְפָּן.<br>M present Pi\'el: מְסַיֵּם / F: מְסַיֶּמֶת<br>סִיֵּם = he completed (past)',
-      sentence: 'דָּן מְסַיֵּם אֶת הָאוּלְפָּן הַחוֹדֶשׁ.'
+ "shiur25_ex1": {
+  "id": "shiur25_ex1",
+  "next": "shiur25_ex2",
+  "name": "לְמַד עִבְרִית גַּם בַּשְּׁלָטִים",
+  "pill": "שיעור 25 · תרגיל 1",
+  "cards": [
+   {
+    "he": "שֶׁלֶט",
+    "translit": "SHE-let",
+    "en": "Sign",
+    "example": "שֶׁלֶט חָדָשׁ.",
+    "exampleEn": "A new sign.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מוּכָן",
+    "translit": "mu-KHAN",
+    "en": "Ready (m)",
+    "example": "הַבֶּגֶד מוּכָן.",
+    "exampleEn": "The garment is ready.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ מוּכָן · ♀ מוּכָנָה",
+    "isReview": false
+   },
+   {
+    "he": "תּוֹפֵר",
+    "translit": "to-FER",
+    "en": "Sews / Tailor (m)",
+    "example": "הוּא תּוֹפֵר מִכְנָסַיִים.",
+    "exampleEn": "He sews trousers.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ תּוֹפֵר · ♀ תּוֹפֶרֶת",
+    "isReview": false
+   },
+   {
+    "he": "מִכְבָּסָה",
+    "translit": "mikh-ba-SA",
+    "en": "Laundry (shop)",
+    "example": "יֵשׁ מִכְבָּסָה בָּרְחוֹב.",
+    "exampleEn": "There is a laundry on the street.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "נִיקּוּי יָבֵשׁ",
+    "translit": "ni-KUI ya-VESH",
+    "en": "Dry cleaning",
+    "example": "נִיקּוּי יָבֵשׁ, בְּבַקָּשָׁה.",
+    "exampleEn": "Dry cleaning, please.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "נַגָּר",
+    "translit": "na-GAR",
+    "en": "Carpenter (m)",
+    "example": "הוּא נַגָּר טוֹב.",
+    "exampleEn": "He is a good carpenter.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שְׂעָרוֹת",
+    "translit": "se-a-ROT",
+    "en": "Hair (strands)",
+    "example": "יֵשׁ לָהּ שְׂעָרוֹת אֲרוּכּוֹת.",
+    "exampleEn": "She has long hair.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "singular: שַׂעֲרָה (one hair)",
+    "isReview": false
+   },
+   {
+    "he": "חוּט וּמַחַט",
+    "translit": "khut u-MA-khat",
+    "en": "Thread and needle",
+    "example": "צָרִיךְ חוּט וּמַחַט.",
+    "exampleEn": "You need a needle and thread.",
+    "pos": "noun",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִתְפָּרָה",
+    "translit": "mit-pa-RA",
+    "en": "Sewing workshop",
+    "example": "זֹאת מִתְפָּרָה קְטַנָּה.",
+    "exampleEn": "This is a small sewing workshop.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אָרוֹן",
+    "translit": "a-RON",
+    "en": "Closet / Cupboard",
+    "example": "אָרוֹן גָּדוֹל.",
+    "exampleEn": "A big closet.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רָהִיט",
+    "translit": "ra-HIT",
+    "en": "Piece of furniture",
+    "example": "רָהִיט חָדָשׁ.",
+    "exampleEn": "A new piece of furniture.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "plural: רָהִיטִים = furniture",
+    "isReview": false
+   },
+   {
+    "he": "עֵץ",
+    "translit": "ets",
+    "en": "Tree / Wood",
+    "example": "עֵץ גָּדוֹל.",
+    "exampleEn": "A big tree.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְקָרֵר",
+    "translit": "me-ka-RER",
+    "en": "Refrigerator",
+    "example": "מְקָרֵר חָדָשׁ.",
+    "exampleEn": "A new refrigerator.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תַּנּוּר",
+    "translit": "ta-NUR",
+    "en": "Oven",
+    "example": "תַּנּוּר חַם.",
+    "exampleEn": "A hot oven.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְלוּכְלָךְ",
+    "translit": "me-lukh-LAKH",
+    "en": "Dirty (m)",
+    "example": "הַמְּעִיל מְלוּכְלָךְ.",
+    "exampleEn": "The coat is dirty.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ מְלוּכְלָךְ · ♀ מְלוּכְלֶכֶת",
+    "isReview": false
+   },
+   {
+    "he": "נָקִי",
+    "translit": "na-KI",
+    "en": "Clean (m)",
+    "example": "עַכְשָׁיו הוּא נָקִי.",
+    "exampleEn": "Now it is clean.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ נָקִי · ♀ נְקִיָּה",
+    "isReview": false
+   },
+   {
+    "he": "תֵּיכֶף וּמִיָּד",
+    "translit": "TEI-khef u-mi-YAD",
+    "en": "Right away / At once",
+    "example": "בּוֹא הֵנָּה תֵּיכֶף וּמִיָּד!",
+    "exampleEn": "Come here right away!",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִסְפָּרָה",
+    "translit": "mis-pa-RA",
+    "en": "Barbershop / Hair salon",
+    "example": "זֹאת מִסְפָּרָה חֲדָשָׁה.",
+    "exampleEn": "This is a new hair salon.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִסְפָּרַיִים",
+    "translit": "mis-pa-RA-yim",
+    "en": "Scissors",
+    "example": "צָרִיךְ מִסְפָּרַיִים.",
+    "exampleEn": "You need scissors.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "In the book list together with מִסְפָּרָה (#500)",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur25_ex2": {
+  "id": "shiur25_ex2",
+  "next": "shiur25_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 25 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "שֶׁלֶט",
+    "translit": "SHE-let",
+    "correct": "Sign",
+    "options": [
+     "Sign",
+     "Carpenter (m)",
+     "Closet / Cupboard",
+     "Oven"
+    ],
+    "example": "שֶׁלֶט חָדָשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "מוּכָן",
+    "translit": "mu-KHAN",
+    "correct": "Ready (m)",
+    "options": [
+     "Ready (m)",
+     "Clean (m)",
+     "Dirty (m)",
+     "Stupid / Fool (m)"
+    ],
+    "example": "הַבֶּגֶד מוּכָן.",
+    "hint": "♂ מוּכָן · ♀ מוּכָנָה"
+   },
+   {
+    "he": "תּוֹפֵר",
+    "translit": "to-FER",
+    "correct": "Sews / Tailor (m)",
+    "options": [
+     "Sews / Tailor (m)",
+     "Brought (m)",
+     "Does / Makes (m)",
+     "Traveled / Rode (m)"
+    ],
+    "example": "הוּא תּוֹפֵר מִכְנָסַיִים.",
+    "hint": "♂ תּוֹפֵר · ♀ תּוֹפֶרֶת"
+   },
+   {
+    "he": "מִכְבָּסָה",
+    "translit": "mikh-ba-SA",
+    "correct": "Laundry (shop)",
+    "options": [
+     "Laundry (shop)",
+     "Sign",
+     "Refrigerator",
+     "Tree / Wood"
+    ],
+    "example": "יֵשׁ מִכְבָּסָה בָּרְחוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "נִיקּוּי יָבֵשׁ",
+    "translit": "ni-KUI ya-VESH",
+    "correct": "Dry cleaning",
+    "options": [
+     "Dry cleaning",
+     "Sign",
+     "Barbershop / Hair salon",
+     "Oven"
+    ],
+    "example": "נִיקּוּי יָבֵשׁ, בְּבַקָּשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "נַגָּר",
+    "translit": "na-GAR",
+    "correct": "Carpenter (m)",
+    "options": [
+     "Carpenter (m)",
+     "Laundry (shop)",
+     "Oven",
+     "Hair (strands)"
+    ],
+    "example": "הוּא נַגָּר טוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "שְׂעָרוֹת",
+    "translit": "se-a-ROT",
+    "correct": "Hair (strands)",
+    "options": [
+     "Hair (strands)",
+     "Tree / Wood",
+     "Closet / Cupboard",
+     "Sewing workshop"
+    ],
+    "example": "יֵשׁ לָהּ שְׂעָרוֹת אֲרוּכּוֹת.",
+    "hint": "singular: שַׂעֲרָה (one hair)"
+   },
+   {
+    "he": "חוּט וּמַחַט",
+    "translit": "khut u-MA-khat",
+    "correct": "Thread and needle",
+    "options": [
+     "Thread and needle",
+     "Oven",
+     "Piece of furniture",
+     "Barbershop / Hair salon"
+    ],
+    "example": "צָרִיךְ חוּט וּמַחַט.",
+    "hint": "noun"
+   },
+   {
+    "he": "מִתְפָּרָה",
+    "translit": "mit-pa-RA",
+    "correct": "Sewing workshop",
+    "options": [
+     "Sewing workshop",
+     "Tree / Wood",
+     "Barbershop / Hair salon",
+     "Oven"
+    ],
+    "example": "זֹאת מִתְפָּרָה קְטַנָּה.",
+    "hint": "noun"
+   },
+   {
+    "he": "אָרוֹן",
+    "translit": "a-RON",
+    "correct": "Closet / Cupboard",
+    "options": [
+     "Closet / Cupboard",
+     "Barbershop / Hair salon",
+     "Hair (strands)",
+     "Sign"
+    ],
+    "example": "אָרוֹן גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "רָהִיט",
+    "translit": "ra-HIT",
+    "correct": "Piece of furniture",
+    "options": [
+     "Piece of furniture",
+     "Carpenter (m)",
+     "Refrigerator",
+     "Barbershop / Hair salon"
+    ],
+    "example": "רָהִיט חָדָשׁ.",
+    "hint": "plural: רָהִיטִים = furniture"
+   },
+   {
+    "he": "עֵץ",
+    "translit": "ets",
+    "correct": "Tree / Wood",
+    "options": [
+     "Tree / Wood",
+     "Oven",
+     "Thread and needle",
+     "Barbershop / Hair salon"
+    ],
+    "example": "עֵץ גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "מְקָרֵר",
+    "translit": "me-ka-RER",
+    "correct": "Refrigerator",
+    "options": [
+     "Refrigerator",
+     "Sewing workshop",
+     "Barbershop / Hair salon",
+     "Laundry (shop)"
+    ],
+    "example": "מְקָרֵר חָדָשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "תַּנּוּר",
+    "translit": "ta-NUR",
+    "correct": "Oven",
+    "options": [
+     "Oven",
+     "Sign",
+     "Sewing workshop",
+     "Refrigerator"
+    ],
+    "example": "תַּנּוּר חַם.",
+    "hint": "noun"
+   },
+   {
+    "he": "מְלוּכְלָךְ",
+    "translit": "me-lukh-LAKH",
+    "correct": "Dirty (m)",
+    "options": [
+     "Dirty (m)",
+     "Clean (m)",
+     "Ready (m)",
+     "Clear (m)"
+    ],
+    "example": "הַמְּעִיל מְלוּכְלָךְ.",
+    "hint": "♂ מְלוּכְלָךְ · ♀ מְלוּכְלֶכֶת"
+   },
+   {
+    "he": "נָקִי",
+    "translit": "na-KI",
+    "correct": "Clean (m)",
+    "options": [
+     "Clean (m)",
+     "Dirty (m)",
+     "Ready (m)",
+     "Right / Correct (m)"
+    ],
+    "example": "עַכְשָׁיו הוּא נָקִי.",
+    "hint": "♂ נָקִי · ♀ נְקִיָּה"
+   },
+   {
+    "he": "תֵּיכֶף וּמִיָּד",
+    "translit": "TEI-khef u-mi-YAD",
+    "correct": "Right away / At once",
+    "options": [
+     "Right away / At once",
+     "Only",
+     "Even",
+     "Enough"
+    ],
+    "example": "בּוֹא הֵנָּה תֵּיכֶף וּמִיָּד!",
+    "hint": "adv"
+   },
+   {
+    "he": "מִסְפָּרָה",
+    "translit": "mis-pa-RA",
+    "correct": "Barbershop / Hair salon",
+    "options": [
+     "Barbershop / Hair salon",
+     "Laundry (shop)",
+     "Sewing workshop",
+     "Dry cleaning"
+    ],
+    "example": "זֹאת מִסְפָּרָה חֲדָשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "מִסְפָּרַיִים",
+    "translit": "mis-pa-RA-yim",
+    "correct": "Scissors",
+    "options": [
+     "Scissors",
+     "Sewing workshop",
+     "Laundry (shop)",
+     "Carpenter (m)"
+    ],
+    "example": "צָרִיךְ מִסְפָּרַיִים.",
+    "hint": "In the book list together with מִסְפָּרָה (#500)"
+   }
+  ]
+ },
+ "shiur25_ex3": {
+  "id": "shiur25_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 25 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "A new sign. <em>(Sign)</em>",
+    "pre": "",
+    "post": "חָדָשׁ.",
+    "options": [
+     "שֶׁלֶט",
+     "מִסְפָּרָה",
+     "נִיקּוּי יָבֵשׁ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Sign</strong>",
+    "feedback": {
+     "rule": "<strong>שֶׁלֶט</strong> = Sign",
+     "sentence": "שֶׁלֶט חָדָשׁ."
     }
-  },
-  {
-    en: 'The root of <em>writes</em> (כּוֹתֵב) is:',
-    pre: 'הַ',
-    post: 'שֶׁל "כּוֹתֵב" הוּא כ-ת-ב.',
-    options: ['בִּנְיָן', 'מִשְׁפָּט', 'שׁוֹרֶשׁ'],
-    correct: 2,
-    hint: '3-letter base of a word family = <strong>שׁוֹרֶשׁ</strong>',
-    feedback: {
-      rule: 'הַ<strong>שּׁוֹרֶשׁ</strong> שֶׁל כּוֹתֵב הוּא כ-ת-ב.<br>שׁוֹרֶשׁ = root (3 letters)<br>בִּנְיָן = pattern / מִשְׁפָּט = sentence',
-      sentence: 'הַשּׁוֹרֶשׁ שֶׁל כּוֹתֵב הוּא כ-ת-ב.'
+   },
+   {
+    "en": "The garment is ready. <em>(Ready (m))</em>",
+    "pre": "הַבֶּגֶד",
+    "post": ".",
+    "options": [
+     "מְלוּכְלָךְ",
+     "נָקִי",
+     "מוּכָן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Ready (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מוּכָן</strong> = Ready (m)<br>♂ מוּכָן · ♀ מוּכָנָה",
+     "sentence": "הַבֶּגֶד מוּכָן."
     }
-  },
-  {
-    en: 'Tamar <em>continues</em> to teach Hebrew.',
-    pre: 'תָּמָר',
-    post: 'לְלַמֵּד עִבְרִית.',
-    options: ['מְמַשִּׁיךְ', 'מְמַשִּׁיכָה', 'הֶמְשֵׁךְ'],
-    correct: 1,
-    hint: 'Tamar = F, present = <strong>מְמַשִּׁיכָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>מְמַשִּׁיכָה</strong> לְלַמֵּד.<br>F present: מְמַשִּׁיכָה / M: מְמַשִּׁיךְ<br>הֶמְשֵׁךְ = continuation (noun, not verb)',
-      sentence: 'תָּמָר מְמַשִּׁיכָה לְלַמֵּד עִבְרִית.'
+   },
+   {
+    "en": "He sews trousers. <em>(Sews / Tailor (m))</em>",
+    "pre": "הוּא",
+    "post": "מִכְנָסַיִים.",
+    "options": [
+     "מְלוּכְלָךְ",
+     "תּוֹפֵר",
+     "עֵץ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Sews / Tailor (m)</strong>",
+    "feedback": {
+     "rule": "<strong>תּוֹפֵר</strong> = Sews / Tailor (m)<br>♂ תּוֹפֵר · ♀ תּוֹפֶרֶת",
+     "sentence": "הוּא תּוֹפֵר מִכְנָסַיִים."
     }
-  },
-  {
-    en: '<em>Take</em> the dictionary, Dan!',
-    pre: '',
-    post: 'אֶת הַמִּלּוֹן, דָּן!',
-    options: ['תֵּן', 'לְקַח', 'קַח'],
-    correct: 2,
-    hint: 'Imperative of לקח = <strong>קַח</strong> (highly irregular!)',
-    feedback: {
-      rule: '<strong>קַח</strong> אֶת הַמִּלּוֹן! = Take the dictionary!<br>קַח is very irregular - the ל drops entirely<br>Past: לָקַח / Present: לוֹקֵחַ / Imperative: קַח!',
-      sentence: 'קַח אֶת הַמִּלּוֹן, דָּן!'
+   },
+   {
+    "en": "There is a laundry on the street. <em>(Laundry (shop))</em>",
+    "pre": "יֵשׁ",
+    "post": "בָּרְחוֹב.",
+    "options": [
+     "מִכְבָּסָה",
+     "רָהִיט",
+     "נִיקּוּי יָבֵשׁ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Laundry (shop)</strong>",
+    "feedback": {
+     "rule": "<strong>מִכְבָּסָה</strong> = Laundry (shop)",
+     "sentence": "יֵשׁ מִכְבָּסָה בָּרְחוֹב."
     }
-  },
-  {
-    en: 'Dan appreciates everything <em>he learned</em>.',
-    pre: 'דָּן מַעֲרִיךְ אֶת כָּל מַה שֶּׁ',
-    post: '.',
-    options: ['יִלְמַד', 'לוֹמֵד', 'לָמַד'],
-    correct: 2,
-    hint: 'past tense = <strong>לָמַד</strong>',
-    feedback: {
-      rule: 'דָּן מַעֲרִיךְ אֶת כָּל מַה שֶּׁ<strong>לָמַד</strong>.<br>לָמַד = he learned (past)<br>לוֹמֵד = he learns (present) / יִלְמַד = he will learn (future)',
-      sentence: 'דָּן מַעֲרִיךְ אֶת כָּל מַה שֶּׁלָּמַד.'
+   },
+   {
+    "en": "Dry cleaning, please. <em>(Dry cleaning)</em>",
+    "pre": "",
+    "post": ", בְּבַקָּשָׁה.",
+    "options": [
+     "מִסְפָּרָה",
+     "מִסְפָּרַיִים",
+     "נִיקּוּי יָבֵשׁ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Dry cleaning</strong>",
+    "feedback": {
+     "rule": "<strong>נִיקּוּי יָבֵשׁ</strong> = Dry cleaning",
+     "sentence": "נִיקּוּי יָבֵשׁ, בְּבַקָּשָׁה."
     }
-  },
-  {
-    en: '<em>Continue</em> to study Hebrew! (to a male)',
-    pre: '',
-    post: 'לִלְמוֹד עִבְרִית, דָּן!',
-    options: ['הֶמְשֵׁךְ', 'מְמַשִּׁיךְ', 'הַמְשֵׁךְ'],
-    correct: 2,
-    hint: 'Imperative = <strong>הַמְשֵׁךְ</strong>',
-    feedback: {
-      rule: '<strong>הַמְשֵׁךְ</strong> לִלְמוֹד! = Continue to study!<br>Hif\'il imperative (M): הַמְשֵׁךְ<br>הֶמְשֵׁךְ = continuation (noun) - different vowel!',
-      sentence: 'הַמְשֵׁךְ לִלְמוֹד עִבְרִית, דָּן!'
+   },
+   {
+    "en": "He is a good carpenter. <em>(Carpenter (m))</em>",
+    "pre": "הוּא",
+    "post": "טוֹב.",
+    "options": [
+     "עֵץ",
+     "שֶׁלֶט",
+     "נַגָּר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Carpenter (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נַגָּר</strong> = Carpenter (m)",
+     "sentence": "הוּא נַגָּר טוֹב."
     }
-  },
-  {
-    en: 'Dan <em>plays</em> guitar in his free time.',
-    pre: 'דָּן',
-    post: 'גִּיטָרָה בִּשְׁעוֹת הַפְּנַאי.',
-    options: ['מְנַגֶּנֶת', 'נִגֵּן', 'מְנַגֵּן'],
-    correct: 2,
-    hint: 'Dan = M, present = <strong>מְנַגֵּן</strong>',
-    feedback: {
-      rule: 'דָּן <strong>מְנַגֵּן</strong> גִּיטָרָה.<br>M present Pi\'el: מְנַגֵּן / F: מְנַגֶּנֶת<br>נִגֵּן = he played (past)',
-      sentence: 'דָּן מְנַגֵּן גִּיטָרָה בִּשְׁעוֹת הַפְּנַאי.'
+   },
+   {
+    "en": "She has long hair. <em>(Hair (strands))</em>",
+    "pre": "יֵשׁ לָהּ",
+    "post": "אֲרוּכּוֹת.",
+    "options": [
+     "נַגָּר",
+     "אָרוֹן",
+     "שְׂעָרוֹת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Hair (strands)</strong>",
+    "feedback": {
+     "rule": "<strong>שְׂעָרוֹת</strong> = Hair (strands)<br>singular: שַׂעֲרָה (one hair)",
+     "sentence": "יֵשׁ לָהּ שְׂעָרוֹת אֲרוּכּוֹת."
     }
-  },
-  {
-    en: '<em>Go out</em> of the barbershop - you look great! (to a male)',
-    pre: '',
-    post: 'מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצוּיָּן!',
-    options: ['לֵךְ', 'צְאִי', 'צֵא'],
-    correct: 2,
-    hint: 'To a male = M imperative = <strong>צֵא</strong>',
-    feedback: {
-      rule: '<strong>צֵא</strong> מֵהַמִּסְפָּרָה! = Go out of the barbershop!<br>M: צֵא / F: צְאִי (irregular from יצא)<br>לֵךְ = go (to walk away), צֵא = go out (from a place)',
-      sentence: 'צֵא מֵהַמִּסְפָּרָה - אַתָּה נִרְאֶה מְצוּיָּן!'
+   },
+   {
+    "en": "You need a needle and thread. <em>(Thread and needle)</em>",
+    "pre": "צָרִיךְ",
+    "post": ".",
+    "options": [
+     "עֵץ",
+     "שְׂעָרוֹת",
+     "חוּט וּמַחַט"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Thread and needle</strong>",
+    "feedback": {
+     "rule": "<strong>חוּט וּמַחַט</strong> = Thread and needle",
+     "sentence": "צָרִיךְ חוּט וּמַחַט."
     }
-  },
-  {
-    en: 'Write a sentence in Hebrew and check it in the <em>dictionary</em>.',
-    pre: 'כְּתוֹב מִשְׁפָּט בְּעִבְרִית וּבְדוֹק בַּ',
-    post: '.',
-    options: ['דִּקְדּוּק', 'שׁוֹרֶשׁ', 'מִלּוֹן'],
-    correct: 2,
-    hint: 'check words = <strong>מִלּוֹן</strong> (dictionary)',
-    feedback: {
-      rule: 'בְּדוֹק בַּ<strong>מִּלּוֹן</strong> = check in the dictionary.<br>מִלּוֹן = dictionary (from מִלָּה = word)<br>דִּקְדּוּק = grammar / שׁוֹרֶשׁ = root',
-      sentence: 'כְּתוֹב מִשְׁפָּט בְּעִבְרִית וּבְדוֹק בַּמִּלּוֹן.'
+   },
+   {
+    "en": "This is a small sewing workshop. <em>(Sewing workshop)</em>",
+    "pre": "זֹאת",
+    "post": "קְטַנָּה.",
+    "options": [
+     "מִסְפָּרַיִים",
+     "תַּנּוּר",
+     "מִתְפָּרָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Sewing workshop</strong>",
+    "feedback": {
+     "rule": "<strong>מִתְפָּרָה</strong> = Sewing workshop",
+     "sentence": "זֹאת מִתְפָּרָה קְטַנָּה."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "A big closet. <em>(Closet / Cupboard)</em>",
+    "pre": "",
+    "post": "גָּדוֹל.",
+    "options": [
+     "נִיקּוּי יָבֵשׁ",
+     "אָרוֹן",
+     "שְׂעָרוֹת"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Closet / Cupboard</strong>",
+    "feedback": {
+     "rule": "<strong>אָרוֹן</strong> = Closet / Cupboard",
+     "sentence": "אָרוֹן גָּדוֹל."
+    }
+   },
+   {
+    "en": "A new piece of furniture. <em>(Piece of furniture)</em>",
+    "pre": "",
+    "post": "חָדָשׁ.",
+    "options": [
+     "רָהִיט",
+     "מִכְבָּסָה",
+     "שֶׁלֶט"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Piece of furniture</strong>",
+    "feedback": {
+     "rule": "<strong>רָהִיט</strong> = Piece of furniture<br>plural: רָהִיטִים = furniture",
+     "sentence": "רָהִיט חָדָשׁ."
+    }
+   },
+   {
+    "en": "A big tree. <em>(Tree / Wood)</em>",
+    "pre": "",
+    "post": "גָּדוֹל.",
+    "options": [
+     "מִכְבָּסָה",
+     "עֵץ",
+     "מִסְפָּרָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Tree / Wood</strong>",
+    "feedback": {
+     "rule": "<strong>עֵץ</strong> = Tree / Wood",
+     "sentence": "עֵץ גָּדוֹל."
+    }
+   },
+   {
+    "en": "A new refrigerator. <em>(Refrigerator)</em>",
+    "pre": "",
+    "post": "חָדָשׁ.",
+    "options": [
+     "מְקָרֵר",
+     "מִתְפָּרָה",
+     "שֶׁלֶט"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Refrigerator</strong>",
+    "feedback": {
+     "rule": "<strong>מְקָרֵר</strong> = Refrigerator",
+     "sentence": "מְקָרֵר חָדָשׁ."
+    }
+   },
+   {
+    "en": "A hot oven. <em>(Oven)</em>",
+    "pre": "",
+    "post": "חַם.",
+    "options": [
+     "תַּנּוּר",
+     "שֶׁלֶט",
+     "חוּט וּמַחַט"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Oven</strong>",
+    "feedback": {
+     "rule": "<strong>תַּנּוּר</strong> = Oven",
+     "sentence": "תַּנּוּר חַם."
+    }
+   },
+   {
+    "en": "The coat is dirty. <em>(Dirty (m))</em>",
+    "pre": "הַמְּעִיל",
+    "post": ".",
+    "options": [
+     "מְלוּכְלָךְ",
+     "מוּכָן",
+     "נָקִי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Dirty (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְלוּכְלָךְ</strong> = Dirty (m)<br>♂ מְלוּכְלָךְ · ♀ מְלוּכְלֶכֶת",
+     "sentence": "הַמְּעִיל מְלוּכְלָךְ."
+    }
+   },
+   {
+    "en": "Now it is clean. <em>(Clean (m))</em>",
+    "pre": "עַכְשָׁיו הוּא",
+    "post": ".",
+    "options": [
+     "מוּכָן",
+     "מְלוּכְלָךְ",
+     "נָקִי"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Clean (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נָקִי</strong> = Clean (m)<br>♂ נָקִי · ♀ נְקִיָּה",
+     "sentence": "עַכְשָׁיו הוּא נָקִי."
+    }
+   },
+   {
+    "en": "Come here right away! <em>(Right away / At once)</em>",
+    "pre": "בּוֹא הֵנָּה",
+    "post": "!",
+    "options": [
+     "רָהִיט",
+     "תֵּיכֶף וּמִיָּד",
+     "מְלוּכְלָךְ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Right away / At once</strong>",
+    "feedback": {
+     "rule": "<strong>תֵּיכֶף וּמִיָּד</strong> = Right away / At once",
+     "sentence": "בּוֹא הֵנָּה תֵּיכֶף וּמִיָּד!"
+    }
+   },
+   {
+    "en": "This is a new hair salon. <em>(Barbershop / Hair salon)</em>",
+    "pre": "זֹאת",
+    "post": "חֲדָשָׁה.",
+    "options": [
+     "שֶׁלֶט",
+     "מִסְפָּרָה",
+     "אָרוֹן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Barbershop / Hair salon</strong>",
+    "feedback": {
+     "rule": "<strong>מִסְפָּרָה</strong> = Barbershop / Hair salon",
+     "sentence": "זֹאת מִסְפָּרָה חֲדָשָׁה."
+    }
+   },
+   {
+    "en": "You need scissors. <em>(Scissors)</em>",
+    "pre": "צָרִיךְ",
+    "post": ".",
+    "options": [
+     "מִתְפָּרָה",
+     "מִסְפָּרַיִים",
+     "מִכְבָּסָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Scissors</strong>",
+    "feedback": {
+     "rule": "<strong>מִסְפָּרַיִים</strong> = Scissors<br>In the book list together with מִסְפָּרָה (#500)",
+     "sentence": "צָרִיךְ מִסְפָּרַיִים."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1300,7 +1704,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1547,7 +1951,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';
