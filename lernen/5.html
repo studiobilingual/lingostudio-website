@@ -808,364 +808,754 @@ footer{
 <script>
 const LESSON_N = 5;
 const LESSON_DATA = {
-"shiur5_ex1":{
-    id:"shiur5_ex1",next:"shiur5_ex2",
-    name:"\u05de\u05b4\u05e9\u05b0\u05c1\u05e4\u05b8\u05bc\u05d7\u05b8\u05d4 + \u05e9\u05b8\u05c2\u05e4\u05d5\u05b9\u05ea + \u05e8\u05b7\u05d1\u05b4\u05bc\u05d9\u05dd",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 5 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-
-  // ── FAMILY NOUNS — 10 cards (5 M/F pairs) ─────────────────────────
-  {
-    he: 'אַבָּא', translit: 'a-BA', en: 'Dad / Father',
-    example: 'הָאַבָּא מְדַבֵּר עִבְרִית.', exampleEn: 'Dad speaks Hebrew.',
-    pos: 'noun', gender: 'M',
-    tip: 'מילות ילדים לא רשמיות:\n♂ <span class="tip-he">אַבָּא</span> = Dad · ♀ <span class="tip-he">אִמָּא</span> = Mom\nFormer forms: אָב / אֵם',
-    isReview: false
-  },
-  {
-    he: 'אִמָּא', translit: 'i-MA', en: 'Mom / Mother',
-    example: 'הָאִמָּא שׁוֹאֶלֶת שְׁאֵלָה.', exampleEn: 'Mom asks a question.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'אָח', translit: 'ach', en: 'Brother',
-    example: 'יֵשׁ לִי אָח גָּדוֹל.', exampleEn: 'I have a big brother.',
-    pos: 'noun', gender: 'M',
-    tip: '♂ <span class="tip-he">אָח</span> = Brother · ♀ <span class="tip-he">אָחוֹת</span> = Sister\nCompletely different words — memorize both!',
-    isReview: false
-  },
-  {
-    he: 'אָחוֹת', translit: 'a-CHOT', en: 'Sister',
-    example: 'הָאָחוֹת מְדַבֶּרֶת גֶּרְמָנִית.', exampleEn: 'The sister speaks German.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'בֵּן', translit: 'ben', en: 'Son',
-    example: 'הַבֵּן לוֹמֵד עִבְרִית.', exampleEn: 'The son studies Hebrew.',
-    pos: 'noun', gender: 'M',
-    tip: '♂ <span class="tip-he">בֵּן</span> = Son · ♀ <span class="tip-he">בַּת</span> = Daughter\nAlso: בֶּן 40 = "aged 40"',
-    isReview: false
-  },
-  {
-    he: 'בַּת', translit: 'bat', en: 'Daughter',
-    example: 'הַבַּת שׁוֹאֶלֶת אֶת הָאִמָּא.', exampleEn: 'The daughter asks her mom.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'יֶלֶד', translit: 'YEH-led', en: 'Child / Boy',
-    example: 'הַיֶּלֶד קָטָן וְשָׂמֵחַ.', exampleEn: 'The boy is small and happy.',
-    pos: 'noun', gender: 'M',
-    tip: '♂ <span class="tip-he">יֶלֶד</span> = Boy · ♀ <span class="tip-he">יַלְדָּה</span> = Girl\nרבים: <span class="tip-he">יְלָדִים</span> = children (irregular plural!)',
-    isReview: false
-  },
-  {
-    he: 'יַלְדָּה', translit: 'yal-DA', en: 'Girl',
-    example: 'הַיַּלְדָּה מְדַבֶּרֶת יָפֶה.', exampleEn: 'The girl speaks beautifully.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'סָבָא', translit: 'SA-ba', en: 'Grandfather',
-    example: 'הַסָּבָא מְדַבֵּר רוּסִית.', exampleEn: 'Grandpa speaks Russian.',
-    pos: 'noun', gender: 'M',
-    tip: '♂ <span class="tip-he">סָבָא</span> = Grandpa · ♀ <span class="tip-he">סָבְתָּא</span> = Grandma\nVery common in everyday Israeli Hebrew.',
-    isReview: false
-  },
-  {
-    he: 'סָבְתָּא', translit: 'SAV-ta', en: 'Grandmother',
-    example: 'הַסָּבְתָּא שׁוֹאֶלֶת: מַה שְׁלוֹמְךָ?', exampleEn: 'Grandma asks: How are you?',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-
-  // ── ADJECTIVE PAIRS — 6 cards ──────────────────────────────────────
-  {
-    he: 'גָּדוֹל', translit: 'ga-DOL', en: 'Big (m)',
-    example: 'הַמִּשְׁפָּחָה גְּדוֹלָה — יֵשׁ חֲמִשָּׁה יְלָדִים.', exampleEn: 'The family is big — there are five children.',
-    pos: 'adj', gender: 'M',
-    tip: 'תואר מסכים עם שם עצם:\n♂ <span class="tip-he">גָּדוֹל</span> · ♀ <span class="tip-he">גְּדוֹלָה</span>\nAdjectives agree in gender with the noun.',
-    isReview: false
-  },
-  {
-    he: 'גְּדוֹלָה', translit: 'gdo-LA', en: 'Big (f)',
-    example: 'הַמִּשְׁפָּחָה גְּדוֹלָה.', exampleEn: 'The family is big.',
-    pos: 'adj', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'קָטָן', translit: 'ka-TAN', en: 'Small (m)',
-    example: 'הַיֶּלֶד קָטָן.', exampleEn: 'The boy is small.',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">קָטָן</span> · ♀ <span class="tip-he">קְטַנָּה</span>\nNote the dagesh (dot) in נּ in the feminine form!',
-    isReview: false
-  },
-  {
-    he: 'קְטַנָּה', translit: 'kta-NA', en: 'Small (f)',
-    example: 'הַכִּתָּה קְטַנָּה אֲבָל טוֹבָה.', exampleEn: 'The classroom is small but good.',
-    pos: 'adj', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'זָקֵן', translit: 'za-KEN', en: 'Old (m)',
-    example: 'הַסָּבָא זָקֵן אֲבָל חָכָם.', exampleEn: 'Grandpa is old but wise.',
-    pos: 'adj', gender: 'M',
-    tip: '♂ <span class="tip-he">זָקֵן</span> · ♀ <span class="tip-he">זְקֵנָה</span>\nAlso a noun: זָקֵן = old man, זְקֵנָה = old woman.',
-    isReview: false
-  },
-  {
-    he: 'זְקֵנָה', translit: 'zke-NA', en: 'Old (f)',
-    example: 'הַסָּבְתָּא זְקֵנָה וְשָׂמֵחָה.', exampleEn: 'Grandma is old and happy.',
-    pos: 'adj', gender: 'F', tip: null, isReview: false
-  },
-
-  // ── VERB מְדַבֵּר — all 4 forms ────────────────────────────────────
-  {
-    he: 'מְדַבֵּר', translit: 'me-da-BER', en: 'Speaks (m)',
-    example: 'הוּא מְדַבֵּר עִבְרִית.', exampleEn: 'He speaks Hebrew.',
-    pos: 'verb', gender: 'M',
-    tip: 'הפועל מְדַבֵּר — 4 צותמר:\n<span class="tip-he">מְדַבֵּר</span> (m) · <span class="tip-he">מְדַבֶּרֶת</span> (f)\n<span class="tip-he">מְדַבְּרִים</span> (m.pl) · <span class="tip-he">מְדַבְּרוֹת</span> (f.pl)',
-    isReview: false
-  },
-  {
-    he: 'מְדַבֶּרֶת', translit: 'me-da-BE-ret', en: 'Speaks (f)',
-    example: 'הִיא מְדַבֶּרֶת גֶּרְמָנִית.', exampleEn: 'She speaks German.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'מְדַבְּרִים', translit: 'me-dab-RIM', en: 'Speak (m/mixed pl)',
-    example: 'הֵם מְדַבְּרִים עִבְרִית בַּבַּיִת.', exampleEn: 'They (m) speak Hebrew at home.',
-    pos: 'verb', gender: 'M',
-    tip: '🆕 צורת רבים — plural!\n♂/mixed plural: <span class="tip-he">מְדַבְּרִ<strong>ים</strong></span> (ending: ים-)\n♀ plural: <span class="tip-he">מְדַבְּר<strong>וֹת</strong></span> (ending: וֹת-)',
-    isReview: false
-  },
-  {
-    he: 'מְדַבְּרוֹת', translit: 'me-dab-ROT', en: 'Speak (f pl)',
-    example: 'הֵן מְדַבְּרוֹת צָרְפָתִית.', exampleEn: 'They (f) speak French.',
-    pos: 'verb', gender: 'F',
-    tip: '♀ plural ending: <span class="tip-he" style="color:#f472b6">וֹת-</span>\nהֵן מְדַבְּר<span class="tip-he" style="color:#f472b6">וֹת</span> = They (f) speak',
-    isReview: false
-  },
-
-  // ── LANGUAGE ────────────────────────────────────────────────────────
-  {
-    he: 'שָׂפָה', translit: 'sa-FA', en: 'Language',
-    example: 'אֵיזוֹ שָׂפָה אַתָּה מְדַבֵּר?', exampleEn: 'Which language do you speak?',
-    pos: 'noun', gender: 'F',
-    tip: 'שפות נפוצות:\n<span class="tip-he">עִבְרִית · אַנְגְּלִית · גֶּרְמָנִית</span>\n<span class="tip-he">צָרְפָתִית · רוּסִית · עַרְבִית</span>',
-    isReview: false
-  },
-
-]
-  },
-  "shiur5_ex2":{
-    id:"shiur5_ex2",next:"shiur5_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 5 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  // מוסחים משיעורים 1-4 בלבד ✓
-  // L1: שָׁלוֹם, טוֹב, הוּא, הִיא | L2: גָּר, אִשָּׁה, בַּיִת | L3: יוֹשֵׁב, סֵפֶר | L4: מוֹרֶה, תַּלְמִיד, כִּתָּה, עוֹמֵד, לוֹמֵד
-
-  {
-    he: 'אַבָּא', translit: 'a-BA',
-    correct: 'Dad / Father',
-    options: ['Dad / Father', 'Teacher (m)', 'Brother', 'Son'],
-    example: 'הָאַבָּא שֶׁלִּי מְדַבֵּר עִבְרִית.',
-    hint: 'מילה לא רשמית · everyday spoken Hebrew'
-  },
-  {
-    he: 'אָחוֹת', translit: 'a-CHOT',
-    correct: 'Sister',
-    options: ['Sister', 'Mother', 'Daughter', 'Girl'],
-    example: 'הָאָחוֹת שֶׁלִּי גְּדוֹלָה.',
-    hint: '♂ אָח (brother) · ♀ אָחוֹת (sister) — completely different words!'
-  },
-  {
-    he: 'יֶלֶד', translit: 'YEH-led',
-    correct: 'Child / Boy',
-    options: ['Child / Boy', 'Son', 'Student (m)', 'Teacher (m)'],
-    example: 'הַיֶּלֶד קָטָן וְשָׂמֵחַ.',
-    hint: '♂ יֶלֶד / ♀ יַלְדָּה — plural: יְלָדִים'
-  },
-  {
-    he: 'סָבְתָּא', translit: 'SAV-ta',
-    correct: 'Grandmother',
-    options: ['Grandmother', 'Mother', 'Teacher (f)', 'Woman'],
-    example: 'הַסָּבְתָּא מְדַבֶּרֶת רוּסִית.',
-    hint: '♂ סָבָא (grandpa) · ♀ סָבְתָּא (grandma)'
-  },
-  {
-    he: 'גָּדוֹל', translit: 'ga-DOL',
-    correct: 'Big (m)',
-    options: ['Big (m)', 'Small (m)', 'Good (m)', 'Old (m)'],
-    example: 'הַבֵּן הַגָּדוֹל גָּר בְּתֵל אָבִיב.',
-    hint: 'תואר זכר · ♂ גָּדוֹל / ♀ גְּדוֹלָה'
-  },
-  {
-    he: 'קְטַנָּה', translit: 'kta-NA',
-    correct: 'Small (f)',
-    options: ['Small (f)', 'Big (f)', 'Old (f)', 'Good (f)'],
-    example: 'הַכִּתָּה קְטַנָּה אֲבָל טוֹבָה.',
-    hint: 'Note the dagesh (dot) in נּ! · ♂ קָטָן / ♀ קְטַנָּה'
-  },
-  {
-    he: 'מְדַבְּרִים', translit: 'me-dab-RIM',
-    correct: 'Speak (m/mixed pl)',
-    options: ['Speak (m/mixed pl)', 'Speaks (m)', 'Studies (m)', 'Stands (m)'],
-    example: 'הֵם מְדַבְּרִים עִבְרִית בַּבַּיִת.',
-    hint: '🆕 רבים זכר / מעורב — plural m/mixed · ending: ים-'
-  },
-  {
-    he: 'מְדַבְּרוֹת', translit: 'me-dab-ROT',
-    correct: 'Speak (f pl)',
-    options: ['Speak (f pl)', 'Speaks (f)', 'Studies (f)', 'Sit (f pl)'],
-    example: 'הֵן מְדַבְּרוֹת צָרְפָתִית.',
-    hint: '🆕 רבות נקבה — plural f · ending: וֹת-'
-  },
-  {
-    he: 'בַּת', translit: 'bat',
-    correct: 'Daughter',
-    options: ['Daughter', 'Sister', 'Girl', 'Mother'],
-    example: 'הַבַּת לוֹמֶדֶת בְּכִיתָּה.',
-    hint: '♂ בֵּן (son) · ♀ בַּת (daughter)'
-  },
-  {
-    he: 'זָקֵן', translit: 'za-KEN',
-    correct: 'Old (m)',
-    options: ['Old (m)', 'Big (m)', 'Small (m)', 'Good (m)'],
-    example: 'הַסָּבָא זָקֵן אֲבָל חָכָם.',
-    hint: '♂ זָקֵן / ♀ זְקֵנָה — also a noun: old man / old woman'
-  },
-]
-  },
-  "shiur5_ex3":{
-    id:"shiur5_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 5 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-
-  // 1 — plural m: הֵם → מְדַבְּרִים
-  {
-    en:      '<em>They (m)</em> speak Hebrew at home.',
-    pre:     '<span class="subject-hl">הֵם</span>',
-    post:    'עִבְרִית בַּבַּיִת.',
-    options: ['מְדַבֵּר', 'מְדַבֶּרֶת', 'מְדַבְּרִים'],
-    correct: 2,
-    hint: '<span class="hint-he">הֵם</span> = They (m/mixed) · ♂ plural → verb ends in ים-',
-    feedback: {
-      rule: 'הֵם = they (m or mixed group) → plural masculine verb.<br>ים- ending = masculine/mixed plural.<br>♂ sing: מְדַבֵּר · ♂ pl: מְדַבְּרִ<strong>ים</strong>',
-      sentence: 'הֵם מְדַבְּרִים עִבְרִית בַּבַּיִת.'
+ "shiur5_ex1": {
+  "id": "shiur5_ex1",
+  "next": "shiur5_ex2",
+  "name": "רַק עִבְרִית",
+  "pill": "שיעור 5 · תרגיל 1",
+  "cards": [
+   {
+    "he": "בֵּית סֵפֶר",
+    "translit": "beit SE-fer",
+    "en": "School",
+    "example": "הִנֵּה בֵּית סֵפֶר.",
+    "exampleEn": "Here is a school.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "בֵּית סֵפֶר = lit. \"house of book\"",
+    "isReview": false
+   },
+   {
+    "he": "יֶלֶד",
+    "translit": "YE-led",
+    "en": "Boy / Child",
+    "example": "הוּא יֶלֶד קָטָן.",
+    "exampleEn": "He is a little boy.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ יֶלֶד · ♀ יַלְדָּה · plural: יְלָדִים",
+    "isReview": false
+   },
+   {
+    "he": "חֶדֶר",
+    "translit": "KHE-der",
+    "en": "Room",
+    "example": "זֶה חֶדֶר יָפֶה.",
+    "exampleEn": "This is a nice room.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חַיָּיל",
+    "translit": "kha-YAL",
+    "en": "Soldier (m)",
+    "example": "הוּא חַיָּיל.",
+    "exampleEn": "He is a soldier.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ חַיָּיל · ♀ חַיֶּילֶת",
+    "isReview": false
+   },
+   {
+    "he": "עִם",
+    "translit": "im",
+    "en": "With",
+    "example": "אֲנִי לוֹמֵד עִם דָּן.",
+    "exampleEn": "I study with Dan.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׂפָה",
+    "translit": "sa-FA",
+    "en": "Language",
+    "example": "עִבְרִית שָׂפָה יָפָה.",
+    "exampleEn": "Hebrew is a beautiful language.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גָּדוֹל",
+    "translit": "ga-DOL",
+    "en": "Big (m)",
+    "example": "זֶה חֶדֶר גָּדוֹל.",
+    "exampleEn": "This is a big room.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ גָּדוֹל · ♀ גְּדוֹלָה",
+    "isReview": false
+   },
+   {
+    "he": "קָטָן",
+    "translit": "ka-TAN",
+    "en": "Small (m)",
+    "example": "הַיֶּלֶד קָטָן.",
+    "exampleEn": "The boy is small.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ קָטָן · ♀ קְטַנָּה",
+    "isReview": false
+   },
+   {
+    "he": "חֲמִישִׁי",
+    "translit": "kha-mi-SHI",
+    "en": "Fifth (m)",
+    "example": "שִׁיעוּר חֲמִישִׁי.",
+    "exampleEn": "Fifth lesson.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ חֲמִישִׁי · ♀ חֲמִישִׁית",
+    "isReview": false
+   },
+   {
+    "he": "אֵלֶּה",
+    "translit": "E-le",
+    "en": "These",
+    "example": "אֵלֶּה סְפָרִים.",
+    "exampleEn": "These are books.",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": "אֵלֶּה = these (m and f)",
+    "isReview": false
+   },
+   {
+    "he": "אֲנַחְנוּ",
+    "translit": "a-NAKH-nu",
+    "en": "We",
+    "example": "אֲנַחְנוּ לוֹמְדִים עִבְרִית.",
+    "exampleEn": "We are learning Hebrew.",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": "Same for m and f",
+    "isReview": false
+   },
+   {
+    "he": "אַתֶּם",
+    "translit": "a-TEM",
+    "en": "You (pl. m)",
+    "example": "אַתֶּם מְדַבְּרִים עִבְרִית?",
+    "exampleEn": "Do you (pl.) speak Hebrew?",
+    "pos": "pronoun",
+    "gender": "M",
+    "tip": "♂ אַתֶּם · ♀ אַתֶּן (lesson 6)",
+    "isReview": false
+   },
+   {
+    "he": "הֵם",
+    "translit": "hem",
+    "en": "They (m)",
+    "example": "הֵם חַיָּילִים.",
+    "exampleEn": "They are soldiers.",
+    "pos": "pronoun",
+    "gender": "M",
+    "tip": "♂ הֵם · ♀ הֵן (lesson 6)",
+    "isReview": false
+   },
+   {
+    "he": "רַק",
+    "translit": "rak",
+    "en": "Only",
+    "example": "בַּכִּיתָּה מְדַבְּרִים רַק עִבְרִית.",
+    "exampleEn": "In class we speak only Hebrew.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אֲבָל",
+    "translit": "a-VAL",
+    "en": "But",
+    "example": "אֲנִי מְדַבֵּר עִבְרִית, אֲבָל מְעַט.",
+    "exampleEn": "I speak Hebrew, but a little.",
+    "pos": "particle",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אֵצֶל",
+    "translit": "E-tsel",
+    "en": "At (someone's place)",
+    "example": "אֲנִי גָּר אֵצֶל דָּן.",
+    "exampleEn": "I live at Dan's.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "Like German \"bei\": אֵצֶל דָּן = bei Dan",
+    "isReview": false
+   },
+   {
+    "he": "יַחַד",
+    "translit": "YA-khad",
+    "en": "Together",
+    "example": "אֲנַחְנוּ לוֹמְדִים יַחַד.",
+    "exampleEn": "We study together.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כָּל",
+    "translit": "kol",
+    "en": "All / Every",
+    "example": "כָּל הַתַּלְמִידִים פֹּה.",
+    "exampleEn": "All the students are here.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "כָּל הַ... = all the · כָּל יוֹם = every day",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur5_ex2": {
+  "id": "shiur5_ex2",
+  "next": "shiur5_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 5 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "בֵּית סֵפֶר",
+    "translit": "beit SE-fer",
+    "correct": "School",
+    "options": [
+     "School",
+     "Room",
+     "Language",
+     "Soldier (m)"
+    ],
+    "example": "הִנֵּה בֵּית סֵפֶר.",
+    "hint": "בֵּית סֵפֶר = lit. \"house of book\""
+   },
+   {
+    "he": "יֶלֶד",
+    "translit": "YE-led",
+    "correct": "Boy / Child",
+    "options": [
+     "Boy / Child",
+     "Soldier (m)",
+     "Room",
+     "School"
+    ],
+    "example": "הוּא יֶלֶד קָטָן.",
+    "hint": "♂ יֶלֶד · ♀ יַלְדָּה · plural: יְלָדִים"
+   },
+   {
+    "he": "חֶדֶר",
+    "translit": "KHE-der",
+    "correct": "Room",
+    "options": [
+     "Room",
+     "Soldier (m)",
+     "Language",
+     "Boy / Child"
+    ],
+    "example": "זֶה חֶדֶר יָפֶה.",
+    "hint": "noun"
+   },
+   {
+    "he": "חַיָּיל",
+    "translit": "kha-YAL",
+    "correct": "Soldier (m)",
+    "options": [
+     "Soldier (m)",
+     "Room",
+     "Boy / Child",
+     "Language"
+    ],
+    "example": "הוּא חַיָּיל.",
+    "hint": "♂ חַיָּיל · ♀ חַיֶּילֶת"
+   },
+   {
+    "he": "עִם",
+    "translit": "im",
+    "correct": "With",
+    "options": [
+     "With",
+     "At (someone's place)",
+     "On / About",
+     "In / At"
+    ],
+    "example": "אֲנִי לוֹמֵד עִם דָּן.",
+    "hint": "prep"
+   },
+   {
+    "he": "שָׂפָה",
+    "translit": "sa-FA",
+    "correct": "Language",
+    "options": [
+     "Language",
+     "Room",
+     "Soldier (m)",
+     "Boy / Child"
+    ],
+    "example": "עִבְרִית שָׂפָה יָפָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "גָּדוֹל",
+    "translit": "ga-DOL",
+    "correct": "Big (m)",
+    "options": [
+     "Big (m)",
+     "Small (m)",
+     "Fifth (m)",
+     "Jewish / a Jew (m)"
+    ],
+    "example": "זֶה חֶדֶר גָּדוֹל.",
+    "hint": "♂ גָּדוֹל · ♀ גְּדוֹלָה"
+   },
+   {
+    "he": "קָטָן",
+    "translit": "ka-TAN",
+    "correct": "Small (m)",
+    "options": [
+     "Small (m)",
+     "Big (m)",
+     "Fifth (m)",
+     "Third (m)"
+    ],
+    "example": "הַיֶּלֶד קָטָן.",
+    "hint": "♂ קָטָן · ♀ קְטַנָּה"
+   },
+   {
+    "he": "חֲמִישִׁי",
+    "translit": "kha-mi-SHI",
+    "correct": "Fifth (m)",
+    "options": [
+     "Fifth (m)",
+     "Small (m)",
+     "Big (m)",
+     "Israeli (m)"
+    ],
+    "example": "שִׁיעוּר חֲמִישִׁי.",
+    "hint": "♂ חֲמִישִׁי · ♀ חֲמִישִׁית"
+   },
+   {
+    "he": "אֵלֶּה",
+    "translit": "E-le",
+    "correct": "These",
+    "options": [
+     "These",
+     "We",
+     "They (m)",
+     "You (pl. m)"
+    ],
+    "example": "אֵלֶּה סְפָרִים.",
+    "hint": "אֵלֶּה = these (m and f)"
+   },
+   {
+    "he": "אֲנַחְנוּ",
+    "translit": "a-NAKH-nu",
+    "correct": "We",
+    "options": [
+     "We",
+     "These",
+     "They (m)",
+     "You (pl. m)"
+    ],
+    "example": "אֲנַחְנוּ לוֹמְדִים עִבְרִית.",
+    "hint": "Same for m and f"
+   },
+   {
+    "he": "אַתֶּם",
+    "translit": "a-TEM",
+    "correct": "You (pl. m)",
+    "options": [
+     "You (pl. m)",
+     "These",
+     "They (m)",
+     "We"
+    ],
+    "example": "אַתֶּם מְדַבְּרִים עִבְרִית?",
+    "hint": "♂ אַתֶּם · ♀ אַתֶּן (lesson 6)"
+   },
+   {
+    "he": "הֵם",
+    "translit": "hem",
+    "correct": "They (m)",
+    "options": [
+     "They (m)",
+     "You (pl. m)",
+     "These",
+     "We"
+    ],
+    "example": "הֵם חַיָּילִים.",
+    "hint": "♂ הֵם · ♀ הֵן (lesson 6)"
+   },
+   {
+    "he": "רַק",
+    "translit": "rak",
+    "correct": "Only",
+    "options": [
+     "Only",
+     "Together",
+     "From where?",
+     "A little"
+    ],
+    "example": "בַּכִּיתָּה מְדַבְּרִים רַק עִבְרִית.",
+    "hint": "adv"
+   },
+   {
+    "he": "אֲבָל",
+    "translit": "a-VAL",
+    "correct": "But",
+    "options": [
+     "But",
+     "All / Every",
+     "Yes",
+     "(marks a definite object)"
+    ],
+    "example": "אֲנִי מְדַבֵּר עִבְרִית, אֲבָל מְעַט.",
+    "hint": "particle"
+   },
+   {
+    "he": "אֵצֶל",
+    "translit": "E-tsel",
+    "correct": "At (someone's place)",
+    "options": [
+     "At (someone's place)",
+     "With",
+     "To / For",
+     "From"
+    ],
+    "example": "אֲנִי גָּר אֵצֶל דָּן.",
+    "hint": "Like German \"bei\": אֵצֶל דָּן = bei Dan"
+   },
+   {
+    "he": "יַחַד",
+    "translit": "YA-khad",
+    "correct": "Together",
+    "options": [
+     "Together",
+     "Only",
+     "Here",
+     "Now"
+    ],
+    "example": "אֲנַחְנוּ לוֹמְדִים יַחַד.",
+    "hint": "adv"
+   },
+   {
+    "he": "כָּל",
+    "translit": "kol",
+    "correct": "All / Every",
+    "options": [
+     "All / Every",
+     "But",
+     "No / Not",
+     "Yes"
+    ],
+    "example": "כָּל הַתַּלְמִידִים פֹּה.",
+    "hint": "כָּל הַ... = all the · כָּל יוֹם = every day"
+   }
+  ]
+ },
+ "shiur5_ex3": {
+  "id": "shiur5_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 5 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "Here is a school. <em>(School)</em>",
+    "pre": "הִנֵּה",
+    "post": ".",
+    "options": [
+     "חַיָּיל",
+     "בֵּית סֵפֶר",
+     "יֶלֶד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>School</strong>",
+    "feedback": {
+     "rule": "<strong>בֵּית סֵפֶר</strong> = School<br>בֵּית סֵפֶר = lit. \"house of book\"",
+     "sentence": "הִנֵּה בֵּית סֵפֶר."
     }
-  },
-
-  // 2 — plural f: הֵן → מְדַבְּרוֹת
-  {
-    en:      '<em>They (f)</em> speak French.',
-    pre:     '<span class="subject-hl">הֵן</span>',
-    post:    'צָרְפָתִית.',
-    options: ['מְדַבֶּרֶת', 'מְדַבְּרוֹת', 'מְדַבְּרִים'],
-    correct: 1,
-    hint: '<span class="hint-he">הֵן</span> = They (f) · ♀ plural → verb ends in וֹת-',
-    feedback: {
-      rule: 'הֵן = they (f) → plural feminine verb.<br>וֹת- ending = feminine plural.<br>♀ sing: מְדַבֶּרֶת · ♀ pl: מְדַבְּר<strong>וֹת</strong>',
-      sentence: 'הֵן מְדַבְּרוֹת צָרְפָתִית.'
+   },
+   {
+    "en": "He is a little boy. <em>(Boy / Child)</em>",
+    "pre": "הוּא",
+    "post": "קָטָן.",
+    "options": [
+     "יֶלֶד",
+     "בֵּית סֵפֶר",
+     "שָׂפָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Boy / Child</strong>",
+    "feedback": {
+     "rule": "<strong>יֶלֶד</strong> = Boy / Child<br>♂ יֶלֶד · ♀ יַלְדָּה · plural: יְלָדִים",
+     "sentence": "הוּא יֶלֶד קָטָן."
     }
-  },
-
-  // 3 — plural m: הֵם → לוֹמְדִים
-  {
-    en:      '<em>They (m)</em> study Hebrew in the classroom.',
-    pre:     '<span class="subject-hl">הֵם</span>',
-    post:    'עִבְרִית בַּכִּתָּה.',
-    options: ['לוֹמֵד', 'לוֹמְדִים', 'לוֹמְדוֹת'],
-    correct: 1,
-    hint: '<span class="hint-he">הֵם</span> = They (m) · plural → add ים- to the verb stem',
-    feedback: {
-      rule: 'הֵם → לוֹמְדִים.<br>♂ sing: לוֹמֵד · ♂ pl: לוֹמְדִ<strong>ים</strong><br>♀ pl: לוֹמְד<strong>וֹת</strong>',
-      sentence: 'הֵם לוֹמְדִים עִבְרִית בַּכִּתָּה.'
+   },
+   {
+    "en": "This is a nice room. <em>(Room)</em>",
+    "pre": "זֶה",
+    "post": "יָפֶה.",
+    "options": [
+     "חַיָּיל",
+     "שָׂפָה",
+     "חֶדֶר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Room</strong>",
+    "feedback": {
+     "rule": "<strong>חֶדֶר</strong> = Room",
+     "sentence": "זֶה חֶדֶר יָפֶה."
     }
-  },
-
-  // 4 — plural f: הֵן → לוֹמְדוֹת
-  {
-    en:      '<em>They (f)</em> study German.',
-    pre:     '<span class="subject-hl">הֵן</span>',
-    post:    'גֶּרְמָנִית.',
-    options: ['לוֹמְדוֹת', 'לוֹמְדִים', 'לוֹמֵד'],
-    correct: 0,
-    hint: '<span class="hint-he">הֵן</span> = They (f) · ♀ plural → verb ends in וֹת-',
-    feedback: {
-      rule: 'הֵן = they (f) → לוֹמְדוֹת.<br>♀ sing: לוֹמֶדֶת · ♀ pl: לוֹמְד<strong>וֹת</strong>',
-      sentence: 'הֵן לוֹמְדוֹת גֶּרְמָנִית.'
+   },
+   {
+    "en": "He is a soldier. <em>(Soldier (m))</em>",
+    "pre": "הוּא",
+    "post": ".",
+    "options": [
+     "בֵּית סֵפֶר",
+     "חַיָּיל",
+     "חֶדֶר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Soldier (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חַיָּיל</strong> = Soldier (m)<br>♂ חַיָּיל · ♀ חַיֶּילֶת",
+     "sentence": "הוּא חַיָּיל."
     }
-  },
-
-  // 5 — adjective gender: הַמִּשְׁפָּחָה (f) → גְּדוֹלָה
-  {
-    en:      'The <em>family</em> is big.',
-    pre:     'הַ<span class="subject-hl">מִּשְׁפָּחָה</span>',
-    post:    '.',
-    options: ['גָּדוֹל', 'גְּדוֹלִים', 'גְּדוֹלָה'],
-    correct: 2,
-    hint: '<span class="hint-he">מִשְׁפָּחָה</span> = family · ♀ feminine noun → adjective must be feminine too',
-    feedback: {
-      rule: 'מִשְׁפָּחָה is feminine → adjective must agree: גְּדוֹלָה.<br>♂ גָּדוֹל · ♀ גְּדוֹלָ<strong>ה</strong>',
-      sentence: 'הַמִּשְׁפָּחָה גְּדוֹלָה.'
+   },
+   {
+    "en": "I study with Dan. <em>(With)</em>",
+    "pre": "אֲנִי לוֹמֵד",
+    "post": "דָּן.",
+    "options": [
+     "אֵצֶל",
+     "עִם",
+     "יַחַד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>With</strong>",
+    "feedback": {
+     "rule": "<strong>עִם</strong> = With",
+     "sentence": "אֲנִי לוֹמֵד עִם דָּן."
     }
-  },
-
-  // 6 — adjective gender: הַבֵּן (m) → קָטָן
-  {
-    en:      'The <em>son</em> is small.',
-    pre:     'הַ<span class="subject-hl">בֵּן</span>',
-    post:    '.',
-    options: ['קְטַנָּה', 'קְטַנִּים', 'קָטָן'],
-    correct: 2,
-    hint: '<span class="hint-he">בֵּן</span> = son · ♂ masculine → adjective must be masculine',
-    feedback: {
-      rule: 'בֵּן is masculine → adjective must agree: קָטָן.<br>♂ קָטָן · ♀ קְטַנָּ<strong>ה</strong> (note the dagesh in נּ!)',
-      sentence: 'הַבֵּן קָטָן.'
+   },
+   {
+    "en": "Hebrew is a beautiful language. <em>(Language)</em>",
+    "pre": "עִבְרִית",
+    "post": "יָפָה.",
+    "options": [
+     "שָׂפָה",
+     "חַיָּיל",
+     "יֶלֶד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Language</strong>",
+    "feedback": {
+     "rule": "<strong>שָׂפָה</strong> = Language",
+     "sentence": "עִבְרִית שָׂפָה יָפָה."
     }
-  },
-
-  // 7 — adjective gender: הַיַּלְדָּה (f) → קְטַנָּה
-  {
-    en:      'The <em>girl</em> is small.',
-    pre:     'הַ<span class="subject-hl">יַּלְדָּה</span>',
-    post:    '.',
-    options: ['קָטָן', 'קְטַנָּה', 'קְטַנִּים'],
-    correct: 1,
-    hint: '<span class="hint-he">יַלְדָּה</span> = girl · ♀ feminine → adjective must be feminine',
-    feedback: {
-      rule: 'יַלְדָּה is feminine → adjective must agree: קְטַנָּה.<br>Watch the dagesh: ♀ קְטַנָּ<strong>ה</strong> — the נּ doubles!',
-      sentence: 'הַיַּלְדָּה קְטַנָּה.'
+   },
+   {
+    "en": "This is a big room. <em>(Big (m))</em>",
+    "pre": "זֶה חֶדֶר",
+    "post": ".",
+    "options": [
+     "קָטָן",
+     "חֲמִישִׁי",
+     "גָּדוֹל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Big (m)</strong>",
+    "feedback": {
+     "rule": "<strong>גָּדוֹל</strong> = Big (m)<br>♂ גָּדוֹל · ♀ גְּדוֹלָה",
+     "sentence": "זֶה חֶדֶר גָּדוֹל."
     }
-  },
-
-  // 8 — plural verb: הֵם + לוֹמְדִים, with אַנְגְּלִית context
-  {
-    en:      '<em>They (m)</em> know English well.',
-    pre:     '<span class="subject-hl">הֵם</span>',
-    post:    'אַנְגְּלִית טוֹב.',
-    options: ['יוֹדֵעַ', 'יוֹדַעַת', 'יוֹדְעִים'],
-    correct: 2,
-    hint: '<span class="hint-he">הֵם</span> = They (m) · plural → verb must be plural too: ים- ending',
-    feedback: {
-      rule: 'הֵם → יוֹדְעִים (m pl).<br>♂ sing: יוֹדֵעַ · ♂ pl: יוֹדְעִ<strong>ים</strong><br>♀ pl: יוֹדְע<strong>וֹת</strong>',
-      sentence: 'הֵם יוֹדְעִים אַנְגְּלִית טוֹב.'
+   },
+   {
+    "en": "The boy is small. <em>(Small (m))</em>",
+    "pre": "הַיֶּלֶד",
+    "post": ".",
+    "options": [
+     "קָטָן",
+     "חֲמִישִׁי",
+     "גָּדוֹל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Small (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קָטָן</strong> = Small (m)<br>♂ קָטָן · ♀ קְטַנָּה",
+     "sentence": "הַיֶּלֶד קָטָן."
     }
-  },
-
-  // 9 — adjective + noun: הַסָּבָא (m) → זָקֵן
-  {
-    en:      'The <em>grandfather</em> is old.',
-    pre:     'הַ<span class="subject-hl">סָּבָא</span>',
-    post:    '.',
-    options: ['זְקֵנָה', 'זְקֵנִים', 'זָקֵן'],
-    correct: 2,
-    hint: '<span class="hint-he">סָבָא</span> = grandfather · ♂ masculine → adjective must be masculine',
-    feedback: {
-      rule: 'סָבָא is masculine → adjective must agree: זָקֵן.<br>♂ זָקֵן · ♀ זְקֵנָ<strong>ה</strong>',
-      sentence: 'הַסָּבָא זָקֵן.'
+   },
+   {
+    "en": "Fifth lesson. <em>(Fifth (m))</em>",
+    "pre": "שִׁיעוּר",
+    "post": ".",
+    "options": [
+     "חֲמִישִׁי",
+     "גָּדוֹל",
+     "קָטָן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Fifth (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חֲמִישִׁי</strong> = Fifth (m)<br>♂ חֲמִישִׁי · ♀ חֲמִישִׁית",
+     "sentence": "שִׁיעוּר חֲמִישִׁי."
     }
-  },
-
-]
-  }
+   },
+   {
+    "en": "These are books. <em>(These)</em>",
+    "pre": "",
+    "post": "סְפָרִים.",
+    "options": [
+     "אֲנַחְנוּ",
+     "אֵלֶּה",
+     "הֵם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>These</strong>",
+    "feedback": {
+     "rule": "<strong>אֵלֶּה</strong> = These<br>אֵלֶּה = these (m and f)",
+     "sentence": "אֵלֶּה סְפָרִים."
+    }
+   },
+   {
+    "en": "We are learning Hebrew. <em>(We)</em>",
+    "pre": "",
+    "post": "לוֹמְדִים עִבְרִית.",
+    "options": [
+     "הֵם",
+     "אֲנַחְנוּ",
+     "אַתֶּם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>We</strong>",
+    "feedback": {
+     "rule": "<strong>אֲנַחְנוּ</strong> = We<br>Same for m and f",
+     "sentence": "אֲנַחְנוּ לוֹמְדִים עִבְרִית."
+    }
+   },
+   {
+    "en": "Do you (pl.) speak Hebrew? <em>(You (pl. m))</em>",
+    "pre": "",
+    "post": "מְדַבְּרִים עִבְרִית?",
+    "options": [
+     "אֲנַחְנוּ",
+     "אֵלֶּה",
+     "אַתֶּם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>You (pl. m)</strong>",
+    "feedback": {
+     "rule": "<strong>אַתֶּם</strong> = You (pl. m)<br>♂ אַתֶּם · ♀ אַתֶּן (lesson 6)",
+     "sentence": "אַתֶּם מְדַבְּרִים עִבְרִית?"
+    }
+   },
+   {
+    "en": "They are soldiers. <em>(They (m))</em>",
+    "pre": "",
+    "post": "חַיָּילִים.",
+    "options": [
+     "אֵלֶּה",
+     "הֵם",
+     "אַתֶּם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>They (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הֵם</strong> = They (m)<br>♂ הֵם · ♀ הֵן (lesson 6)",
+     "sentence": "הֵם חַיָּילִים."
+    }
+   },
+   {
+    "en": "In class we speak only Hebrew. <em>(Only)</em>",
+    "pre": "בַּכִּיתָּה מְדַבְּרִים",
+    "post": "עִבְרִית.",
+    "options": [
+     "רַק",
+     "יַחַד",
+     "עִם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Only</strong>",
+    "feedback": {
+     "rule": "<strong>רַק</strong> = Only",
+     "sentence": "בַּכִּיתָּה מְדַבְּרִים רַק עִבְרִית."
+    }
+   },
+   {
+    "en": "I speak Hebrew, but a little. <em>(But)</em>",
+    "pre": "אֲנִי מְדַבֵּר עִבְרִית,",
+    "post": "מְעַט.",
+    "options": [
+     "כָּל",
+     "אֲבָל",
+     "יַחַד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>But</strong>",
+    "feedback": {
+     "rule": "<strong>אֲבָל</strong> = But",
+     "sentence": "אֲנִי מְדַבֵּר עִבְרִית, אֲבָל מְעַט."
+    }
+   },
+   {
+    "en": "I live at Dan's. <em>(At (someone's place))</em>",
+    "pre": "אֲנִי גָּר",
+    "post": "דָּן.",
+    "options": [
+     "אֵצֶל",
+     "עִם",
+     "כָּל"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>At (someone's place)</strong>",
+    "feedback": {
+     "rule": "<strong>אֵצֶל</strong> = At (someone's place)<br>Like German \"bei\": אֵצֶל דָּן = bei Dan",
+     "sentence": "אֲנִי גָּר אֵצֶל דָּן."
+    }
+   },
+   {
+    "en": "We study together. <em>(Together)</em>",
+    "pre": "אֲנַחְנוּ לוֹמְדִים",
+    "post": ".",
+    "options": [
+     "יַחַד",
+     "רַק",
+     "הֵם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Together</strong>",
+    "feedback": {
+     "rule": "<strong>יַחַד</strong> = Together",
+     "sentence": "אֲנַחְנוּ לוֹמְדִים יַחַד."
+    }
+   },
+   {
+    "en": "All the students are here. <em>(All / Every)</em>",
+    "pre": "",
+    "post": "הַתַּלְמִידִים פֹּה.",
+    "options": [
+     "אֲבָל",
+     "בֵּית סֵפֶר",
+     "כָּל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>All / Every</strong>",
+    "feedback": {
+     "rule": "<strong>כָּל</strong> = All / Every<br>כָּל הַ... = all the · כָּל יוֹם = every day",
+     "sentence": "כָּל הַתַּלְמִידִים פֹּה."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1276,7 +1666,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1522,7 +1912,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

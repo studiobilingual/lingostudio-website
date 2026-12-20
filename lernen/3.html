@@ -808,379 +808,858 @@ footer{
 <script>
 const LESSON_N = 3;
 const LESSON_DATA = {
-"shiur3_ex1":{
-    id:"shiur3_ex1",next:"shiur3_ex2",
-    name:"\u05de\u05b8\u05d4 \u05d6\u05b6\u05d4? \u05de\u05b8\u05d4 \u05d6\u05b9\u05d0\u05ea?",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 3 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'מָה',
-    translit: 'ma',
-    en: 'What?',
-    example: 'מָה זֶה? זֶה סֵפֶר.',
-    exampleEn: 'What is this? This is a book.',
-    pos: 'pronoun',
-    gender: null,
-    tip: 'מָה = what?\nמָה זֶה? = What is this? (m)\nמָה זֹאת? = What is this? (f)\nמָה שְׁמְךָ? = What is your name?',
-    isReview: false
-  },
-  {
-    he: 'זֶה / זֹאת',
-    translit: 'ze / zot',
-    en: 'This (m/f)',
-    example: 'זֶה שׁוּלְחָן. זֹאת מַחְבֶּרֶת.',
-    exampleEn: 'This is a table. This is a notebook.',
-    pos: 'pronoun',
-    gender: null,
-    tip: 'M: זֶה / F: זֹאת\nMatches the noun\'s gender:\nזֶה סֵפֶר (M) = this is a book\nזֹאת מַחְבֶּרֶת (F) = this is a notebook',
-    isReview: false
-  },
-  {
-    he: 'הִנֵּה',
-    translit: 'hi-NE',
-    en: 'Here is / Look',
-    example: 'הִנֵּה הָאוּלְפָּן שֶׁלִּי!',
-    exampleEn: 'Here is my ulpan!',
-    pos: 'particle',
-    gender: null,
-    tip: 'הִנֵּה = here is / look! / behold\nDramatic presentation word:\nהִנֵּה הַמּוֹרָה! = Here comes the teacher!\nהִנֵּה אֲנִי! = Here I am!',
-    isReview: false
-  },
-  {
-    he: 'שׁוּלְחָן',
-    translit: 'shul-KHAN',
-    en: 'Table / Desk',
-    example: 'דָּן יוֹשֵׁב לְיַד הַשּׁוּלְחָן.',
-    exampleEn: 'Dan sits next to the table.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'שׁוּלְחָן = table/desk (M)\nשׁוּלְחַן כְּתִיבָה = writing desk\nסְבִיב הַשּׁוּלְחָן = around the table',
-    isReview: false
-  },
-  {
-    he: 'כִּסֵּא',
-    translit: 'ki-SE',
-    en: 'Chair',
-    example: 'דָּן יוֹשֵׁב עַל כִּסֵּא נוֹחַ.',
-    exampleEn: 'Dan sits on a comfortable chair.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'סֵפֶר',
-    translit: 'SE-fer',
-    en: 'Book',
-    example: 'דָּן קוֹרֵא סֵפֶר בְּעִבְרִית.',
-    exampleEn: 'Dan reads a book in Hebrew.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'סֵפֶר = book (M)\nסְפָרִים = books (pl)\nבֵּית סֵפֶר = school (lit. house of books)\nסֵפֶר לִימּוּד = textbook',
-    isReview: false
-  },
-  {
-    he: 'מַחְבֶּרֶת',
-    translit: 'makh-BE-ret',
-    en: 'Notebook',
-    example: 'דָּן כּוֹתֵב בַּמַּחְבֶּרֶת כָּל יוֹם.',
-    exampleEn: 'Dan writes in the notebook every day.',
-    pos: 'noun',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'עֵט',
-    translit: 'et',
-    en: 'Pen',
-    example: 'דָּן כּוֹתֵב בְּעֵט כָּחוֹל.',
-    exampleEn: 'Dan writes with a blue pen.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'עֵט = pen (M)\nעִפָּרוֹן = pencil\nעֵט כָּחוֹל = blue pen\nתֵּן לִי עֵט! = Give me a pen!',
-    isReview: false
-  },
-  {
-    he: 'לוּחַ',
-    translit: 'LU-akh',
-    en: 'Blackboard',
-    example: 'הַמּוֹרָה כּוֹתֶבֶת עַל הַלּוּחַ.',
-    exampleEn: 'The teacher writes on the blackboard.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אוּלְפָּן',
-    translit: 'ul-PAN',
-    en: 'Ulpan',
-    example: 'דָּן לוֹמֵד עִבְרִית בָּאוּלְפָּן.',
-    exampleEn: 'Dan studies Hebrew at the ulpan.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'אוּלְפָּן = intensive Hebrew school\nFrom root אלפ = to teach/learn\nEvery new immigrant starts here!\nאוּלְפָּן אֶבֶן עֶזְרָא = famous ulpan chain',
-    isReview: false
-  },
-  {
-    he: 'יוֹשֵׁב / יוֹשֶׁבֶת',
-    translit: 'yo-SHEV / yo-SHE-vet',
-    en: 'Sits (m/f)',
-    example: 'דָּן יוֹשֵׁב. תָּמָר יוֹשֶׁבֶת.',
-    exampleEn: 'Dan sits. Tamar sits.',
-    pos: 'verb',
-    gender: null,
-    tip: 'M: יוֹשֵׁב / F: יוֹשֶׁבֶת\nPattern: יוֹ + root + ב/בֶת\nAlso: כּוֹתֵב/כּוֹתֶבֶת, קוֹרֵא/קוֹרֵאת\nThe יוֹ prefix = Pa\'al present tense!',
-    isReview: false
-  },
-  {
-    he: 'כּוֹתֵב / כּוֹתֶבֶת',
-    translit: 'ko-TEV / ko-TE-vet',
-    en: 'Writes (m/f)',
-    example: 'דָּן כּוֹתֵב. תָּמָר כּוֹתֶבֶת.',
-    exampleEn: 'Dan writes. Tamar writes.',
-    pos: 'verb',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אוֹמֵר / אוֹמֶרֶת',
-    translit: 'o-MER / o-ME-ret',
-    en: 'Says (m/f)',
-    example: 'דָּן אוֹמֵר שָׁלוֹם.',
-    exampleEn: 'Dan says hello.',
-    pos: 'verb',
-    gender: null,
-    tip: 'M: אוֹמֵר / F: אוֹמֶרֶת\nFrom root אמר = to say\nהוּא אוֹמֵר = he says\nהִיא אוֹמֶרֶת = she says',
-    isReview: false
-  },
-  {
-    he: 'שֵׁשׁ / שֶׁבַע',
-    translit: 'shesh / SHE-va',
-    en: 'Six / Seven',
-    example: 'דָּן בָּא לָאוּלְפָּן בְּשָׁעָה שֵׁשׁ.',
-    exampleEn: 'Dan comes to the ulpan at six o\'clock.',
-    pos: 'num',
-    gender: null,
-    tip: 'שֵׁשׁ = six / שֶׁבַע = seven\nUsed for hours: בְּשָׁעָה שֵׁשׁ = at 6 o\'clock\nCount: חָמֵשׁ, שֵׁשׁ, שֶׁבַע',
-    isReview: false
-  },
-  {
-    he: 'שְׁמוֹנֶה / תֵּשַׁע / עֶשֶׂר',
-    translit: 'shmo-NE / TE-sha / E-ser',
-    en: 'Eight / Nine / Ten',
-    example: 'הָאוּלְפָּן מַתְחִיל בְּשָׁעָה שְׁמוֹנֶה.',
-    exampleEn: 'The ulpan starts at eight o\'clock.',
-    pos: 'num',
-    gender: null,
-    tip: 'שְׁמוֹנֶה = 8 / תֵּשַׁע = 9 / עֶשֶׂר = 10\nNow you know all numbers 1-10!\nAlways used with hours and basic counting',
-    isReview: false
-  }
-]
-  },
-  "shiur3_ex2":{
-    id:"shiur3_ex2",next:"shiur3_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 3 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'זֶה / זֹאת',
-    translit: 'ze / zot',
-    correct: 'This (m/f)',
-    options: ['This (m/f)', 'That (m/f)', 'Here', 'It'],
-    example: 'זֶה סֵפֶר. זֹאת מַחְבֶּרֶת.',
-    hint: 'זֶה=M / זֹאת=F — matches noun gender'
-  },
-  {
-    he: 'סֵפֶר',
-    translit: 'SE-fer',
-    correct: 'Book',
-    options: ['Book', 'Notebook', 'Pen', 'Blackboard'],
-    example: 'דָּן קוֹרֵא סֵפֶר.',
-    hint: 'M noun / בֵּית סֵפֶר = school'
-  },
-  {
-    he: 'מַחְבֶּרֶת',
-    translit: 'makh-BE-ret',
-    correct: 'Notebook',
-    options: ['Notebook', 'Book', 'Paper', 'Board'],
-    example: 'דָּן כּוֹתֵב בַּמַּחְבֶּרֶת.',
-    hint: 'F noun'
-  },
-  {
-    he: 'יוֹשֵׁב',
-    translit: 'yo-SHEV',
-    correct: 'Sits (m)',
-    options: ['Sits (m)', 'Sits (f)', 'Stood', 'Standing'],
-    example: 'דָּן יוֹשֵׁב.',
-    hint: 'M present / F: יוֹשֶׁבֶת'
-  },
-  {
-    he: 'כּוֹתֵב',
-    translit: 'ko-TEV',
-    correct: 'Writes (m)',
-    options: ['Writes (m)', 'Writes (f)', 'Wrote', 'Written'],
-    example: 'דָּן כּוֹתֵב.',
-    hint: 'M present / F: כּוֹתֶבֶת'
-  },
-  {
-    he: 'אוּלְפָּן',
-    translit: 'ul-PAN',
-    correct: 'Ulpan',
-    options: ['Ulpan', 'University', 'School', 'Library'],
-    example: 'דָּן לוֹמֵד בָּאוּלְפָּן.',
-    hint: 'Intensive Hebrew school for new immigrants'
-  },
-  {
-    he: 'מָה',
-    translit: 'ma',
-    correct: 'What?',
-    options: ['What?', 'Who?', 'Where?', 'When?'],
-    example: 'מָה זֶה?',
-    hint: 'Question for things / מִי = who (person)'
-  },
-  {
-    he: 'שֵׁשׁ',
-    translit: 'shesh',
-    correct: 'Six',
-    options: ['Six', 'Seven', 'Five', 'Eight'],
-    example: 'בְּשָׁעָה שֵׁשׁ.',
-    hint: 'After חָמֵשׁ, before שֶׁבַע'
-  },
-  {
-    he: 'עֶשֶׂר',
-    translit: 'E-ser',
-    correct: 'Ten',
-    options: ['Ten', 'Nine', 'Eight', 'Seven'],
-    example: 'עֶשֶׂר מִלִּים!',
-    hint: 'Last of the basic numbers / שְׁמוֹנֶה תֵּשַׁע עֶשֶׂר'
-  },
-  {
-    he: 'הִנֵּה',
-    translit: 'hi-NE',
-    correct: 'Here is / Look',
-    options: ['Here is / Look', 'There is', 'Where is', 'This is'],
-    example: 'הִנֵּה הַמּוֹרָה!',
-    hint: 'Dramatic presentation: "Behold!"'
-  }
-]
-  },
-  "shiur3_ex3":{
-    id:"shiur3_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 3 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan <em>sits (m)</em> next to the table.',
-    pre: 'דָּן',
-    post: 'לְיַד הַשּׁוּלְחָן.',
-    options: ['יוֹשֶׁבֶת', 'יָשַׁב', 'יוֹשֵׁב'],
-    correct: 2,
-    hint: 'Dan = M, present = <strong>יוֹשֵׁב</strong>',
-    feedback: {
-      rule: 'דָּן <strong>יוֹשֵׁב</strong> לְיַד הַשּׁוּלְחָן.<br>M present Pa\'al: יוֹ + root<br>יוֹשֵׁב (M) / יוֹשֶׁבֶת (F)',
-      sentence: 'דָּן יוֹשֵׁב לְיַד הַשּׁוּלְחָן.'
+ "shiur3_ex1": {
+  "id": "shiur3_ex1",
+  "next": "shiur3_ex2",
+  "name": "יוֹסֵף וְחַנָּה / מָה זֶה?",
+  "pill": "שיעור 3 · תרגיל 1",
+  "cards": [
+   {
+    "he": "מָה",
+    "translit": "ma",
+    "en": "What?",
+    "example": "מָה זֶה?",
+    "exampleEn": "What is this?",
+    "pos": "pronoun",
+    "gender": null,
+    "tip": "מָה = what · מִי = who",
+    "isReview": false
+   },
+   {
+    "he": "זֶה",
+    "translit": "ze",
+    "en": "This / It (m)",
+    "example": "זֶה שׁוּלְחָן.",
+    "exampleEn": "This is a table.",
+    "pos": "pronoun",
+    "gender": "M",
+    "tip": "♂ זֶה · ♀ זֹאת",
+    "isReview": false
+   },
+   {
+    "he": "זֹאת",
+    "translit": "zot",
+    "en": "This / It (f)",
+    "example": "זֹאת עִיר יָפָה.",
+    "exampleEn": "This is a beautiful city.",
+    "pos": "pronoun",
+    "gender": "F",
+    "tip": "♀ זֹאת · ♂ זֶה",
+    "isReview": false
+   },
+   {
+    "he": "הִנֵּה",
+    "translit": "hi-NE",
+    "en": "Here is / Here are",
+    "example": "הִנֵּה הַבַּיִת!",
+    "exampleEn": "Here is the house!",
+    "pos": "particle",
+    "gender": null,
+    "tip": "⚠️ הִנֵּה = here is · הֵנָּה = (to) here (lesson 16)",
+    "isReview": false
+   },
+   {
+    "he": "שׁוּלְחָן",
+    "translit": "shul-KHAN",
+    "en": "Table",
+    "example": "הִנֵּה שׁוּלְחָן וְכִיסֵּא.",
+    "exampleEn": "Here is a table and a chair.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כִּיסֵּא",
+    "translit": "ki-SE",
+    "en": "Chair",
+    "example": "זֶה כִּיסֵּא טוֹב.",
+    "exampleEn": "This is a good chair.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "יוֹשֵׁב",
+    "translit": "yo-SHEV",
+    "en": "Sits (m)",
+    "example": "דָּן יוֹשֵׁב עַל כִּיסֵּא.",
+    "exampleEn": "Dan sits on a chair.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ יוֹשֵׁב · ♀ יוֹשֶׁבֶת",
+    "isReview": false
+   },
+   {
+    "he": "כּוֹתֵב",
+    "translit": "ko-TEV",
+    "en": "Writes (m)",
+    "example": "הוּא כּוֹתֵב בַּמַּחְבֶּרֶת.",
+    "exampleEn": "He writes in the notebook.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ כּוֹתֵב · ♀ כּוֹתֶבֶת",
+    "isReview": false
+   },
+   {
+    "he": "מַחְבֶּרֶת",
+    "translit": "makh-BE-ret",
+    "en": "Notebook",
+    "example": "זֹאת מַחְבֶּרֶת.",
+    "exampleEn": "This is a notebook.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שָׁעָה",
+    "translit": "sha-A",
+    "en": "Hour / O'clock",
+    "example": "שָׁעָה אַחַת.",
+    "exampleEn": "One hour.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "מָה הַשָּׁעָה? = What time is it?\nAlso in the book list: שָׁעוֹן = clock (lesson 7),\nשָׁלוֹשׁ וָרֶבַע = 3:15 · רֶבַע לְאַרְבַּע = 3:45 · שָׁלוֹשׁ וָחֵצִי = 3:30",
+    "isReview": false
+   },
+   {
+    "he": "שֵׁשׁ",
+    "translit": "shesh",
+    "en": "Six (f)",
+    "example": "הַשָּׁעָה שֵׁשׁ.",
+    "exampleEn": "It is six o'clock.",
+    "pos": "number",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שֶׁבַע",
+    "translit": "SHE-va",
+    "en": "Seven (f)",
+    "example": "הַשָּׁעָה שֶׁבַע.",
+    "exampleEn": "It is seven o'clock.",
+    "pos": "number",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שְׁמוֹנֶה",
+    "translit": "shmo-NE",
+    "en": "Eight (f)",
+    "example": "הַשָּׁעָה שְׁמוֹנֶה.",
+    "exampleEn": "It is eight o'clock.",
+    "pos": "number",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תֵּשַׁע",
+    "translit": "TE-sha",
+    "en": "Nine (f)",
+    "example": "רְחוֹב הֶרְצְל תֵּשַׁע.",
+    "exampleEn": "9 Herzl Street.",
+    "pos": "number",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עֶשֶׂר",
+    "translit": "E-ser",
+    "en": "Ten (f)",
+    "example": "הַשָּׁעָה עֶשֶׂר.",
+    "exampleEn": "It is ten o'clock.",
+    "pos": "number",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שְׁלִישִׁי",
+    "translit": "shli-SHI",
+    "en": "Third (m)",
+    "example": "שִׁיעוּר שְׁלִישִׁי.",
+    "exampleEn": "Third lesson.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ שְׁלִישִׁי · ♀ שְׁלִישִׁית",
+    "isReview": false
+   },
+   {
+    "he": "אוֹמֵר",
+    "translit": "o-MER",
+    "en": "Says (m)",
+    "example": "הוּא אוֹמֵר שָׁלוֹם.",
+    "exampleEn": "He says hello.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ אוֹמֵר · ♀ אוֹמֶרֶת",
+    "isReview": false
+   },
+   {
+    "he": "יָפֶה",
+    "translit": "ya-FE",
+    "en": "Beautiful / Nice (m)",
+    "example": "הַבַּיִת יָפֶה.",
+    "exampleEn": "The house is beautiful.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ יָפֶה · ♀ יָפָה",
+    "isReview": false
+   },
+   {
+    "he": "עַל",
+    "translit": "al",
+    "en": "On / About",
+    "example": "הַמַּחְבֶּרֶת עַל הַשּׁוּלְחָן.",
+    "exampleEn": "The notebook is on the table.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עַל יַד",
+    "translit": "al yad",
+    "en": "Next to",
+    "example": "הַכִּיסֵּא עַל יַד הַשּׁוּלְחָן.",
+    "exampleEn": "The chair is next to the table.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "הַ-",
+    "translit": "ha-",
+    "en": "The",
+    "example": "בַּיִת, הַבַּיִת.",
+    "exampleEn": "A house, the house.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "הַ- is attached to the word: הַבַּיִת = the house\nThere is no word for \"a\" in Hebrew",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur3_ex2": {
+  "id": "shiur3_ex2",
+  "next": "shiur3_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 3 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "מָה",
+    "translit": "ma",
+    "correct": "What?",
+    "options": [
+     "What?",
+     "This / It (f)",
+     "He",
+     "Who?"
+    ],
+    "example": "מָה זֶה?",
+    "hint": "מָה = what · מִי = who"
+   },
+   {
+    "he": "זֶה",
+    "translit": "ze",
+    "correct": "This / It (m)",
+    "options": [
+     "This / It (m)",
+     "What?",
+     "She",
+     "I"
+    ],
+    "example": "זֶה שׁוּלְחָן.",
+    "hint": "♂ זֶה · ♀ זֹאת"
+   },
+   {
+    "he": "זֹאת",
+    "translit": "zot",
+    "correct": "This / It (f)",
+    "options": [
+     "This / It (f)",
+     "What?",
+     "You (m)",
+     "He"
+    ],
+    "example": "זֹאת עִיר יָפָה.",
+    "hint": "♀ זֹאת · ♂ זֶה"
+   },
+   {
+    "he": "הִנֵּה",
+    "translit": "hi-NE",
+    "correct": "Here is / Here are",
+    "options": [
+     "Here is / Here are",
+     "The",
+     "And",
+     "Yes"
+    ],
+    "example": "הִנֵּה הַבַּיִת!",
+    "hint": "⚠️ הִנֵּה = here is · הֵנָּה = (to) here (lesson 16)"
+   },
+   {
+    "he": "שׁוּלְחָן",
+    "translit": "shul-KHAN",
+    "correct": "Table",
+    "options": [
+     "Table",
+     "Notebook",
+     "Hour / O'clock",
+     "Chair"
+    ],
+    "example": "הִנֵּה שׁוּלְחָן וְכִיסֵּא.",
+    "hint": "noun"
+   },
+   {
+    "he": "כִּיסֵּא",
+    "translit": "ki-SE",
+    "correct": "Chair",
+    "options": [
+     "Chair",
+     "Table",
+     "Notebook",
+     "Hour / O'clock"
+    ],
+    "example": "זֶה כִּיסֵּא טוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "יוֹשֵׁב",
+    "translit": "yo-SHEV",
+    "correct": "Sits (m)",
+    "options": [
+     "Sits (m)",
+     "Says (m)",
+     "Writes (m)",
+     "Lives (m)"
+    ],
+    "example": "דָּן יוֹשֵׁב עַל כִּיסֵּא.",
+    "hint": "♂ יוֹשֵׁב · ♀ יוֹשֶׁבֶת"
+   },
+   {
+    "he": "כּוֹתֵב",
+    "translit": "ko-TEV",
+    "correct": "Writes (m)",
+    "options": [
+     "Writes (m)",
+     "Sits (m)",
+     "Says (m)",
+     "Lives (m)"
+    ],
+    "example": "הוּא כּוֹתֵב בַּמַּחְבֶּרֶת.",
+    "hint": "♂ כּוֹתֵב · ♀ כּוֹתֶבֶת"
+   },
+   {
+    "he": "מַחְבֶּרֶת",
+    "translit": "makh-BE-ret",
+    "correct": "Notebook",
+    "options": [
+     "Notebook",
+     "Chair",
+     "Table",
+     "Hour / O'clock"
+    ],
+    "example": "זֹאת מַחְבֶּרֶת.",
+    "hint": "noun"
+   },
+   {
+    "he": "שָׁעָה",
+    "translit": "sha-A",
+    "correct": "Hour / O'clock",
+    "options": [
+     "Hour / O'clock",
+     "Chair",
+     "Table",
+     "Notebook"
+    ],
+    "example": "שָׁעָה אַחַת.",
+    "hint": "מָה הַשָּׁעָה? = What time is it?"
+   },
+   {
+    "he": "שֵׁשׁ",
+    "translit": "shesh",
+    "correct": "Six (f)",
+    "options": [
+     "Six (f)",
+     "Ten (f)",
+     "Nine (f)",
+     "Eight (f)"
+    ],
+    "example": "הַשָּׁעָה שֵׁשׁ.",
+    "hint": "number"
+   },
+   {
+    "he": "שֶׁבַע",
+    "translit": "SHE-va",
+    "correct": "Seven (f)",
+    "options": [
+     "Seven (f)",
+     "Nine (f)",
+     "Six (f)",
+     "Ten (f)"
+    ],
+    "example": "הַשָּׁעָה שֶׁבַע.",
+    "hint": "number"
+   },
+   {
+    "he": "שְׁמוֹנֶה",
+    "translit": "shmo-NE",
+    "correct": "Eight (f)",
+    "options": [
+     "Eight (f)",
+     "Nine (f)",
+     "Six (f)",
+     "Ten (f)"
+    ],
+    "example": "הַשָּׁעָה שְׁמוֹנֶה.",
+    "hint": "number"
+   },
+   {
+    "he": "תֵּשַׁע",
+    "translit": "TE-sha",
+    "correct": "Nine (f)",
+    "options": [
+     "Nine (f)",
+     "Eight (f)",
+     "Seven (f)",
+     "Six (f)"
+    ],
+    "example": "רְחוֹב הֶרְצְל תֵּשַׁע.",
+    "hint": "number"
+   },
+   {
+    "he": "עֶשֶׂר",
+    "translit": "E-ser",
+    "correct": "Ten (f)",
+    "options": [
+     "Ten (f)",
+     "Seven (f)",
+     "Nine (f)",
+     "Eight (f)"
+    ],
+    "example": "הַשָּׁעָה עֶשֶׂר.",
+    "hint": "number"
+   },
+   {
+    "he": "שְׁלִישִׁי",
+    "translit": "shli-SHI",
+    "correct": "Third (m)",
+    "options": [
+     "Third (m)",
+     "Beautiful / Nice (m)",
+     "Jewish / a Jew (m)",
+     "Israeli (m)"
+    ],
+    "example": "שִׁיעוּר שְׁלִישִׁי.",
+    "hint": "♂ שְׁלִישִׁי · ♀ שְׁלִישִׁית"
+   },
+   {
+    "he": "אוֹמֵר",
+    "translit": "o-MER",
+    "correct": "Says (m)",
+    "options": [
+     "Says (m)",
+     "Sits (m)",
+     "Writes (m)",
+     "Lives (m)"
+    ],
+    "example": "הוּא אוֹמֵר שָׁלוֹם.",
+    "hint": "♂ אוֹמֵר · ♀ אוֹמֶרֶת"
+   },
+   {
+    "he": "יָפֶה",
+    "translit": "ya-FE",
+    "correct": "Beautiful / Nice (m)",
+    "options": [
+     "Beautiful / Nice (m)",
+     "Third (m)",
+     "First (m)",
+     "Israeli (m)"
+    ],
+    "example": "הַבַּיִת יָפֶה.",
+    "hint": "♂ יָפֶה · ♀ יָפָה"
+   },
+   {
+    "he": "עַל",
+    "translit": "al",
+    "correct": "On / About",
+    "options": [
+     "On / About",
+     "Next to",
+     "In / At",
+     "From"
+    ],
+    "example": "הַמַּחְבֶּרֶת עַל הַשּׁוּלְחָן.",
+    "hint": "prep"
+   },
+   {
+    "he": "עַל יַד",
+    "translit": "al yad",
+    "correct": "Next to",
+    "options": [
+     "Next to",
+     "On / About",
+     "From",
+     "In / At"
+    ],
+    "example": "הַכִּיסֵּא עַל יַד הַשּׁוּלְחָן.",
+    "hint": "prep"
+   },
+   {
+    "he": "הַ-",
+    "translit": "ha-",
+    "correct": "The",
+    "options": [
+     "The",
+     "Here is / Here are",
+     "And",
+     "Yes"
+    ],
+    "example": "בַּיִת, הַבַּיִת.",
+    "hint": "הַ- is attached to the word: הַבַּיִת = the house"
+   }
+  ]
+ },
+ "shiur3_ex3": {
+  "id": "shiur3_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 3 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "What is this? <em>(What?)</em>",
+    "pre": "",
+    "post": "זֶה?",
+    "options": [
+     "זֹאת",
+     "זֶה",
+     "מָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>What?</strong>",
+    "feedback": {
+     "rule": "<strong>מָה</strong> = What?<br>מָה = what · מִי = who",
+     "sentence": "מָה זֶה?"
     }
-  },
-  {
-    en: 'The teacher <em>writes (f)</em> on the blackboard.',
-    pre: 'הַמּוֹרָה',
-    post: 'עַל הַלּוּחַ.',
-    options: ['כּוֹתֵב', 'כָּתַב', 'כּוֹתֶבֶת'],
-    correct: 2,
-    hint: 'מוֹרָה = F → <strong>כּוֹתֶבֶת</strong>',
-    feedback: {
-      rule: 'הַמּוֹרָה <strong>כּוֹתֶבֶת</strong> עַל הַלּוּחַ.<br>מוֹרָה is F → verb must be F: כּוֹתֶבֶת<br>M: כּוֹתֵב / F: כּוֹתֶבֶת',
-      sentence: 'הַמּוֹרָה כּוֹתֶבֶת עַל הַלּוּחַ.'
+   },
+   {
+    "en": "This is a table. <em>(This / It (m))</em>",
+    "pre": "",
+    "post": "שׁוּלְחָן.",
+    "options": [
+     "מָה",
+     "זֹאת",
+     "זֶה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>This / It (m)</strong>",
+    "feedback": {
+     "rule": "<strong>זֶה</strong> = This / It (m)<br>♂ זֶה · ♀ זֹאת",
+     "sentence": "זֶה שׁוּלְחָן."
     }
-  },
-  {
-    en: 'Dan <em>says (m)</em> shalom.',
-    pre: 'דָּן',
-    post: 'שָׁלוֹם.',
-    options: ['אוֹמֶרֶת', 'אָמַר', 'אוֹמֵר'],
-    correct: 2,
-    hint: 'Dan = M, present = <strong>אוֹמֵר</strong>',
-    feedback: {
-      rule: 'דָּן <strong>אוֹמֵר</strong> שָׁלוֹם.<br>M: אוֹמֵר / F: אוֹמֶרֶת<br>Pattern: אוֹ + root (אמר) for M present',
-      sentence: 'דָּן אוֹמֵר שָׁלוֹם.'
+   },
+   {
+    "en": "This is a beautiful city. <em>(This / It (f))</em>",
+    "pre": "",
+    "post": "עִיר יָפָה.",
+    "options": [
+     "מָה",
+     "זֶה",
+     "זֹאת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>This / It (f)</strong>",
+    "feedback": {
+     "rule": "<strong>זֹאת</strong> = This / It (f)<br>♀ זֹאת · ♂ זֶה",
+     "sentence": "זֹאת עִיר יָפָה."
     }
-  },
-  {
-    en: '<em>What is this (m)</em>? This is a book.',
-    pre: '',
-    post: '? זֶה סֵפֶר.',
-    options: ['מִי זֶה', 'מָה זֹאת', 'מָה זֶה'],
-    correct: 2,
-    hint: 'סֵפֶר = M → <strong>מָה זֶה</strong> (M)',
-    feedback: {
-      rule: '<strong>מָה זֶה</strong>? זֶה סֵפֶר.<br>סֵפֶר is M → זֶה (M demonstrative)<br>F example: מָה זֹאת? זֹאת מַחְבֶּרֶת.',
-      sentence: 'מָה זֶה? זֶה סֵפֶר.'
+   },
+   {
+    "en": "Here is the house! <em>(Here is / Here are)</em>",
+    "pre": "",
+    "post": "הַבַּיִת!",
+    "options": [
+     "שְׁלִישִׁי",
+     "שָׁעָה",
+     "הִנֵּה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Here is / Here are</strong>",
+    "feedback": {
+     "rule": "<strong>הִנֵּה</strong> = Here is / Here are<br>⚠️ הִנֵּה = here is · הֵנָּה = (to) here (lesson 16)",
+     "sentence": "הִנֵּה הַבַּיִת!"
     }
-  },
-  {
-    en: '<em>What is this (f)</em>? This is a notebook.',
-    pre: '',
-    post: '? זֹאת מַחְבֶּרֶת.',
-    options: ['מָה זֶה', 'מִי זֹאת', 'מָה זֹאת'],
-    correct: 2,
-    hint: 'מַחְבֶּרֶת = F → <strong>מָה זֹאת</strong> (F)',
-    feedback: {
-      rule: '<strong>מָה זֹאת</strong>? זֹאת מַחְבֶּרֶת.<br>מַחְבֶּרֶת is F → זֹאת (F demonstrative)<br>M: מָה זֶה / F: מָה זֹאת',
-      sentence: 'מָה זֹאת? זֹאת מַחְבֶּרֶת.'
+   },
+   {
+    "en": "Here is a table and a chair. <em>(Table)</em>",
+    "pre": "הִנֵּה",
+    "post": "וְכִיסֵּא.",
+    "options": [
+     "מַחְבֶּרֶת",
+     "שׁוּלְחָן",
+     "כִּיסֵּא"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Table</strong>",
+    "feedback": {
+     "rule": "<strong>שׁוּלְחָן</strong> = Table",
+     "sentence": "הִנֵּה שׁוּלְחָן וְכִיסֵּא."
     }
-  },
-  {
-    en: 'Tamar <em>writes (f)</em> in the notebook.',
-    pre: 'תָּמָר',
-    post: 'בַּמַּחְבֶּרֶת.',
-    options: ['כּוֹתֵב', 'כָּתְבָה', 'כּוֹתֶבֶת'],
-    correct: 2,
-    hint: 'Tamar = F, present = <strong>כּוֹתֶבֶת</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>כּוֹתֶבֶת</strong> בַּמַּחְבֶּרֶת.<br>F present: כּוֹתֶבֶת / M present: כּוֹתֵב<br>כָּתְבָה = she wrote (past tense — later!)',
-      sentence: 'תָּמָר כּוֹתֶבֶת בַּמַּחְבֶּרֶת.'
+   },
+   {
+    "en": "This is a good chair. <em>(Chair)</em>",
+    "pre": "זֶה",
+    "post": "טוֹב.",
+    "options": [
+     "שָׁעָה",
+     "מַחְבֶּרֶת",
+     "כִּיסֵּא"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Chair</strong>",
+    "feedback": {
+     "rule": "<strong>כִּיסֵּא</strong> = Chair",
+     "sentence": "זֶה כִּיסֵּא טוֹב."
     }
-  },
-  {
-    en: 'Dan studies Hebrew at the <em>ulpan</em>.',
-    pre: 'דָּן לוֹמֵד עִבְרִית בָּ',
-    post: '.',
-    options: ['כִּתָּה', 'בֵּית סֵפֶר', 'אוּלְפָּן'],
-    correct: 2,
-    hint: 'intensive Hebrew school = <strong>אוּלְפָּן</strong>',
-    feedback: {
-      rule: 'דָּן לוֹמֵד בָּ<strong>אוּלְפָּן</strong>.<br>אוּלְפָּן = intensive Hebrew school for new immigrants<br>This is YOUR school!',
-      sentence: 'דָּן לוֹמֵד עִבְרִית בָּאוּלְפָּן.'
+   },
+   {
+    "en": "Dan sits on a chair. <em>(Sits (m))</em>",
+    "pre": "דָּן",
+    "post": "עַל כִּיסֵּא.",
+    "options": [
+     "יוֹשֵׁב",
+     "כּוֹתֵב",
+     "אוֹמֵר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Sits (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יוֹשֵׁב</strong> = Sits (m)<br>♂ יוֹשֵׁב · ♀ יוֹשֶׁבֶת",
+     "sentence": "דָּן יוֹשֵׁב עַל כִּיסֵּא."
     }
-  },
-  {
-    en: 'The ulpan starts at <em>eight</em> o\'clock.',
-    pre: 'הָאוּלְפָּן מַתְחִיל בְּשָׁעָה',
-    post: '.',
-    options: ['שֶׁבַע', 'תֵּשַׁע', 'שְׁמוֹנֶה'],
-    correct: 2,
-    hint: 'eight = <strong>שְׁמוֹנֶה</strong>',
-    feedback: {
-      rule: 'מַתְחִיל בְּשָׁעָה <strong>שְׁמוֹנֶה</strong> = starts at 8 o\'clock.<br>Numbers 6-10: שֵׁשׁ שֶׁבַע שְׁמוֹנֶה תֵּשַׁע עֶשֶׂר<br>בְּשָׁעָה + number = at ... o\'clock',
-      sentence: 'הָאוּלְפָּן מַתְחִיל בְּשָׁעָה שְׁמוֹנֶה.'
+   },
+   {
+    "en": "He writes in the notebook. <em>(Writes (m))</em>",
+    "pre": "הוּא",
+    "post": "בַּמַּחְבֶּרֶת.",
+    "options": [
+     "יוֹשֵׁב",
+     "כּוֹתֵב",
+     "אוֹמֵר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Writes (m)</strong>",
+    "feedback": {
+     "rule": "<strong>כּוֹתֵב</strong> = Writes (m)<br>♂ כּוֹתֵב · ♀ כּוֹתֶבֶת",
+     "sentence": "הוּא כּוֹתֵב בַּמַּחְבֶּרֶת."
     }
-  },
-  {
-    en: 'Here is the teacher!',
-    pre: '',
-    post: 'הַמּוֹרָה!',
-    options: ['שָׁם', 'מָה', 'הִנֵּה'],
-    correct: 2,
-    hint: 'dramatic presentation = <strong>הִנֵּה</strong>',
-    feedback: {
-      rule: '<strong>הִנֵּה</strong> הַמּוֹרָה! = Here is the teacher!<br>הִנֵּה = here is / behold / look<br>שָׁם = there / מָה = what',
-      sentence: 'הִנֵּה הַמּוֹרָה!'
+   },
+   {
+    "en": "This is a notebook. <em>(Notebook)</em>",
+    "pre": "זֹאת",
+    "post": ".",
+    "options": [
+     "שׁוּלְחָן",
+     "מַחְבֶּרֶת",
+     "שָׁעָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Notebook</strong>",
+    "feedback": {
+     "rule": "<strong>מַחְבֶּרֶת</strong> = Notebook",
+     "sentence": "זֹאת מַחְבֶּרֶת."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "One hour. <em>(Hour / O'clock)</em>",
+    "pre": "",
+    "post": "אַחַת.",
+    "options": [
+     "שׁוּלְחָן",
+     "מַחְבֶּרֶת",
+     "שָׁעָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Hour / O'clock</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁעָה</strong> = Hour / O'clock<br>מָה הַשָּׁעָה? = What time is it?<br>Also in the book list: שָׁעוֹן = clock (lesson 7),<br>שָׁלוֹשׁ וָרֶבַע = 3:15 · רֶבַע לְאַרְבַּע = 3:45 · שָׁלוֹשׁ וָחֵצִי = 3:30",
+     "sentence": "שָׁעָה אַחַת."
+    }
+   },
+   {
+    "en": "It is six o'clock. <em>(Six (f))</em>",
+    "pre": "הַשָּׁעָה",
+    "post": ".",
+    "options": [
+     "שְׁמוֹנֶה",
+     "שֵׁשׁ",
+     "עֶשֶׂר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Six (f)</strong>",
+    "feedback": {
+     "rule": "<strong>שֵׁשׁ</strong> = Six (f)",
+     "sentence": "הַשָּׁעָה שֵׁשׁ."
+    }
+   },
+   {
+    "en": "It is seven o'clock. <em>(Seven (f))</em>",
+    "pre": "הַשָּׁעָה",
+    "post": ".",
+    "options": [
+     "שֶׁבַע",
+     "עֶשֶׂר",
+     "שְׁמוֹנֶה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Seven (f)</strong>",
+    "feedback": {
+     "rule": "<strong>שֶׁבַע</strong> = Seven (f)",
+     "sentence": "הַשָּׁעָה שֶׁבַע."
+    }
+   },
+   {
+    "en": "It is eight o'clock. <em>(Eight (f))</em>",
+    "pre": "הַשָּׁעָה",
+    "post": ".",
+    "options": [
+     "שְׁמוֹנֶה",
+     "שֵׁשׁ",
+     "תֵּשַׁע"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Eight (f)</strong>",
+    "feedback": {
+     "rule": "<strong>שְׁמוֹנֶה</strong> = Eight (f)",
+     "sentence": "הַשָּׁעָה שְׁמוֹנֶה."
+    }
+   },
+   {
+    "en": "9 Herzl Street. <em>(Nine (f))</em>",
+    "pre": "רְחוֹב הֶרְצְל",
+    "post": ".",
+    "options": [
+     "עֶשֶׂר",
+     "שֵׁשׁ",
+     "תֵּשַׁע"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Nine (f)</strong>",
+    "feedback": {
+     "rule": "<strong>תֵּשַׁע</strong> = Nine (f)",
+     "sentence": "רְחוֹב הֶרְצְל תֵּשַׁע."
+    }
+   },
+   {
+    "en": "It is ten o'clock. <em>(Ten (f))</em>",
+    "pre": "הַשָּׁעָה",
+    "post": ".",
+    "options": [
+     "עֶשֶׂר",
+     "שֵׁשׁ",
+     "שֶׁבַע"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Ten (f)</strong>",
+    "feedback": {
+     "rule": "<strong>עֶשֶׂר</strong> = Ten (f)",
+     "sentence": "הַשָּׁעָה עֶשֶׂר."
+    }
+   },
+   {
+    "en": "Third lesson. <em>(Third (m))</em>",
+    "pre": "שִׁיעוּר",
+    "post": ".",
+    "options": [
+     "יָפֶה",
+     "שְׁלִישִׁי",
+     "שֶׁבַע"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Third (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שְׁלִישִׁי</strong> = Third (m)<br>♂ שְׁלִישִׁי · ♀ שְׁלִישִׁית",
+     "sentence": "שִׁיעוּר שְׁלִישִׁי."
+    }
+   },
+   {
+    "en": "He says hello. <em>(Says (m))</em>",
+    "pre": "הוּא",
+    "post": "שָׁלוֹם.",
+    "options": [
+     "אוֹמֵר",
+     "כּוֹתֵב",
+     "יוֹשֵׁב"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Says (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹמֵר</strong> = Says (m)<br>♂ אוֹמֵר · ♀ אוֹמֶרֶת",
+     "sentence": "הוּא אוֹמֵר שָׁלוֹם."
+    }
+   },
+   {
+    "en": "The house is beautiful. <em>(Beautiful / Nice (m))</em>",
+    "pre": "הַבַּיִת",
+    "post": ".",
+    "options": [
+     "שְׁלִישִׁי",
+     "יָפֶה",
+     "שׁוּלְחָן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Beautiful / Nice (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָפֶה</strong> = Beautiful / Nice (m)<br>♂ יָפֶה · ♀ יָפָה",
+     "sentence": "הַבַּיִת יָפֶה."
+    }
+   },
+   {
+    "en": "The notebook is on the table. <em>(On / About)</em>",
+    "pre": "הַמַּחְבֶּרֶת",
+    "post": "הַשּׁוּלְחָן.",
+    "options": [
+     "עַל",
+     "עַל יַד",
+     "כִּיסֵּא"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>On / About</strong>",
+    "feedback": {
+     "rule": "<strong>עַל</strong> = On / About",
+     "sentence": "הַמַּחְבֶּרֶת עַל הַשּׁוּלְחָן."
+    }
+   },
+   {
+    "en": "The chair is next to the table. <em>(Next to)</em>",
+    "pre": "הַכִּיסֵּא",
+    "post": "הַשּׁוּלְחָן.",
+    "options": [
+     "עַל יַד",
+     "עַל",
+     "כִּיסֵּא"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Next to</strong>",
+    "feedback": {
+     "rule": "<strong>עַל יַד</strong> = Next to",
+     "sentence": "הַכִּיסֵּא עַל יַד הַשּׁוּלְחָן."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1291,7 +1770,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1537,7 +2016,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

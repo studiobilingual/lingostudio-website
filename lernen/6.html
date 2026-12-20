@@ -808,359 +808,1018 @@ footer{
 <script>
 const LESSON_N = 6;
 const LESSON_DATA = {
-"shiur6_ex1":{
-    id:"shiur6_ex1",next:"shiur6_ex2",
-    name:"\u05d1\u05b8\u05bc\u05e2\u05b2\u05d1\u05d5\u05b9\u05d3\u05b8\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 6 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-
-  // ── TIME OF DAY — 4 cards ──────────────────────────────────────────
-  {
-    he: 'בּוֹקֶר', translit: 'BO-ker', en: 'Morning',
-    example: 'בַּבּוֹקֶר הוּא קָם בְּשֶׁבַע.', exampleEn: 'In the morning he gets up at seven.',
-    pos: 'noun', gender: 'M',
-    tip: 'שעות היום:\n<span class="tip-he">בּוֹקֶר</span> morning · <span class="tip-he">צָהֳרַיִם</span> noon\n<span class="tip-he">עֶרֶב</span> evening · <span class="tip-he">לַיְלָה</span> night',
-    isReview: false
-  },
-  {
-    he: 'צָהֳרַיִם', translit: 'tzo-ho-RA-yim', en: 'Noon / Midday',
-    example: 'בַּצָּהֳרַיִם הוּא אוֹכֵל אֲרוּחָה.', exampleEn: 'At noon he eats a meal.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'עֶרֶב', translit: 'EH-rev', en: 'Evening',
-    example: 'בָּעֶרֶב הוּא חוֹזֵר הַבַּיְתָה.', exampleEn: 'In the evening he returns home.',
-    pos: 'noun', gender: 'M', tip: null, isReview: false
-  },
-  {
-    he: 'עֲבוֹדָה', translit: 'a-vo-DA', en: 'Work / Job',
-    example: 'הִיא הוֹלֶכֶת לָעֲבוֹדָה בַּבּוֹקֶר.', exampleEn: 'She goes to work in the morning.',
-    pos: 'noun', gender: 'F',
-    tip: 'גַּם: מָה הָעֲבוֹדָה שֶׁלְּךָ? = What is your job?\nשם הפועל: לַעֲבוֹד = to work',
-    isReview: false
-  },
-
-  // ── PEOPLE AT WORK — 3 cards ──────────────────────────────────────
-  {
-    he: 'מְנַהֵל', translit: 'me-na-HEL', en: 'Manager / Director (m)',
-    example: 'הַמְּנַהֵל בָּא בְּשֶׁבַע וָחֵצִי.', exampleEn: 'The manager comes at seven thirty.',
-    pos: 'noun', gender: 'M',
-    tip: '♂ <span class="tip-he">מְנַהֵל</span> = manager · ♀ <span class="tip-he">מְנַהֶלֶת</span>\n♀ secretary: <span class="tip-he">מַזְכִּירָה</span>',
-    isReview: false
-  },
-  {
-    he: 'מַזְכִּירָה', translit: 'maz-ki-RA', en: 'Secretary (f)',
-    example: 'הַמַּזְכִּירָה עוֹבֶדֶת עִם הַמְּנַהֵל.', exampleEn: 'The secretary works with the manager.',
-    pos: 'noun', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'מִקְצוֹעַ', translit: 'mik-TZO-ah', en: 'Profession / Trade',
-    example: 'מָה הַמִּקְצוֹעַ שֶׁלְּךָ?', exampleEn: 'What is your profession?',
-    pos: 'noun', gender: 'M',
-    tip: 'שאלה חשובה:\n<span class="tip-he">מָה הַמִּקְצוֹעַ שֶׁלְּךָ?</span> (to m)\n<span class="tip-he">מָה הַמִּקְצוֹעַ שֶׁלָּךְ?</span> (to f)',
-    isReview: false
-  },
-
-  // ── DAILY VERBS — 5 M/F pairs = 10 cards ──────────────────────────
-  {
-    he: 'קָם', translit: 'kam', en: 'Gets up (m)',
-    example: 'הוּא קָם בְּשֵׁשׁ בַּבּוֹקֶר.', exampleEn: 'He gets up at six in the morning.',
-    pos: 'verb', gender: 'M',
-    tip: '⚠️ פועל חלש ע"ו — irregular!\n♂ <span class="tip-he">קָם</span> · ♀ <span class="tip-he">קָמָה</span>\n♂pl <span class="tip-he">קָמִים</span> · ♀pl <span class="tip-he">קָמוֹת</span>',
-    isReview: false
-  },
-  {
-    he: 'קָמָה', translit: 'KA-ma', en: 'Gets up (f)',
-    example: 'הִיא קָמָה בְּשֶׁבַע.', exampleEn: 'She gets up at seven.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'הוֹלֵךְ', translit: 'ho-LEKH', en: 'Goes / Walks (m)',
-    example: 'הוּא הוֹלֵךְ לָעֲבוֹדָה בָּרֶגֶל.', exampleEn: 'He walks to work on foot.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">הוֹלֵךְ</span> · ♀ <span class="tip-he">הוֹלֶכֶת</span>\nשם הפועל: לָלֶכֶת',
-    isReview: false
-  },
-  {
-    he: 'הוֹלֶכֶת', translit: 'ho-LEH-khet', en: 'Goes / Walks (f)',
-    example: 'הִיא הוֹלֶכֶת לָעֲבוֹדָה.', exampleEn: 'She goes to work.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'עוֹבֵד', translit: 'o-VED', en: 'Works (m)',
-    example: 'הוּא עוֹבֵד בְּבֵית מָלוֹן.', exampleEn: 'He works at a hotel.',
-    pos: 'verb', gender: 'M',
-    tip: 'Forms of the verb עוֹבֵד:\n<span class="tip-he">עוֹבֵד · עוֹבֶדֶת · עוֹבְדִים · עוֹבְדוֹת</span>\nאֲנִי/אַתָּה/הוּא → עוֹבֵד\nאַתְּ/הִיא → עוֹבֶדֶת',
-    isReview: false
-  },
-  {
-    he: 'עוֹבֶדֶת', translit: 'o-VEH-det', en: 'Works (f)',
-    example: 'הִיא עוֹבֶדֶת מִתֵּשַׁע עַד חָמֵשׁ.', exampleEn: 'She works from nine to five.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'בָּא', translit: 'ba', en: 'Comes (m)',
-    example: 'הוּא בָּא לָעֲבוֹדָה בְּשֶׁבַע.', exampleEn: 'He comes to work at seven.',
-    pos: 'verb', gender: 'M',
-    tip: '⚠️ פועל חלש — irregular short form!\n♂ <span class="tip-he">בָּא</span> · ♀ <span class="tip-he">בָּאָה</span>\nשם הפועל: לָבוֹא',
-    isReview: false
-  },
-  {
-    he: 'בָּאָה', translit: 'BA-a', en: 'Comes (f)',
-    example: 'הַמַּזְכִּירָה בָּאָה עִם הַמְּנַהֵל.', exampleEn: 'The secretary comes with the manager.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-  {
-    he: 'גּוֹמֵר', translit: 'go-MER', en: 'Finishes (m)',
-    example: 'הוּא גּוֹמֵר עֲבוֹדָה בְּחָמֵשׁ.', exampleEn: 'He finishes work at five.',
-    pos: 'verb', gender: 'M',
-    tip: '♂ <span class="tip-he">גּוֹמֵר</span> · ♀ <span class="tip-he">גּוֹמֶרֶת</span>\nשם הפועל: לִגְמוֹר',
-    isReview: false
-  },
-  {
-    he: 'גּוֹמֶרֶת', translit: 'go-MEH-ret', en: 'Finishes (f)',
-    example: 'הִיא גּוֹמֶרֶת בְּשֵׁשׁ.', exampleEn: 'She finishes at six.',
-    pos: 'verb', gender: 'F', tip: null, isReview: false
-  },
-
-  // ── PREPOSITIONS / ADVERBS — 3 cards ──────────────────────────────
-  {
-    he: 'אַחַר כָּךְ', translit: 'a-KHAR kakh', en: 'Afterwards / Then',
-    example: 'הוּא אוֹכֵל, וְאַחַר כָּךְ הוֹלֵךְ לָעֲבוֹדָה.', exampleEn: 'He eats, and then goes to work.',
-    pos: 'adv', gender: null,
-    tip: '<span class="tip-he">אַחַר כָּךְ</span> = afterwards/then\n<span class="tip-he">אַחֲרֵי</span> = after (+ noun)\nאַחֲרֵי הָאֲרוּחָה = after the meal',
-    isReview: false
-  },
-  {
-    he: 'הַבַּיְתָה', translit: 'ha-BAY-ta', en: 'Homeward / (Going) home',
-    example: 'הוּא חוֹזֵר הַבַּיְתָה בְּשֶׁבַע.', exampleEn: 'He returns home at seven.',
-    pos: 'adv', gender: null,
-    tip: '<span class="tip-he">הַבַּיְתָה</span> = direction toward home\n≠ <span class="tip-he">בַּבַּיִת</span> = at home (location)\n"Going home" → הַבַּיְתָה',
-    isReview: false
-  },
-  {
-    he: 'עִם', translit: 'im', en: 'With',
-    example: 'הוּא עוֹבֵד עִם הַמְּנַהֵל.', exampleEn: 'He works with the manager.',
-    pos: 'prep', gender: null,
-    tip: '<span class="tip-he">עִם</span> = with\nעִם + אֲנִי → <span class="tip-he">אִיתִּי</span> (with me)\nעִם + אַתָּה → <span class="tip-he">אִיתְּךָ</span> (with you)',
-    isReview: false
-  },
-
-]
-  },
-  "shiur6_ex2":{
-    id:"shiur6_ex2",next:"shiur6_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 6 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  // מוסחים משיעורים 1–5 בלבד ✓
-  // L1: שָׁלוֹם,טוֹב | L2: גָּר,בַּיִת | L3: יוֹשֵׁב,כּוֹתֵב | L4: מוֹרֶה,כִּתָּה | L5: אָבָא,גָּדוֹל
-
-  {
-    he: 'קָם', translit: 'kam',
-    correct: 'Gets up (m)',
-    options: ['Gets up (m)', 'Goes (m)', 'Comes (m)', 'Works (m)'],
-    example: 'הוּא קָם בְּשֵׁשׁ בַּבּוֹקֶר.',
-    hint: '⚠️ irregular short form · ♂ קָם / ♀ קָמָה'
-  },
-  {
-    he: 'הוֹלֶכֶת', translit: 'ho-LEH-khet',
-    correct: 'Goes / Walks (f)',
-    options: ['Goes / Walks (f)', 'Comes (f)', 'Works (f)', 'Studies (f)'],
-    example: 'הִיא הוֹלֶכֶת לָעֲבוֹדָה.',
-    hint: '♂ הוֹלֵךְ · ♀ הוֹלֶכֶת'
-  },
-  {
-    he: 'עֲבוֹדָה', translit: 'a-vo-DA',
-    correct: 'Work / Job',
-    options: ['Work / Job', 'Morning', 'Meal', 'Profession'],
-    example: 'הִיא הוֹלֶכֶת לָעֲבוֹדָה.',
-    hint: 'feminine noun · שם הפועל: לַעֲבוֹד = to work'
-  },
-  {
-    he: 'בָּאָה', translit: 'BA-a',
-    correct: 'Comes (f)',
-    options: ['Comes (f)', 'Goes (f)', 'Gets up (f)', 'Finishes (f)'],
-    example: 'הַמַּזְכִּירָה בָּאָה בְּשֶׁבַע.',
-    hint: '⚠️ irregular · ♂ בָּא · ♀ בָּאָה · שם הפועל: לָבוֹא'
-  },
-  {
-    he: 'מְנַהֵל', translit: 'me-na-HEL',
-    correct: 'Manager (m)',
-    options: ['Manager (m)', 'Teacher (m)', 'Student (m)', 'Clerk (m)'],
-    example: 'הַמְּנַהֵל עוֹבֵד הַרְבֵּה.',
-    hint: '♂ מְנַהֵל · ♀ מְנַהֶלֶת'
-  },
-  {
-    he: 'גּוֹמֵר', translit: 'go-MER',
-    correct: 'Finishes (m)',
-    options: ['Finishes (m)', 'Starts (m)', 'Works (m)', 'Goes (m)'],
-    example: 'הוּא גּוֹמֵר עֲבוֹדָה בְּחָמֵשׁ.',
-    hint: '♂ גּוֹמֵר · ♀ גּוֹמֶרֶת · שם הפועל: לִגְמוֹר'
-  },
-  {
-    he: 'עוֹבְדִים', translit: 'ov-DIM',
-    correct: 'Work (m/mixed pl)',
-    options: ['Work (m/mixed pl)', 'Works (m)', 'Work (f pl)', 'Go (m pl)'],
-    example: 'הֵם עוֹבְדִים מִתֵּשַׁע עַד חָמֵשׁ.',
-    hint: '🆕 all 8 forms: עוֹבֵד · עוֹבֶדֶת · עוֹבְדִים · עוֹבְדוֹת'
-  },
-  {
-    he: 'הַבַּיְתָה', translit: 'ha-BAY-ta',
-    correct: 'Homeward / Going home',
-    options: ['Homeward / Going home', 'At home', 'To work', 'Afterwards'],
-    example: 'הוּא חוֹזֵר הַבַּיְתָה בָּעֶרֶב.',
-    hint: 'direction → הַבַּיְתָה ≠ location → בַּבַּיִת'
-  },
-  {
-    he: 'אַחַר כָּךְ', translit: 'a-KHAR kakh',
-    correct: 'Afterwards / Then',
-    options: ['Afterwards / Then', 'Before', 'With', 'After (prep)'],
-    example: 'הוּא אוֹכֵל, וְאַחַר כָּךְ הוֹלֵךְ.',
-    hint: 'אַחַר כָּךְ = then/afterwards · אַחֲרֵי + noun = after the...'
-  },
-  {
-    he: 'מַזְכִּירָה', translit: 'maz-ki-RA',
-    correct: 'Secretary (f)',
-    options: ['Secretary (f)', 'Teacher (f)', 'Manager (f)', 'Mother'],
-    example: 'הַמַּזְכִּירָה עוֹבֶדֶת עִם הַמְּנַהֵל.',
-    hint: 'always feminine: מַזְכִּירָה · masculine: מַזְכִּיר'
-  },
-]
-  },
-  "shiur6_ex3":{
-    id:"shiur6_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 6 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-
-  // 1 — אֲנִי (m) → עוֹבֵד
-  {
-    en:      '<em>I (m)</em> work at a hotel.',
-    pre:     '<span class="subject-hl">אֲנִי</span> (m)',
-    post:    'בְּבֵית מָלוֹן.',
-    options: ['עוֹבֶדֶת', 'עוֹבְדִים', 'עוֹבֵד'],
-    correct: 2,
-    hint: '<span class="hint-he">אֲנִי</span> (m) = I (male speaker) → masculine singular verb',
-    feedback: {
-      rule: 'אֲנִי (male) → עוֹבֵד.<br>Same form as הוּא and אַתָּה — all masculine singular.<br>אֲנִי/אַתָּה/הוּא → <strong>עוֹבֵד</strong>',
-      sentence: 'אֲנִי עוֹבֵד בְּבֵית מָלוֹן.'
+ "shiur6_ex1": {
+  "id": "shiur6_ex1",
+  "next": "shiur6_ex2",
+  "name": "אִשָּׁה עוֹבֶדֶת",
+  "pill": "שיעור 6 · תרגיל 1",
+  "cards": [
+   {
+    "he": "יוֹם",
+    "translit": "yom",
+    "en": "Day",
+    "example": "כָּל יוֹם אֲנִי עוֹבֵד.",
+    "exampleEn": "I work every day.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בּוֹקֶר",
+    "translit": "BO-ker",
+    "en": "Morning",
+    "example": "בּוֹקֶר טוֹב!",
+    "exampleEn": "Good morning!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "צָהֳרַיִים",
+    "translit": "tso-ho-RA-yim",
+    "en": "Noon / Midday",
+    "example": "צָהֳרַיִים טוֹבִים!",
+    "exampleEn": "Good afternoon!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "אֲרוּחַת צָהֳרַיִים = lunch",
+    "isReview": false
+   },
+   {
+    "he": "עֶרֶב",
+    "translit": "E-rev",
+    "en": "Evening",
+    "example": "עֶרֶב טוֹב!",
+    "exampleEn": "Good evening!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מְנַהֵל",
+    "translit": "me-na-HEL",
+    "en": "Manager / Director (m)",
+    "example": "הוּא מְנַהֵל.",
+    "exampleEn": "He is a manager.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ מְנַהֵל · ♀ מְנַהֶלֶת",
+    "isReview": false
+   },
+   {
+    "he": "עֲבוֹדָה",
+    "translit": "a-vo-DA",
+    "en": "Work / Job",
+    "example": "זֹאת עֲבוֹדָה טוֹבָה.",
+    "exampleEn": "This is a good job.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בֵּית מָלוֹן",
+    "translit": "beit ma-LON",
+    "en": "Hotel",
+    "example": "זֶה בֵּית מָלוֹן גָּדוֹל.",
+    "exampleEn": "This is a big hotel.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אֲרוּחָה",
+    "translit": "a-ru-KHA",
+    "en": "Meal",
+    "example": "אֲרוּחָה טוֹבָה.",
+    "exampleEn": "A good meal.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "אֲרוּחַת בֹּקֶר = breakfast (lesson 9)",
+    "isReview": false
+   },
+   {
+    "he": "עִיתּוֹן",
+    "translit": "i-TON",
+    "en": "Newspaper",
+    "example": "הוּא קוֹרֵא עִיתּוֹן.",
+    "exampleEn": "He reads a newspaper.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "קָם",
+    "translit": "kam",
+    "en": "Gets up (m)",
+    "example": "אֲנִי קָם בַּבּוֹקֶר.",
+    "exampleEn": "I get up in the morning.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ קָם · ♀ קָמָה",
+    "isReview": false
+   },
+   {
+    "he": "הוֹלֵךְ",
+    "translit": "ho-LEKH",
+    "en": "Goes / Walks (m)",
+    "example": "הוּא הוֹלֵךְ לָעֲבוֹדָה.",
+    "exampleEn": "He goes to work.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ הוֹלֵךְ · ♀ הוֹלֶכֶת",
+    "isReview": false
+   },
+   {
+    "he": "עוֹבֵד",
+    "translit": "o-VED",
+    "en": "Works (m)",
+    "example": "דָּן עוֹבֵד כָּל יוֹם.",
+    "exampleEn": "Dan works every day.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ עוֹבֵד · ♀ עוֹבֶדֶת",
+    "isReview": false
+   },
+   {
+    "he": "בָּא",
+    "translit": "ba",
+    "en": "Comes (m)",
+    "example": "הוּא בָּא בָּעֶרֶב.",
+    "exampleEn": "He comes in the evening.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ בָּא · ♀ בָּאָה",
+    "isReview": false
+   },
+   {
+    "he": "עוֹשֶׂה",
+    "translit": "o-SE",
+    "en": "Does / Makes (m)",
+    "example": "מָה אַתָּה עוֹשֶׂה?",
+    "exampleEn": "What are you (m) doing?",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ עוֹשֶׂה · ♀ עוֹשָׂה",
+    "isReview": false
+   },
+   {
+    "he": "גּוֹמֵר",
+    "translit": "go-MER",
+    "en": "Finishes (m)",
+    "example": "אֲנִי גּוֹמֵר אֶת הָעֲבוֹדָה.",
+    "exampleEn": "I finish the work.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ גּוֹמֵר · ♀ גּוֹמֶרֶת",
+    "isReview": false
+   },
+   {
+    "he": "נוֹתֵן",
+    "translit": "no-TEN",
+    "en": "Gives (m)",
+    "example": "הַמּוֹרֶה נוֹתֵן סֵפֶר.",
+    "exampleEn": "The teacher gives a book.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ נוֹתֵן · ♀ נוֹתֶנֶת",
+    "isReview": false
+   },
+   {
+    "he": "לְאָן",
+    "translit": "le-AN",
+    "en": "Where to?",
+    "example": "לְאָן אַתָּה הוֹלֵךְ?",
+    "exampleEn": "Where are you (m) going?",
+    "pos": "adv",
+    "gender": null,
+    "tip": "אֵיפֹה = where (place) · לְאָן = where to",
+    "isReview": false
+   },
+   {
+    "he": "אֶל",
+    "translit": "el",
+    "en": "To / Toward",
+    "example": "הוּא הוֹלֵךְ אֶל הַמְּנַהֵל.",
+    "exampleEn": "He goes to the manager.",
+    "pos": "prep",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עִם",
+    "translit": "im",
+    "en": "With",
+    "example": "אֲנִי עוֹבֵד עִם דָּן.",
+    "exampleEn": "I work with Dan.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "Already learned in lesson 5. The book lists it again here.",
+    "isReview": true
+   },
+   {
+    "he": "אַחֲרֵי",
+    "translit": "a-kha-REI",
+    "en": "After",
+    "example": "אַחֲרֵי הָעֲבוֹדָה אֲנִי בָּא הַבַּיְתָה.",
+    "exampleEn": "After work I come home.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "אַחֲרֵי = after · לִפְנֵי = before (lesson 7)",
+    "isReview": false
+   },
+   {
+    "he": "אַתֶּן",
+    "translit": "a-TEN",
+    "en": "You (pl. f)",
+    "example": "אַתֶּן עוֹבְדוֹת פֹּה?",
+    "exampleEn": "Do you (pl. f) work here?",
+    "pos": "pronoun",
+    "gender": "F",
+    "tip": "♀ אַתֶּן · ♂ אַתֶּם",
+    "isReview": false
+   },
+   {
+    "he": "הֵן",
+    "translit": "hen",
+    "en": "They (f)",
+    "example": "הֵן מוֹרוֹת.",
+    "exampleEn": "They (f) are teachers.",
+    "pos": "pronoun",
+    "gender": "F",
+    "tip": "♀ הֵן · ♂ הֵם\nAlso in the book list: מַזְכִּירָה, פָּקִיד (lesson 7)",
+    "isReview": false
+   },
+   {
+    "he": "הַבַּיְתָה",
+    "translit": "ha-BAI-ta",
+    "en": "Home (to home)",
+    "example": "אֲנִי הוֹלֵךְ הַבַּיְתָה.",
+    "exampleEn": "I am going home.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "בַּיִת + ָה = to the house\nFrom the book list of lesson 6",
+    "isReview": false
+   },
+   {
+    "he": "אַחַר כָּךְ",
+    "translit": "a-KHAR kakh",
+    "en": "Afterwards / Later",
+    "example": "אֲנִי עוֹבֵד, אַחַר כָּךְ אֲנִי הוֹלֵךְ הַבַּיְתָה.",
+    "exampleEn": "I work, afterwards I go home.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "From the book list of lesson 6",
+    "isReview": false
+   },
+   {
+    "he": "קַבָּלָה",
+    "translit": "ka-ba-LA",
+    "en": "Reception / Receipt",
+    "example": "הַמְּנַהֵל בַּקַּבָּלָה.",
+    "exampleEn": "The manager is at the reception.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "קַבָּלָה = hotel reception, and also a receipt\nFrom the book list of lesson 6 (and lesson 7)",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur6_ex2": {
+  "id": "shiur6_ex2",
+  "next": "shiur6_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 6 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "יוֹם",
+    "translit": "yom",
+    "correct": "Day",
+    "options": [
+     "Day",
+     "Newspaper",
+     "Morning",
+     "Meal"
+    ],
+    "example": "כָּל יוֹם אֲנִי עוֹבֵד.",
+    "hint": "noun"
+   },
+   {
+    "he": "בּוֹקֶר",
+    "translit": "BO-ker",
+    "correct": "Morning",
+    "options": [
+     "Morning",
+     "Newspaper",
+     "Evening",
+     "Meal"
+    ],
+    "example": "בּוֹקֶר טוֹב!",
+    "hint": "noun"
+   },
+   {
+    "he": "צָהֳרַיִים",
+    "translit": "tso-ho-RA-yim",
+    "correct": "Noon / Midday",
+    "options": [
+     "Noon / Midday",
+     "Reception / Receipt",
+     "Newspaper",
+     "Hotel"
+    ],
+    "example": "צָהֳרַיִים טוֹבִים!",
+    "hint": "אֲרוּחַת צָהֳרַיִים = lunch"
+   },
+   {
+    "he": "עֶרֶב",
+    "translit": "E-rev",
+    "correct": "Evening",
+    "options": [
+     "Evening",
+     "Morning",
+     "Noon / Midday",
+     "Meal"
+    ],
+    "example": "עֶרֶב טוֹב!",
+    "hint": "noun"
+   },
+   {
+    "he": "מְנַהֵל",
+    "translit": "me-na-HEL",
+    "correct": "Manager / Director (m)",
+    "options": [
+     "Manager / Director (m)",
+     "Meal",
+     "Morning",
+     "Work / Job"
+    ],
+    "example": "הוּא מְנַהֵל.",
+    "hint": "♂ מְנַהֵל · ♀ מְנַהֶלֶת"
+   },
+   {
+    "he": "עֲבוֹדָה",
+    "translit": "a-vo-DA",
+    "correct": "Work / Job",
+    "options": [
+     "Work / Job",
+     "Reception / Receipt",
+     "Manager / Director (m)",
+     "Hotel"
+    ],
+    "example": "זֹאת עֲבוֹדָה טוֹבָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "בֵּית מָלוֹן",
+    "translit": "beit ma-LON",
+    "correct": "Hotel",
+    "options": [
+     "Hotel",
+     "Reception / Receipt",
+     "Newspaper",
+     "Day"
+    ],
+    "example": "זֶה בֵּית מָלוֹן גָּדוֹל.",
+    "hint": "noun"
+   },
+   {
+    "he": "אֲרוּחָה",
+    "translit": "a-ru-KHA",
+    "correct": "Meal",
+    "options": [
+     "Meal",
+     "Work / Job",
+     "Evening",
+     "Day"
+    ],
+    "example": "אֲרוּחָה טוֹבָה.",
+    "hint": "אֲרוּחַת בֹּקֶר = breakfast (lesson 9)"
+   },
+   {
+    "he": "עִיתּוֹן",
+    "translit": "i-TON",
+    "correct": "Newspaper",
+    "options": [
+     "Newspaper",
+     "Day",
+     "Work / Job",
+     "Manager / Director (m)"
+    ],
+    "example": "הוּא קוֹרֵא עִיתּוֹן.",
+    "hint": "noun"
+   },
+   {
+    "he": "קָם",
+    "translit": "kam",
+    "correct": "Gets up (m)",
+    "options": [
+     "Gets up (m)",
+     "Comes (m)",
+     "Does / Makes (m)",
+     "Goes / Walks (m)"
+    ],
+    "example": "אֲנִי קָם בַּבּוֹקֶר.",
+    "hint": "♂ קָם · ♀ קָמָה"
+   },
+   {
+    "he": "הוֹלֵךְ",
+    "translit": "ho-LEKH",
+    "correct": "Goes / Walks (m)",
+    "options": [
+     "Goes / Walks (m)",
+     "Comes (m)",
+     "Gives (m)",
+     "Finishes (m)"
+    ],
+    "example": "הוּא הוֹלֵךְ לָעֲבוֹדָה.",
+    "hint": "♂ הוֹלֵךְ · ♀ הוֹלֶכֶת"
+   },
+   {
+    "he": "עוֹבֵד",
+    "translit": "o-VED",
+    "correct": "Works (m)",
+    "options": [
+     "Works (m)",
+     "Gets up (m)",
+     "Gives (m)",
+     "Goes / Walks (m)"
+    ],
+    "example": "דָּן עוֹבֵד כָּל יוֹם.",
+    "hint": "♂ עוֹבֵד · ♀ עוֹבֶדֶת"
+   },
+   {
+    "he": "בָּא",
+    "translit": "ba",
+    "correct": "Comes (m)",
+    "options": [
+     "Comes (m)",
+     "Gives (m)",
+     "Finishes (m)",
+     "Goes / Walks (m)"
+    ],
+    "example": "הוּא בָּא בָּעֶרֶב.",
+    "hint": "♂ בָּא · ♀ בָּאָה"
+   },
+   {
+    "he": "עוֹשֶׂה",
+    "translit": "o-SE",
+    "correct": "Does / Makes (m)",
+    "options": [
+     "Does / Makes (m)",
+     "Gives (m)",
+     "Finishes (m)",
+     "Goes / Walks (m)"
+    ],
+    "example": "מָה אַתָּה עוֹשֶׂה?",
+    "hint": "♂ עוֹשֶׂה · ♀ עוֹשָׂה"
+   },
+   {
+    "he": "גּוֹמֵר",
+    "translit": "go-MER",
+    "correct": "Finishes (m)",
+    "options": [
+     "Finishes (m)",
+     "Works (m)",
+     "Gets up (m)",
+     "Comes (m)"
+    ],
+    "example": "אֲנִי גּוֹמֵר אֶת הָעֲבוֹדָה.",
+    "hint": "♂ גּוֹמֵר · ♀ גּוֹמֶרֶת"
+   },
+   {
+    "he": "נוֹתֵן",
+    "translit": "no-TEN",
+    "correct": "Gives (m)",
+    "options": [
+     "Gives (m)",
+     "Does / Makes (m)",
+     "Works (m)",
+     "Gets up (m)"
+    ],
+    "example": "הַמּוֹרֶה נוֹתֵן סֵפֶר.",
+    "hint": "♂ נוֹתֵן · ♀ נוֹתֶנֶת"
+   },
+   {
+    "he": "לְאָן",
+    "translit": "le-AN",
+    "correct": "Where to?",
+    "options": [
+     "Where to?",
+     "Home (to home)",
+     "Afterwards / Later",
+     "Also / Too"
+    ],
+    "example": "לְאָן אַתָּה הוֹלֵךְ?",
+    "hint": "אֵיפֹה = where (place) · לְאָן = where to"
+   },
+   {
+    "he": "אֶל",
+    "translit": "el",
+    "correct": "To / Toward",
+    "options": [
+     "To / Toward",
+     "After",
+     "With",
+     "In / At"
+    ],
+    "example": "הוּא הוֹלֵךְ אֶל הַמְּנַהֵל.",
+    "hint": "prep"
+   },
+   {
+    "he": "עִם",
+    "translit": "im",
+    "correct": "With",
+    "options": [
+     "With",
+     "After",
+     "To / Toward",
+     "In / At"
+    ],
+    "example": "אֲנִי עוֹבֵד עִם דָּן.",
+    "hint": "Already learned in lesson 5. The book lists it again here."
+   },
+   {
+    "he": "אַחֲרֵי",
+    "translit": "a-kha-REI",
+    "correct": "After",
+    "options": [
+     "After",
+     "With",
+     "To / Toward",
+     "To / For"
+    ],
+    "example": "אַחֲרֵי הָעֲבוֹדָה אֲנִי בָּא הַבַּיְתָה.",
+    "hint": "אַחֲרֵי = after · לִפְנֵי = before (lesson 7)"
+   },
+   {
+    "he": "אַתֶּן",
+    "translit": "a-TEN",
+    "correct": "You (pl. f)",
+    "options": [
+     "You (pl. f)",
+     "They (f)",
+     "What?",
+     "Who?"
+    ],
+    "example": "אַתֶּן עוֹבְדוֹת פֹּה?",
+    "hint": "♀ אַתֶּן · ♂ אַתֶּם"
+   },
+   {
+    "he": "הֵן",
+    "translit": "hen",
+    "correct": "They (f)",
+    "options": [
+     "They (f)",
+     "You (pl. f)",
+     "He",
+     "What?"
+    ],
+    "example": "הֵן מוֹרוֹת.",
+    "hint": "♀ הֵן · ♂ הֵם"
+   },
+   {
+    "he": "הַבַּיְתָה",
+    "translit": "ha-BAI-ta",
+    "correct": "Home (to home)",
+    "options": [
+     "Home (to home)",
+     "Afterwards / Later",
+     "Where to?",
+     "Only"
+    ],
+    "example": "אֲנִי הוֹלֵךְ הַבַּיְתָה.",
+    "hint": "בַּיִת + ָה = to the house"
+   },
+   {
+    "he": "אַחַר כָּךְ",
+    "translit": "a-KHAR kakh",
+    "correct": "Afterwards / Later",
+    "options": [
+     "Afterwards / Later",
+     "Where to?",
+     "Home (to home)",
+     "Only"
+    ],
+    "example": "אֲנִי עוֹבֵד, אַחַר כָּךְ אֲנִי הוֹלֵךְ הַבַּיְתָה.",
+    "hint": "From the book list of lesson 6"
+   },
+   {
+    "he": "קַבָּלָה",
+    "translit": "ka-ba-LA",
+    "correct": "Reception / Receipt",
+    "options": [
+     "Reception / Receipt",
+     "Hotel",
+     "Meal",
+     "Noon / Midday"
+    ],
+    "example": "הַמְּנַהֵל בַּקַּבָּלָה.",
+    "hint": "קַבָּלָה = hotel reception, and also a receipt"
+   }
+  ]
+ },
+ "shiur6_ex3": {
+  "id": "shiur6_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 6 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "I work every day. <em>(Day)</em>",
+    "pre": "כָּל",
+    "post": "אֲנִי עוֹבֵד.",
+    "options": [
+     "יוֹם",
+     "עֲבוֹדָה",
+     "בּוֹקֶר"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Day</strong>",
+    "feedback": {
+     "rule": "<strong>יוֹם</strong> = Day",
+     "sentence": "כָּל יוֹם אֲנִי עוֹבֵד."
     }
-  },
-
-  // 2 — אַתְּ (f) → עוֹבֶדֶת
-  {
-    en:      '<em>You (f)</em> work from nine to five.',
-    pre:     '<span class="subject-hl">אַתְּ</span>',
-    post:    'מִתֵּשַׁע עַד חָמֵשׁ.',
-    options: ['עוֹבֵד', 'עוֹבֶדֶת', 'עוֹבְדוֹת'],
-    correct: 1,
-    hint: '<span class="hint-he">אַתְּ</span> = You (f, one woman) → feminine singular verb',
-    feedback: {
-      rule: 'אַתְּ → עוֹבֶדֶת.<br>אַתְּ/הִיא/אֲנִי(f) → <strong>עוֹבֶדֶת</strong><br>⚠️ אַתְּ (f) ≠ אַתָּה (m)!',
-      sentence: 'אַתְּ עוֹבֶדֶת מִתֵּשַׁע עַד חָמֵשׁ.'
+   },
+   {
+    "en": "Good morning! <em>(Morning)</em>",
+    "pre": "",
+    "post": "טוֹב!",
+    "options": [
+     "אֲרוּחָה",
+     "בֵּית מָלוֹן",
+     "בּוֹקֶר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Morning</strong>",
+    "feedback": {
+     "rule": "<strong>בּוֹקֶר</strong> = Morning",
+     "sentence": "בּוֹקֶר טוֹב!"
     }
-  },
-
-  // 3 — אֲנַחְנוּ (m) → עוֹבְדִים
-  {
-    en:      '<em>We (m)</em> work at the same hotel.',
-    pre:     '<span class="subject-hl">אֲנַחְנוּ</span> (m)',
-    post:    'בְּאוֹתוֹ בֵּית מָלוֹן.',
-    options: ['עוֹבְדִים', 'עוֹבְדוֹת', 'עוֹבֵד'],
-    correct: 0,
-    hint: '<span class="hint-he">אֲנַחְנוּ</span> = We · plural → verb must be plural too',
-    feedback: {
-      rule: 'אֲנַחְנוּ (m/mixed) → עוֹבְדִים.<br>ים- = masculine/mixed plural ending.<br>הֵם / אַתֶּם / אֲנַחְנוּ(m) → <strong>עוֹבְדִים</strong>',
-      sentence: 'אֲנַחְנוּ עוֹבְדִים בְּאוֹתוֹ בֵּית מָלוֹן.'
+   },
+   {
+    "en": "Good afternoon! <em>(Noon / Midday)</em>",
+    "pre": "",
+    "post": "טוֹבִים!",
+    "options": [
+     "בֵּית מָלוֹן",
+     "צָהֳרַיִים",
+     "אֲרוּחָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Noon / Midday</strong>",
+    "feedback": {
+     "rule": "<strong>צָהֳרַיִים</strong> = Noon / Midday<br>אֲרוּחַת צָהֳרַיִים = lunch",
+     "sentence": "צָהֳרַיִים טוֹבִים!"
     }
-  },
-
-  // 4 — אַתֶּם → עוֹבְדִים
-  {
-    en:      '<em>You all (m)</em> finish work at six.',
-    pre:     '<span class="subject-hl">אַתֶּם</span>',
-    post:    'עֲבוֹדָה בְּשֵׁשׁ.',
-    options: ['גּוֹמְרוֹת', 'גּוֹמֵר', 'גּוֹמְרִים'],
-    correct: 2,
-    hint: '<span class="hint-he">אַתֶּם</span> = You (m pl) → masculine plural verb · ים- ending',
-    feedback: {
-      rule: 'אַתֶּם → גּוֹמְרִים.<br>♂ pl ending: ים- · ♀ pl ending: וֹת-<br>אַתֶּם / הֵם / אֲנַחְנוּ(m) → גּוֹמְרִ<strong>ים</strong>',
-      sentence: 'אַתֶּם גּוֹמְרִים עֲבוֹדָה בְּשֵׁשׁ.'
+   },
+   {
+    "en": "Good evening! <em>(Evening)</em>",
+    "pre": "",
+    "post": "טוֹב!",
+    "options": [
+     "עִיתּוֹן",
+     "מְנַהֵל",
+     "עֶרֶב"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Evening</strong>",
+    "feedback": {
+     "rule": "<strong>עֶרֶב</strong> = Evening",
+     "sentence": "עֶרֶב טוֹב!"
     }
-  },
-
-  // 5 — הֵן → עוֹבְדוֹת
-  {
-    en:      '<em>They (f)</em> come to work at eight.',
-    pre:     '<span class="subject-hl">הֵן</span>',
-    post:    'לָעֲבוֹדָה בִּשְׁמוֹנֶה.',
-    options: ['בָּאָה', 'בָּאִים', 'בָּאוֹת'],
-    correct: 2,
-    hint: '<span class="hint-he">הֵן</span> = They (f) · ♀ plural → verb ends in וֹת-',
-    feedback: {
-      rule: 'הֵן → בָּאוֹת.<br>♀ plural: <strong>בָּאוֹת</strong> (they f come).<br>⚠️ same root as בָּא/בָּאָה — just plural!',
-      sentence: 'הֵן בָּאוֹת לָעֲבוֹדָה בִּשְׁמוֹנֶה.'
+   },
+   {
+    "en": "He is a manager. <em>(Manager / Director (m))</em>",
+    "pre": "הוּא",
+    "post": ".",
+    "options": [
+     "אֲרוּחָה",
+     "יוֹם",
+     "מְנַהֵל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Manager / Director (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְנַהֵל</strong> = Manager / Director (m)<br>♂ מְנַהֵל · ♀ מְנַהֶלֶת",
+     "sentence": "הוּא מְנַהֵל."
     }
-  },
-
-  // 6 — הוּא → קָם (irregular)
-  {
-    en:      '<em>He</em> gets up at six every morning.',
-    pre:     '<span class="subject-hl">הוּא</span>',
-    post:    'בְּשֵׁשׁ כָּל בּוֹקֶר.',
-    options: ['קָמָה', 'קוֹמֵם', 'קָם'],
-    correct: 2,
-    hint: '<span class="hint-he">הוּא</span> = He · ♂ · this verb is irregular — very short form!',
-    feedback: {
-      rule: 'הוּא → קָם (not קוֹמֵם!).<br>⚠️ פועל חלש ע"ו — the root letter ו disappears.<br>♂ קָם · ♀ קָמָה — memorize as a pair!',
-      sentence: 'הוּא קָם בְּשֵׁשׁ כָּל בּוֹקֶר.'
+   },
+   {
+    "en": "This is a good job. <em>(Work / Job)</em>",
+    "pre": "זֹאת",
+    "post": "טוֹבָה.",
+    "options": [
+     "בּוֹקֶר",
+     "עֲבוֹדָה",
+     "עֶרֶב"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Work / Job</strong>",
+    "feedback": {
+     "rule": "<strong>עֲבוֹדָה</strong> = Work / Job",
+     "sentence": "זֹאת עֲבוֹדָה טוֹבָה."
     }
-  },
-
-  // 7 — הִיא → הוֹלֶכֶת
-  {
-    en:      '<em>She</em> walks to work every day.',
-    pre:     '<span class="subject-hl">הִיא</span>',
-    post:    'לָעֲבוֹדָה כָּל יוֹם.',
-    options: ['הוֹלֵךְ', 'הָלְכָה', 'הוֹלֶכֶת'],
-    correct: 2,
-    hint: '<span class="hint-he">הִיא</span> = She · ♀ feminine → feminine verb form',
-    feedback: {
-      rule: 'הִיא → הוֹלֶכֶת.<br>♂ הוֹלֵךְ · ♀ הוֹלֶ<strong>כֶת</strong><br>הָלְכָה is PAST tense — not present!',
-      sentence: 'הִיא הוֹלֶכֶת לָעֲבוֹדָה כָּל יוֹם.'
+   },
+   {
+    "en": "This is a big hotel. <em>(Hotel)</em>",
+    "pre": "זֶה",
+    "post": "גָּדוֹל.",
+    "options": [
+     "עִיתּוֹן",
+     "יוֹם",
+     "בֵּית מָלוֹן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Hotel</strong>",
+    "feedback": {
+     "rule": "<strong>בֵּית מָלוֹן</strong> = Hotel",
+     "sentence": "זֶה בֵּית מָלוֹן גָּדוֹל."
     }
-  },
-
-  // 8 — אַתָּה → עוֹבֵד (מוקד: אַתָּה = same as הוּא)
-  {
-    en:      '<em>You (m)</em> work with the manager.',
-    pre:     '<span class="subject-hl">אַתָּה</span>',
-    post:    'עִם הַמְּנַהֵל.',
-    options: ['עוֹבֶדֶת', 'עוֹבְדִים', 'עוֹבֵד'],
-    correct: 2,
-    hint: '<span class="hint-he">אַתָּה</span> = You (m, singular) → same form as הוּא',
-    feedback: {
-      rule: 'אַתָּה → עוֹבֵד.<br>Key pattern: אֲנִי / אַתָּה / הוּא all share the same form: <strong>עוֹבֵד</strong><br>Only gender changes the form, not the person (for present tense).',
-      sentence: 'אַתָּה עוֹבֵד עִם הַמְּנַהֵל.'
+   },
+   {
+    "en": "A good meal. <em>(Meal)</em>",
+    "pre": "",
+    "post": "טוֹבָה.",
+    "options": [
+     "מְנַהֵל",
+     "בּוֹקֶר",
+     "אֲרוּחָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Meal</strong>",
+    "feedback": {
+     "rule": "<strong>אֲרוּחָה</strong> = Meal<br>אֲרוּחַת בֹּקֶר = breakfast (lesson 9)",
+     "sentence": "אֲרוּחָה טוֹבָה."
     }
-  },
-
-  // 9 — full sentence: choose הוֹלֵךְ vs הַבַּיְתָה context
-  {
-    en:      '<em>He</em> finishes work and then goes home.',
-    pre:     '<span class="subject-hl">הוּא</span>',
-    post:    'עֲבוֹדָה וְאַחַר כָּךְ הוֹלֵךְ הַבַּיְתָה.',
-    options: ['גּוֹמֶרֶת', 'גָּמַר', 'גּוֹמֵר'],
-    correct: 2,
-    hint: '<span class="hint-he">הוּא</span> = He · ♂ singular present → masculine singular verb',
-    feedback: {
-      rule: 'הוּא → גּוֹמֵר (present tense!).<br>גָּמַר = past tense (he finished).<br>גּוֹמֵר = present (he finishes / is finishing).',
-      sentence: 'הוּא גּוֹמֵר עֲבוֹדָה וְאַחַר כָּךְ הוֹלֵךְ הַבַּיְתָה.'
+   },
+   {
+    "en": "He reads a newspaper. <em>(Newspaper)</em>",
+    "pre": "הוּא קוֹרֵא",
+    "post": ".",
+    "options": [
+     "מְנַהֵל",
+     "עִיתּוֹן",
+     "עֲבוֹדָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Newspaper</strong>",
+    "feedback": {
+     "rule": "<strong>עִיתּוֹן</strong> = Newspaper",
+     "sentence": "הוּא קוֹרֵא עִיתּוֹן."
     }
-  },
-
-]
-  }
+   },
+   {
+    "en": "I get up in the morning. <em>(Gets up (m))</em>",
+    "pre": "אֲנִי",
+    "post": "בַּבּוֹקֶר.",
+    "options": [
+     "קָם",
+     "עוֹשֶׂה",
+     "נוֹתֵן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Gets up (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קָם</strong> = Gets up (m)<br>♂ קָם · ♀ קָמָה",
+     "sentence": "אֲנִי קָם בַּבּוֹקֶר."
+    }
+   },
+   {
+    "en": "He goes to work. <em>(Goes / Walks (m))</em>",
+    "pre": "הוּא",
+    "post": "לָעֲבוֹדָה.",
+    "options": [
+     "נוֹתֵן",
+     "הוֹלֵךְ",
+     "גּוֹמֵר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Goes / Walks (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הוֹלֵךְ</strong> = Goes / Walks (m)<br>♂ הוֹלֵךְ · ♀ הוֹלֶכֶת",
+     "sentence": "הוּא הוֹלֵךְ לָעֲבוֹדָה."
+    }
+   },
+   {
+    "en": "Dan works every day. <em>(Works (m))</em>",
+    "pre": "דָּן",
+    "post": "כָּל יוֹם.",
+    "options": [
+     "עוֹבֵד",
+     "גּוֹמֵר",
+     "נוֹתֵן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Works (m)</strong>",
+    "feedback": {
+     "rule": "<strong>עוֹבֵד</strong> = Works (m)<br>♂ עוֹבֵד · ♀ עוֹבֶדֶת",
+     "sentence": "דָּן עוֹבֵד כָּל יוֹם."
+    }
+   },
+   {
+    "en": "He comes in the evening. <em>(Comes (m))</em>",
+    "pre": "הוּא",
+    "post": "בָּעֶרֶב.",
+    "options": [
+     "גּוֹמֵר",
+     "עוֹשֶׂה",
+     "בָּא"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Comes (m)</strong>",
+    "feedback": {
+     "rule": "<strong>בָּא</strong> = Comes (m)<br>♂ בָּא · ♀ בָּאָה",
+     "sentence": "הוּא בָּא בָּעֶרֶב."
+    }
+   },
+   {
+    "en": "What are you (m) doing? <em>(Does / Makes (m))</em>",
+    "pre": "מָה אַתָּה",
+    "post": "?",
+    "options": [
+     "בָּא",
+     "נוֹתֵן",
+     "עוֹשֶׂה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Does / Makes (m)</strong>",
+    "feedback": {
+     "rule": "<strong>עוֹשֶׂה</strong> = Does / Makes (m)<br>♂ עוֹשֶׂה · ♀ עוֹשָׂה",
+     "sentence": "מָה אַתָּה עוֹשֶׂה?"
+    }
+   },
+   {
+    "en": "I finish the work. <em>(Finishes (m))</em>",
+    "pre": "אֲנִי",
+    "post": "אֶת הָעֲבוֹדָה.",
+    "options": [
+     "בָּא",
+     "גּוֹמֵר",
+     "קָם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Finishes (m)</strong>",
+    "feedback": {
+     "rule": "<strong>גּוֹמֵר</strong> = Finishes (m)<br>♂ גּוֹמֵר · ♀ גּוֹמֶרֶת",
+     "sentence": "אֲנִי גּוֹמֵר אֶת הָעֲבוֹדָה."
+    }
+   },
+   {
+    "en": "The teacher gives a book. <em>(Gives (m))</em>",
+    "pre": "הַמּוֹרֶה",
+    "post": "סֵפֶר.",
+    "options": [
+     "עוֹבֵד",
+     "גּוֹמֵר",
+     "נוֹתֵן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Gives (m)</strong>",
+    "feedback": {
+     "rule": "<strong>נוֹתֵן</strong> = Gives (m)<br>♂ נוֹתֵן · ♀ נוֹתֶנֶת",
+     "sentence": "הַמּוֹרֶה נוֹתֵן סֵפֶר."
+    }
+   },
+   {
+    "en": "Where are you (m) going? <em>(Where to?)</em>",
+    "pre": "",
+    "post": "אַתָּה הוֹלֵךְ?",
+    "options": [
+     "הַבַּיְתָה",
+     "אַחַר כָּךְ",
+     "לְאָן"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Where to?</strong>",
+    "feedback": {
+     "rule": "<strong>לְאָן</strong> = Where to?<br>אֵיפֹה = where (place) · לְאָן = where to",
+     "sentence": "לְאָן אַתָּה הוֹלֵךְ?"
+    }
+   },
+   {
+    "en": "He goes to the manager. <em>(To / Toward)</em>",
+    "pre": "הוּא הוֹלֵךְ",
+    "post": "הַמְּנַהֵל.",
+    "options": [
+     "אַחֲרֵי",
+     "עִם",
+     "אֶל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>To / Toward</strong>",
+    "feedback": {
+     "rule": "<strong>אֶל</strong> = To / Toward",
+     "sentence": "הוּא הוֹלֵךְ אֶל הַמְּנַהֵל."
+    }
+   },
+   {
+    "en": "I work with Dan. <em>(With)</em>",
+    "pre": "אֲנִי עוֹבֵד",
+    "post": "דָּן.",
+    "options": [
+     "עִם",
+     "אֶל",
+     "אַחֲרֵי"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>With</strong>",
+    "feedback": {
+     "rule": "<strong>עִם</strong> = With<br>Already learned in lesson 5. The book lists it again here.",
+     "sentence": "אֲנִי עוֹבֵד עִם דָּן."
+    }
+   },
+   {
+    "en": "After work I come home. <em>(After)</em>",
+    "pre": "",
+    "post": "הָעֲבוֹדָה אֲנִי בָּא הַבַּיְתָה.",
+    "options": [
+     "עִם",
+     "אַחֲרֵי",
+     "אֶל"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>After</strong>",
+    "feedback": {
+     "rule": "<strong>אַחֲרֵי</strong> = After<br>אַחֲרֵי = after · לִפְנֵי = before (lesson 7)",
+     "sentence": "אַחֲרֵי הָעֲבוֹדָה אֲנִי בָּא הַבַּיְתָה."
+    }
+   },
+   {
+    "en": "Do you (pl. f) work here? <em>(You (pl. f))</em>",
+    "pre": "",
+    "post": "עוֹבְדוֹת פֹּה?",
+    "options": [
+     "אַתֶּן",
+     "הֵן",
+     "בֵּית מָלוֹן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>You (pl. f)</strong>",
+    "feedback": {
+     "rule": "<strong>אַתֶּן</strong> = You (pl. f)<br>♀ אַתֶּן · ♂ אַתֶּם",
+     "sentence": "אַתֶּן עוֹבְדוֹת פֹּה?"
+    }
+   },
+   {
+    "en": "They (f) are teachers. <em>(They (f))</em>",
+    "pre": "",
+    "post": "מוֹרוֹת.",
+    "options": [
+     "הֵן",
+     "אַתֶּן",
+     "בֵּית מָלוֹן"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>They (f)</strong>",
+    "feedback": {
+     "rule": "<strong>הֵן</strong> = They (f)<br>♀ הֵן · ♂ הֵם<br>Also in the book list: מַזְכִּירָה, פָּקִיד (lesson 7)",
+     "sentence": "הֵן מוֹרוֹת."
+    }
+   },
+   {
+    "en": "I am going home. <em>(Home (to home))</em>",
+    "pre": "אֲנִי הוֹלֵךְ",
+    "post": ".",
+    "options": [
+     "אַחַר כָּךְ",
+     "לְאָן",
+     "הַבַּיְתָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Home (to home)</strong>",
+    "feedback": {
+     "rule": "<strong>הַבַּיְתָה</strong> = Home (to home)<br>בַּיִת + ָה = to the house<br>From the book list of lesson 6",
+     "sentence": "אֲנִי הוֹלֵךְ הַבַּיְתָה."
+    }
+   },
+   {
+    "en": "I work, afterwards I go home. <em>(Afterwards / Later)</em>",
+    "pre": "אֲנִי עוֹבֵד,",
+    "post": "אֲנִי הוֹלֵךְ הַבַּיְתָה.",
+    "options": [
+     "לְאָן",
+     "אַחַר כָּךְ",
+     "הַבַּיְתָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Afterwards / Later</strong>",
+    "feedback": {
+     "rule": "<strong>אַחַר כָּךְ</strong> = Afterwards / Later<br>From the book list of lesson 6",
+     "sentence": "אֲנִי עוֹבֵד, אַחַר כָּךְ אֲנִי הוֹלֵךְ הַבַּיְתָה."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1269,7 +1928,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1516,7 +2175,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

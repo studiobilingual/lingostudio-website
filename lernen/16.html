@@ -808,368 +808,818 @@ footer{
 <script>
 const LESSON_N = 16;
 const LESSON_DATA = {
-"shiur16_ex1":{
-    id:"shiur16_ex1",next:"shiur16_ex2",
-    name:"\u05dc\u05b8\u05de\u05b7\u05d3\u05b0\u05e0\u05d5\u05bc",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 16 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'נוֹלַד',
-    translit: 'no-LAD',
-    en: 'Was born (m)',
-    example: 'דָּן נוֹלַד בְּגֶרְמַנְיָה.',
-    exampleEn: 'Dan was born in Germany.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: נוֹלַד / F: נוֹלְדָה\nNif\'al binyan - passive\nאֵיפֹה נוֹלַדְתָּ? = Where were you born?\nיוֹם הוּלֶּדֶת = birthday',
-    isReview: false
-  },
-  {
-    he: 'גָּדַל',
-    translit: 'ga-DAL',
-    en: 'Grew up (m)',
-    example: 'תָּמָר גָּדְלָה בְּמוֹשָׁב בַּגָּלִיל.',
-    exampleEn: 'Tamar grew up in a moshav in the Galilee.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: גָּדַל / F: גָּדְלָה\nI: גָּדַלְתִּי\nגָּדוֹל = big (adjective)\nגִּדּוּל = growing up / cultivation',
-    isReview: false
-  },
-  {
-    he: 'עָבַד',
-    translit: 'a-VAD',
-    en: 'Worked (m)',
-    example: 'דָּן עָבַד בְּחֶבְרָה גֶּרְמָנִית.',
-    exampleEn: 'Dan worked in a German company.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: עָבַד / F: עָבְדָה / I: עָבַדְתִּי\nעֲבוֹדָה = work / job (noun)\nעוֹבֵד = works (present)',
-    isReview: false
-  },
-  {
-    he: 'הִתְחַתֵּן',
-    translit: 'hit-kha-TEN',
-    en: 'Got married (m)',
-    example: 'דָּן הִתְחַתֵּן לִפְנֵי עֶשֶׂר שָׁנִים.',
-    exampleEn: 'Dan got married ten years ago.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: הִתְחַתֵּן / F: הִתְחַתְּנָה\nHitpa\'el binyan - reflexive\nחֲתוּנָּה = wedding\nחָתָן = groom / כַּלָּה = bride',
-    isReview: false
-  },
-  {
-    he: 'עָזַב',
-    translit: 'a-ZAV',
-    en: 'Left / Abandoned (m)',
-    example: 'דָּן עָזַב אֶת גֶּרְמַנְיָה וְעָלָה לְיִשְׂרָאֵל.',
-    exampleEn: 'Dan left Germany and made aliyah to Israel.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: עָזַב / F: עָזְבָה / I: עָזַבְתִּי\nעָזַב = left/abandoned (stronger than הָלַךְ)',
-    isReview: false
-  },
-  {
-    he: 'חָגַג',
-    translit: 'kha-GAG',
-    en: 'Celebrated (m)',
-    example: 'דָּן חָגַג אֶת יוֹם הַהַגָּעָה שֶׁלּוֹ.',
-    exampleEn: 'Dan celebrated his arrival day.',
-    pos: 'verb',
-    gender: 'M',
-    tip: 'M: חָגַג / F: חָגְגָה\nחַג = holiday / חֲגִיגָה = celebration\nחַג שָׂמֵחַ! = Happy holiday!',
-    isReview: false
-  },
-  {
-    he: 'בְּעָיָה',
-    translit: 'be-a-YA',
-    en: 'Problem',
-    example: 'אֵין בְּעָיָה! דָּן כְּבָר מֵבִין.',
-    exampleEn: 'No problem! Dan already understands.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'אֵין בְּעָיָה = No problem! (very Israeli)\nyou will hear this constantly\nבְּעָיוֹת = problems (plural)',
-    isReview: false
-  },
-  {
-    he: 'חֶדֶר',
-    translit: 'KHE-der',
-    en: 'Room',
-    example: 'חֶדֶר הַשֵּׁנָה שֶׁל דָּן קָטָן אֲבָל נָעִים.',
-    exampleEn: 'Dan\'s bedroom is small but pleasant.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'חֶדֶר = room\nחֶדֶר שֵׁנָה = bedroom\nחֶדֶר אוֹכֶל = dining room\nחֲדָרִים = rooms (plural)',
-    isReview: false
-  },
-  {
-    he: 'לָמַדְתִּי',
-    translit: 'la-MAD-ti',
-    en: 'I studied',
-    example: 'לָמַדְתִּי עִבְרִית בָּאוּלְפָּן.',
-    exampleEn: 'I studied Hebrew at the ulpan.',
-    pos: 'verb',
-    gender: null,
-    tip: 'Full past paradigm of לָמַד:\nאֲנִי לָמַדְתִּי\nאַתָּה לָמַדְתָּ\nאַתְּ לָמַדְתְּ\nהוּא לָמַד\nהִיא לָמְדָה\nאֲנַחְנוּ לָמַדְנוּ\nאַתֶּם לְמַדְתֶּם\nהֵם לָמְדוּ',
-    isReview: false
-  },
-  {
-    he: 'לָמַדְתָּ / לָמַדְתְּ',
-    translit: 'la-MAD-ta / la-MAD-t',
-    en: 'You studied (m/f)',
-    example: 'לָמַדְתָּ הַרְבֵּה הַשָּׁנָה!',
-    exampleEn: 'You (m) studied a lot this year!',
-    pos: 'verb',
-    gender: 'both',
-    tip: 'M: לָמַדְתָּ (you m)\nF: לָמַדְתְּ (you f)\nThe final vowel distinguishes m/f\nלָמַדְתָּ = ta / לָמַדְתְּ = t (silent at end)',
-    isReview: false
-  },
-  {
-    he: 'לָמַד / לָמְדָה',
-    translit: 'la-MAD / lam-DA',
-    en: 'He / She studied',
-    example: 'הוּא לָמַד / הִיא לָמְדָה.',
-    exampleEn: 'He studied / She studied.',
-    pos: 'verb',
-    gender: 'both',
-    tip: 'M: לָמַד (he) - no suffix\nF: לָמְדָה (she) - vowel shift + ָה\nThis is the same pattern from L13:\nנָסַע (he) / נָסְעָה (she)',
-    isReview: false
-  },
-  {
-    he: 'לָמַדְנוּ',
-    translit: 'la-MAD-nu',
-    en: 'We studied',
-    example: 'לָמַדְנוּ הַרְבֵּה יַחַד!',
-    exampleEn: 'We studied a lot together!',
-    pos: 'verb',
-    gender: null,
-    tip: 'נוּ suffix = we\nSame as: לָנוּ (to us) / שֶׁלָּנוּ (ours)\nנוּ is the "we" marker throughout Hebrew',
-    isReview: false
-  },
-  {
-    he: 'לְמַדְתֶּם / לְמַדְתֶּן',
-    translit: 'le-mad-TEM / le-mad-TEN',
-    en: 'You (pl) studied',
-    example: 'לְמַדְתֶּם עִבְרִית בָּאוּלְפָּן?',
-    exampleEn: 'Did you (pl) study Hebrew at the ulpan?',
-    pos: 'verb',
-    gender: 'both',
-    tip: 'M.pl: לְמַדְתֶּם\nF.pl: לְמַדְתֶּן\nNote: vowel under ל shifts to shva!\nלָמַד (he) but לְמַדְתֶּם (you pl)',
-    isReview: false
-  },
-  {
-    he: 'לָמְדוּ',
-    translit: 'lam-DU',
-    en: 'They studied',
-    example: 'הֵם לָמְדוּ יַחַד שָׁנָה שְׁלֵמָה.',
-    exampleEn: 'They studied together for a whole year.',
-    pos: 'verb',
-    gender: null,
-    tip: 'וּ suffix = they\nSame as: הֵם הָלְכוּ (they went)\nVowel pattern: same as F singular (shva)\nלָמְדָה (she) / לָמְדוּ (they) - shva in both',
-    isReview: false
-  }
-]
-  },
-  "shiur16_ex2":{
-    id:"shiur16_ex2",next:"shiur16_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 16 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'נוֹלַד',
-    translit: 'no-LAD',
-    correct: 'Was born (m)',
-    options: ['Was born (m)', 'Was born (f)', 'Grew up (m)', 'Lived (m)'],
-    example: 'דָּן נוֹלַד בְּגֶרְמַנְיָה.',
-    hint: 'Nif\'al passive / F: נוֹלְדָה'
-  },
-  {
-    he: 'גָּדַל',
-    translit: 'ga-DAL',
-    correct: 'Grew up (m)',
-    options: ['Grew up (m)', 'Was born (m)', 'Lived (m)', 'Studied (m)'],
-    example: 'תָּמָר גָּדְלָה בְּמוֹשָׁב.',
-    hint: 'גָּדוֹל = big / גָּדַל = grew up (past)'
-  },
-  {
-    he: 'לָמַדְתִּי',
-    translit: 'la-MAD-ti',
-    correct: 'I studied',
-    options: ['I studied', 'He studied', 'She studied', 'We studied'],
-    example: 'לָמַדְתִּי עִבְרִית שָׁנָה.',
-    hint: 'תִּי = first person past (I)'
-  },
-  {
-    he: 'לָמַדְנוּ',
-    translit: 'la-MAD-nu',
-    correct: 'We studied',
-    options: ['We studied', 'They studied', 'I studied', 'You (pl) studied'],
-    example: 'לָמַדְנוּ הַרְבֵּה הַשָּׁנָה.',
-    hint: 'נוּ suffix = we (same as לָנוּ, שֶׁלָּנוּ)'
-  },
-  {
-    he: 'לָמְדוּ',
-    translit: 'lam-DU',
-    correct: 'They studied',
-    options: ['They studied', 'We studied', 'You (pl) studied', 'She studied'],
-    example: 'הֵם לָמְדוּ בְּאוּלְפָּן.',
-    hint: 'וּ suffix = they (3rd person plural)'
-  },
-  {
-    he: 'הִתְחַתֵּן',
-    translit: 'hit-kha-TEN',
-    correct: 'Got married (m)',
-    options: ['Got married (m)', 'Divorced (m)', 'Met (m)', 'Got married (f)'],
-    example: 'דָּן הִתְחַתֵּן לִפְנֵי עֶשֶׂר שָׁנִים.',
-    hint: 'Hitpa\'el reflexive / חֲתוּנָּה = wedding'
-  },
-  {
-    he: 'עָזַב',
-    translit: 'a-ZAV',
-    correct: 'Left / Abandoned (m)',
-    options: ['Left / Abandoned (m)', 'Arrived (m)', 'Returned (m)', 'Traveled (m)'],
-    example: 'דָּן עָזַב אֶת גֶּרְמַנְיָה.',
-    hint: 'Stronger than הָלַךְ - implies leaving behind'
-  },
-  {
-    he: 'בְּעָיָה',
-    translit: 'be-a-YA',
-    correct: 'Problem',
-    options: ['Problem', 'Question', 'Situation', 'Difficulty'],
-    example: 'אֵין בְּעָיָה!',
-    hint: 'Most common phrase: אֵין בְּעָיָה = No problem!'
-  },
-  {
-    he: 'לָמַדְתָּ',
-    translit: 'la-MAD-ta',
-    correct: 'You (m) studied',
-    options: ['You (m) studied', 'You (f) studied', 'I studied', 'He studied'],
-    example: 'לָמַדְתָּ טוֹב הַשָּׁנָה!',
-    hint: 'תָּ suffix = you (m) / תְּ = you (f)'
-  },
-  {
-    he: 'חָגַג',
-    translit: 'kha-GAG',
-    correct: 'Celebrated (m)',
-    options: ['Celebrated (m)', 'Enjoyed (m)', 'Danced (m)', 'Celebrated (f)'],
-    example: 'דָּן חָגַג עִם חֲבֵרִים.',
-    hint: 'חַג = holiday / חֲגִיגָה = celebration'
-  }
-]
-  },
-  "shiur16_ex3":{
-    id:"shiur16_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 16 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan says: "<em>I studied</em> at the ulpan for a year."',
-    pre: 'דָּן אוֹמֵר: "אֲנִי',
-    post: 'בָּאוּלְפָּן שָׁנָה."',
-    options: ['לָמַד', 'לָמְדָה', 'לָמַדְתִּי'],
-    correct: 2,
-    hint: 'Dan speaks about himself = I = <strong>לָמַדְתִּי</strong>',
-    feedback: {
-      rule: 'אֲנִי <strong>לָמַדְתִּי</strong> = I studied.<br>Person 1 (I): תִּי suffix<br>Full table row: אֲנִי לָמַדְתִּי',
-      sentence: 'אֲנִי לָמַדְתִּי בָּאוּלְפָּן שָׁנָה.'
+ "shiur16_ex1": {
+  "id": "shiur16_ex1",
+  "next": "shiur16_ex2",
+  "name": "הַבִּיקּוּר",
+  "pill": "שיעור 16 · תרגיל 1",
+  "cards": [
+   {
+    "he": "אוֹרֵחַ",
+    "translit": "o-RE-akh",
+    "en": "Guest (m)",
+    "example": "יֵשׁ לָנוּ אוֹרֵחַ.",
+    "exampleEn": "We have a guest.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ אוֹרֵחַ · ♀ אוֹרַחַת",
+    "isReview": false
+   },
+   {
+    "he": "עוּגָה",
+    "translit": "u-GA",
+    "en": "Cake",
+    "example": "אֲנִי רוֹצֶה עוּגָה.",
+    "exampleEn": "I want cake.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כּוֹס",
+    "translit": "kos",
+    "en": "Glass / Cup",
+    "example": "כּוֹס מַיִם, בְּבַקָּשָׁה.",
+    "exampleEn": "A glass of water, please.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "כּוֹס is feminine",
+    "isReview": false
+   },
+   {
+    "he": "יָקָר",
+    "translit": "ya-KAR",
+    "en": "Expensive / Dear (m)",
+    "example": "זֶה יָקָר מְאוֹד.",
+    "exampleEn": "It is very expensive.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ יָקָר · ♀ יְקָרָה\nAlso \"dear\": דָּן הַיָּקָר = dear Dan",
+    "isReview": false
+   },
+   {
+    "he": "קָרוֹב",
+    "translit": "ka-ROV",
+    "en": "Near / Close (m)",
+    "example": "הַבַּיִת קָרוֹב.",
+    "exampleEn": "The house is near.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ קָרוֹב · ♀ קְרוֹבָה\nקָרוֹב מִשְׁפָּחָה = a relative",
+    "isReview": false
+   },
+   {
+    "he": "חָמוּץ",
+    "translit": "kha-MUTS",
+    "en": "Sour (m)",
+    "example": "הֶחָלָב חָמוּץ!",
+    "exampleEn": "The milk is sour!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ חָמוּץ · ♀ חֲמוּצָה",
+    "isReview": false
+   },
+   {
+    "he": "מָתוֹק",
+    "translit": "ma-TOK",
+    "en": "Sweet (m)",
+    "example": "יַיִן מָתוֹק.",
+    "exampleEn": "Sweet wine.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ מָתוֹק · ♀ מְתוּקָה",
+    "isReview": false
+   },
+   {
+    "he": "רָעֵב",
+    "translit": "ra-EV",
+    "en": "Hungry (m)",
+    "example": "אֲנִי רָעֵב!",
+    "exampleEn": "I am hungry!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ רָעֵב · ♀ רְעֵבָה",
+    "isReview": false
+   },
+   {
+    "he": "שָׂבֵעַ",
+    "translit": "sa-VE-a",
+    "en": "Full (after eating) (m)",
+    "example": "תּוֹדָה, אֲנִי שָׂבֵעַ.",
+    "exampleEn": "Thank you, I am full.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ שָׂבֵעַ · ♀ שְׂבֵעָה",
+    "isReview": false
+   },
+   {
+    "he": "לְבַקֵּר",
+    "translit": "le-va-KER",
+    "en": "To visit",
+    "example": "אֲנִי רוֹצֶה לְבַקֵּר אֶת סַבָּא.",
+    "exampleEn": "I want to visit Grandpa.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל) · present: מְבַקֵּר",
+    "isReview": false
+   },
+   {
+    "he": "שָׂם",
+    "translit": "sam",
+    "en": "Puts (m)",
+    "example": "הוּא שָׂם אֶת הָעוּגָה עַל הַשּׁוּלְחָן.",
+    "exampleEn": "He puts the cake on the table.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ שָׂם · ♀ שָׂמָה\n⚠️ שָׂם = puts · שָׁם = there",
+    "isReview": false
+   },
+   {
+    "he": "לְהַזְמִין",
+    "translit": "le-haz-MIN",
+    "en": "To invite / To order",
+    "example": "אֲנִי רוֹצֶה לְהַזְמִין אוֹתְךָ.",
+    "exampleEn": "I want to invite you (m).",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל) · present: מַזְמִין",
+    "isReview": false
+   },
+   {
+    "he": "הֵבִיא",
+    "translit": "he-VI",
+    "en": "Brought (m)",
+    "example": "הָאוֹרֵחַ הֵבִיא עוּגָה.",
+    "exampleEn": "The guest brought a cake.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "Past tense · ♂ הֵבִיא · ♀ הֵבִיאָה",
+    "isReview": false
+   },
+   {
+    "he": "לְכַבֵּד",
+    "translit": "le-kha-BED",
+    "en": "To offer (food) / To honor",
+    "example": "אֲנִי רוֹצֶה לְכַבֵּד אוֹתְךָ בְּעוּגָה.",
+    "exampleEn": "I want to offer you (m) some cake.",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל)",
+    "isReview": false
+   },
+   {
+    "he": "מְקַבֵּל",
+    "translit": "me-ka-BEL",
+    "en": "Receives / Gets (m)",
+    "example": "הוּא מְקַבֵּל כֶּסֶף.",
+    "exampleEn": "He receives money.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מְקַבֵּל · ♀ מְקַבֶּלֶת",
+    "isReview": false
+   },
+   {
+    "he": "הֵנָּה",
+    "translit": "HE-na",
+    "en": "(To) here",
+    "example": "בּוֹא הֵנָּה!",
+    "exampleEn": "Come here!",
+    "pos": "adv",
+    "gender": null,
+    "tip": "⚠️ הֵנָּה = (to) here · הִנֵּה = here is (lesson 3)",
+    "isReview": false
+   },
+   {
+    "he": "אִיתּוֹ",
+    "translit": "i-TO",
+    "en": "With him",
+    "example": "אֲנִי הוֹלֵךְ אִיתּוֹ.",
+    "exampleEn": "I am going with him.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "אִיתִּי = with me · אִיתְּךָ = with you (m) · אִיתָּהּ = with her",
+    "isReview": false
+   },
+   {
+    "he": "כְּשֶׁ-",
+    "translit": "ke-she-",
+    "en": "When (conjunction)",
+    "example": "כְּשֶׁאֲנִי רָעֵב, אֲנִי אוֹכֵל.",
+    "exampleEn": "When I am hungry, I eat.",
+    "pos": "particle",
+    "gender": null,
+    "tip": "כְּשֶׁ- is attached to the next word",
+    "isReview": false
+   },
+   {
+    "he": "אוּלַי",
+    "translit": "u-LAI",
+    "en": "Maybe",
+    "example": "אוּלַי מָחָר.",
+    "exampleEn": "Maybe tomorrow.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חֲבָל",
+    "translit": "kha-VAL",
+    "en": "Too bad / What a pity",
+    "example": "אֵין עוּגָה? חֲבָל!",
+    "exampleEn": "There's no cake? Too bad!",
+    "pos": "expression",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   }
+  ]
+ },
+ "shiur16_ex2": {
+  "id": "shiur16_ex2",
+  "next": "shiur16_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 16 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "אוֹרֵחַ",
+    "translit": "o-RE-akh",
+    "correct": "Guest (m)",
+    "options": [
+     "Guest (m)",
+     "Cake",
+     "Glass / Cup",
+     "Week"
+    ],
+    "example": "יֵשׁ לָנוּ אוֹרֵחַ.",
+    "hint": "♂ אוֹרֵחַ · ♀ אוֹרַחַת"
+   },
+   {
+    "he": "עוּגָה",
+    "translit": "u-GA",
+    "correct": "Cake",
+    "options": [
+     "Cake",
+     "Glass / Cup",
+     "Guest (m)",
+     "Kindergarten"
+    ],
+    "example": "אֲנִי רוֹצֶה עוּגָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "כּוֹס",
+    "translit": "kos",
+    "correct": "Glass / Cup",
+    "options": [
+     "Glass / Cup",
+     "Cake",
+     "Guest (m)",
+     "Name"
+    ],
+    "example": "כּוֹס מַיִם, בְּבַקָּשָׁה.",
+    "hint": "כּוֹס is feminine"
+   },
+   {
+    "he": "יָקָר",
+    "translit": "ya-KAR",
+    "correct": "Expensive / Dear (m)",
+    "options": [
+     "Expensive / Dear (m)",
+     "Sweet (m)",
+     "Hungry (m)",
+     "Sour (m)"
+    ],
+    "example": "זֶה יָקָר מְאוֹד.",
+    "hint": "♂ יָקָר · ♀ יְקָרָה"
+   },
+   {
+    "he": "קָרוֹב",
+    "translit": "ka-ROV",
+    "correct": "Near / Close (m)",
+    "options": [
+     "Near / Close (m)",
+     "Expensive / Dear (m)",
+     "Hungry (m)",
+     "Sweet (m)"
+    ],
+    "example": "הַבַּיִת קָרוֹב.",
+    "hint": "♂ קָרוֹב · ♀ קְרוֹבָה"
+   },
+   {
+    "he": "חָמוּץ",
+    "translit": "kha-MUTS",
+    "correct": "Sour (m)",
+    "options": [
+     "Sour (m)",
+     "Near / Close (m)",
+     "Full (after eating) (m)",
+     "Sweet (m)"
+    ],
+    "example": "הֶחָלָב חָמוּץ!",
+    "hint": "♂ חָמוּץ · ♀ חֲמוּצָה"
+   },
+   {
+    "he": "מָתוֹק",
+    "translit": "ma-TOK",
+    "correct": "Sweet (m)",
+    "options": [
+     "Sweet (m)",
+     "Sour (m)",
+     "Near / Close (m)",
+     "Full (after eating) (m)"
+    ],
+    "example": "יַיִן מָתוֹק.",
+    "hint": "♂ מָתוֹק · ♀ מְתוּקָה"
+   },
+   {
+    "he": "רָעֵב",
+    "translit": "ra-EV",
+    "correct": "Hungry (m)",
+    "options": [
+     "Hungry (m)",
+     "Sour (m)",
+     "Full (after eating) (m)",
+     "Near / Close (m)"
+    ],
+    "example": "אֲנִי רָעֵב!",
+    "hint": "♂ רָעֵב · ♀ רְעֵבָה"
+   },
+   {
+    "he": "שָׂבֵעַ",
+    "translit": "sa-VE-a",
+    "correct": "Full (after eating) (m)",
+    "options": [
+     "Full (after eating) (m)",
+     "Hungry (m)",
+     "Sour (m)",
+     "Sweet (m)"
+    ],
+    "example": "תּוֹדָה, אֲנִי שָׂבֵעַ.",
+    "hint": "♂ שָׂבֵעַ · ♀ שְׂבֵעָה"
+   },
+   {
+    "he": "לְבַקֵּר",
+    "translit": "le-va-KER",
+    "correct": "To visit",
+    "options": [
+     "To visit",
+     "To invite / To order",
+     "Brought (m)",
+     "Puts (m)"
+    ],
+    "example": "אֲנִי רוֹצֶה לְבַקֵּר אֶת סַבָּא.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל) · present: מְבַקֵּר"
+   },
+   {
+    "he": "שָׂם",
+    "translit": "sam",
+    "correct": "Puts (m)",
+    "options": [
+     "Puts (m)",
+     "Brought (m)",
+     "To visit",
+     "To invite / To order"
+    ],
+    "example": "הוּא שָׂם אֶת הָעוּגָה עַל הַשּׁוּלְחָן.",
+    "hint": "♂ שָׂם · ♀ שָׂמָה"
+   },
+   {
+    "he": "לְהַזְמִין",
+    "translit": "le-haz-MIN",
+    "correct": "To invite / To order",
+    "options": [
+     "To invite / To order",
+     "Puts (m)",
+     "To visit",
+     "Brought (m)"
+    ],
+    "example": "אֲנִי רוֹצֶה לְהַזְמִין אוֹתְךָ.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל) · present: מַזְמִין"
+   },
+   {
+    "he": "הֵבִיא",
+    "translit": "he-VI",
+    "correct": "Brought (m)",
+    "options": [
+     "Brought (m)",
+     "To offer (food) / To honor",
+     "To invite / To order",
+     "To visit"
+    ],
+    "example": "הָאוֹרֵחַ הֵבִיא עוּגָה.",
+    "hint": "Past tense · ♂ הֵבִיא · ♀ הֵבִיאָה"
+   },
+   {
+    "he": "לְכַבֵּד",
+    "translit": "le-kha-BED",
+    "correct": "To offer (food) / To honor",
+    "options": [
+     "To offer (food) / To honor",
+     "Brought (m)",
+     "Puts (m)",
+     "Receives / Gets (m)"
+    ],
+    "example": "אֲנִי רוֹצֶה לְכַבֵּד אוֹתְךָ בְּעוּגָה.",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל)"
+   },
+   {
+    "he": "מְקַבֵּל",
+    "translit": "me-ka-BEL",
+    "correct": "Receives / Gets (m)",
+    "options": [
+     "Receives / Gets (m)",
+     "To offer (food) / To honor",
+     "Puts (m)",
+     "Brought (m)"
+    ],
+    "example": "הוּא מְקַבֵּל כֶּסֶף.",
+    "hint": "♂ מְקַבֵּל · ♀ מְקַבֶּלֶת"
+   },
+   {
+    "he": "הֵנָּה",
+    "translit": "HE-na",
+    "correct": "(To) here",
+    "options": [
+     "(To) here",
+     "Maybe",
+     "When?",
+     "Together"
+    ],
+    "example": "בּוֹא הֵנָּה!",
+    "hint": "⚠️ הֵנָּה = (to) here · הִנֵּה = here is (lesson 3)"
+   },
+   {
+    "he": "אִיתּוֹ",
+    "translit": "i-TO",
+    "correct": "With him",
+    "options": [
+     "With him",
+     "To him / For him",
+     "At (someone's place)",
+     "Without"
+    ],
+    "example": "אֲנִי הוֹלֵךְ אִיתּוֹ.",
+    "hint": "אִיתִּי = with me · אִיתְּךָ = with you (m) · אִיתָּהּ = with her"
+   },
+   {
+    "he": "כְּשֶׁ-",
+    "translit": "ke-she-",
+    "correct": "When (conjunction)",
+    "options": [
+     "When (conjunction)",
+     "(marks a definite object)",
+     "Yes",
+     "But"
+    ],
+    "example": "כְּשֶׁאֲנִי רָעֵב, אֲנִי אוֹכֵל.",
+    "hint": "כְּשֶׁ- is attached to the next word"
+   },
+   {
+    "he": "אוּלַי",
+    "translit": "u-LAI",
+    "correct": "Maybe",
+    "options": [
+     "Maybe",
+     "(To) here",
+     "Quickly",
+     "When?"
+    ],
+    "example": "אוּלַי מָחָר.",
+    "hint": "adv"
+   },
+   {
+    "he": "חֲבָל",
+    "translit": "kha-VAL",
+    "correct": "Too bad / What a pity",
+    "options": [
+     "Too bad / What a pity",
+     "Thank God (lit. blessed is the Name)",
+     "See you / Goodbye",
+     "It doesn't matter"
+    ],
+    "example": "אֵין עוּגָה? חֲבָל!",
+    "hint": "expression"
+   }
+  ]
+ },
+ "shiur16_ex3": {
+  "id": "shiur16_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 16 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "We have a guest. <em>(Guest (m))</em>",
+    "pre": "יֵשׁ לָנוּ",
+    "post": ".",
+    "options": [
+     "כּוֹס",
+     "עוּגָה",
+     "אוֹרֵחַ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Guest (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אוֹרֵחַ</strong> = Guest (m)<br>♂ אוֹרֵחַ · ♀ אוֹרַחַת",
+     "sentence": "יֵשׁ לָנוּ אוֹרֵחַ."
     }
-  },
-  {
-    en: 'Dan asks a male friend: "<em>You (m) studied</em> at university?"',
-    pre: 'דָּן שׁוֹאֵל: אַתָּה',
-    post: 'בָּאוּנִיבֶרְסִיטָה?',
-    options: ['לָמַדְתָּ', 'לָמַדְתְּ', 'לָמַדְנוּ'],
-    correct: 0,
-    hint: 'You (m) = <strong>לָמַדְתָּ</strong>',
-    feedback: {
-      rule: 'אַתָּה <strong>לָמַדְתָּ</strong> = You (m) studied.<br>Person 2m: תָּ suffix<br>Compare: אַתְּ לָמַדְתְּ (you f)',
-      sentence: 'אַתָּה לָמַדְתָּ בָּאוּנִיבֶרְסִיטָה?'
+   },
+   {
+    "en": "I want cake. <em>(Cake)</em>",
+    "pre": "אֲנִי רוֹצֶה",
+    "post": ".",
+    "options": [
+     "עוּגָה",
+     "כּוֹס",
+     "אוֹרֵחַ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Cake</strong>",
+    "feedback": {
+     "rule": "<strong>עוּגָה</strong> = Cake",
+     "sentence": "אֲנִי רוֹצֶה עוּגָה."
     }
-  },
-  {
-    en: 'Dan asks a female student: "<em>You (f) studied</em> Hebrew before?"',
-    pre: 'אַתְּ',
-    post: 'עִבְרִית לְפָנֵי כֵּן?',
-    options: ['לָמַדְתָּ', 'לָמַדְתְּ', 'לָמְדָה'],
-    correct: 1,
-    hint: 'You (f) = <strong>לָמַדְתְּ</strong>',
-    feedback: {
-      rule: 'אַתְּ <strong>לָמַדְתְּ</strong> = You (f) studied.<br>Person 2f: תְּ suffix (silent ת at end)<br>תָּ (m) vs תְּ (f) - listen for the vowel!',
-      sentence: 'אַתְּ לָמַדְתְּ עִבְרִית לְפָנֵי כֵּן?'
+   },
+   {
+    "en": "A glass of water, please. <em>(Glass / Cup)</em>",
+    "pre": "",
+    "post": "מַיִם, בְּבַקָּשָׁה.",
+    "options": [
+     "אוֹרֵחַ",
+     "עוּגָה",
+     "כּוֹס"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Glass / Cup</strong>",
+    "feedback": {
+     "rule": "<strong>כּוֹס</strong> = Glass / Cup<br>כּוֹס is feminine",
+     "sentence": "כּוֹס מַיִם, בְּבַקָּשָׁה."
     }
-  },
-  {
-    en: 'The teacher: "Dan <em>studied</em> hard."',
-    pre: 'הַמּוֹרָה: "הוּא',
-    post: 'הַרְבֵּה."',
-    options: ['לָמַדְתִּי', 'לָמְדָה', 'לָמַד'],
-    correct: 2,
-    hint: 'He = <strong>לָמַד</strong> (no suffix!)',
-    feedback: {
-      rule: 'הוּא <strong>לָמַד</strong> = He studied.<br>Person 3m: no suffix - the base form<br>This is the form you see in dictionaries',
-      sentence: 'הוּא לָמַד הַרְבֵּה.'
+   },
+   {
+    "en": "It is very expensive. <em>(Expensive / Dear (m))</em>",
+    "pre": "זֶה",
+    "post": "מְאוֹד.",
+    "options": [
+     "רָעֵב",
+     "חָמוּץ",
+     "יָקָר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Expensive / Dear (m)</strong>",
+    "feedback": {
+     "rule": "<strong>יָקָר</strong> = Expensive / Dear (m)<br>♂ יָקָר · ♀ יְקָרָה<br>Also \"dear\": דָּן הַיָּקָר = dear Dan",
+     "sentence": "זֶה יָקָר מְאוֹד."
     }
-  },
-  {
-    en: 'Tamar also <em>studied</em> at university.',
-    pre: 'תָּמָר גַּם',
-    post: 'בָּאוּנִיבֶרְסִיטָה.',
-    options: ['לָמַד', 'לָמְדָה', 'לָמַדְנוּ'],
-    correct: 1,
-    hint: 'Tamar = she = <strong>לָמְדָה</strong>',
-    feedback: {
-      rule: 'תָּמָר <strong>לָמְדָה</strong> = Tamar studied.<br>Person 3f: vowel shift + ָה ending<br>לָמַד (he) → לָמְדָה (she)',
-      sentence: 'תָּמָר גַּם לָמְדָה בָּאוּנִיבֶרְסִיטָה.'
+   },
+   {
+    "en": "The house is near. <em>(Near / Close (m))</em>",
+    "pre": "הַבַּיִת",
+    "post": ".",
+    "options": [
+     "חָמוּץ",
+     "קָרוֹב",
+     "יָקָר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Near / Close (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קָרוֹב</strong> = Near / Close (m)<br>♂ קָרוֹב · ♀ קְרוֹבָה<br>קָרוֹב מִשְׁפָּחָה = a relative",
+     "sentence": "הַבַּיִת קָרוֹב."
     }
-  },
-  {
-    en: 'Dan and Tamar: "<em>We studied</em> together."',
-    pre: 'דָּן וְתָמָר: אֲנַחְנוּ',
-    post: 'יַחַד.',
-    options: ['לָמְדוּ', 'לָמַדְנוּ', 'לְמַדְתֶּם'],
-    correct: 1,
-    hint: 'We = <strong>לָמַדְנוּ</strong>',
-    feedback: {
-      rule: 'אֲנַחְנוּ <strong>לָמַדְנוּ</strong> = We studied.<br>Person 1pl: נוּ suffix<br>Same נוּ as: לָנוּ (to us), שֶׁלָּנוּ (ours)',
-      sentence: 'אֲנַחְנוּ לָמַדְנוּ יַחַד.'
+   },
+   {
+    "en": "The milk is sour! <em>(Sour (m))</em>",
+    "pre": "הֶחָלָב",
+    "post": "!",
+    "options": [
+     "מָתוֹק",
+     "שָׂבֵעַ",
+     "חָמוּץ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Sour (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חָמוּץ</strong> = Sour (m)<br>♂ חָמוּץ · ♀ חֲמוּצָה",
+     "sentence": "הֶחָלָב חָמוּץ!"
     }
-  },
-  {
-    en: 'The teacher asks the class: "<em>You (pl) studied</em>?"',
-    pre: 'הַמּוֹרָה: אַתֶּם',
-    post: '?',
-    options: ['לָמַדְתָּ', 'לְמַדְתֶּם', 'לָמְדוּ'],
-    correct: 1,
-    hint: 'You (m.pl) = <strong>לְמַדְתֶּם</strong>',
-    feedback: {
-      rule: 'אַתֶּם <strong>לְמַדְתֶּם</strong> = You (m.pl) studied.<br>Person 2m.pl: תֶּם suffix<br>Note: vowel under ל shifts to shva: לָמַד but לְמַדְתֶּם',
-      sentence: 'אַתֶּם לְמַדְתֶּם?'
+   },
+   {
+    "en": "Sweet wine. <em>(Sweet (m))</em>",
+    "pre": "יַיִן",
+    "post": ".",
+    "options": [
+     "מָתוֹק",
+     "חָמוּץ",
+     "שָׂבֵעַ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Sweet (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מָתוֹק</strong> = Sweet (m)<br>♂ מָתוֹק · ♀ מְתוּקָה",
+     "sentence": "יַיִן מָתוֹק."
     }
-  },
-  {
-    en: 'All the students <em>studied</em> at the ulpan.',
-    pre: 'כָּל הַסְּטוּדֶנְטִים',
-    post: 'בָּאוּלְפָּן.',
-    options: ['לָמַדְנוּ', 'לָמַד', 'לָמְדוּ'],
-    correct: 2,
-    hint: 'They (plural) = <strong>לָמְדוּ</strong>',
-    feedback: {
-      rule: 'כָּל הַסְּטוּדֶנְטִים <strong>לָמְדוּ</strong> = All the students studied.<br>Person 3pl (they): וּ suffix<br>Full paradigm completed!\nאֲנִי לָמַדְתִּי / אַתָּה לָמַדְתָּ / אַתְּ לָמַדְתְּ / הוּא לָמַד / הִיא לָמְדָה / אֲנַחְנוּ לָמַדְנוּ / אַתֶּם לְמַדְתֶּם / הֵם לָמְדוּ',
-      sentence: 'כָּל הַסְּטוּדֶנְטִים לָמְדוּ בָּאוּלְפָּן.'
+   },
+   {
+    "en": "I am hungry! <em>(Hungry (m))</em>",
+    "pre": "אֲנִי",
+    "post": "!",
+    "options": [
+     "רָעֵב",
+     "יָקָר",
+     "חָמוּץ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Hungry (m)</strong>",
+    "feedback": {
+     "rule": "<strong>רָעֵב</strong> = Hungry (m)<br>♂ רָעֵב · ♀ רְעֵבָה",
+     "sentence": "אֲנִי רָעֵב!"
     }
-  },
-  {
-    en: 'Dan tells Tamar: I worked, then I went home, and I celebrated!',
-    pre: 'דָּן סִפֵּר לְתָמָר: אֲנִי',
-    post: ', אַחַר כָּךְ חָזַרְתִּי הַבַּיְתָה, וְחָגַגְתִּי!',
-    options: ['עוֹבֵד', 'עָבַד', 'עָבַדְתִּי'],
-    correct: 2,
-    hint: 'Dan = I = first person = <strong>עָבַדְתִּי</strong>',
-    feedback: {
-      rule: 'אֲנִי <strong>עָבַדְתִּי</strong>, חָזַרְתִּי, חָגַגְתִּי!<br>All first person past tense: תִּי suffix throughout<br>In a story, the same suffix continues: I did... I did... I did...',
-      sentence: 'אֲנִי עָבַדְתִּי, חָזַרְתִּי, וְחָגַגְתִּי!'
+   },
+   {
+    "en": "Thank you, I am full. <em>(Full (after eating) (m))</em>",
+    "pre": "תּוֹדָה, אֲנִי",
+    "post": ".",
+    "options": [
+     "שָׂבֵעַ",
+     "חָמוּץ",
+     "רָעֵב"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Full (after eating) (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שָׂבֵעַ</strong> = Full (after eating) (m)<br>♂ שָׂבֵעַ · ♀ שְׂבֵעָה",
+     "sentence": "תּוֹדָה, אֲנִי שָׂבֵעַ."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "I want to visit Grandpa. <em>(To visit)</em>",
+    "pre": "אֲנִי רוֹצֶה",
+    "post": "אֶת סַבָּא.",
+    "options": [
+     "לְהַזְמִין",
+     "שָׂם",
+     "לְבַקֵּר"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>To visit</strong>",
+    "feedback": {
+     "rule": "<strong>לְבַקֵּר</strong> = To visit<br>Infinitive (שֵׁם הַפּוֹעַל) · present: מְבַקֵּר",
+     "sentence": "אֲנִי רוֹצֶה לְבַקֵּר אֶת סַבָּא."
+    }
+   },
+   {
+    "en": "He puts the cake on the table. <em>(Puts (m))</em>",
+    "pre": "הוּא",
+    "post": "אֶת הָעוּגָה עַל הַשּׁוּלְחָן.",
+    "options": [
+     "שָׂם",
+     "מְקַבֵּל",
+     "לְכַבֵּד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Puts (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שָׂם</strong> = Puts (m)<br>♂ שָׂם · ♀ שָׂמָה<br>⚠️ שָׂם = puts · שָׁם = there",
+     "sentence": "הוּא שָׂם אֶת הָעוּגָה עַל הַשּׁוּלְחָן."
+    }
+   },
+   {
+    "en": "I want to invite you (m). <em>(To invite / To order)</em>",
+    "pre": "אֲנִי רוֹצֶה",
+    "post": "אוֹתְךָ.",
+    "options": [
+     "לְהַזְמִין",
+     "הֵבִיא",
+     "לְכַבֵּד"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>To invite / To order</strong>",
+    "feedback": {
+     "rule": "<strong>לְהַזְמִין</strong> = To invite / To order<br>Infinitive (שֵׁם הַפּוֹעַל) · present: מַזְמִין",
+     "sentence": "אֲנִי רוֹצֶה לְהַזְמִין אוֹתְךָ."
+    }
+   },
+   {
+    "en": "The guest brought a cake. <em>(Brought (m))</em>",
+    "pre": "הָאוֹרֵחַ",
+    "post": "עוּגָה.",
+    "options": [
+     "לְהַזְמִין",
+     "הֵבִיא",
+     "שָׂם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Brought (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הֵבִיא</strong> = Brought (m)<br>Past tense · ♂ הֵבִיא · ♀ הֵבִיאָה",
+     "sentence": "הָאוֹרֵחַ הֵבִיא עוּגָה."
+    }
+   },
+   {
+    "en": "I want to offer you (m) some cake. <em>(To offer (food) / To honor)</em>",
+    "pre": "אֲנִי רוֹצֶה",
+    "post": "אוֹתְךָ בְּעוּגָה.",
+    "options": [
+     "לְהַזְמִין",
+     "לְבַקֵּר",
+     "לְכַבֵּד"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>To offer (food) / To honor</strong>",
+    "feedback": {
+     "rule": "<strong>לְכַבֵּד</strong> = To offer (food) / To honor<br>Infinitive (שֵׁם הַפּוֹעַל)",
+     "sentence": "אֲנִי רוֹצֶה לְכַבֵּד אוֹתְךָ בְּעוּגָה."
+    }
+   },
+   {
+    "en": "He receives money. <em>(Receives / Gets (m))</em>",
+    "pre": "הוּא",
+    "post": "כֶּסֶף.",
+    "options": [
+     "מְקַבֵּל",
+     "לְכַבֵּד",
+     "לְהַזְמִין"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Receives / Gets (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְקַבֵּל</strong> = Receives / Gets (m)<br>♂ מְקַבֵּל · ♀ מְקַבֶּלֶת",
+     "sentence": "הוּא מְקַבֵּל כֶּסֶף."
+    }
+   },
+   {
+    "en": "Come here! <em>((To) here)</em>",
+    "pre": "בּוֹא",
+    "post": "!",
+    "options": [
+     "הֵנָּה",
+     "אוּלַי",
+     "עוּגָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>(To) here</strong>",
+    "feedback": {
+     "rule": "<strong>הֵנָּה</strong> = (To) here<br>⚠️ הֵנָּה = (to) here · הִנֵּה = here is (lesson 3)",
+     "sentence": "בּוֹא הֵנָּה!"
+    }
+   },
+   {
+    "en": "I am going with him. <em>(With him)</em>",
+    "pre": "אֲנִי הוֹלֵךְ",
+    "post": ".",
+    "options": [
+     "אִיתּוֹ",
+     "לְכַבֵּד",
+     "לְהַזְמִין"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>With him</strong>",
+    "feedback": {
+     "rule": "<strong>אִיתּוֹ</strong> = With him<br>אִיתִּי = with me · אִיתְּךָ = with you (m) · אִיתָּהּ = with her",
+     "sentence": "אֲנִי הוֹלֵךְ אִיתּוֹ."
+    }
+   },
+   {
+    "en": "Maybe tomorrow. <em>(Maybe)</em>",
+    "pre": "",
+    "post": "מָחָר.",
+    "options": [
+     "אוּלַי",
+     "הֵנָּה",
+     "אִיתּוֹ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Maybe</strong>",
+    "feedback": {
+     "rule": "<strong>אוּלַי</strong> = Maybe",
+     "sentence": "אוּלַי מָחָר."
+    }
+   },
+   {
+    "en": "There's no cake? Too bad! <em>(Too bad / What a pity)</em>",
+    "pre": "אֵין עוּגָה?",
+    "post": "!",
+    "options": [
+     "חֲבָל",
+     "קָרוֹב",
+     "מָתוֹק"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Too bad / What a pity</strong>",
+    "feedback": {
+     "rule": "<strong>חֲבָל</strong> = Too bad / What a pity",
+     "sentence": "אֵין עוּגָה? חֲבָל!"
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1278,7 +1728,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1525,7 +1975,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

@@ -808,401 +808,962 @@ footer{
 <script>
 const LESSON_N = 12;
 const LESSON_DATA = {
-"shiur12_ex1":{
-    id:"shiur12_ex1",next:"shiur12_ex2",
-    name:"\u05d1\u05b7\u05bc\u05de\u05b4\u05bc\u05e1\u05b0\u05e2\u05b8\u05d3\u05b8\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 12 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'מִסְעָדָה',
-    translit: 'mis-a-DA',
-    en: 'Restaurant',
-    example: 'תָּמָר מַזְמִינָה אֶת דָּן לְמִסְעָדָה יָפָה.',
-    exampleEn: 'Tamar invites Dan to a nice restaurant.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'בַּמִּסְעָדָה = at/in the restaurant (בְּ+הַ)\nלַמִּסְעָדָה = to the restaurant (לְ+הַ)\nמִסְעָדָה comes from סְעוּדָה = feast',
-    isReview: false
-  },
-  {
-    he: 'תַּפְרִיט',
-    translit: 'taf-RIT',
-    en: 'Menu',
-    example: 'דָּן מִסְתַּכֵּל עַל הַתַּפְרִיט וְלֹא מֵבִין כְּלוּם.',
-    exampleEn: 'Dan looks at the menu and understands nothing.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'מָנָה',
-    translit: 'ma-NA',
-    en: 'Dish / Course / Portion',
-    example: 'תָּמָר מַזְמִינָה מָנָה רִאשׁוֹנָה וּמָנָה עִיקָרִית.',
-    exampleEn: 'Tamar orders a starter and a main course.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'מָנָה רִאשׁוֹנָה = starter (first course)\nמָנָה עִיקָרִית = main course\nמָנָה אַחֲרוֹנָה = dessert (last course)',
-    isReview: false
-  },
-  {
-    he: 'תֵּאָבוֹן',
-    translit: 'te-a-VON',
-    en: 'Appetite',
-    example: 'בְּתֵאָבוֹן! — תּוֹדָה, גַּם לְךָ!',
-    exampleEn: 'Bon appetit! — Thank you, to you too!',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'בְּתֵאָבוֹן! = bon appetit! (said before eating)\nLit. "with appetite"\nThe standard blessing before meals in Israel',
-    isReview: false
-  },
-  {
-    he: 'מָרָק',
-    translit: 'ma-RAK',
-    en: 'Soup',
-    example: 'דָּן מַזְמִין מָרָק עוֹף כְּמָנָה רִאשׁוֹנָה.',
-    exampleEn: 'Dan orders chicken soup as a starter.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'דָּג',
-    translit: 'dag',
-    en: 'Fish',
-    example: 'תָּמָר אוֹהֶבֶת דָּג עִם יְרָקוֹת.',
-    exampleEn: 'Tamar likes fish with vegetables.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'דָּג (m.sg) · דָּגִים (m.pl)\nדַּג יָם = sea fish\nCommon in Israeli restaurants: דָּג בַּתַּנּוּר = baked fish',
-    isReview: false
-  },
-  {
-    he: 'יָם',
-    translit: 'yam',
-    en: 'Sea',
-    example: 'הַמִּסְעָדָה הַזֹּאת נִמְצֵאת לְיַד הַיָּם.',
-    exampleEn: 'This restaurant is located near the sea.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'שֶׁלִּי',
-    translit: 'she-LI',
-    en: 'Mine / My (possession)',
-    example: 'הַתַּפְרִיט שֶׁלִּי — אֶפְשָׁר לִרְאוֹת?',
-    exampleEn: 'My menu — may I see it?',
-    pos: 'particle',
-    gender: null,
-    tip: 'שֶׁל = of/belonging to + pronoun suffix:\nשֶׁלִּי (mine) · שֶׁלְּךָ (yours m) · שֶׁלָּךְ (yours f)\nשֶׁלּוֹ (his) · שֶׁלָּהּ (hers) · שֶׁלָּנוּ (ours)\nHaShulchan sheli = my table\nHaMana sheli = my dish',
-    isReview: false
-  },
-  {
-    he: 'שֶׁלּוֹ / שֶׁלָּהּ',
-    translit: 'she-LO / she-LA',
-    en: 'His / Hers',
-    example: 'הַמָּנָה שֶׁלּוֹ — מָרָק. הַמָּנָה שֶׁלָּהּ — דָּג.',
-    exampleEn: 'His dish is soup. Her dish is fish.',
-    pos: 'particle',
-    gender: null,
-    tip: 'noun + שֶׁלּ + pronoun = possession\nהַסֵּפֶר שֶׁלִּי = my book\nהַסֵּפֶר שֶׁלּוֹ = his book\nSame word, suffix changes!',
-    isReview: false
-  },
-  {
-    he: 'שֶׁלְּךָ / שֶׁלָּךְ',
-    translit: 'shel-KHA / she-LAKH',
-    en: 'Yours (m) / Yours (f)',
-    example: 'הַחֶשְׁבּוֹן שֶׁלְּךָ — עֶשְׂרִים שֶׁקֶל. שֶׁלָּךְ — שְׁלוֹשִׁים.',
-    exampleEn: 'Your (m) bill is 20 shekels. Yours (f) is 30.',
-    pos: 'particle',
-    gender: null,
-    tip: 'Like לְךָ/לָךְ (to you m/f), the possession works the same:\nשֶׁלְּךָ = yours (m) · שֶׁלָּךְ = yours (f)\nVowel under שֶׁלּ changes: לְ (shva) = m · לָ (kamatz) = f',
-    isReview: false
-  },
-  {
-    he: 'שֶׁלָּנוּ',
-    translit: 'she-LA-nu',
-    en: 'Ours',
-    example: 'הַשּׁוּלְחָן שֶׁלָּנוּ — בְּבַקָּשָׁה, בְּפִנָּה.',
-    exampleEn: 'Our table — please, in the corner.',
-    pos: 'particle',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'הָיָה',
-    translit: 'ha-YA',
-    en: 'Was (m)',
-    example: 'הָאוֹכֶל הָיָה מְצוּיָּן!',
-    exampleEn: 'The food was excellent!',
-    pos: 'verb',
-    gender: 'M',
-    tip: '⚠️ First past tense verb! הָיָה = was (m)\nFull past of לִהְיוֹת (to be):\nהָיִיתִי (I was) · הָיָה (he was) · הָיְתָה (she was)\nהָיִינוּ (we were) · הָיוּ (they were)\nThis pattern is the key to ALL past tense verbs!',
-    isReview: false
-  },
-  {
-    he: 'הָיְתָה',
-    translit: 'hay-TA',
-    en: 'Was (f)',
-    example: 'הַמָּנָה הָיְתָה טְעִימָה מְאוֹד.',
-    exampleEn: 'The dish was very tasty.',
-    pos: 'verb',
-    gender: 'F',
-    tip: '♂ הָיָה · ♀ הָיְתָה\nThe ת suffix marks feminine past tense.\nYou will see this pattern in EVERY verb:\nכָּתַב (he wrote) · כָּתְבָה (she wrote)',
-    isReview: false
-  },
-  {
-    he: 'הָיִיתִי',
-    translit: 'ha-YI-ti',
-    en: 'I was',
-    example: 'הָיִיתִי בַּמִּסְעָדָה הַזֹּאת אֶתְמוֹל.',
-    exampleEn: 'I was at this restaurant yesterday.',
-    pos: 'verb',
-    gender: null,
-    tip: 'הָיִיתִי = I was (m or f speaker)\nתִּי suffix = I (first person past)\nThis suffix appears in ALL verbs:\nאָכַלְתִּי = I ate · שָׁתִיתִי = I drank · כָּתַבְתִּי = I wrote',
-    isReview: false
-  },
-  {
-    he: 'מֵבִין',
-    translit: 'me-VIN',
-    en: 'Understands (m)',
-    example: 'דָּן לֹא מֵבִין אֶת הַתַּפְרִיט. תָּמָר עוֹזֶרֶת לוֹ.',
-    exampleEn: 'Dan does not understand the menu. Tamar helps him.',
-    pos: 'verb',
-    gender: 'M',
-    tip: '♂ מֵבִין · ♀ מְבִינָה · pl מְבִינִים\nHif\'il from root בין = discern/understand\nלְהָבִין = to understand (infinitive)',
-    isReview: false
-  },
-  {
-    he: 'מְצוּיָּן',
-    translit: 'me-tzu-YAN',
-    en: 'Excellent',
-    example: 'הַמָּרָק הָיָה מְצוּיָּן!',
-    exampleEn: 'The soup was excellent!',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'מְצוּיָּן (m) · מְצוּיֶּנֶת (f) · מְצוּיָּנִים (m.pl)\nAlso used as a grade: מְצוּיָּן = A/100\nIn school: ציון מְצוּיָּן = excellent grade',
-    isReview: false
-  },
-  {
-    he: 'אַחֲרוֹן',
-    translit: 'a-kha-RON',
-    en: 'Last / Final (m)',
-    example: 'מָנָה אַחֲרוֹנָה — עוּגָה בְּשׁוֹקוֹלָד!',
-    exampleEn: 'Dessert (last course) — chocolate cake!',
-    pos: 'adj',
-    gender: 'M',
-    tip: '♂ אַחֲרוֹן · ♀ אַחֲרוֹנָה\nמָנָה אַחֲרוֹנָה = dessert (lit. last dish)\nלָרִאשׁוֹנָה / לָאַחֲרוֹנָה = for the first/last time',
-    isReview: false
-  }
-]
-  },
-  "shiur12_ex2":{
-    id:"shiur12_ex2",next:"shiur12_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 12 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'הָיָה',
-    translit: 'ha-YA',
-    correct: 'Was (m)',
-    options: ['Was (m)', 'Was (f)', 'I was', 'Is'],
-    example: 'הָאוֹכֶל הָיָה מְצוּיָּן.',
-    hint: 'First past tense — ♂ הָיָה · ♀ הָיְתָה'
-  },
-  {
-    he: 'הָיִיתִי',
-    translit: 'ha-YI-ti',
-    correct: 'I was',
-    options: ['I was', 'He was', 'She was', 'We were'],
-    example: 'הָיִיתִי בַּמִּסְעָדָה אֶתְמוֹל.',
-    hint: 'תִּי suffix = I (first person past) — same in ALL verbs'
-  },
-  {
-    he: 'שֶׁלִּי',
-    translit: 'she-LI',
-    correct: 'Mine / My',
-    options: ['Mine / My', 'Yours (m)', 'His', 'Hers'],
-    example: 'הַמָּנָה שֶׁלִּי — דָּג.',
-    hint: 'noun + שֶׁלִּי = my noun. Same לִי as indirect object!'
-  },
-  {
-    he: 'שֶׁלּוֹ',
-    translit: 'she-LO',
-    correct: 'His',
-    options: ['His', 'Hers', 'Mine', 'Yours (m)'],
-    example: 'הַחֶשְׁבּוֹן שֶׁלּוֹ — עֶשְׂרִים שֶׁקֶל.',
-    hint: 'שֶׁלּוֹ (his) · שֶׁלָּהּ (hers) — same as לוֹ/לָהּ!'
-  },
-  {
-    he: 'תֵּאָבוֹן',
-    translit: 'te-a-VON',
-    correct: 'Appetite',
-    options: ['Appetite', 'Menu', 'Dish', 'Restaurant'],
-    example: 'בְּתֵאָבוֹן!',
-    hint: 'Said before eating — the Israeli bon appetit'
-  },
-  {
-    he: 'מֵבִין',
-    translit: 'me-VIN',
-    correct: 'Understands (m)',
-    options: ['Understands (m)', 'Explains (m)', 'Reads (m)', 'Hears (m)'],
-    example: 'דָּן לֹא מֵבִין עִבְרִית עֲדַיִן.',
-    hint: 'Hif\'il from root בין · ♀ מְבִינָה'
-  },
-  {
-    he: 'הָיְתָה',
-    translit: 'hay-TA',
-    correct: 'Was (f)',
-    options: ['Was (f)', 'Was (m)', 'I was', 'They were'],
-    example: 'הַמָּנָה הָיְתָה טְעִימָה.',
-    hint: '♀ past tense of לִהְיוֹת — ת suffix marks feminine'
-  },
-  {
-    he: 'מְצוּיָּן',
-    translit: 'me-tzu-YAN',
-    correct: 'Excellent',
-    options: ['Excellent', 'Good', 'Tasty', 'Beautiful'],
-    example: 'הַמָּרָק מְצוּיָּן!',
-    hint: 'Also used for school grades: מְצוּיָּן = A'
-  },
-  {
-    he: 'מָנָה אַחֲרוֹנָה',
-    translit: 'ma-NA a-kha-RO-na',
-    correct: 'Dessert (last course)',
-    options: ['Dessert (last course)', 'First course', 'Main course', 'Side dish'],
-    example: 'מָה יֵשׁ לְמָנָה אַחֲרוֹנָה?',
-    hint: 'אַחֲרוֹן = last · so מָנָה אַחֲרוֹנָה = last dish'
-  },
-  {
-    he: 'שֶׁלָּנוּ',
-    translit: 'she-LA-nu',
-    correct: 'Ours',
-    options: ['Ours', 'Yours (m.pl)', 'Theirs', 'Mine'],
-    example: 'הַשּׁוּלְחָן שֶׁלָּנוּ — שָׁם.',
-    hint: 'נוּ suffix = us/our — like לָנוּ (to us)'
-  }
-]
-  },
-  "shiur12_ex3":{
-    id:"shiur12_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 12 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'This menu is <em>mine</em>.',
-    pre: 'הַתַּפְרִיט הַזֶּה',
-    post: '.',
-    options: ['שֶׁלּוֹ', 'שֶׁלָּהּ', 'שֶׁלִּי'],
-    correct: 2,
-    hint: 'I own it → <strong>שֶׁלִּי</strong>',
-    feedback: {
-      rule: 'הַתַּפְרִיט הַזֶּה <strong>שֶׁלִּי</strong> = This menu is mine.<br>noun + שֶׁל + pronoun = possession<br>שֶׁלִּי · שֶׁלְּךָ · שֶׁלּוֹ · שֶׁלָּהּ · שֶׁלָּנוּ',
-      sentence: 'הַתַּפְרִיט הַזֶּה שֶׁלִּי.'
+ "shiur12_ex1": {
+  "id": "shiur12_ex1",
+  "next": "shiur12_ex2",
+  "name": "מָה לַעֲשׂוֹת? / בַּמִּסְעָדָה",
+  "pill": "שיעור 12 · תרגיל 1",
+  "cards": [
+   {
+    "he": "מִסְעָדָה",
+    "translit": "mis-a-DA",
+    "en": "Restaurant",
+    "example": "זֹאת מִסְעָדָה טוֹבָה.",
+    "exampleEn": "This is a good restaurant.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "תַּפְרִיט",
+    "translit": "taf-RIT",
+    "en": "Menu",
+    "example": "תַּפְרִיט, בְּבַקָּשָׁה.",
+    "exampleEn": "A menu, please.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מָנָה",
+    "translit": "ma-NA",
+    "en": "Portion / Dish / Course",
+    "example": "מָנָה רִאשׁוֹנָה.",
+    "exampleEn": "First course (starter).",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "מָנָה עִיקָּרִית = main course · מָנָה אַחֲרוֹנָה = dessert",
+    "isReview": false
+   },
+   {
+    "he": "תֵּיאָבוֹן",
+    "translit": "te-a-VON",
+    "en": "Appetite",
+    "example": "בְּתֵיאָבוֹן!",
+    "exampleEn": "Enjoy your meal!",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "בְּתֵיאָבוֹן = bon appétit",
+    "isReview": false
+   },
+   {
+    "he": "מָרָק",
+    "translit": "ma-RAK",
+    "en": "Soup",
+    "example": "מָרָק חַם.",
+    "exampleEn": "Hot soup.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "דָּג",
+    "translit": "dag",
+    "en": "Fish",
+    "example": "אֲנִי רוֹצֶה דָּג.",
+    "exampleEn": "I want fish.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עַגְבָנִיָּה",
+    "translit": "ag-va-ni-YA",
+    "en": "Tomato",
+    "example": "עַגְבָנִיָּה אַחַת.",
+    "exampleEn": "One tomato.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "plural: עַגְבָנִיּוֹת",
+    "isReview": false
+   },
+   {
+    "he": "יְרָקוֹת",
+    "translit": "ye-ra-KOT",
+    "en": "Vegetables",
+    "example": "אֲנִי אוֹהֵב יְרָקוֹת.",
+    "exampleEn": "I like vegetables.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "singular: יָרָק",
+    "isReview": false
+   },
+   {
+    "he": "פֵּירוֹת",
+    "translit": "pe-ROT",
+    "en": "Fruit (plural)",
+    "example": "יֵשׁ פֵּירוֹת?",
+    "exampleEn": "Is there fruit?",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "singular: פְּרִי",
+    "isReview": false
+   },
+   {
+    "he": "יָם",
+    "translit": "yam",
+    "en": "Sea",
+    "example": "הַמִּסְעָדָה עַל יַד הַיָּם.",
+    "exampleEn": "The restaurant is next to the sea.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מַיִם",
+    "translit": "MA-yim",
+    "en": "Water",
+    "example": "מַיִם קָרִים, בְּבַקָּשָׁה.",
+    "exampleEn": "Cold water, please.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "מַיִם is always plural: מַיִם קָרִים",
+    "isReview": false
+   },
+   {
+    "he": "מְצוּיָּן",
+    "translit": "me-tsu-YAN",
+    "en": "Excellent (m)",
+    "example": "הָאוֹכֶל מְצוּיָּן!",
+    "exampleEn": "The food is excellent!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ מְצוּיָּן · ♀ מְצוּיֶּנֶת",
+    "isReview": false
+   },
+   {
+    "he": "קָשֶׁה",
+    "translit": "ka-SHE",
+    "en": "Hard / Difficult (m)",
+    "example": "זֶה לֹא קָשֶׁה.",
+    "exampleEn": "It is not difficult.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ קָשֶׁה · ♀ קָשָׁה",
+    "isReview": false
+   },
+   {
+    "he": "חַי",
+    "translit": "khai",
+    "en": "Alive / Living (m)",
+    "example": "הַדָּג חַי!",
+    "exampleEn": "The fish is alive!",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ חַי · ♀ חַיָּה",
+    "isReview": false
+   },
+   {
+    "he": "מֵבִין",
+    "translit": "me-VIN",
+    "en": "Understands (m)",
+    "example": "אַתָּה מֵבִין עִבְרִית?",
+    "exampleEn": "Do you (m) understand Hebrew?",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מֵבִין · ♀ מְבִינָה",
+    "isReview": false
+   },
+   {
+    "he": "מְשׂוֹחֵחַ",
+    "translit": "me-so-KHE-akh",
+    "en": "Converses / Chats (m)",
+    "example": "דָּן מְשׂוֹחֵחַ עִם הַמֶּלְצַר.",
+    "exampleEn": "Dan chats with the waiter.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ מְשׂוֹחֵחַ · ♀ מְשׂוֹחַחַת",
+    "isReview": false
+   },
+   {
+    "he": "לְהַגִּיד",
+    "translit": "le-ha-GID",
+    "en": "To say / To tell",
+    "example": "מָה אֲנִי צָרִיךְ לְהַגִּיד?",
+    "exampleEn": "What do I need to say?",
+    "pos": "verb",
+    "gender": null,
+    "tip": "Infinitive (שֵׁם הַפּוֹעַל)\nPresent tense: אוֹמֵר (lesson 3)",
+    "isReview": false
+   },
+   {
+    "he": "הָיָה",
+    "translit": "ha-YA",
+    "en": "Was / There was (m)",
+    "example": "הָאוֹכֶל הָיָה טוֹב.",
+    "exampleEn": "The food was good.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ הָיָה · ♀ הָיְתָה",
+    "isReview": false
+   },
+   {
+    "he": "אַחֲרוֹן",
+    "translit": "a-kha-RON",
+    "en": "Last (m)",
+    "example": "מִי אַחֲרוֹן?",
+    "exampleEn": "Who is last (in line)?",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ אַחֲרוֹן · ♀ אַחֲרוֹנָה\nמִי אַחֲרוֹן? = what you ask when joining a line in Israel",
+    "isReview": false
+   },
+   {
+    "he": "אֶתְמוֹל",
+    "translit": "et-MOL",
+    "en": "Yesterday",
+    "example": "אֶתְמוֹל הוּא הָיָה בְּמִסְעָדָה.",
+    "exampleEn": "Yesterday he was at a restaurant.",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שֶׁל",
+    "translit": "shel",
+    "en": "Of / Belonging to",
+    "example": "הַתַּפְרִיט שֶׁל הַמִּסְעָדָה.",
+    "exampleEn": "The restaurant's menu.",
+    "pos": "prep",
+    "gender": null,
+    "tip": "שֶׁלִּי = mine · שֶׁלְּךָ = yours (m)",
+    "isReview": false
+   },
+   {
+    "he": "אֵיךְ",
+    "translit": "eikh",
+    "en": "How?",
+    "example": "אֵיךְ הָאוֹכֶל?",
+    "exampleEn": "How is the food?",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "כָּךְ",
+    "translit": "kakh",
+    "en": "So / Like this",
+    "example": "כָּךְ אוֹמְרִים בְּעִבְרִית.",
+    "exampleEn": "This is how you say it in Hebrew.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "Also in the book list: אַחַר כָּךְ = afterwards (lesson 6)",
+    "isReview": false
+   },
+   {
+    "he": "טָרִי",
+    "translit": "ta-RI",
+    "en": "Fresh (m)",
+    "example": "דָּג טָרִי.",
+    "exampleEn": "Fresh fish.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ טָרִי · ♀ טְרִיָּה\nFrom the book list of lesson 12",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur12_ex2": {
+  "id": "shiur12_ex2",
+  "next": "shiur12_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 12 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "מִסְעָדָה",
+    "translit": "mis-a-DA",
+    "correct": "Restaurant",
+    "options": [
+     "Restaurant",
+     "Tomato",
+     "Sea",
+     "Soup"
+    ],
+    "example": "זֹאת מִסְעָדָה טוֹבָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "תַּפְרִיט",
+    "translit": "taf-RIT",
+    "correct": "Menu",
+    "options": [
+     "Menu",
+     "Fruit (plural)",
+     "Fish",
+     "Restaurant"
+    ],
+    "example": "תַּפְרִיט, בְּבַקָּשָׁה.",
+    "hint": "noun"
+   },
+   {
+    "he": "מָנָה",
+    "translit": "ma-NA",
+    "correct": "Portion / Dish / Course",
+    "options": [
+     "Portion / Dish / Course",
+     "Menu",
+     "Vegetables",
+     "Sea"
+    ],
+    "example": "מָנָה רִאשׁוֹנָה.",
+    "hint": "מָנָה עִיקָּרִית = main course · מָנָה אַחֲרוֹנָה = dessert"
+   },
+   {
+    "he": "תֵּיאָבוֹן",
+    "translit": "te-a-VON",
+    "correct": "Appetite",
+    "options": [
+     "Appetite",
+     "Sea",
+     "Vegetables",
+     "Soup"
+    ],
+    "example": "בְּתֵיאָבוֹן!",
+    "hint": "בְּתֵיאָבוֹן = bon appétit"
+   },
+   {
+    "he": "מָרָק",
+    "translit": "ma-RAK",
+    "correct": "Soup",
+    "options": [
+     "Soup",
+     "Sea",
+     "Vegetables",
+     "Portion / Dish / Course"
+    ],
+    "example": "מָרָק חַם.",
+    "hint": "noun"
+   },
+   {
+    "he": "דָּג",
+    "translit": "dag",
+    "correct": "Fish",
+    "options": [
+     "Fish",
+     "Restaurant",
+     "Sea",
+     "Appetite"
+    ],
+    "example": "אֲנִי רוֹצֶה דָּג.",
+    "hint": "noun"
+   },
+   {
+    "he": "עַגְבָנִיָּה",
+    "translit": "ag-va-ni-YA",
+    "correct": "Tomato",
+    "options": [
+     "Tomato",
+     "Menu",
+     "Fruit (plural)",
+     "Restaurant"
+    ],
+    "example": "עַגְבָנִיָּה אַחַת.",
+    "hint": "plural: עַגְבָנִיּוֹת"
+   },
+   {
+    "he": "יְרָקוֹת",
+    "translit": "ye-ra-KOT",
+    "correct": "Vegetables",
+    "options": [
+     "Vegetables",
+     "Water",
+     "Appetite",
+     "Sea"
+    ],
+    "example": "אֲנִי אוֹהֵב יְרָקוֹת.",
+    "hint": "singular: יָרָק"
+   },
+   {
+    "he": "פֵּירוֹת",
+    "translit": "pe-ROT",
+    "correct": "Fruit (plural)",
+    "options": [
+     "Fruit (plural)",
+     "Sea",
+     "Fish",
+     "Vegetables"
+    ],
+    "example": "יֵשׁ פֵּירוֹת?",
+    "hint": "singular: פְּרִי"
+   },
+   {
+    "he": "יָם",
+    "translit": "yam",
+    "correct": "Sea",
+    "options": [
+     "Sea",
+     "Portion / Dish / Course",
+     "Soup",
+     "Vegetables"
+    ],
+    "example": "הַמִּסְעָדָה עַל יַד הַיָּם.",
+    "hint": "noun"
+   },
+   {
+    "he": "מַיִם",
+    "translit": "MA-yim",
+    "correct": "Water",
+    "options": [
+     "Water",
+     "Menu",
+     "Tomato",
+     "Portion / Dish / Course"
+    ],
+    "example": "מַיִם קָרִים, בְּבַקָּשָׁה.",
+    "hint": "מַיִם is always plural: מַיִם קָרִים"
+   },
+   {
+    "he": "מְצוּיָּן",
+    "translit": "me-tsu-YAN",
+    "correct": "Excellent (m)",
+    "options": [
+     "Excellent (m)",
+     "Alive / Living (m)",
+     "Hard / Difficult (m)",
+     "Fresh (m)"
+    ],
+    "example": "הָאוֹכֶל מְצוּיָּן!",
+    "hint": "♂ מְצוּיָּן · ♀ מְצוּיֶּנֶת"
+   },
+   {
+    "he": "קָשֶׁה",
+    "translit": "ka-SHE",
+    "correct": "Hard / Difficult (m)",
+    "options": [
+     "Hard / Difficult (m)",
+     "Excellent (m)",
+     "Alive / Living (m)",
+     "Fresh (m)"
+    ],
+    "example": "זֶה לֹא קָשֶׁה.",
+    "hint": "♂ קָשֶׁה · ♀ קָשָׁה"
+   },
+   {
+    "he": "חַי",
+    "translit": "khai",
+    "correct": "Alive / Living (m)",
+    "options": [
+     "Alive / Living (m)",
+     "Fresh (m)",
+     "Last (m)",
+     "Excellent (m)"
+    ],
+    "example": "הַדָּג חַי!",
+    "hint": "♂ חַי · ♀ חַיָּה"
+   },
+   {
+    "he": "מֵבִין",
+    "translit": "me-VIN",
+    "correct": "Understands (m)",
+    "options": [
+     "Understands (m)",
+     "Was / There was (m)",
+     "Converses / Chats (m)",
+     "To say / To tell"
+    ],
+    "example": "אַתָּה מֵבִין עִבְרִית?",
+    "hint": "♂ מֵבִין · ♀ מְבִינָה"
+   },
+   {
+    "he": "מְשׂוֹחֵחַ",
+    "translit": "me-so-KHE-akh",
+    "correct": "Converses / Chats (m)",
+    "options": [
+     "Converses / Chats (m)",
+     "Understands (m)",
+     "To say / To tell",
+     "Was / There was (m)"
+    ],
+    "example": "דָּן מְשׂוֹחֵחַ עִם הַמֶּלְצַר.",
+    "hint": "♂ מְשׂוֹחֵחַ · ♀ מְשׂוֹחַחַת"
+   },
+   {
+    "he": "לְהַגִּיד",
+    "translit": "le-ha-GID",
+    "correct": "To say / To tell",
+    "options": [
+     "To say / To tell",
+     "Was / There was (m)",
+     "Understands (m)",
+     "Converses / Chats (m)"
+    ],
+    "example": "מָה אֲנִי צָרִיךְ לְהַגִּיד?",
+    "hint": "Infinitive (שֵׁם הַפּוֹעַל)"
+   },
+   {
+    "he": "הָיָה",
+    "translit": "ha-YA",
+    "correct": "Was / There was (m)",
+    "options": [
+     "Was / There was (m)",
+     "Converses / Chats (m)",
+     "To say / To tell",
+     "Understands (m)"
+    ],
+    "example": "הָאוֹכֶל הָיָה טוֹב.",
+    "hint": "♂ הָיָה · ♀ הָיְתָה"
+   },
+   {
+    "he": "אַחֲרוֹן",
+    "translit": "a-kha-RON",
+    "correct": "Last (m)",
+    "options": [
+     "Last (m)",
+     "Alive / Living (m)",
+     "Hard / Difficult (m)",
+     "Excellent (m)"
+    ],
+    "example": "מִי אַחֲרוֹן?",
+    "hint": "♂ אַחֲרוֹן · ♀ אַחֲרוֹנָה"
+   },
+   {
+    "he": "אֶתְמוֹל",
+    "translit": "et-MOL",
+    "correct": "Yesterday",
+    "options": [
+     "Yesterday",
+     "How?",
+     "So / Like this",
+     "Why?"
+    ],
+    "example": "אֶתְמוֹל הוּא הָיָה בְּמִסְעָדָה.",
+    "hint": "adv"
+   },
+   {
+    "he": "שֶׁל",
+    "translit": "shel",
+    "correct": "Of / Belonging to",
+    "options": [
+     "Of / Belonging to",
+     "On / About",
+     "To me / For me",
+     "To you / For you (m)"
+    ],
+    "example": "הַתַּפְרִיט שֶׁל הַמִּסְעָדָה.",
+    "hint": "שֶׁלִּי = mine · שֶׁלְּךָ = yours (m)"
+   },
+   {
+    "he": "אֵיךְ",
+    "translit": "eikh",
+    "correct": "How?",
+    "options": [
+     "How?",
+     "Yesterday",
+     "So / Like this",
+     "How many / How much"
+    ],
+    "example": "אֵיךְ הָאוֹכֶל?",
+    "hint": "adv"
+   },
+   {
+    "he": "כָּךְ",
+    "translit": "kakh",
+    "correct": "So / Like this",
+    "options": [
+     "So / Like this",
+     "How?",
+     "Yesterday",
+     "Less / Minus"
+    ],
+    "example": "כָּךְ אוֹמְרִים בְּעִבְרִית.",
+    "hint": "Also in the book list: אַחַר כָּךְ = afterwards (lesson 6)"
+   },
+   {
+    "he": "טָרִי",
+    "translit": "ta-RI",
+    "correct": "Fresh (m)",
+    "options": [
+     "Fresh (m)",
+     "Last (m)",
+     "Alive / Living (m)",
+     "Excellent (m)"
+    ],
+    "example": "דָּג טָרִי.",
+    "hint": "♂ טָרִי · ♀ טְרִיָּה"
+   }
+  ]
+ },
+ "shiur12_ex3": {
+  "id": "shiur12_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 12 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "This is a good restaurant. <em>(Restaurant)</em>",
+    "pre": "זֹאת",
+    "post": "טוֹבָה.",
+    "options": [
+     "עַגְבָנִיָּה",
+     "מִסְעָדָה",
+     "מָרָק"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Restaurant</strong>",
+    "feedback": {
+     "rule": "<strong>מִסְעָדָה</strong> = Restaurant",
+     "sentence": "זֹאת מִסְעָדָה טוֹבָה."
     }
-  },
-  {
-    en: 'The soup is <em>his</em>. The fish is <em>hers</em>.',
-    pre: 'הַמָּרָק',
-    post: '— הַדָּג שֶׁלָּהּ.',
-    options: ['שֶׁלִּי', 'שֶׁלּוֹ', 'שֶׁלָּנוּ'],
-    correct: 1,
-    hint: 'Soup belongs to him → <strong>שֶׁלּוֹ</strong>',
-    feedback: {
-      rule: 'הַמָּרָק <strong>שֶׁלּוֹ</strong> — הַדָּג שֶׁלָּהּ.<br>שֶׁלּוֹ = his · שֶׁלָּהּ = hers<br>Mirror of indirect object: לוֹ/לָהּ → שֶׁלּוֹ/שֶׁלָּהּ',
-      sentence: 'הַמָּרָק שֶׁלּוֹ — הַדָּג שֶׁלָּהּ.'
+   },
+   {
+    "en": "A menu, please. <em>(Menu)</em>",
+    "pre": "",
+    "post": ", בְּבַקָּשָׁה.",
+    "options": [
+     "תַּפְרִיט",
+     "מִסְעָדָה",
+     "יְרָקוֹת"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Menu</strong>",
+    "feedback": {
+     "rule": "<strong>תַּפְרִיט</strong> = Menu",
+     "sentence": "תַּפְרִיט, בְּבַקָּשָׁה."
     }
-  },
-  {
-    en: 'The food <em>was</em> excellent.',
-    pre: 'הָאוֹכֶל',
-    post: 'מְצוּיָּן.',
-    options: ['הוּא', 'הָיְתָה', 'הָיָה'],
-    correct: 2,
-    hint: 'הָאוֹכֶל = masculine, past → <strong>הָיָה</strong>',
-    feedback: {
-      rule: 'הָאוֹכֶל <strong>הָיָה</strong> מְצוּיָּן = The food was excellent.<br>הָאוֹכֶל is masculine → <strong>הָיָה</strong> (m)<br>♂ הָיָה · ♀ הָיְתָה<br>Present: הָאוֹכֶל טוֹב · Past: הָאוֹכֶל הָיָה טוֹב',
-      sentence: 'הָאוֹכֶל הָיָה מְצוּיָּן.'
+   },
+   {
+    "en": "First course (starter). <em>(Portion / Dish / Course)</em>",
+    "pre": "",
+    "post": "רִאשׁוֹנָה.",
+    "options": [
+     "יְרָקוֹת",
+     "מָנָה",
+     "דָּג"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Portion / Dish / Course</strong>",
+    "feedback": {
+     "rule": "<strong>מָנָה</strong> = Portion / Dish / Course<br>מָנָה עִיקָּרִית = main course · מָנָה אַחֲרוֹנָה = dessert",
+     "sentence": "מָנָה רִאשׁוֹנָה."
     }
-  },
-  {
-    en: 'The dish <em>was</em> very tasty.',
-    pre: 'הַמָּנָה',
-    post: 'טְעִימָה מְאוֹד.',
-    options: ['הָיָה', 'הָיִיתִי', 'הָיְתָה'],
-    correct: 2,
-    hint: 'הַמָּנָה = feminine, past → <strong>הָיְתָה</strong>',
-    feedback: {
-      rule: 'הַמָּנָה <strong>הָיְתָה</strong> טְעִימָה = The dish was tasty.<br>הַמָּנָה is feminine → <strong>הָיְתָה</strong> (f)<br>This ת marks feminine past — you will see it in ALL verbs:<br>כָּתַב (he wrote) → כָּתְבָה (she wrote)',
-      sentence: 'הַמָּנָה הָיְתָה טְעִימָה מְאוֹד.'
+   },
+   {
+    "en": "Hot soup. <em>(Soup)</em>",
+    "pre": "",
+    "post": "חַם.",
+    "options": [
+     "מָרָק",
+     "דָּג",
+     "מַיִם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Soup</strong>",
+    "feedback": {
+     "rule": "<strong>מָרָק</strong> = Soup",
+     "sentence": "מָרָק חַם."
     }
-  },
-  {
-    en: '<em>I was</em> at this restaurant yesterday.',
-    pre: '',
-    post: 'בַּמִּסְעָדָה הַזֹּאת אֶתְמוֹל.',
-    options: ['הָיָה', 'הָיוּ', 'הָיִיתִי'],
-    correct: 2,
-    hint: 'I (speaker) was there → <strong>הָיִיתִי</strong>',
-    feedback: {
-      rule: '<strong>הָיִיתִי</strong> בַּמִּסְעָדָה = I was at the restaurant.<br>תִּי suffix = first person past (I). Same in ALL verbs:<br>אָכַלְתִּי = I ate · שָׁתִיתִי = I drank · כָּתַבְתִּי = I wrote',
-      sentence: 'הָיִיתִי בַּמִּסְעָדָה הַזֹּאת אֶתְמוֹל.'
+   },
+   {
+    "en": "I want fish. <em>(Fish)</em>",
+    "pre": "אֲנִי רוֹצֶה",
+    "post": ".",
+    "options": [
+     "תַּפְרִיט",
+     "יְרָקוֹת",
+     "דָּג"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Fish</strong>",
+    "feedback": {
+     "rule": "<strong>דָּג</strong> = Fish",
+     "sentence": "אֲנִי רוֹצֶה דָּג."
     }
-  },
-  {
-    en: 'Dan does not <em>understand</em> the menu.',
-    pre: 'דָּן לֹא',
-    post: 'אֶת הַתַּפְרִיט.',
-    options: ['מְבִינָה', 'יוֹדַעַת', 'מֵבִין'],
-    correct: 2,
-    hint: 'Dan = male → <strong>מֵבִין</strong>',
-    feedback: {
-      rule: 'דָּן לֹא <strong>מֵבִין</strong> אֶת הַתַּפְרִיט.<br>♂ מֵבִין · ♀ מְבִינָה<br>Hif\\\'il from בין = to understand',
-      sentence: 'דָּן לֹא מֵבִין אֶת הַתַּפְרִיט.'
+   },
+   {
+    "en": "One tomato. <em>(Tomato)</em>",
+    "pre": "",
+    "post": "אַחַת.",
+    "options": [
+     "מַיִם",
+     "יְרָקוֹת",
+     "עַגְבָנִיָּה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Tomato</strong>",
+    "feedback": {
+     "rule": "<strong>עַגְבָנִיָּה</strong> = Tomato<br>plural: עַגְבָנִיּוֹת",
+     "sentence": "עַגְבָנִיָּה אַחַת."
     }
-  },
-  {
-    en: 'Our table is in the corner.',
-    pre: 'הַשּׁוּלְחָן',
-    post: 'בַּפִּנָּה.',
-    options: ['שֶׁלִּי', 'שֶׁלְּךָ', 'שֶׁלָּנוּ'],
-    correct: 2,
-    hint: '"our" table — we own it → <strong>שֶׁלָּנוּ</strong>',
-    feedback: {
-      rule: 'הַשּׁוּלְחָן <strong>שֶׁלָּנוּ</strong> = Our table.<br>נוּ suffix = us/our (like לָנוּ = to us)<br>Full table: שֶׁלִּי · שֶׁלְּךָ · שֶׁלָּךְ · שֶׁלּוֹ · שֶׁלָּהּ · שֶׁלָּנוּ',
-      sentence: 'הַשּׁוּלְחָן שֶׁלָּנוּ בַּפִּנָּה.'
+   },
+   {
+    "en": "I like vegetables. <em>(Vegetables)</em>",
+    "pre": "אֲנִי אוֹהֵב",
+    "post": ".",
+    "options": [
+     "מָרָק",
+     "יְרָקוֹת",
+     "מַיִם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Vegetables</strong>",
+    "feedback": {
+     "rule": "<strong>יְרָקוֹת</strong> = Vegetables<br>singular: יָרָק",
+     "sentence": "אֲנִי אוֹהֵב יְרָקוֹת."
     }
-  },
-  {
-    en: 'Tamar says: The soup <em>was</em> cold!',
-    pre: 'תָּמָר אוֹמֶרֶת: הַמָּרָק',
-    post: 'קַר!',
-    options: ['הָיְתָה', 'הָיִיתִי', 'הָיָה'],
-    correct: 2,
-    hint: 'מָרָק = masculine → <strong>הָיָה</strong>',
-    feedback: {
-      rule: 'הַמָּרָק <strong>הָיָה</strong> קַר = The soup was cold.<br>מָרָק is masculine despite ending in ק<br>Rule: check the noun\'s gender, then choose הָיָה (m) or הָיְתָה (f)',
-      sentence: 'הַמָּרָק הָיָה קַר.'
+   },
+   {
+    "en": "Is there fruit? <em>(Fruit (plural))</em>",
+    "pre": "יֵשׁ",
+    "post": "?",
+    "options": [
+     "תַּפְרִיט",
+     "פֵּירוֹת",
+     "מִסְעָדָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Fruit (plural)</strong>",
+    "feedback": {
+     "rule": "<strong>פֵּירוֹת</strong> = Fruit (plural)<br>singular: פְּרִי",
+     "sentence": "יֵשׁ פֵּירוֹת?"
     }
-  },
-  {
-    en: 'My meal was excellent!',
-    pre: 'הַמָּנָה',
-    post: 'מְצוּיֶּנֶת!',
-    options: ['שֶׁלִּי הָיְתָה', 'שֶׁלִּי הָיָה', 'שֶׁלּוֹ הָיְתָה'],
-    correct: 0,
-    hint: 'מָנָה = feminine → <strong>הָיְתָה</strong>, and I own it → <strong>שֶׁלִּי</strong>',
-    feedback: {
-      rule: 'הַמָּנָה <strong>שֶׁלִּי הָיְתָה</strong> מְצוּיֶּנֶת = My meal was excellent!<br>Two things to get right: שֶׁלִּי (mine) + הָיְתָה (was, f — because מָנָה is feminine)<br>This is the bridge to full past tense in lesson 15!',
-      sentence: 'הַמָּנָה שֶׁלִּי הָיְתָה מְצוּיֶּנֶת!'
+   },
+   {
+    "en": "Cold water, please. <em>(Water)</em>",
+    "pre": "",
+    "post": "קָרִים, בְּבַקָּשָׁה.",
+    "options": [
+     "מַיִם",
+     "מָרָק",
+     "תַּפְרִיט"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Water</strong>",
+    "feedback": {
+     "rule": "<strong>מַיִם</strong> = Water<br>מַיִם is always plural: מַיִם קָרִים",
+     "sentence": "מַיִם קָרִים, בְּבַקָּשָׁה."
     }
-  }
-]
-  }
+   },
+   {
+    "en": "The food is excellent! <em>(Excellent (m))</em>",
+    "pre": "הָאוֹכֶל",
+    "post": "!",
+    "options": [
+     "טָרִי",
+     "מְצוּיָּן",
+     "חַי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Excellent (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְצוּיָּן</strong> = Excellent (m)<br>♂ מְצוּיָּן · ♀ מְצוּיֶּנֶת",
+     "sentence": "הָאוֹכֶל מְצוּיָּן!"
+    }
+   },
+   {
+    "en": "It is not difficult. <em>(Hard / Difficult (m))</em>",
+    "pre": "זֶה לֹא",
+    "post": ".",
+    "options": [
+     "טָרִי",
+     "קָשֶׁה",
+     "מְצוּיָּן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Hard / Difficult (m)</strong>",
+    "feedback": {
+     "rule": "<strong>קָשֶׁה</strong> = Hard / Difficult (m)<br>♂ קָשֶׁה · ♀ קָשָׁה",
+     "sentence": "זֶה לֹא קָשֶׁה."
+    }
+   },
+   {
+    "en": "The fish is alive! <em>(Alive / Living (m))</em>",
+    "pre": "הַדָּג",
+    "post": "!",
+    "options": [
+     "טָרִי",
+     "חַי",
+     "מְצוּיָּן"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Alive / Living (m)</strong>",
+    "feedback": {
+     "rule": "<strong>חַי</strong> = Alive / Living (m)<br>♂ חַי · ♀ חַיָּה",
+     "sentence": "הַדָּג חַי!"
+    }
+   },
+   {
+    "en": "Do you (m) understand Hebrew? <em>(Understands (m))</em>",
+    "pre": "אַתָּה",
+    "post": "עִבְרִית?",
+    "options": [
+     "מְשׂוֹחֵחַ",
+     "מֵבִין",
+     "לְהַגִּיד"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Understands (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מֵבִין</strong> = Understands (m)<br>♂ מֵבִין · ♀ מְבִינָה",
+     "sentence": "אַתָּה מֵבִין עִבְרִית?"
+    }
+   },
+   {
+    "en": "Dan chats with the waiter. <em>(Converses / Chats (m))</em>",
+    "pre": "דָּן",
+    "post": "עִם הַמֶּלְצַר.",
+    "options": [
+     "לְהַגִּיד",
+     "מֵבִין",
+     "מְשׂוֹחֵחַ"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Converses / Chats (m)</strong>",
+    "feedback": {
+     "rule": "<strong>מְשׂוֹחֵחַ</strong> = Converses / Chats (m)<br>♂ מְשׂוֹחֵחַ · ♀ מְשׂוֹחַחַת",
+     "sentence": "דָּן מְשׂוֹחֵחַ עִם הַמֶּלְצַר."
+    }
+   },
+   {
+    "en": "What do I need to say? <em>(To say / To tell)</em>",
+    "pre": "מָה אֲנִי צָרִיךְ",
+    "post": "?",
+    "options": [
+     "לְהַגִּיד",
+     "מֵבִין",
+     "הָיָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>To say / To tell</strong>",
+    "feedback": {
+     "rule": "<strong>לְהַגִּיד</strong> = To say / To tell<br>Infinitive (שֵׁם הַפּוֹעַל)<br>Present tense: אוֹמֵר (lesson 3)",
+     "sentence": "מָה אֲנִי צָרִיךְ לְהַגִּיד?"
+    }
+   },
+   {
+    "en": "The food was good. <em>(Was / There was (m))</em>",
+    "pre": "הָאוֹכֶל",
+    "post": "טוֹב.",
+    "options": [
+     "לְהַגִּיד",
+     "הָיָה",
+     "מְשׂוֹחֵחַ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Was / There was (m)</strong>",
+    "feedback": {
+     "rule": "<strong>הָיָה</strong> = Was / There was (m)<br>♂ הָיָה · ♀ הָיְתָה",
+     "sentence": "הָאוֹכֶל הָיָה טוֹב."
+    }
+   },
+   {
+    "en": "Who is last (in line)? <em>(Last (m))</em>",
+    "pre": "מִי",
+    "post": "?",
+    "options": [
+     "חַי",
+     "אַחֲרוֹן",
+     "טָרִי"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Last (m)</strong>",
+    "feedback": {
+     "rule": "<strong>אַחֲרוֹן</strong> = Last (m)<br>♂ אַחֲרוֹן · ♀ אַחֲרוֹנָה<br>מִי אַחֲרוֹן? = what you ask when joining a line in Israel",
+     "sentence": "מִי אַחֲרוֹן?"
+    }
+   },
+   {
+    "en": "Yesterday he was at a restaurant. <em>(Yesterday)</em>",
+    "pre": "",
+    "post": "הוּא הָיָה בְּמִסְעָדָה.",
+    "options": [
+     "כָּךְ",
+     "אֵיךְ",
+     "אֶתְמוֹל"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Yesterday</strong>",
+    "feedback": {
+     "rule": "<strong>אֶתְמוֹל</strong> = Yesterday",
+     "sentence": "אֶתְמוֹל הוּא הָיָה בְּמִסְעָדָה."
+    }
+   },
+   {
+    "en": "The restaurant's menu. <em>(Of / Belonging to)</em>",
+    "pre": "הַתַּפְרִיט",
+    "post": "הַמִּסְעָדָה.",
+    "options": [
+     "שֶׁל",
+     "מַיִם",
+     "פֵּירוֹת"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Of / Belonging to</strong>",
+    "feedback": {
+     "rule": "<strong>שֶׁל</strong> = Of / Belonging to<br>שֶׁלִּי = mine · שֶׁלְּךָ = yours (m)",
+     "sentence": "הַתַּפְרִיט שֶׁל הַמִּסְעָדָה."
+    }
+   },
+   {
+    "en": "How is the food? <em>(How?)</em>",
+    "pre": "",
+    "post": "הָאוֹכֶל?",
+    "options": [
+     "אֵיךְ",
+     "אֶתְמוֹל",
+     "כָּךְ"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>How?</strong>",
+    "feedback": {
+     "rule": "<strong>אֵיךְ</strong> = How?",
+     "sentence": "אֵיךְ הָאוֹכֶל?"
+    }
+   },
+   {
+    "en": "This is how you say it in Hebrew. <em>(So / Like this)</em>",
+    "pre": "",
+    "post": "אוֹמְרִים בְּעִבְרִית.",
+    "options": [
+     "אֶתְמוֹל",
+     "כָּךְ",
+     "אֵיךְ"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>So / Like this</strong>",
+    "feedback": {
+     "rule": "<strong>כָּךְ</strong> = So / Like this<br>Also in the book list: אַחַר כָּךְ = afterwards (lesson 6)",
+     "sentence": "כָּךְ אוֹמְרִים בְּעִבְרִית."
+    }
+   },
+   {
+    "en": "Fresh fish. <em>(Fresh (m))</em>",
+    "pre": "דָּג",
+    "post": ".",
+    "options": [
+     "חַי",
+     "טָרִי",
+     "קָשֶׁה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Fresh (m)</strong>",
+    "feedback": {
+     "rule": "<strong>טָרִי</strong> = Fresh (m)<br>♂ טָרִי · ♀ טְרִיָּה<br>From the book list of lesson 12",
+     "sentence": "דָּג טָרִי."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1311,7 +1872,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1558,7 +2119,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';

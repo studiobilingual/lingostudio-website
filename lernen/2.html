@@ -807,379 +807,914 @@ footer{
 <script>
 const LESSON_N = 2;
 const LESSON_DATA = {
-"shiur2_ex1":{
-    id:"shiur2_ex1",next:"shiur2_ex2",
-    name:"\u05d0\u05b5\u05d9\u05e4\u05b9\u05d4 \u05d2\u05b8\u05bc\u05e8?",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 2 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 1",
-    cards:[
-  {
-    he: 'אֵיפֹה',
-    translit: 'e-FO',
-    en: 'Where?',
-    example: 'אֵיפֹה אַתָּה גָּר?',
-    exampleEn: 'Where do you (m) live?',
-    pos: 'adv',
-    gender: null,
-    tip: 'אֵיפֹה = where?\nאֵיפֹה אַתָּה גָּר? = Where do you live?\nמֵאֵיפֹה = from where (מֵ + אֵיפֹה)\nלְאָן = to where',
-    isReview: false
-  },
-  {
-    he: 'גָּר / גָּרָה',
-    translit: 'gar / ga-RA',
-    en: 'Lives (m/f)',
-    example: 'דָּן גָּר בְּתֵל אָבִיב. תָּמָר גָּרָה שָׁם גַּם.',
-    exampleEn: 'Dan lives in Tel Aviv. Tamar lives there too.',
-    pos: 'verb',
-    gender: null,
-    tip: 'M: גָּר / F: גָּרָה\nPa\'al present — first verb with gender!\nאֲנִי גָּר (m) / אֲנִי גָּרָה (f)\nRemember: the verb matches the speaker!',
-    isReview: false
-  },
-  {
-    he: 'עִיר',
-    translit: 'ir',
-    en: 'City',
-    example: 'תֵּל אָבִיב הִיא עִיר גְּדוֹלָה.',
-    exampleEn: 'Tel Aviv is a big city.',
-    pos: 'noun',
-    gender: 'F',
-    tip: 'עִיר = city (F)\nעָרִים = cities (pl)\nThe definite: הָעִיר = the city\nBig cities: יְרוּשָׁלַיִם, תֵּל אָבִיב, חֵיפָה',
-    isReview: false
-  },
-  {
-    he: 'רְחוֹב',
-    translit: 're-KHOV',
-    en: 'Street',
-    example: 'דָּן גָּר בִּרְחוֹב דִּיזֶנְגוֹף.',
-    exampleEn: 'Dan lives on Dizengoff Street.',
-    pos: 'noun',
-    gender: 'M',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'בַּיִת',
-    translit: 'BA-yit',
-    en: 'House / Home',
-    example: 'הַבַּיִת שֶׁל דָּן קָטָן אֲבָל יָפֶה.',
-    exampleEn: 'Dan\'s house is small but nice.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'בַּיִת = house/home (M)\nהַבַּיִת = the house\nהַבַּיְתָה = homeward (direction)\nבְּבַיִת = at home',
-    isReview: false
-  },
-  {
-    he: 'שְׁכוּנָה',
-    translit: 'shku-NA',
-    en: 'Neighborhood',
-    example: 'דָּן גָּר בִּשְׁכוּנָה שְׁקֵטָה.',
-    exampleEn: 'Dan lives in a quiet neighborhood.',
-    pos: 'noun',
-    gender: 'F',
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'מִסְפָּר',
-    translit: 'mis-PAR',
-    en: 'Number',
-    example: 'מַה מִסְפַּר הַבַּיִת שֶׁלְּךָ?',
-    exampleEn: 'What is your house number?',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'מִסְפָּר = number (M)\nמִסְפַּר טֶלֶפוֹן = phone number\nמִסְפַּר בַּיִת = house number',
-    isReview: false
-  },
-  {
-    he: 'אֶחָד / אַחַת',
-    translit: 'e-KHAD / a-KHAT',
-    en: 'One (m/f)',
-    example: 'דָּן גָּר עִם כֶּלֶב אֶחָד.',
-    exampleEn: 'Dan lives with one dog.',
-    pos: 'num',
-    gender: null,
-    tip: 'M: אֶחָד / F: אַחַת\nHebrew numbers have gender!\nNumbers 1-10 agree with noun:\nיוֹם אֶחָד (M) / שָׁעָה אַחַת (F)',
-    isReview: false
-  },
-  {
-    he: 'שְׁנַיִם / שְׁתַּיִם',
-    translit: 'shna-YIM / shta-YIM',
-    en: 'Two (m/f)',
-    example: 'דָּן גָּר בְּקוֹמָה שְׁתַּיִם.',
-    exampleEn: 'Dan lives on the second floor.',
-    pos: 'num',
-    gender: null,
-    tip: 'M: שְׁנַיִם / F: שְׁתַּיִם\nשְׁנֵי (M before noun) / שְׁתֵּי (F before noun)\nשְׁנֵי אֲנָשִׁים = two people',
-    isReview: false
-  },
-  {
-    he: 'שָׁלוֹשׁ',
-    translit: 'sha-LOSH',
-    en: 'Three',
-    example: 'דָּן גָּר שָׁלוֹשׁ שָׁנִים בְּיִשְׂרָאֵל.',
-    exampleEn: 'Dan has lived in Israel for three years.',
-    pos: 'num',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'אַרְבַּע',
-    translit: 'ar-BA',
-    en: 'Four',
-    example: 'הַדִּירָה שֶׁלּוֹ יֵשׁ אַרְבָּעָה חֲדָרִים.',
-    exampleEn: 'His apartment has four rooms.',
-    pos: 'num',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'חָמֵשׁ',
-    translit: 'kha-MESH',
-    en: 'Five',
-    example: 'דָּן גָּר בְּקוֹמָה חָמֵשׁ.',
-    exampleEn: 'Dan lives on the fifth floor.',
-    pos: 'num',
-    gender: null,
-    tip: null,
-    isReview: false
-  },
-  {
-    he: 'פֹּה / שָׁם',
-    translit: 'po / sham',
-    en: 'Here / There',
-    example: 'אַתָּה גָּר פֹּה אוֹ שָׁם?',
-    exampleEn: 'Do you live here or there?',
-    pos: 'adv',
-    gender: null,
-    tip: 'פֹּה = here / שָׁם = there\nOpposite pair — learn together!\nפֹּה בְּיִשְׂרָאֵל = here in Israel',
-    isReview: false
-  },
-  {
-    he: 'עוֹלֶה חָדָשׁ',
-    translit: 'o-LE kha-DASH',
-    en: 'New immigrant (m)',
-    example: 'דָּן עוֹלֶה חָדָשׁ מִגֶּרְמַנְיָה.',
-    exampleEn: 'Dan is a new immigrant from Germany.',
-    pos: 'noun',
-    gender: 'M',
-    tip: 'M: עוֹלֶה חָדָשׁ / F: עוֹלָה חֲדָשָׁה\nעָלָה = to go up, to immigrate to Israel\nעֲלִיָּה = immigration to Israel (also Torah honor!)',
-    isReview: false
-  },
-  {
-    he: 'טוֹב',
-    translit: 'tov',
-    en: 'Good (m)',
-    example: 'הַשְּׁכוּנָה שֶׁלְּךָ טוֹבָה?',
-    exampleEn: 'Is your neighborhood good?',
-    pos: 'adj',
-    gender: 'M',
-    tip: 'M: טוֹב / F: טוֹבָה\nHakol beseder = everything is fine\nBoker tov! = Good morning!\nYom tov! = Good day/holiday!',
-    isReview: false
-  }
-]
-  },
-  "shiur2_ex2":{
-    id:"shiur2_ex2",next:"shiur2_ex3",
-    name:"\u05d6\u05b0\u05db\u05d5\u05b9\u05e8 \u2014 \u05d1\u05d7\u05d9\u05e8\u05d4 \u05de\u05e8\u05d5\u05d1\u05d4",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 2 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 2",
-    xp:50,total_q:10,
-    questions:[
-  {
-    he: 'גָּר',
-    translit: 'gar',
-    correct: 'Lives (m)',
-    options: ['Lives (m)', 'Lives (f)', 'Lived (past)', 'We live'],
-    example: 'דָּן גָּר בְּתֵל אָבִיב.',
-    hint: 'M form / F: גָּרָה'
-  },
-  {
-    he: 'גָּרָה',
-    translit: 'ga-RA',
-    correct: 'Lives (f) — she/I(f)',
-    options: ['Lives (f) — she/I(f)', 'Lives (m)', 'She lived (past)', 'We live'],
-    example: 'תָּמָר גָּרָה בְּחֵיפָה.',
-    hint: 'F form: הִיא גָּרָה / אֲנִי גָּרָה · M: גָּר'
-  },
-  {
-    he: 'עִיר',
-    translit: 'ir',
-    correct: 'City',
-    options: ['City', 'Street', 'Neighborhood', 'Country'],
-    example: 'תֵּל אָבִיב עִיר גְּדוֹלָה.',
-    hint: 'F noun / עָרִים = cities'
-  },
-  {
-    he: 'בַּיִת',
-    translit: 'BA-yit',
-    correct: 'House / Home',
-    options: ['House / Home', 'Room', 'Apartment', 'Street'],
-    example: 'הַבַּיִת שֶׁל דָּן יָפֶה.',
-    hint: 'M noun / הַבַּיְתָה = homeward'
-  },
-  {
-    he: 'אֶחָד',
-    translit: 'e-KHAD',
-    correct: 'One (m)',
-    options: ['One (m)', 'One (f)', 'Two (m)', 'First'],
-    example: 'כֶּלֶב אֶחָד.',
-    hint: 'M: אֶחָד / F: אַחַת'
-  },
-  {
-    he: 'שָׁלוֹשׁ',
-    translit: 'sha-LOSH',
-    correct: 'Three',
-    options: ['Three', 'Two', 'Four', 'Five'],
-    example: 'שָׁלוֹשׁ שָׁנִים.',
-    hint: 'Count: אַחַת שְׁתַּיִם שָׁלוֹשׁ'
-  },
-  {
-    he: 'פֹּה',
-    translit: 'po',
-    correct: 'Here',
-    options: ['Here', 'There', 'Where?', 'From here'],
-    example: 'אֲנִי גָּר פֹּה.',
-    hint: 'Opposite: שָׁם = there'
-  },
-  {
-    he: 'עוֹלֶה חָדָשׁ',
-    translit: 'o-LE kha-DASH',
-    correct: 'New immigrant (m)',
-    options: ['New immigrant (m)', 'New immigrant (f)', 'Israeli', 'Tourist'],
-    example: 'דָּן עוֹלֶה חָדָשׁ.',
-    hint: 'F: עוֹלָה חֲדָשָׁה / עֲלִיָּה = immigration'
-  },
-  {
-    he: 'חָמֵשׁ',
-    translit: 'kha-MESH',
-    correct: 'Five',
-    options: ['Five', 'Four', 'Three', 'Six'],
-    example: 'קוֹמָה חָמֵשׁ.',
-    hint: 'Count: אַרְבָּעָה / חָמֵשׁ / שֵׁשׁ'
-  },
-  {
-    he: 'מִסְפָּר',
-    translit: 'mis-PAR',
-    correct: 'Number',
-    options: ['Number', 'Street', 'Floor', 'Name'],
-    example: 'מַה מִסְפַּר הַטֶּלֶפוֹן שֶׁלְּךָ?',
-    hint: 'מִסְפַּר טֶלֶפוֹן = phone number'
-  }
-]
-  },
-  "shiur2_ex3":{
-    id:"shiur2_ex3",next:"next_lesson",
-    name:"",pill:"\u05e9\u05d9\u05e2\u05d5\u05e8 2 \u00b7 \u05ea\u05e8\u05d2\u05d9\u05dc 3",
-    xp:50,total_q:9,
-    questions:[
-  {
-    en: 'Dan <em>lives (m)</em> in Tel Aviv.',
-    pre: 'דָּן',
-    post: 'בְּתֵל אָבִיב.',
-    options: ['גָּרָה', 'גָּרְתִּי', 'גָּר'],
-    correct: 2,
-    hint: 'Dan = M → <strong>גָּר</strong> (M present)',
-    feedback: {
-      rule: 'דָּן <strong>גָּר</strong> בְּתֵל אָבִיב.<br>M present: גָּר / F present: גָּרָה<br>The verb agrees with the subject\'s gender!',
-      sentence: 'דָּן גָּר בְּתֵל אָבִיב.'
+ "shiur2_ex1": {
+  "id": "shiur2_ex1",
+  "next": "shiur2_ex2",
+  "name": "עוֹלֶה חָדָשׁ / שָׁלוֹם יְרוּשָׁלַיִם / אֵיפֹה אַתָּה גָּר?",
+  "pill": "שיעור 2 · תרגיל 1",
+  "cards": [
+   {
+    "he": "אֵיפֹה",
+    "translit": "e-FO",
+    "en": "Where?",
+    "example": "אֵיפֹה אַתָּה גָּר?",
+    "exampleEn": "Where do you (m) live?",
+    "pos": "adv",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "גָּר",
+    "translit": "gar",
+    "en": "Lives (m)",
+    "example": "אֲנִי גָּר בִּירוּשָׁלַיִם.",
+    "exampleEn": "I live in Jerusalem.",
+    "pos": "verb",
+    "gender": "M",
+    "tip": "♂ גָּר · ♀ גָּרָה",
+    "isReview": false
+   },
+   {
+    "he": "עִיר",
+    "translit": "ir",
+    "en": "City",
+    "example": "תֵּל אָבִיב עִיר.",
+    "exampleEn": "Tel Aviv is a city.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "עִיר is feminine",
+    "isReview": false
+   },
+   {
+    "he": "שְׁכוּנָה",
+    "translit": "she-khu-NA",
+    "en": "Neighborhood",
+    "example": "שְׁכוּנָה טוֹבָה.",
+    "exampleEn": "A good neighborhood.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "רְחוֹב",
+    "translit": "re-KHOV",
+    "en": "Street",
+    "example": "רְחוֹב הֶרְצְל, מִסְפָּר שָׁלוֹשׁ.",
+    "exampleEn": "Herzl Street, number three.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בַּיִת",
+    "translit": "BA-yit",
+    "en": "House / Home",
+    "example": "בַּיִת טוֹב בִּשְׁכוּנָה טוֹבָה.",
+    "exampleEn": "A good house in a good neighborhood.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "מִסְפָּר",
+    "translit": "mis-PAR",
+    "en": "Number",
+    "example": "מִסְפָּר הַבַּיִת: חָמֵשׁ.",
+    "exampleEn": "House number: five.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אַחַת",
+    "translit": "a-KHAT",
+    "en": "One (f)",
+    "example": "עִיר אַחַת.",
+    "exampleEn": "One city.",
+    "pos": "number",
+    "gender": "F",
+    "tip": "♀ אַחַת · ♂ אֶחָד\nWe count with the feminine forms: אַחַת, שְׁתַּיִם, שָׁלוֹשׁ...",
+    "isReview": false
+   },
+   {
+    "he": "שְׁתַּיִם",
+    "translit": "SHTA-yim",
+    "en": "Two (f)",
+    "example": "אַחַת, שְׁתַּיִם, שָׁלוֹשׁ!",
+    "exampleEn": "One, two, three!",
+    "pos": "number",
+    "gender": "F",
+    "tip": "♀ שְׁתַּיִם · ♂ שְׁנַיִם",
+    "isReview": false
+   },
+   {
+    "he": "שָׁלוֹשׁ",
+    "translit": "sha-LOSH",
+    "en": "Three (f)",
+    "example": "רְחוֹב הֶרְצְל שָׁלוֹשׁ.",
+    "exampleEn": "3 Herzl Street.",
+    "pos": "number",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "אַרְבַּע",
+    "translit": "ar-BA",
+    "en": "Four (f)",
+    "example": "בַּיִת מִסְפָּר אַרְבַּע.",
+    "exampleEn": "House number four.",
+    "pos": "number",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "חָמֵשׁ",
+    "translit": "kha-MESH",
+    "en": "Five (f)",
+    "example": "רְחוֹב יָפוֹ חָמֵשׁ.",
+    "exampleEn": "5 Jaffa Street.",
+    "pos": "number",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "שֵׁנִי",
+    "translit": "she-NI",
+    "en": "Second (m)",
+    "example": "שִׁיעוּר שֵׁנִי.",
+    "exampleEn": "Second lesson.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ שֵׁנִי · ♀ שְׁנִיָּה",
+    "isReview": false
+   },
+   {
+    "he": "פֹּה",
+    "translit": "po",
+    "en": "Here",
+    "example": "אֲנִי גָּר פֹּה.",
+    "exampleEn": "I live here.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "פֹּה = here · שָׁם = there",
+    "isReview": false
+   },
+   {
+    "he": "שָׁם",
+    "translit": "sham",
+    "en": "There",
+    "example": "הוּא גָּר שָׁם.",
+    "exampleEn": "He lives there.",
+    "pos": "adv",
+    "gender": null,
+    "tip": "⚠️ שָׁם = there · שֵׁם = name",
+    "isReview": false
+   },
+   {
+    "he": "טוֹב",
+    "translit": "tov",
+    "en": "Good (m)",
+    "example": "פֹּה טוֹב.",
+    "exampleEn": "It is good here.",
+    "pos": "adj",
+    "gender": "M",
+    "tip": "♂ טוֹב · ♀ טוֹבָה",
+    "isReview": false
+   },
+   {
+    "he": "שִׂיחָה",
+    "translit": "si-KHA",
+    "en": "Conversation",
+    "example": "שִׂיחָה בָּרְחוֹב.",
+    "exampleEn": "A conversation in the street.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בְּרָכָה",
+    "translit": "bra-KHA",
+    "en": "Blessing / Greeting",
+    "example": "שָׁלוֹם הִיא בְּרָכָה.",
+    "exampleEn": "Shalom is a greeting.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "עוֹלֶה",
+    "translit": "o-LE",
+    "en": "Immigrant to Israel (m)",
+    "example": "אֲנִי עוֹלֶה חָדָשׁ.",
+    "exampleEn": "I am a new immigrant.",
+    "pos": "noun",
+    "gender": "M",
+    "tip": "♂ עוֹלֶה · ♀ עוֹלָה\nעוֹלֶה חָדָשׁ = new immigrant",
+    "isReview": false
+   },
+   {
+    "he": "מְדִינָה",
+    "translit": "me-di-NA",
+    "en": "State / Country",
+    "example": "יִשְׂרָאֵל מְדִינָה קְטַנָּה.",
+    "exampleEn": "Israel is a small country.",
+    "pos": "noun",
+    "gender": "F",
+    "tip": "מְדִינַת יִשְׂרָאֵל = the State of Israel",
+    "isReview": false
+   },
+   {
+    "he": "לְהִתְרָאוֹת",
+    "translit": "le-hit-ra-OT",
+    "en": "See you / Goodbye",
+    "example": "לְהִתְרָאוֹת, דָּן!",
+    "exampleEn": "See you, Dan!",
+    "pos": "expression",
+    "gender": null,
+    "tip": null,
+    "isReview": false
+   },
+   {
+    "he": "בָּרוּךְ הַשֵּׁם",
+    "translit": "ba-RUKH ha-SHEM",
+    "en": "Thank God (lit. blessed is the Name)",
+    "example": "טוֹב, בָּרוּךְ הַשֵּׁם.",
+    "exampleEn": "Good, thank God.",
+    "pos": "expression",
+    "gender": null,
+    "tip": "From the book list of lesson 2",
+    "isReview": false
+   }
+  ]
+ },
+ "shiur2_ex2": {
+  "id": "shiur2_ex2",
+  "next": "shiur2_ex3",
+  "name": "זְכוֹר — בחירה מרובה",
+  "pill": "שיעור 2 · תרגיל 2",
+  "xp": 50,
+  "total_q": 10,
+  "questions": [
+   {
+    "he": "אֵיפֹה",
+    "translit": "e-FO",
+    "correct": "Where?",
+    "options": [
+     "Where?",
+     "There",
+     "Here",
+     "Now"
+    ],
+    "example": "אֵיפֹה אַתָּה גָּר?",
+    "hint": "adv"
+   },
+   {
+    "he": "גָּר",
+    "translit": "gar",
+    "correct": "Lives (m)",
+    "options": [
+     "Lives (m)",
+     "Good (m)",
+     "Neighborhood",
+     "Four (f)"
+    ],
+    "example": "אֲנִי גָּר בִּירוּשָׁלַיִם.",
+    "hint": "♂ גָּר · ♀ גָּרָה"
+   },
+   {
+    "he": "עִיר",
+    "translit": "ir",
+    "correct": "City",
+    "options": [
+     "City",
+     "Immigrant to Israel (m)",
+     "Number",
+     "Conversation"
+    ],
+    "example": "תֵּל אָבִיב עִיר.",
+    "hint": "עִיר is feminine"
+   },
+   {
+    "he": "שְׁכוּנָה",
+    "translit": "she-khu-NA",
+    "correct": "Neighborhood",
+    "options": [
+     "Neighborhood",
+     "Conversation",
+     "Blessing / Greeting",
+     "Street"
+    ],
+    "example": "שְׁכוּנָה טוֹבָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "רְחוֹב",
+    "translit": "re-KHOV",
+    "correct": "Street",
+    "options": [
+     "Street",
+     "Number",
+     "Conversation",
+     "Blessing / Greeting"
+    ],
+    "example": "רְחוֹב הֶרְצְל, מִסְפָּר שָׁלוֹשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "בַּיִת",
+    "translit": "BA-yit",
+    "correct": "House / Home",
+    "options": [
+     "House / Home",
+     "Conversation",
+     "State / Country",
+     "Immigrant to Israel (m)"
+    ],
+    "example": "בַּיִת טוֹב בִּשְׁכוּנָה טוֹבָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "מִסְפָּר",
+    "translit": "mis-PAR",
+    "correct": "Number",
+    "options": [
+     "Number",
+     "City",
+     "House / Home",
+     "Neighborhood"
+    ],
+    "example": "מִסְפָּר הַבַּיִת: חָמֵשׁ.",
+    "hint": "noun"
+   },
+   {
+    "he": "אַחַת",
+    "translit": "a-KHAT",
+    "correct": "One (f)",
+    "options": [
+     "One (f)",
+     "Three (f)",
+     "Two (f)",
+     "Four (f)"
+    ],
+    "example": "עִיר אַחַת.",
+    "hint": "♀ אַחַת · ♂ אֶחָד"
+   },
+   {
+    "he": "שְׁתַּיִם",
+    "translit": "SHTA-yim",
+    "correct": "Two (f)",
+    "options": [
+     "Two (f)",
+     "Five (f)",
+     "Three (f)",
+     "Four (f)"
+    ],
+    "example": "אַחַת, שְׁתַּיִם, שָׁלוֹשׁ!",
+    "hint": "♀ שְׁתַּיִם · ♂ שְׁנַיִם"
+   },
+   {
+    "he": "שָׁלוֹשׁ",
+    "translit": "sha-LOSH",
+    "correct": "Three (f)",
+    "options": [
+     "Three (f)",
+     "Five (f)",
+     "Two (f)",
+     "One (f)"
+    ],
+    "example": "רְחוֹב הֶרְצְל שָׁלוֹשׁ.",
+    "hint": "number"
+   },
+   {
+    "he": "אַרְבַּע",
+    "translit": "ar-BA",
+    "correct": "Four (f)",
+    "options": [
+     "Four (f)",
+     "Five (f)",
+     "Three (f)",
+     "One (f)"
+    ],
+    "example": "בַּיִת מִסְפָּר אַרְבַּע.",
+    "hint": "number"
+   },
+   {
+    "he": "חָמֵשׁ",
+    "translit": "kha-MESH",
+    "correct": "Five (f)",
+    "options": [
+     "Five (f)",
+     "One (f)",
+     "Three (f)",
+     "Four (f)"
+    ],
+    "example": "רְחוֹב יָפוֹ חָמֵשׁ.",
+    "hint": "number"
+   },
+   {
+    "he": "שֵׁנִי",
+    "translit": "she-NI",
+    "correct": "Second (m)",
+    "options": [
+     "Second (m)",
+     "Good (m)",
+     "Israeli (m)",
+     "First (m)"
+    ],
+    "example": "שִׁיעוּר שֵׁנִי.",
+    "hint": "♂ שֵׁנִי · ♀ שְׁנִיָּה"
+   },
+   {
+    "he": "פֹּה",
+    "translit": "po",
+    "correct": "Here",
+    "options": [
+     "Here",
+     "There",
+     "Where?",
+     "From where?"
+    ],
+    "example": "אֲנִי גָּר פֹּה.",
+    "hint": "פֹּה = here · שָׁם = there"
+   },
+   {
+    "he": "שָׁם",
+    "translit": "sham",
+    "correct": "There",
+    "options": [
+     "There",
+     "Here",
+     "Where?",
+     "Also / Too"
+    ],
+    "example": "הוּא גָּר שָׁם.",
+    "hint": "⚠️ שָׁם = there · שֵׁם = name"
+   },
+   {
+    "he": "טוֹב",
+    "translit": "tov",
+    "correct": "Good (m)",
+    "options": [
+     "Good (m)",
+     "Second (m)",
+     "First (m)",
+     "Jewish / a Jew (m)"
+    ],
+    "example": "פֹּה טוֹב.",
+    "hint": "♂ טוֹב · ♀ טוֹבָה"
+   },
+   {
+    "he": "שִׂיחָה",
+    "translit": "si-KHA",
+    "correct": "Conversation",
+    "options": [
+     "Conversation",
+     "Immigrant to Israel (m)",
+     "Street",
+     "City"
+    ],
+    "example": "שִׂיחָה בָּרְחוֹב.",
+    "hint": "noun"
+   },
+   {
+    "he": "בְּרָכָה",
+    "translit": "bra-KHA",
+    "correct": "Blessing / Greeting",
+    "options": [
+     "Blessing / Greeting",
+     "State / Country",
+     "Neighborhood",
+     "City"
+    ],
+    "example": "שָׁלוֹם הִיא בְּרָכָה.",
+    "hint": "noun"
+   },
+   {
+    "he": "עוֹלֶה",
+    "translit": "o-LE",
+    "correct": "Immigrant to Israel (m)",
+    "options": [
+     "Immigrant to Israel (m)",
+     "House / Home",
+     "State / Country",
+     "Street"
+    ],
+    "example": "אֲנִי עוֹלֶה חָדָשׁ.",
+    "hint": "♂ עוֹלֶה · ♀ עוֹלָה"
+   },
+   {
+    "he": "מְדִינָה",
+    "translit": "me-di-NA",
+    "correct": "State / Country",
+    "options": [
+     "State / Country",
+     "Blessing / Greeting",
+     "City",
+     "Neighborhood"
+    ],
+    "example": "יִשְׂרָאֵל מְדִינָה קְטַנָּה.",
+    "hint": "מְדִינַת יִשְׂרָאֵל = the State of Israel"
+   },
+   {
+    "he": "לְהִתְרָאוֹת",
+    "translit": "le-hit-ra-OT",
+    "correct": "See you / Goodbye",
+    "options": [
+     "See you / Goodbye",
+     "Thank God (lit. blessed is the Name)",
+     "Hello / Peace",
+     "Five (f)"
+    ],
+    "example": "לְהִתְרָאוֹת, דָּן!",
+    "hint": "expression"
+   },
+   {
+    "he": "בָּרוּךְ הַשֵּׁם",
+    "translit": "ba-RUKH ha-SHEM",
+    "correct": "Thank God (lit. blessed is the Name)",
+    "options": [
+     "Thank God (lit. blessed is the Name)",
+     "See you / Goodbye",
+     "Hello / Peace",
+     "Immigrant to Israel (m)"
+    ],
+    "example": "טוֹב, בָּרוּךְ הַשֵּׁם.",
+    "hint": "From the book list of lesson 2"
+   }
+  ]
+ },
+ "shiur2_ex3": {
+  "id": "shiur2_ex3",
+  "next": "next_lesson",
+  "name": "",
+  "pill": "שיעור 2 · תרגיל 3",
+  "xp": 50,
+  "total_q": 9,
+  "questions": [
+   {
+    "en": "Where do you (m) live? <em>(Where?)</em>",
+    "pre": "",
+    "post": "אַתָּה גָּר?",
+    "options": [
+     "פֹּה",
+     "אֵיפֹה",
+     "שָׁם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Where?</strong>",
+    "feedback": {
+     "rule": "<strong>אֵיפֹה</strong> = Where?",
+     "sentence": "אֵיפֹה אַתָּה גָּר?"
     }
-  },
-  {
-    en: 'Tamar <em>lives (f)</em> in Haifa.',
-    pre: 'תָּמָר',
-    post: 'בְּחֵיפָה.',
-    options: ['גָּר', 'גָּרְנוּ', 'גָּרָה'],
-    correct: 2,
-    hint: 'Tamar = F → <strong>גָּרָה</strong> (F present)',
-    feedback: {
-      rule: 'תָּמָר <strong>גָּרָה</strong> בְּחֵיפָה.<br>F present: גָּרָה / M present: גָּר<br>Compare: הוּא גָּר / הִיא גָּרָה',
-      sentence: 'תָּמָר גָּרָה בְּחֵיפָה.'
+   },
+   {
+    "en": "I live in Jerusalem. <em>(Lives (m))</em>",
+    "pre": "אֲנִי",
+    "post": "בִּירוּשָׁלַיִם.",
+    "options": [
+     "בְּרָכָה",
+     "גָּר",
+     "בָּרוּךְ הַשֵּׁם"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Lives (m)</strong>",
+    "feedback": {
+     "rule": "<strong>גָּר</strong> = Lives (m)<br>♂ גָּר · ♀ גָּרָה",
+     "sentence": "אֲנִי גָּר בִּירוּשָׁלַיִם."
     }
-  },
-  {
-    en: 'Dan lives <em>here</em> now.',
-    pre: 'דָּן גָּר',
-    post: 'עַכְשָׁיו.',
-    options: ['שָׁם', 'אֵיפֹה', 'פֹּה'],
-    correct: 2,
-    hint: 'here = <strong>פֹּה</strong> (opposite of שָׁם = there)',
-    feedback: {
-      rule: 'דָּן גָּר <strong>פֹּה</strong> עַכְשָׁיו = Dan lives here now.<br>פֹּה = here / שָׁם = there<br>One essential pair!',
-      sentence: 'דָּן גָּר פֹּה עַכְשָׁיו.'
+   },
+   {
+    "en": "Tel Aviv is a city. <em>(City)</em>",
+    "pre": "תֵּל אָבִיב",
+    "post": ".",
+    "options": [
+     "עִיר",
+     "רְחוֹב",
+     "עוֹלֶה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>City</strong>",
+    "feedback": {
+     "rule": "<strong>עִיר</strong> = City<br>עִיר is feminine",
+     "sentence": "תֵּל אָבִיב עִיר."
     }
-  },
-  {
-    en: 'Dan lives in <em>one</em> room. (room = M)',
-    pre: 'דָּן גָּר בְּחֶדֶר',
-    post: '.',
-    options: ['אַחַת', 'שְׁנַיִם', 'אֶחָד'],
-    correct: 2,
-    hint: 'חֶדֶר = M → number M = <strong>אֶחָד</strong>',
-    feedback: {
-      rule: 'בְּחֶדֶר <strong>אֶחָד</strong> = in one room.<br>חֶדֶר is M → number must be M: אֶחָד<br>M: אֶחָד / F: אַחַת — numbers agree with noun!',
-      sentence: 'דָּן גָּר בְּחֶדֶר אֶחָד.'
+   },
+   {
+    "en": "A good neighborhood. <em>(Neighborhood)</em>",
+    "pre": "",
+    "post": "טוֹבָה.",
+    "options": [
+     "שְׁכוּנָה",
+     "בַּיִת",
+     "בְּרָכָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Neighborhood</strong>",
+    "feedback": {
+     "rule": "<strong>שְׁכוּנָה</strong> = Neighborhood",
+     "sentence": "שְׁכוּנָה טוֹבָה."
     }
-  },
-  {
-    en: 'Dan\'s apartment has <em>four</em> rooms.',
-    pre: 'הַדִּירָה שֶׁלּוֹ יֵשׁ',
-    post: 'חֲדָרִים.',
-    options: ['חָמֵשׁ', 'שָׁלוֹשׁ', 'אַרְבָּעָה'],
-    correct: 2,
-    hint: 'four = <strong>אַרְבָּעָה</strong>',
-    feedback: {
-      rule: 'יֵשׁ <strong>אַרְבָּעָה</strong> חֲדָרִים = there are four rooms.<br>Numbers 3-10: F form with M plural nouns (complex rule!)<br>For now: just learn the forms 1-5',
-      sentence: 'הַדִּירָה שֶׁלּוֹ יֵשׁ אַרְבָּעָה חֲדָרִים.'
+   },
+   {
+    "en": "Herzl Street, number three. <em>(Street)</em>",
+    "pre": "",
+    "post": "הֶרְצְל, מִסְפָּר שָׁלוֹשׁ.",
+    "options": [
+     "בְּרָכָה",
+     "רְחוֹב",
+     "עִיר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Street</strong>",
+    "feedback": {
+     "rule": "<strong>רְחוֹב</strong> = Street",
+     "sentence": "רְחוֹב הֶרְצְל, מִסְפָּר שָׁלוֹשׁ."
     }
-  },
-  {
-    en: '<em>Where</em> do you (m) live?',
-    pre: '',
-    post: 'אַתָּה גָּר?',
-    options: ['מִי', 'מַה', 'אֵיפֹה'],
-    correct: 2,
-    hint: 'question about location = <strong>אֵיפֹה</strong>',
-    feedback: {
-      rule: '<strong>אֵיפֹה</strong> אַתָּה גָּר? = Where do you live?<br>מִי = who / מַה = what / אֵיפֹה = where<br>The three essential question words!',
-      sentence: 'אֵיפֹה אַתָּה גָּר?'
+   },
+   {
+    "en": "A good house in a good neighborhood. <em>(House / Home)</em>",
+    "pre": "",
+    "post": "טוֹב בִּשְׁכוּנָה טוֹבָה.",
+    "options": [
+     "עִיר",
+     "בַּיִת",
+     "שִׂיחָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>House / Home</strong>",
+    "feedback": {
+     "rule": "<strong>בַּיִת</strong> = House / Home",
+     "sentence": "בַּיִת טוֹב בִּשְׁכוּנָה טוֹבָה."
     }
-  },
-  {
-    en: 'I <em>(f) live</em> in Jerusalem.',
-    pre: 'אֲנִי',
-    post: 'בִּירוּשָׁלַיִם.',
-    options: ['גָּר', 'גָּרְנוּ', 'גָּרָה'],
-    correct: 2,
-    hint: 'I (female speaker) = <strong>גָּרָה</strong>',
-    feedback: {
-      rule: 'אֲנִי <strong>גָּרָה</strong> בִּירוּשָׁלַיִם (female speaker).<br>אֲנִי = I (same form for M and F)<br>But the verb changes: אֲנִי גָּר (M) / אֲנִי גָּרָה (F)',
-      sentence: 'אֲנִי גָּרָה בִּירוּשָׁלַיִם.'
+   },
+   {
+    "en": "House number: five. <em>(Number)</em>",
+    "pre": "",
+    "post": "הַבַּיִת: חָמֵשׁ.",
+    "options": [
+     "רְחוֹב",
+     "מִסְפָּר",
+     "עִיר"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Number</strong>",
+    "feedback": {
+     "rule": "<strong>מִסְפָּר</strong> = Number",
+     "sentence": "מִסְפָּר הַבַּיִת: חָמֵשׁ."
     }
-  },
-  {
-    en: 'Dan has lived in Israel for <em>three</em> years.',
-    pre: 'דָּן גָּר בְּיִשְׂרָאֵל',
-    post: 'שָׁנִים.',
-    options: ['אַרְבַּע', 'חָמֵשׁ', 'שָׁלוֹשׁ'],
-    correct: 2,
-    hint: 'three = <strong>שָׁלוֹשׁ</strong>',
-    feedback: {
-      rule: 'גָּר בְּיִשְׂרָאֵל <strong>שָׁלוֹשׁ</strong> שָׁנִים = lived in Israel three years.<br>Numbers: אַחַת שְׁתַּיִם שָׁלוֹשׁ אַרְבַּע חָמֵשׁ<br>שָׁנִים = years (pl of שָׁנָה)',
-      sentence: 'דָּן גָּר בְּיִשְׂרָאֵל שָׁלוֹשׁ שָׁנִים.'
+   },
+   {
+    "en": "One city. <em>(One (f))</em>",
+    "pre": "עִיר",
+    "post": ".",
+    "options": [
+     "חָמֵשׁ",
+     "אַרְבַּע",
+     "אַחַת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>One (f)</strong>",
+    "feedback": {
+     "rule": "<strong>אַחַת</strong> = One (f)<br>♀ אַחַת · ♂ אֶחָד<br>We count with the feminine forms: אַחַת, שְׁתַּיִם, שָׁלוֹשׁ...",
+     "sentence": "עִיר אַחַת."
     }
-  },
-  {
-    en: 'Dan is a <em>new immigrant (m)</em> from Germany.',
-    pre: 'דָּן',
-    post: 'מִגֶּרְמַנְיָה.',
-    options: ['עוֹלָה חֲדָשָׁה', 'יִשְׂרְאֵלִי', 'עוֹלֶה חָדָשׁ'],
-    correct: 2,
-    hint: 'Dan = M → M form = <strong>עוֹלֶה חָדָשׁ</strong>',
-    feedback: {
-      rule: 'דָּן <strong>עוֹלֶה חָדָשׁ</strong> מִגֶּרְמַנְיָה.<br>M: עוֹלֶה חָדָשׁ / F: עוֹלָה חֲדָשָׁה<br>This might describe you too!',
-      sentence: 'דָּן עוֹלֶה חָדָשׁ מִגֶּרְמַנְיָה.'
+   },
+   {
+    "en": "One, two, three! <em>(Two (f))</em>",
+    "pre": "אַחַת,",
+    "post": ", שָׁלוֹשׁ!",
+    "options": [
+     "חָמֵשׁ",
+     "שָׁלוֹשׁ",
+     "שְׁתַּיִם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Two (f)</strong>",
+    "feedback": {
+     "rule": "<strong>שְׁתַּיִם</strong> = Two (f)<br>♀ שְׁתַּיִם · ♂ שְׁנַיִם",
+     "sentence": "אַחַת, שְׁתַּיִם, שָׁלוֹשׁ!"
     }
-  }
-]
-  }
+   },
+   {
+    "en": "3 Herzl Street. <em>(Three (f))</em>",
+    "pre": "רְחוֹב הֶרְצְל",
+    "post": ".",
+    "options": [
+     "אַחַת",
+     "שָׁלוֹשׁ",
+     "אַרְבַּע"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Three (f)</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁלוֹשׁ</strong> = Three (f)",
+     "sentence": "רְחוֹב הֶרְצְל שָׁלוֹשׁ."
+    }
+   },
+   {
+    "en": "House number four. <em>(Four (f))</em>",
+    "pre": "בַּיִת מִסְפָּר",
+    "post": ".",
+    "options": [
+     "שְׁתַּיִם",
+     "חָמֵשׁ",
+     "אַרְבַּע"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Four (f)</strong>",
+    "feedback": {
+     "rule": "<strong>אַרְבַּע</strong> = Four (f)",
+     "sentence": "בַּיִת מִסְפָּר אַרְבַּע."
+    }
+   },
+   {
+    "en": "5 Jaffa Street. <em>(Five (f))</em>",
+    "pre": "רְחוֹב יָפוֹ",
+    "post": ".",
+    "options": [
+     "חָמֵשׁ",
+     "אַרְבַּע",
+     "אַחַת"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Five (f)</strong>",
+    "feedback": {
+     "rule": "<strong>חָמֵשׁ</strong> = Five (f)",
+     "sentence": "רְחוֹב יָפוֹ חָמֵשׁ."
+    }
+   },
+   {
+    "en": "Second lesson. <em>(Second (m))</em>",
+    "pre": "שִׁיעוּר",
+    "post": ".",
+    "options": [
+     "טוֹב",
+     "שִׂיחָה",
+     "שֵׁנִי"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Second (m)</strong>",
+    "feedback": {
+     "rule": "<strong>שֵׁנִי</strong> = Second (m)<br>♂ שֵׁנִי · ♀ שְׁנִיָּה",
+     "sentence": "שִׁיעוּר שֵׁנִי."
+    }
+   },
+   {
+    "en": "I live here. <em>(Here)</em>",
+    "pre": "אֲנִי גָּר",
+    "post": ".",
+    "options": [
+     "פֹּה",
+     "אֵיפֹה",
+     "שָׁם"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Here</strong>",
+    "feedback": {
+     "rule": "<strong>פֹּה</strong> = Here<br>פֹּה = here · שָׁם = there",
+     "sentence": "אֲנִי גָּר פֹּה."
+    }
+   },
+   {
+    "en": "He lives there. <em>(There)</em>",
+    "pre": "הוּא גָּר",
+    "post": ".",
+    "options": [
+     "אֵיפֹה",
+     "שָׁם",
+     "פֹּה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>There</strong>",
+    "feedback": {
+     "rule": "<strong>שָׁם</strong> = There<br>⚠️ שָׁם = there · שֵׁם = name",
+     "sentence": "הוּא גָּר שָׁם."
+    }
+   },
+   {
+    "en": "It is good here. <em>(Good (m))</em>",
+    "pre": "פֹּה",
+    "post": ".",
+    "options": [
+     "שֵׁנִי",
+     "מְדִינָה",
+     "טוֹב"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Good (m)</strong>",
+    "feedback": {
+     "rule": "<strong>טוֹב</strong> = Good (m)<br>♂ טוֹב · ♀ טוֹבָה",
+     "sentence": "פֹּה טוֹב."
+    }
+   },
+   {
+    "en": "A conversation in the street. <em>(Conversation)</em>",
+    "pre": "",
+    "post": "בָּרְחוֹב.",
+    "options": [
+     "שִׂיחָה",
+     "שְׁכוּנָה",
+     "בְּרָכָה"
+    ],
+    "correct": 0,
+    "hint": "The missing word means <strong>Conversation</strong>",
+    "feedback": {
+     "rule": "<strong>שִׂיחָה</strong> = Conversation",
+     "sentence": "שִׂיחָה בָּרְחוֹב."
+    }
+   },
+   {
+    "en": "Shalom is a greeting. <em>(Blessing / Greeting)</em>",
+    "pre": "שָׁלוֹם הִיא",
+    "post": ".",
+    "options": [
+     "מְדִינָה",
+     "בְּרָכָה",
+     "שְׁכוּנָה"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Blessing / Greeting</strong>",
+    "feedback": {
+     "rule": "<strong>בְּרָכָה</strong> = Blessing / Greeting",
+     "sentence": "שָׁלוֹם הִיא בְּרָכָה."
+    }
+   },
+   {
+    "en": "I am a new immigrant. <em>(Immigrant to Israel (m))</em>",
+    "pre": "אֲנִי",
+    "post": "חָדָשׁ.",
+    "options": [
+     "בְּרָכָה",
+     "עוֹלֶה",
+     "רְחוֹב"
+    ],
+    "correct": 1,
+    "hint": "The missing word means <strong>Immigrant to Israel (m)</strong>",
+    "feedback": {
+     "rule": "<strong>עוֹלֶה</strong> = Immigrant to Israel (m)<br>♂ עוֹלֶה · ♀ עוֹלָה<br>עוֹלֶה חָדָשׁ = new immigrant",
+     "sentence": "אֲנִי עוֹלֶה חָדָשׁ."
+    }
+   },
+   {
+    "en": "Israel is a small country. <em>(State / Country)</em>",
+    "pre": "יִשְׂרָאֵל",
+    "post": "קְטַנָּה.",
+    "options": [
+     "מִסְפָּר",
+     "בַּיִת",
+     "מְדִינָה"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>State / Country</strong>",
+    "feedback": {
+     "rule": "<strong>מְדִינָה</strong> = State / Country<br>מְדִינַת יִשְׂרָאֵל = the State of Israel",
+     "sentence": "יִשְׂרָאֵל מְדִינָה קְטַנָּה."
+    }
+   },
+   {
+    "en": "See you, Dan! <em>(See you / Goodbye)</em>",
+    "pre": "",
+    "post": ", דָּן!",
+    "options": [
+     "בָּרוּךְ הַשֵּׁם",
+     "בַּיִת",
+     "לְהִתְרָאוֹת"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>See you / Goodbye</strong>",
+    "feedback": {
+     "rule": "<strong>לְהִתְרָאוֹת</strong> = See you / Goodbye",
+     "sentence": "לְהִתְרָאוֹת, דָּן!"
+    }
+   },
+   {
+    "en": "Good, thank God. <em>(Thank God (lit. blessed is the Name))</em>",
+    "pre": "טוֹב,",
+    "post": ".",
+    "options": [
+     "לְהִתְרָאוֹת",
+     "עוֹלֶה",
+     "בָּרוּךְ הַשֵּׁם"
+    ],
+    "correct": 2,
+    "hint": "The missing word means <strong>Thank God (lit. blessed is the Name)</strong>",
+    "feedback": {
+     "rule": "<strong>בָּרוּךְ הַשֵּׁם</strong> = Thank God (lit. blessed is the Name)<br>From the book list of lesson 2",
+     "sentence": "טוֹב, בָּרוּךְ הַשֵּׁם."
+    }
+   }
+  ]
+ }
 };
 
 const SYNC_URL = 'https://script.google.com/macros/s/AKfycbxCgViYiQl0oaF9hQKTRms9pc6llub8Ynl1D6FcD6ryc0BrQlTunHDe3YsHWvT0vYem7g/exec';
@@ -1308,7 +1843,7 @@ function renderEx1(){
   }
 
   let pairHtml='';
-  if(c.pos==='verb'){
+  if(c.pos==='verb'&&c.gender){
     pairHtml=`<div class="pair-indicator">
       <div class="pair-dot male ${c.gender==='M'?'active':''}"></div>
       <span style="font-size:11px">${c.gender==='M'?'♂ זָכָר · Masculine':'♀ נְקֵבָה · Feminine'}</span>
@@ -1555,7 +2090,7 @@ function ex2Fail(){
 let E3={data:null,qs:[],idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
 
 function initEx3(data){
-  E3={data,qs:shuffle(data.questions),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
+  E3={data,qs:shuffle(data.questions).slice(0,data.total_q||9),idx:0,hearts:3,xp:0,combo:0,maxCombo:0,correct:0,answered:false};
   const _ln3=(data.id.match(/shiur(\d+)/)||['','?'])[1];
   document.getElementById('ex3-pill').textContent='שיעור '+_ln3+' · Lesson '+_ln3;
   document.getElementById('ex3-name').textContent='Exercise 3 of 3: Sentence Completion ✍️';
