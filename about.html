@@ -222,7 +222,7 @@
             color: var(--primary-solid);
         }
         .btn-green {
-            background: #25D366;
+            background: #15803d;
             color: white;
         }
         .btn:hover {
@@ -385,6 +385,16 @@
         <div class="story-container">
             
             <div class="story-image">
+                <picture>
+                <source type="image/webp"
+                     srcset="
+                       /images/lingostudio-about-480.webp 480w,
+                       /images/lingostudio-about-768.webp 768w,
+                       /images/lingostudio-about-1024.webp 1024w,
+                       /images/lingostudio-about-1200.webp 1200w"
+                     sizes="(max-width: 600px) 90vw,
+                            (max-width: 1024px) 80vw,
+                            1200px">
                 <img
                      src="/images/lingostudio-about-768.png"
                      srcset="
@@ -397,6 +407,7 @@
                             1200px"
                      loading="lazy"
                      alt="Hebrew lessons in Zurich - lingoStudio classroom">
+                </picture>
             </div>
             
             <div class="story-content">
