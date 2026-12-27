@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>יוֹם בְּחַיֵּי דָּן — LingoStudio</title>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo',sans-serif;background:#f5f5f5;direction:rtl;min-height:100vh}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* ── MENU ── */
+#menu-screen{background:linear-gradient(135deg,#667eea,#764ba2);padding:28px 16px;align-items:center;overflow-y:auto}
+.menu-inner{max-width:640px;width:100%;margin:0 auto}
+.menu-logo{font-size:3em;text-align:center;margin-bottom:4px}
+.menu-title{font-size:2em;font-weight:900;color:#fff;text-align:center;margin-bottom:2px}
+.menu-sub{font-size:.95em;color:rgba(255,255,255,.8);text-align:center;margin-bottom:20px}
+
+.part-card{background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.3);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.part-header{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;cursor:pointer;transition:background .2s}
+.part-header:hover{background:rgba(255,255,255,.08)}
+.ph-left{display:flex;align-items:center;gap:11px}
+.ph-icon{font-size:1.5em}
+.ph-name{font-size:1.05em;font-weight:700;color:#fff}
+.ph-count{font-size:.82em;color:rgba(255,255,255,.65);margin-top:1px}
+.ph-right{display:flex;align-items:center;gap:8px}
+.tog{background:none;border:none;color:rgba(255,255,255,.6);font-size:1em;cursor:pointer}
+.btn-start{background:#fff;color:#764ba2;border:none;border-radius:11px;padding:8px 18px;font-size:.95em;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer}
+.btn-start:hover{transform:scale(1.04)}
+.btn-start.mix{background:#ffd54f;color:#5d4037}
+
+.part-preview{display:none;padding:0 18px 14px;border-top:1px solid rgba(255,255,255,.18)}
+.part-preview.open{display:block}
+.prev-label{font-size:.78em;color:rgba(255,255,255,.55);margin:10px 0 8px}
+.prev-item{background:rgba(255,255,255,.1);border-radius:8px;padding:7px 12px;margin-bottom:6px;font-size:.9em;color:rgba(255,255,255,.85);direction:rtl}
+.prev-item .pinf{font-weight:700;color:#ffd54f;font-size:.85em}
+
+.instructions{background:rgba(255,255,255,.1);border-radius:13px;padding:13px 17px;margin-top:14px;font-size:.85em;color:rgba(255,255,255,.9);line-height:2.1}
+.inst-row{display:flex;gap:8px;align-items:flex-start}
+
+/* ── QUIZ ── */
+#quiz-screen{background:#f5f5f5}
+.qhdr{background:#fff;border-bottom:1px solid #e0e0e0;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.hdr-timer{font-size:.9em;font-weight:700;color:#777;min-width:38px;font-variant-numeric:tabular-nums}
+.hdr-center{display:flex;align-items:center;gap:7px}
+.nav-btn{background:none;border:1px solid #ddd;border-radius:7px;padding:4px 9px;font-size:.9em;cursor:pointer;font-family:'Heebo',sans-serif;font-weight:600}
+.nav-btn:disabled{opacity:.28;cursor:default}
+.hdr-prog{font-size:.85em;font-weight:700;color:#333;min-width:50px;text-align:center}
+.hdr-pts{font-size:.95em;font-weight:900;color:#764ba2;min-width:48px;text-align:left}
+.prog-bar-wrap{height:4px;background:#e0e0e0;flex-shrink:0}
+.prog-bar{height:4px;background:linear-gradient(90deg,#667eea,#764ba2);width:0%;transition:width .4s}
+
+.quiz-body{flex:1;display:flex;flex-direction:column;padding:14px 12px 90px;max-width:840px;width:100%;margin:0 auto}
+
+/* Story sentence area */
+.q-story-box{background:#fff;border-radius:14px;padding:18px 20px;margin-bottom:18px;border:1px solid #e0e0e0;direction:rtl}
+.q-section-tag{font-size:.8em;color:#999;margin-bottom:6px}
+.q-sentence{font-size:1.4em;font-weight:500;color:#1a1230;line-height:1.7;text-align:right}
+.q-sentence .blank{font-weight:900;color:#764ba2;font-size:1.1em;letter-spacing:2px}
+.q-inf-hint{margin-top:8px;font-size:.9em;color:#888;text-align:right}
+.q-inf-hint strong{color:#764ba2;font-size:1em}
+
+/* instruction line above cards */
+.q-inst{font-size:.88em;color:#888;text-align:center;margin-bottom:10px}
+
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.card{border-radius:18px;padding:20px 12px;cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;align-items:center;justify-content:center;min-height:140px;position:relative;border:4px solid transparent;user-select:none}
+.card:hover:not(.done){transform:scale(1.03);box-shadow:0 5px 18px rgba(0,0,0,.17)}
+.card-txt{font-size:1.75em;font-weight:900;color:#fff;text-align:center;line-height:1.2}
+
+.mark{position:absolute;top:9px;left:11px;font-size:1.3em;display:none;font-weight:900}
+.card[data-c=blue]{background:#1E88E5}
+.card[data-c=red]{background:#E53935}
+.card[data-c=orange]{background:#FB8C00}
+.card[data-c=green]{background:#43A047}
+.card.sel{border-color:#FFB300;transform:scale(1.03)}
+.card.correct{border-color:#4CAF50}.card.correct .mark{display:block}
+.card.wrong{opacity:.35}.card.wrong .mark{display:block}
+.card.faded{opacity:.3;pointer-events:none}
+.card.done{pointer-events:none}
+
+.pts-pop{position:fixed;font-size:2em;font-weight:900;color:#43A047;pointer-events:none;z-index:50;animation:popUp .9s forwards}
+@keyframes popUp{0%{opacity:1;transform:translateY(0) scale(1)}80%{opacity:1;transform:translateY(-58px) scale(1.2)}100%{opacity:0;transform:translateY(-88px) scale(.8)}}
+.skip-ind{position:fixed;bottom:70px;left:11px;background:#f5576c;color:#fff;border-radius:11px;padding:7px 13px;font-size:.85em;font-weight:700;display:none;z-index:10}
+.skip-ind.show{display:block}
+.fb{position:fixed;bottom:0;left:0;right:0;padding:13px 16px;font-size:1em;font-weight:700;text-align:center;z-index:20;display:none}
+.fb.ok{background:#43A047;color:#fff;display:block}
+.fb.no{background:#E53935;color:#fff;display:block}
+
+/* ── SKIPPED ── */
+#skipped-screen{background:linear-gradient(135deg,#f093fb,#f5576c);align-items:center;justify-content:center;padding:30px 16px}
+.skip-box{background:rgba(255,255,255,.17);border-radius:22px;padding:28px 22px;max-width:460px;width:100%;text-align:center;color:#fff}
+.skip-box h2{font-size:1.7em;font-weight:900;margin-bottom:9px}
+.skip-box p{font-size:.95em;opacity:.9;margin-bottom:16px}
+.skip-list{text-align:right;background:rgba(255,255,255,.13);border-radius:11px;padding:11px 15px;margin-bottom:18px;list-style:none;max-height:230px;overflow-y:auto}
+.skip-list li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:.85em}
+.skip-list li:last-child{border-bottom:none}
+
+/* ── SUMMARY ── */
+#summary-screen{background:linear-gradient(135deg,#667eea,#764ba2);align-items:center;justify-content:center;padding:30px 16px;overflow-y:auto}
+.sum-box{background:rgba(255,255,255,.14);border-radius:22px;padding:28px 22px;max-width:500px;width:100%;text-align:center;color:#fff}
+.sum-box h2{font-size:2em;font-weight:900;margin-bottom:6px}
+.sum-score{font-size:4.5em;font-weight:900;line-height:1;margin:10px 0}
+.sum-pts{font-size:2em;font-weight:700;color:#ffd54f;margin-bottom:4px}
+.sum-label{font-size:.88em;opacity:.8;margin-bottom:4px}
+.sum-msg{font-size:1.3em;font-weight:700;margin-bottom:18px}
+.sum-table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.11);border-radius:12px;overflow:hidden;margin-bottom:18px;text-align:right}
+.sum-table th{padding:7px 11px;font-size:.8em;opacity:.65;font-weight:700;border-bottom:1px solid rgba(255,255,255,.18)}
+.sum-table td{padding:6px 11px;font-size:.82em;border-bottom:1px solid rgba(255,255,255,.1)}
+.sum-table tr:last-child td{border-bottom:none}
+.tok{color:#69f0ae;font-weight:700}
+.tno{color:#ff8a80;font-weight:700}
+.btn-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.btn{background:#fff;color:#764ba2;border:none;border-radius:13px;padding:12px 26px;font-size:1.1em;font-weight:900;font-family:'Heebo',sans-serif;cursor:pointer}
+.btn:hover{transform:scale(1.03)}
+.btn.sec{background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.4)}
+
+@media(max-width:560px){
+  .q-sentence{font-size:1.2em}
+  .cards{grid-template-columns:1fr}
+  .card{min-height:110px}
+  .card-txt{font-size:1.55em}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ MENU ═══ -->
+<div id="menu-screen" class="screen active">
+<div class="menu-inner">
+  <div class="menu-logo">📖</div>
+  <div class="menu-title">יוֹם בְּחַיֵּי דָּן</div>
+  <div class="menu-sub">בְּחַר אֶת צוּרַת הֶעָבָר הַנְּכוֹנָה | שִׁיעוּר 15 | ⭐ 10 נְקֻדּוֹת</div>
+
+  <!-- Part A -->
+  <div class="part-card">
+    <div class="part-header" onclick="togglePrev('a')">
+      <div class="ph-left"><div class="ph-icon">✈️</div><div>
+        <div class="ph-name">פֶּרֶק א׳ — בְּפָרִיז</div>
+        <div class="ph-count">8 שְׁאֵלוֹת · עַד 80 נְקֻדּוֹת</div>
+      </div></div>
+      <div class="ph-right"><button class="tog" id="tog-a">▼</button>
+        <button class="btn-start" onclick="event.stopPropagation();startPart('a')">הַתְחֵל ▶</button></div>
+    </div>
+    <div class="part-preview" id="prev-a">
+      <div class="prev-label">3 שְׁאֵלוֹת לְדֻגְמָה | Preview</div>
+      <div class="prev-item">בַּשָּׁבוּעַ שֶׁעָבַר דָּן _____ <span class="pinf">(לִנְסֹועַ)</span> לְטִיּוּל בְּפָרִיז.</div>
+      <div class="prev-item">הוּא _____ <span class="pinf">(לַעֲלוֹת)</span> עַל מִגְדַּל אֵיפֶל.</div>
+      <div class="prev-item">הוּא _____ <span class="pinf">(לִרְאוֹת)</span> אֶת הָעִיר מִלְּמַעְלָה.</div>
+    </div>
+  </div>
+
+  <!-- Part B -->
+  <div class="part-card">
+    <div class="part-header" onclick="togglePrev('b')">
+      <div class="ph-left"><div class="ph-icon">✉️</div><div>
+        <div class="ph-name">פֶּרֶק ב׳ — הַמִּכְתָּב</div>
+        <div class="ph-count">7 שְׁאֵלוֹת · עַד 70 נְקֻדּוֹת</div>
+      </div></div>
+      <div class="ph-right"><button class="tog" id="tog-b">▼</button>
+        <button class="btn-start" onclick="event.stopPropagation();startPart('b')">הַתְחֵל ▶</button></div>
+    </div>
+    <div class="part-preview" id="prev-b">
+      <div class="prev-label">3 שְׁאֵלוֹת לְדֻגְמָה | Preview</div>
+      <div class="prev-item">כְּשֶׁדָּן _____ <span class="pinf">(לַחֲזוֹר)</span> מִפָּרִיז...</div>
+      <div class="prev-item">הוּא _____ <span class="pinf">(לִרְצוֹת)</span> לְסַפֵּר לְתָּמָר.</div>
+      <div class="prev-item">הוּא _____ <span class="pinf">(לָבוֹא)</span> אֶל הַחֶדֶר.</div>
+    </div>
+  </div>
+
+  <!-- Part C -->
+  <div class="part-card">
+    <div class="part-header" onclick="togglePrev('c')">
+      <div class="ph-left"><div class="ph-icon">🌅</div><div>
+        <div class="ph-name">פֶּרֶק ג׳ — בַּבֹּקֶר</div>
+        <div class="ph-count">10 שְׁאֵלוֹת · עַד 100 נְקֻדּוֹת</div>
+      </div></div>
+      <div class="ph-right"><button class="tog" id="tog-c">▼</button>
+        <button class="btn-start" onclick="event.stopPropagation();startPart('c')">הַתְחֵל ▶</button></div>
+    </div>
+    <div class="part-preview" id="prev-c">
+      <div class="prev-label">3 שְׁאֵלוֹת לְדֻגְמָה | Preview</div>
+      <div class="prev-item">דָּן _____ <span class="pinf">(לָגוּר)</span> לֹא רָחוֹק מֵהָאוּלְפָּן.</div>
+      <div class="prev-item">אֶתְמוֹל דָּן _____ <span class="pinf">(לָקוּם)</span> מֻקְדָּם.</div>
+      <div class="prev-item">הוּא _____ <span class="pinf">(לָרוּץ)</span> כָּל הַדֶּרֶךְ.</div>
+    </div>
+  </div>
+
+  <!-- Part D -->
+  <div class="part-card">
+    <div class="part-header" onclick="togglePrev('d')">
+      <div class="ph-left"><div class="ph-icon">🍽️</div><div>
+        <div class="ph-name">פֶּרֶק ד׳ — בְּמִסְעָדָה</div>
+        <div class="ph-count">8 שְׁאֵלוֹת · עַד 80 נְקֻדּוֹת</div>
+      </div></div>
+      <div class="ph-right"><button class="tog" id="tog-d">▼</button>
+        <button class="btn-start" onclick="event.stopPropagation();startPart('d')">הַתְחֵל ▶</button></div>
+    </div>
+    <div class="part-preview" id="prev-d">
+      <div class="prev-label">3 שְׁאֵלוֹת לְדֻגְמָה | Preview</div>
+      <div class="prev-item">אַחֲרֵי הַשִּׁיעוּר דָּן _____ <span class="pinf">(לָלֶכֶת)</span> לַמִּסְעָדָה.</div>
+      <div class="prev-item">דָּן _____ <span class="pinf">(לִרְצוֹת)</span> לֶאֱכֹל.</div>
+      <div class="prev-item">הַמֶּלְצַר _____ <span class="pinf">(לָתֵת)</span> לוֹ מָרָק, דָּג, וּפֵרוֹת.</div>
+    </div>
+  </div>
+
+  <!-- Mix -->
+  <div class="part-card" style="border-color:rgba(255,215,0,.55)">
+    <div class="part-header" onclick="togglePrev('mix')" style="background:rgba(255,215,0,.07)">
+      <div class="ph-left"><div class="ph-icon">🎲</div><div>
+        <div class="ph-name">עֵרוּב — כָּל הַפְּרָקִים</div>
+        <div class="ph-count">25 שְׁאֵלוֹת אַקְרָאִיּוֹת מִתּוֹךְ 33 · בְּכָל פַּעַם אַחֵר!</div>
+      </div></div>
+      <div class="ph-right"><button class="tog" id="tog-mix">▼</button>
+        <button class="btn-start mix" onclick="event.stopPropagation();startPart('mix')">הַתְחֵל ▶</button></div>
+    </div>
+    <div class="part-preview" id="prev-mix">
+      <div class="prev-label">בְּכָל מִשְׂחָק 25 שְׁאֵלוֹת אַקְרָאִיּוֹת מִכָּל 33 | 25 random questions from all 33 — different every time!</div>
+    </div>
+  </div>
+
+  <div class="instructions">
+    <div class="inst-row"><span>📌</span><span>קְרָא אֶת הַמִּשְׁפָּט — בְּחַר אֶת צוּרַת הֶעָבָר הַנְּכוֹנָה (הוּא) | Read the sentence — choose the correct past form (he)</span></div>
+    <div class="inst-row"><span>⚠️</span><span>כָּל 4 הָאֶפְשָׁרוּיּוֹת = אוֹתוֹ פּוֹעַל — גּוּפִים שׁוֹנִים! | All 4 options = same verb — different persons!</span></div>
+    <div class="inst-row"><span>⭐</span><span>נָכוֹן = +10 נְקֻדּוֹת | Correct = +10 points</span></div>
+    <div class="inst-row"><span>⏩</span><span>לֹא יוֹדֵעַ? לְחַץ ◀ לְדַלֵּג — חוֹזֵר בַּסּוֹף | Skip = returns at end</span></div>
+    <div class="inst-row"><span>🌟</span><span>אֵין הֶפְסֵד — רַק לְמִידָה! | No losing — just learning!</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div id="quiz-screen" class="screen">
+  <div class="qhdr">
+    <div class="hdr-timer" id="timer">0:00</div>
+    <div class="hdr-center">
+      <button class="nav-btn" id="btn-prev" onclick="navPrev()" disabled>▶</button>
+      <div class="hdr-prog" id="prog"></div>
+      <button class="nav-btn" onclick="skipQ()">◀ דַּלֵּג</button>
+    </div>
+    <div class="hdr-pts">⭐ <span id="pts">0</span></div>
+  </div>
+  <div class="prog-bar-wrap"><div class="prog-bar" id="pbar"></div></div>
+  <div class="quiz-body">
+    <div class="q-story-box">
+      <div class="q-section-tag" id="q-tag"></div>
+      <div class="q-sentence" id="q-sent"></div>
+      <div class="q-inf-hint" id="q-hint"></div>
+    </div>
+    <div class="q-inst">בְּחַר אֶת הֶעָבָר שֶׁל <strong>הוּא</strong> | Choose the past tense form for <strong>he</strong></div>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div class="skip-ind" id="skip-ind"></div>
+  <div class="fb" id="fb"></div>
+</div>
+
+<!-- ═══ SKIPPED ═══ -->
+<div id="skipped-screen" class="screen">
+  <div class="skip-box">
+    <h2>🔄 יֵשׁ שְׁאֵלוֹת שֶׁדִּלַּגְתָּ!</h2>
+    <p>עֲנֵה עֲלֵיהֶן כְּדֵי לְסַיֵּם | Answer them to finish</p>
+    <ul class="skip-list" id="skip-list"></ul>
+    <button class="btn" onclick="continueSkipped()">הַמְשֵׁךְ ▶</button>
+  </div>
+</div>
+
+<!-- ═══ SUMMARY ═══ -->
+<div id="summary-screen" class="screen">
+  <div class="sum-box">
+    <h2>סִיַּמְתָּ! 🎉</h2>
+    <div class="sum-score" id="fin-score"></div>
+    <div class="sum-pts" id="fin-pts"></div>
+    <div class="sum-label">תְּשׁוּבוֹת נְכוֹנוֹת | נְקֻדּוֹת</div>
+    <div class="sum-msg" id="fin-msg"></div>
+    <table class="sum-table">
+      <thead><tr><th>מִשְׁפָּט</th><th>בָּחַרְתָּ</th><th></th></tr></thead>
+      <tbody id="sum-body"></tbody>
+    </table>
+    <div class="btn-row">
+      <button class="btn sec" onclick="restart()">תַּפְרִיט 🏠</button>
+      <button class="btn" onclick="replayPart()">שְׂחַק שׁוּב 🔁</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── QUESTION BANK ─────────────────────────────────────────────────────────────
+// Each question:
+//   p    = part (a/b/c/d)
+//   tag  = section name shown above sentence
+//   sent = sentence with ___ for blank
+//   inf  = infinitive hint
+//   ans  = correct form (הוּא)
+//   w    = [wrong1(הִיא), wrong2(אֲנִי), wrong3(אֲנַחְנוּ)]
+//          all wrong forms are of the SAME verb, different persons
+
+const BANK = [
+// ── PART A ───────────────────────────────────────────────────────────────────
+{p:'a',tag:'פֶּרֶק א׳ — בְּפָרִיז',
+  sent:"בַּשָּׁבוּעַ שֶׁעָבַר דָּן ___ לְטִיּוּל בְּפָרִיז.",
+  inf:"לִנְסֹועַ", ans:"נָסַע",
+  w:["נָסְעָה","נָסַעְתִּי","נָסַעְנוּ"]},
+
+{p:'a',tag:'פֶּרֶק א׳ — בְּפָרִיז',
+  sent:"הוּא ___ עַל מִגְדַּל אֵיפֶל.",
+  inf:"לַעֲלוֹת", ans:"עָלָה",
+  w:["עָלִיתִי","עָלִינוּ","עָלְתָה"]},
+
+{p:'a',tag:'פֶּרֶק א׳ — בְּפָרִיז',
+  sent:"הוּא ___ אֶת הָעִיר מִלְּמַעְלָה.",
+  inf:"לִרְאוֹת", ans:"רָאָה",
+  w:["רָאִיתִי","רָאִינוּ","רָאֲתָה"]},
+
+{p:'a',tag:'פֶּרֶק א׳ — בְּפָרִיז',
+  sent:"אַחַר כָּךְ הוּא גַּם ___ בָּרְחוֹב.",
+  inf:"לָלֶכֶת", ans:"הָלַךְ",
+  w:["הָלַכְתִּי","הָלַכְנוּ","הָלְכָה"]},
+
+{p:'a',tag:'פֶּרֶק א׳ — בְּפָרִיז',
+  sent:"הוּא ___ עַל סַפְסָל בַּגַּן.",
+  inf:"לָשֶׁבֶת", ans:"יָשַׁב",
+  w:["יָשַׁבְתִּי","יָשַׁבְנוּ","יָשְׁבָה"]},
+
+{p:'a',tag:'פֶּרֶק א׳ — בְּפָרִיז',
+  sent:"וְ___ סֵפֶר.",
+  inf:"לִקְרֹא", ans:"קָרָא",
+  w:["קָרָאתִי","קָרָאנוּ","קָרְאָה"]},
+
+{p:'a',tag:'פֶּרֶק א׳ — בְּפָרִיז',
+  sent:"וְ___ מִיץ תַּפּוּזִים קַר.",
+  inf:"לִשְׁתּוֹת", ans:"שָׁתָה",
+  w:["שָׁתִיתִי","שָׁתִינוּ","שָׁתְתָה"]},
+
+{p:'a',tag:'פֶּרֶק א׳ — בְּפָרִיז',
+  sent:"דָּן ___ אֶת הַטִּיּוּל לְפָרִיז.",
+  inf:"לֶאֱהֹב", ans:"אָהַב",
+  w:["אָהַבְתִּי","אָהַבְנוּ","אָהֲבָה"]},
+
+// ── PART B ───────────────────────────────────────────────────────────────────
+{p:'b',tag:'פֶּרֶק ב׳ — הַמִּכְתָּב',
+  sent:"כְּשֶׁדָּן ___ מִפָּרִיז...",
+  inf:"לַחֲזוֹר", ans:"חָזַר",
+  w:["חָזַרְתִּי","חָזַרְנוּ","חָזְרָה"]},
+
+{p:'b',tag:'פֶּרֶק ב׳ — הַמִּכְתָּב',
+  sent:"הוּא ___ לְסַפֵּר לְתָּמָר עַל הַטִּיּוּל.",
+  inf:"לִרְצוֹת", ans:"רָצָה",
+  w:["רָצִיתִי","רָצִינוּ","רָצְתָה"]},
+
+{p:'b',tag:'פֶּרֶק ב׳ — הַמִּכְתָּב',
+  sent:"הוּא ___ אֶל הַחֶדֶר.",
+  inf:"לָבוֹא", ans:"בָּא",
+  w:["בָּאתִי","בָּאנוּ","בָּאָה"]},
+
+{p:'b',tag:'פֶּרֶק ב׳ — הַמִּכְתָּב',
+  sent:"הוּא ___ אֶת הַדֶּלֶת.",
+  inf:"לִסְגּוֹר", ans:"סָגַר",
+  w:["סָגַרְתִּי","סָגַרְנוּ","סָגְרָה"]},
+
+{p:'b',tag:'פֶּרֶק ב׳ — הַמִּכְתָּב',
+  sent:"הוּא ___ אֶת הַחַלּוֹן.",
+  inf:"לִפְתּוֹחַ", ans:"פָּתַח",
+  w:["פָּתַחְתִּי","פָּתַחְנוּ","פָּתְחָה"]},
+
+{p:'b',tag:'פֶּרֶק ב׳ — הַמִּכְתָּב',
+  sent:"וְ___ עַל יַד הַשֻּׁלְחָן.",
+  inf:"לָשֶׁבֶת", ans:"יָשַׁב",
+  w:["יָשַׁבְתִּי","יָשַׁבְנוּ","יָשְׁבָה"]},
+
+{p:'b',tag:'פֶּרֶק ב׳ — הַמִּכְתָּב',
+  sent:"וְ___ לְתָּמָר מִכְתָּב.",
+  inf:"לִכְתּוֹב", ans:"כָּתַב",
+  w:["כָּתַבְתִּי","כָּתַבְנוּ","כָּתְבָה"]},
+
+// ── PART C ───────────────────────────────────────────────────────────────────
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"דָּן ___ לֹא רָחוֹק מֵהָאוּלְפָּן.",
+  inf:"לָגוּר", ans:"גָּר",
+  w:["גַּרְתִּי","גַּרְנוּ","גָּרָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"אֶתְמוֹל דָּן ___ מֻקְדָּם.",
+  inf:"לָקוּם", ans:"קָם",
+  w:["קַמְתִּי","קַמְנוּ","קָמָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"הוּא ___ כָּל הַדֶּרֶךְ.",
+  inf:"לָרוּץ", ans:"רָץ",
+  w:["רַצְתִּי","רַצְנוּ","רָצָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"הַיּוֹם בַּבֹּקֶר הוּא ___ לְבֵית הַסֵּפֶר.",
+  inf:"לִנְסֹועַ", ans:"נָסַע",
+  w:["נָסַעְתִּי","נָסַעְנוּ","נָסְעָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"דָּן תָּמִיד ___ בַּזְּמַן.",
+  inf:"לָבוֹא", ans:"בָּא",
+  w:["בָּאתִי","בָּאנוּ","בָּאָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"דָּן ___ תַּלְמִיד טוֹב.",
+  inf:"לִהְיוֹת", ans:"הָיָה",
+  w:["הָיִיתִי","הָיִינוּ","הָיְתָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"הוּא ___ בַּעַל פֶּה אֶת כָּל הַמִּלִּים.",
+  inf:"לִלְמֹד", ans:"לָמַד",
+  w:["לָמַדְתִּי","לָמַדְנוּ","לָמְדָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"הוּא ___ אֶת כָּל הַתְּשׁוּבוֹת בַּמִּבְחָן.",
+  inf:"לָדַעַת", ans:"יָדַע",
+  w:["יָדַעְתִּי","יָדַעְנוּ","יָדְעָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"___ לוֹ צִיּוּן מַמָּשׁ טוֹב.",
+  inf:"לִהְיוֹת", ans:"הָיָה",
+  w:["הָיִיתִי","הָיִינוּ","הָיְתָה"]},
+
+{p:'c',tag:'פֶּרֶק ג׳ — בַּבֹּקֶר',
+  sent:"וְהוּא ___ מְאוֹד.",
+  inf:"לִשְׂמֹחַ", ans:"שָׂמַח",
+  w:["שָׂמַחְתִּי","שָׂמַחְנוּ","שָׂמְחָה"]},
+
+// ── PART D ───────────────────────────────────────────────────────────────────
+{p:'d',tag:'פֶּרֶק ד׳ — בְּמִסְעָדָה',
+  sent:"אַחֲרֵי הַשִּׁיעוּר דָּן ___ לַמִּסְעָדָה.",
+  inf:"לָלֶכֶת", ans:"הָלַךְ",
+  w:["הָלַכְתִּי","הָלַכְנוּ","הָלְכָה"]},
+
+{p:'d',tag:'פֶּרֶק ד׳ — בְּמִסְעָדָה',
+  sent:"דָּן ___ לֶאֱכֹל.",
+  inf:"לִרְצוֹת", ans:"רָצָה",
+  w:["רָצִיתִי","רָצִינוּ","רָצְתָה"]},
+
+{p:'d',tag:'פֶּרֶק ד׳ — בְּמִסְעָדָה',
+  sent:"הַמֶּלְצַר ___ לוֹ מָרָק, דָּג, וּפֵרוֹת.",
+  inf:"לָתֵת", ans:"נָתַן",
+  w:["נָתַתִּי","נָתַנּוּ","נָתְנָה"]},
+
+{p:'d',tag:'פֶּרֶק ד׳ — בְּמִסְעָדָה',
+  sent:"דָּן ___ מָרָק.",
+  inf:"לִשְׁתּוֹת", ans:"שָׁתָה",
+  w:["שָׁתִיתִי","שָׁתִינוּ","שָׁתְתָה"]},
+
+{p:'d',tag:'פֶּרֶק ד׳ — בְּמִסְעָדָה',
+  sent:"וְ___ דָּג.",
+  inf:"לֶאֱכוֹל", ans:"אָכַל",
+  w:["אָכַלְתִּי","אָכַלְנוּ","אָכְלָה"]},
+
+{p:'d',tag:'פֶּרֶק ד׳ — בְּמִסְעָדָה',
+  sent:"___ לֶאֱכֹל.",
+  inf:"לִגְמֹר", ans:"גָּמַר",
+  w:["גָּמַרְתִּי","גָּמַרְנוּ","גָּמְרָה"]},
+
+{p:'d',tag:'פֶּרֶק ד׳ — בְּמִסְעָדָה',
+  sent:"___ לַמֶּלְצַר: תּוֹדָה רַבָּה.",
+  inf:"לוֹמַר", ans:"אָמַר",
+  w:["אָמַרְתִּי","אָמַרְנוּ","אָמְרָה"]},
+
+{p:'d',tag:'פֶּרֶק ד׳ — בְּמִסְעָדָה',
+  sent:"וְ___ לָרְחוֹב.",
+  inf:"לָצֵאת", ans:"יָצָא",
+  w:["יָצָאתִי","יָצָאנוּ","יָצְאָה"]},
+];
+
+// Person labels for the 4 options (correct=הוּא, wrong in order: הִיא, אֲנִי, אֲנַחְנוּ)
+const PERSON_LABELS = ["הוּא","הִיא","אֲנִי","אֲנַחְנוּ"];
+const COLORS = ["blue","red","orange","green"];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+let qs,idx,pts,skipped,results,answered,timerInt,secs,partKey;
+
+function togglePrev(id){
+  const el=document.getElementById('prev-'+id);
+  const tog=document.getElementById('tog-'+id);
+  const open=el.classList.toggle('open');
+  if(tog) tog.textContent=open?'▲':'▼';
+}
+
+function buildQuestions(key){
+  if(key==='mix'){
+    return shuffle([...BANK]).slice(0,25);
+  }
+  return BANK.filter(q=>q.p===key);
+}
+
+function startPart(key){
+  partKey=key;
+  qs=buildQuestions(key);
+  idx=0;pts=0;skipped=[];results=[];secs=0;
+  answered=new Array(qs.length).fill(false);
+  clearInterval(timerInt);
+  timerInt=setInterval(()=>{
+    secs++;
+    const m=Math.floor(secs/60),s=secs%60;
+    document.getElementById('timer').textContent=m+':'+(s<10?'0':'')+s;
+  },1000);
+  go('quiz-screen');
+  render();
+}
+
+function render(){
+  const q=qs[idx];
+
+  // Story box
+  document.getElementById('q-tag').textContent=q.tag;
+  const sentEl=document.getElementById('q-sent');
+  sentEl.innerHTML=q.sent.replace('___','<span class="blank">___</span>');
+  document.getElementById('q-hint').innerHTML='פּוֹעַל: <strong>'+q.inf+'</strong>';
+
+  document.getElementById('prog').textContent=(idx+1)+' / '+qs.length;
+  document.getElementById('pts').textContent=pts;
+  document.getElementById('btn-prev').disabled=(idx===0);
+  document.getElementById('fb').className='fb';
+  document.getElementById('pbar').style.width=((idx/qs.length)*100)+'%';
+  updateSkip();
+
+  // Build 4 options: correct + 3 wrong, each with person label
+  const options=shuffle([
+    {t:q.ans, person:"הוּא", ok:true},
+    {t:q.w[0], person:"הִיא", ok:false},
+    {t:q.w[1], person:"אֲנִי", ok:false},
+    {t:q.w[2], person:"אֲנַחְנוּ", ok:false},
+  ]);
+
+  const grid=document.getElementById('cards');
+  grid.innerHTML='';
+  options.forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.className='card'; d.dataset.c=COLORS[i];
+    d.innerHTML=`
+      <div class="card-txt">${a.t}</div>
+
+      <div class="mark">${a.ok?'✓':'✗'}</div>`;
+    d.addEventListener('click',()=>pick(i,a.ok,a.t,options));
+    grid.appendChild(d);
+  });
+}
+
+function pick(i,ok,t,options){
+  document.querySelectorAll('.card').forEach(c=>c.classList.add('done'));
+  document.querySelectorAll('.card')[i].classList.add('sel');
+  setTimeout(()=>{
+    const correctT=options.find(a=>a.ok).t;
+    document.querySelectorAll('.card').forEach((c,ci)=>{
+      if(options[ci].ok) c.classList.add('correct');
+      else if(ci===i)    c.classList.add('wrong');
+      else               c.classList.add('faded');
+    });
+    const fb=document.getElementById('fb');
+    if(ok){
+      pts+=10;
+      document.getElementById('pts').textContent=pts;
+      showPop('+10');
+      fb.textContent='✓  נָכוֹן! +10  Correct! 🎉';
+      fb.className='fb ok';
+    }else{
+      fb.textContent='✗  לֹא נָכוֹן. הַתְּשׁוּבָה: '+correctT+' (הוּא)  |  Wrong.';
+      fb.className='fb no';
+    }
+    results[idx]={sent:qs[idx].sent,chosen:t,ok};
+    answered[idx]=true;
+    setTimeout(advance,2000);
+  },300);
+}
+
+function showPop(txt){
+  const el=document.createElement('div');
+  el.className='pts-pop';el.textContent=txt;
+  el.style.cssText='right:18px;top:95px;position:fixed;';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),950);
+}
+
+function skipQ(){
+  if(!skipped.includes(idx))skipped.push(idx);
+  advance();
+}
+
+function advance(){
+  document.getElementById('fb').className='fb';
+  const n=nextIdx();
+  if(n===-1)finish();else{idx=n;render();}
+}
+
+function nextIdx(){
+  for(let i=idx+1;i<qs.length;i++)if(!answered[i])return i;
+  const u=qs.map((_,i)=>i).filter(i=>!answered[i]&&i!==idx);
+  return u.length?u[0]:-1;
+}
+
+function navPrev(){if(idx>0){idx--;render();}}
+
+function finish(){
+  clearInterval(timerInt);
+  document.getElementById('pbar').style.width='100%';
+  const ua=skipped.filter(i=>!answered[i]);
+  if(ua.length){
+    const li=document.getElementById('skip-list');li.innerHTML='';
+    ua.forEach(i=>{
+      const e=document.createElement('li');
+      e.textContent=qs[i].inf+' — '+qs[i].sent;
+      li.appendChild(e);
+    });
+    go('skipped-screen');
+  }else showSum();
+}
+
+function continueSkipped(){
+  const ua=skipped.filter(i=>!answered[i]);
+  if(!ua.length){showSum();return;}
+  idx=ua[0];go('quiz-screen');render();
+}
+
+function showSum(){
+  const n=qs.length,c=results.filter(r=>r&&r.ok).length;
+  document.getElementById('fin-score').textContent=c+'/'+n;
+  document.getElementById('fin-pts').textContent='⭐ '+pts+' נְקֻדּוֹת';
+  const p=c/n;
+  document.getElementById('fin-msg').textContent=
+    ['הַמַּסָּע רַק מַתְחִיל! 💪','יָפֶה מְאוֹד! 😊','מְצֻיָּן! 👏','מוּשְׁלָם! 🌟']
+    [p===1?3:p>=.75?2:p>=.5?1:0];
+  const tb=document.getElementById('sum-body');tb.innerHTML='';
+  qs.forEach((_,i)=>{
+    const r=results[i];
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td style="font-size:.8em">${qs[i].inf}</td><td>${r?r.chosen:'—'}</td><td>${r&&r.ok?'<span class="tok">✓</span>':'<span class="tno">✗</span>'}</td>`;
+    tb.appendChild(tr);
+  });
+  go('summary-screen');
+}
+
+function updateSkip(){
+  const ua=skipped.filter(i=>!answered[i]);
+  const el=document.getElementById('skip-ind');
+  if(ua.length){el.textContent=ua.length+' שְׁאֵלוֹת לְהַשְׁלָמָה ⚠️';el.classList.add('show');}
+  else el.classList.remove('show');
+}
+
+function restart(){go('menu-screen');}
+function replayPart(){startPart(partKey);}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+</script>
+</body>
+</html>

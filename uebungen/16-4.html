@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מִשְׂחַק הַמִּלִּים — אָנָגְרָמָה | Word Anagram Game</title>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;font-family:'Heebo',sans-serif;background:#f0f4ff;direction:rtl;}
+canvas#conf-cv{position:fixed;inset:0;pointer-events:none;z-index:9999;display:none;}
+
+.screen{display:none;min-height:100vh;flex-direction:column;}
+.screen.active{display:flex;}
+
+/* ══ INTRO ══ */
+#s-intro{
+  background:linear-gradient(135deg,#eff6ff,#f0f4ff,#faf5ff);
+  align-items:center;justify-content:center;text-align:center;padding:36px 20px;
+}
+.intro-logo{font-size:4.5rem;margin-bottom:10px;animation:bns 2s ease-in-out infinite;}
+@keyframes bns{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+.intro-title{font-size:2.4rem;font-weight:900;color:#2563eb;margin-bottom:4px;}
+.intro-title-en{font-size:1.3rem;font-weight:700;color:#64748b;margin-bottom:6px;direction:ltr;}
+.intro-sub{font-size:1.1rem;color:#64748b;margin-bottom:28px;font-weight:600;}
+.instr-box{
+  background:#fff;border:1.5px solid #dbeafe;border-radius:18px;
+  padding:22px 26px;max-width:540px;width:100%;margin-bottom:28px;
+  box-shadow:0 4px 16px rgba(37,99,235,.07);
+}
+.instr-title{font-size:14px;font-weight:700;color:#1e293b;margin-bottom:16px;text-align:center;}
+.ir{display:flex;gap:13px;align-items:center;margin-bottom:13px;}
+.ir:last-child{margin-bottom:0;}
+.ir-dot{width:36px;height:36px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;}
+.ir-he{font-size:13px;font-weight:700;color:#1e293b;line-height:1.4;}
+.ir-en{font-size:11px;color:#64748b;font-style:italic;margin-top:2px;}
+.btn-start{
+  background:#2563eb;color:#fff;border:none;border-radius:50px;
+  padding:17px 54px;font-size:1.5rem;font-weight:900;cursor:pointer;
+  font-family:'Heebo',sans-serif;box-shadow:0 6px 0 #1d4ed8;
+  transition:transform .15s;
+}
+.btn-start:hover{transform:translateY(-2px);}
+.btn-start:active{transform:translateY(2px);box-shadow:0 2px 0 #1d4ed8;}
+
+/* ══ GAME ══ */
+#s-game{background:#f0f4ff;flex-direction:column;}
+.top-bar{
+  background:#fff;border-bottom:2px solid #e2e8f0;
+  padding:11px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.tb-q{font-size:13px;font-weight:700;color:#64748b;white-space:nowrap;}
+.prog-wrap{flex:1;height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;}
+.prog-fill{height:100%;background:#2563eb;border-radius:99px;transition:width .5s;}
+.tb-score{font-size:13px;font-weight:900;color:#16a34a;white-space:nowrap;}
+.timer-box{border-radius:9px;padding:5px 14px;font-size:15px;font-weight:900;min-width:54px;text-align:center;color:#fff;transition:background .3s;}
+
+.q-area{flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 16px 16px;}
+
+/* question card */
+.q-card{
+  background:#fff;border:1.5px solid #dbeafe;border-radius:16px;
+  padding:20px 24px;max-width:680px;width:100%;text-align:center;
+  margin-bottom:12px;box-shadow:0 3px 12px rgba(37,99,235,.08);
+}
+.q-text{font-size:1.65rem;font-weight:700;color:#1e293b;line-height:2.6;}
+.q-en{font-size:0.95rem;font-weight:600;color:#64748b;margin-top:8px;direction:ltr;font-style:italic;}
+.blank-s{
+  display:inline-block;background:#eff6ff;border:2px dashed #93c5fd;
+  border-radius:9px;min-width:90px;padding:2px 12px;vertical-align:middle;
+  font-size:1.1rem;font-weight:700;color:#94a3b8;margin:0 6px;transition:all .2s;
+}
+.blank-s.has{border-color:#2563eb;background:#dbeafe;color:#1d4ed8;}
+.hint-p{
+  display:inline-block;background:#fef9c3;border:1.5px solid #fde047;
+  border-radius:8px;padding:2px 11px;font-size:.95rem;font-weight:700;
+  color:#92400e;margin:0 6px;vertical-align:middle;
+}
+
+/* feedback */
+.feedback{
+  max-width:680px;width:100%;border-radius:11px;padding:10px 16px;
+  text-align:center;font-size:14px;font-weight:700;min-height:40px;
+  margin-bottom:10px;display:flex;align-items:center;justify-content:center;
+}
+.fb-ok{background:#dcfce7;border:1px solid #86efac;color:#15803d;}
+.fb-er{background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;}
+.fb-wn{background:#fef9c3;border:1px solid #fde047;color:#92400e;}
+
+/* bank — light blue */
+.bank-zone{
+  background:#dbeafe;border:1.5px solid #bfdbfe;border-radius:14px;
+  padding:13px 10px;max-width:680px;width:100%;
+  display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;
+  min-height:70px;margin-bottom:10px;
+}
+
+/* letter buttons — large padding so nikud breathes */
+.lb{
+  padding:12px 16px 18px;
+  font-size:1.55rem;font-weight:700;
+  border-radius:11px;border:none;color:#fff;cursor:pointer;
+  min-width:50px;line-height:1;
+  font-family:'Heebo',sans-serif;
+  box-shadow:0 4px 0 rgba(0,0,0,.2);
+  transition:transform .1s,filter .1s;
+}
+.lb:hover{transform:translateY(-2px);filter:brightness(1.12);}
+.lb:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.2);}
+.lb:disabled{opacity:.3;cursor:default;transform:none;}
+
+/* answer zone — white */
+.ans-zone{
+  background:#fff;border:2px dashed #93c5fd;border-radius:14px;
+  padding:12px 10px;max-width:680px;width:100%;
+  display:flex;flex-wrap:wrap;gap:9px;justify-content:center;align-items:center;
+  min-height:70px;margin-bottom:12px;transition:border-color .2s,background .2s;
+}
+.ans-zone.live{border-color:#2563eb;background:#f8fbff;}
+
+/* answer letter buttons — blue */
+.ab{
+  padding:12px 16px 18px;
+  font-size:1.55rem;font-weight:700;
+  border-radius:11px;border:none;
+  background:#2563eb;color:#fff;cursor:pointer;
+  min-width:50px;line-height:1;
+  font-family:'Heebo',sans-serif;
+  box-shadow:0 4px 0 #1d4ed8;
+  transition:transform .1s,filter .1s;
+}
+.ab:hover{transform:translateY(-2px);filter:brightness(1.1);}
+.ab:active{transform:translateY(2px);box-shadow:0 1px 0 #1d4ed8;}
+
+.ctrl-row{display:flex;gap:9px;max-width:680px;width:100%;}
+.btn-clear{flex:1;padding:12px;font-size:14px;font-weight:700;border-radius:11px;cursor:pointer;background:#fff;border:1.5px solid #e2e8f0;color:#64748b;font-family:'Heebo',sans-serif;transition:background .15s;}
+.btn-clear:hover{background:#f1f5f9;}
+.btn-check{flex:2;padding:12px;font-size:15px;font-weight:900;border-radius:11px;cursor:pointer;background:#16a34a;border:none;color:#fff;font-family:'Heebo',sans-serif;box-shadow:0 4px 0 #15803d;transition:filter .15s;}
+.btn-check:hover{filter:brightness(1.06);}
+.btn-check:disabled{opacity:.35;cursor:default;}
+
+/* ══ RESULT ══ */
+#s-result{
+  background:linear-gradient(135deg,#eff6ff,#f0f4ff,#faf5ff);
+  align-items:center;justify-content:flex-start;padding:36px 20px;overflow-y:auto;
+}
+.result-inner{display:flex;flex-direction:column;align-items:center;width:100%;max-width:620px;margin:0 auto;}
+.cel-banner{border-radius:20px;padding:24px 28px;text-align:center;width:100%;margin-bottom:20px;background:#2563eb;box-shadow:0 6px 20px rgba(37,99,235,.3);}
+.cel-emoji{font-size:3rem;display:block;margin-bottom:8px;}
+.cel-he{font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:4px;}
+.cel-en{font-size:1rem;color:rgba(255,255,255,.85);font-weight:700;}
+.big-score{font-size:4.5rem;font-weight:900;color:#2563eb;line-height:1;margin:10px 0 4px;}
+.score-lbl{font-size:.9rem;color:#64748b;margin-bottom:8px;}
+.time-lbl{font-size:.9rem;font-weight:700;color:#7c3aed;margin-bottom:18px;}
+.stat-row{display:flex;gap:12px;margin-bottom:20px;width:100%;}
+.stat-box{flex:1;background:#fff;border:1.5px solid #dbeafe;border-radius:12px;padding:14px 8px;text-align:center;}
+.stat-v{font-size:1.8rem;font-weight:900;color:#2563eb;}
+.stat-l{font-size:.72rem;color:#64748b;margin-top:3px;}
+.sum-wrap{width:100%;background:#fff;border-radius:14px;overflow:hidden;margin-bottom:18px;border:1.5px solid #e2e8f0;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.sum-table{width:100%;border-collapse:collapse;direction:rtl;}
+.sum-table th{background:#eff6ff;color:#1d4ed8;font-size:.85rem;padding:9px 12px;text-align:right;font-weight:700;}
+.sum-table td{color:#334155;font-size:.95rem;padding:9px 12px;border-top:1px solid #f1f5f9;text-align:right;line-height:1.5;}
+.btn-replay{background:transparent;border:2px solid #2563eb;color:#2563eb;border-radius:50px;padding:14px 44px;font-size:1.1rem;font-weight:900;cursor:pointer;font-family:'Heebo',sans-serif;transition:all .2s;width:100%;}
+.btn-replay:hover{background:#2563eb;color:#fff;}
+
+@media(max-width:560px){
+  .q-text{font-size:1.3rem;}
+  .lb,.ab{font-size:1.3rem;padding:10px 13px 16px;min-width:44px;}
+  .intro-title{font-size:1.9rem;}
+}
+</style>
+</head>
+<body>
+<canvas id="conf-cv"></canvas>
+
+<!-- INTRO -->
+<div id="s-intro" class="screen active">
+  <div class="intro-logo">🔤</div>
+  <div class="intro-title">סַדֵּר אֶת הַמִּלָּה</div>
+  <div class="intro-title-en">Unscramble the Word</div>
+  <div class="intro-sub">בְּנֵה אֶת הַמִּלָּה הַנְּכוֹנָה מֵהָאוֹתִיּוֹת | Build the correct word from the letters</div>
+  <div class="instr-box">
+    <div class="instr-title">הוֹרָאוֹת | Instructions</div>
+    <div class="ir"><div class="ir-dot" style="background:#e74c3c;"></div><div><div class="ir-he">לְחַץ עַל אוֹת צִבְעוֹנִית — הִיא תִּצָּטָרֵף לַתְּשׁוּבָה</div><div class="ir-en">Tap a coloured letter — it joins your answer</div></div></div>
+    <div class="ir"><div class="ir-dot" style="background:#2563eb;"></div><div><div class="ir-he">לְחַץ עַל אוֹת כְּחֻלָּה בַּתְּשׁוּבָה — הִיא תַּחֲזֹר</div><div class="ir-en">Tap a blue answer letter — it goes back</div></div></div>
+    <div class="ir"><div class="ir-dot" style="background:#f59e0b;">30</div><div><div class="ir-he">30 שְׁנִיּוֹת לְכָל שְׁאֵלָה — הַטַּיְמֵר מֵאְדִּים</div><div class="ir-en">30 seconds per question — timer turns red when time is running out</div></div></div>
+    <div class="ir"><div class="ir-dot" style="background:#fde047;color:#92400e;font-size:9px;">רֶמֶז</div><div><div class="ir-he">הָרֶמֶז בְּצָהֹב בְּתוֹךְ הַמִּשְׁפָּט</div><div class="ir-en">The hint appears in yellow inside the sentence</div></div></div>
+    <div class="ir"><div class="ir-dot" style="background:#16a34a;">10</div><div><div class="ir-he">10 שְׁאֵלוֹת אֲקָרָאִיּוֹת מִ-11 — שׁוֹנֶה כָּל פַּעַם!</div><div class="ir-en">10 random questions from 11 — different every round!</div></div></div>
+  </div>
+  <button class="btn-start" onclick="startGame()">בּוֹאוּ נַתְחִיל! 🚀</button>
+</div>
+
+<!-- GAME -->
+<div id="s-game" class="screen">
+  <div class="top-bar">
+    <div class="tb-q" id="tb-q">שְׁאֵלָה 1/10</div>
+    <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="tb-score" id="tb-score">✓ 0</div>
+    <div class="timer-box" id="timer-box" style="background:#f59e0b;">30</div>
+  </div>
+  <div class="q-area">
+    <div class="q-card">
+      <div class="q-text" id="q-text"></div>
+      <div class="q-en" id="q-en"></div>
+    </div>
+    <div class="feedback" id="feedback" style="display:none;"></div>
+    <div class="bank-zone" id="bank-zone"></div>
+    <div class="ans-zone" id="ans-zone"><span id="ans-ph" style="font-size:13px;color:#94a3b8;">לְחַץ עַל אוֹת לְמַעְלָה | Tap a letter above</span></div>
+    <div class="ctrl-row">
+      <button class="btn-clear" onclick="clearAns()">נַקֵּה | Clear</button>
+      <button class="btn-check" id="btn-check" onclick="checkAns()">בְּדוֹק | Check ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div id="s-result" class="screen">
+  <div class="result-inner">
+    <div class="cel-banner"><span class="cel-emoji" id="cel-emoji"></span><div class="cel-he" id="cel-he"></div><div class="cel-en" id="cel-en"></div></div>
+    <div class="big-score" id="big-score"></div>
+    <div class="score-lbl">תְּשׁוּבוֹת נְכוֹנוֹת | Correct answers</div>
+    <div class="time-lbl" id="time-lbl"></div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-v" id="st-cor">0</div><div class="stat-l">נְכוֹנוֹת ✅</div></div>
+      <div class="stat-box"><div class="stat-v" id="st-wrg">0</div><div class="stat-l">שְׁגִיאוֹת ❌</div></div>
+      <div class="stat-box"><div class="stat-v" id="st-acc">0%</div><div class="stat-l">הַצְלָחָה 🎯</div></div>
+    </div>
+    <div class="sum-wrap">
+      <table class="sum-table">
+        <thead><tr><th>מִשְׁפָּט</th><th>תְּשׁוּבָה</th><th>✓/✗</th></tr></thead>
+        <tbody id="sum-body"></tbody>
+      </table>
+    </div>
+    <button class="btn-replay" onclick="startGame()">שְׂחַק שׁוּב 🔁 | Play Again</button>
+  </div>
+</div>
+
+<script>
+var TOTAL_Q=10;
+var COLS=['#e74c3c','#e67e22','#8e44ad','#16a085','#c0392b','#d35400','#1e8449','#7d3c98','#b7451d','#0e6655','#1a5276'];
+
+var ALL_Q=[
+  {before:'כָּל',                    answer:'שְׁנָתַיִם', after:'אֲנִי קוֹנֶה טֶלֶפוֹן חָדָשׁ.',  hint:'שְׁתֵּי שָׁנִים',  en:'Every _____ I buy a new phone.'},
+  {before:'כָּל',                    answer:'חוֹדְשַׁיִם', after:'הַמּוֹרֶה עוֹשֶׂה מִבְחָן.',       hint:'שְׁנֵי חֳדָשִׁים',  en:'Every _____ the teacher gives a test.'},
+  {before:'',                        answer:'שִׁלְשׁוֹם',  after:'הָלַכְתִּי לִישֹׁן מְאֻחָר.',     hint:'לִפְנֵי אֶתְמוֹל', en:'_____ I went to sleep late.'},
+  {before:'מַה הוּא אֶתְמוֹל',       answer:'סִפֵּר',     after:'לְךָ?',                            hint:'לְסַפֵּר — מְסַפֵּר', en:'What did he _____ you yesterday?'},
+  {before:'אַתָּה',                  answer:'מַכִּיר',     after:'אֶת דִּינָה?',                    hint:'לְהַכִּיר',          en:'Do you _____ Dina?'},
+  {before:'הָרוֹפֵא לֹא יָכוֹל לָבוֹא, יֵשׁ לוֹ', answer:'בִּקּוּר', after:'.', hint:'לְבַקֵּר',  en:'The doctor can\'t come, he has a _____.'},
+  {before:'אֲנִי רוֹצֶה לְהַזְמִין אֶת גַּדִּי,', answer:'הִזְמַנְתִּי', after:'אוֹתוֹ שַׁבָּת שֶׁעָבְרָה.', hint:'(רוֹצֶה) לְהַזְמִין', en:'I want to invite Gadi, I _____ him last Saturday.'},
+  {before:'הַתַּפּוּחִים מְאוֹד',    answer:'יְקָרִים',   after:'.',                                hint:'יָקָר',              en:'The apples are very _____.'},
+  {before:'הַתַּפּוּזִים מְאוֹד',    answer:'זוֹלִים',    after:'.',                                hint:'זוֹל',               en:'The oranges are very _____.'},
+  {before:'הַסֻּכָּר',               answer:'מָתוֹק',     after:'כְּמוֹ דְּבַשׁ.',                 hint:'הֶפֶךְ מַר',         en:'Sugar is _____ like honey.'},
+  {before:'הַתַּפּוּחַ',             answer:'חָמוּץ',     after:'כְּמוֹ לִימוֹן.',                 hint:'טַעַם הַלִּימוֹן',    en:'The apple is _____ like a lemon.'}
+];
+
+var CELEBRATIONS=[
+  {emoji:'🏆',he:'מוּשְׁלָם לְחַלּוּטִין!',     en:'Absolutely perfect!'},
+  {emoji:'🌟',he:'כָּל הַכָּבוֹד! מְצֻיָּן!',   en:'Outstanding! Well done!'},
+  {emoji:'🎯',he:'יָפֶה מְאוֹד! כִּמְעַט!',     en:'Very nice! Almost there!'},
+  {emoji:'💪',he:'טוֹב! תַּמְשִׁיךְ לְהִתְאַמֵּן!',en:'Good! Keep practicing!'},
+  {emoji:'📚',he:'הַמַּסָּע רַק מַתְחִיל!',      en:'The journey has just begun!'}
+];
+
+var QUESTIONS=[],qi=0,score=0,wrong=0,results=[];
+var bankLetters=[],ansLetters=[],colorMap={};
+var answered=false,timerVal=30,timerInt=null,gameStart=null;
+
+// Split Hebrew string into grapheme clusters (letter + nikud as one unit)
+function splitGraphemes(str){
+  if(typeof Intl!=='undefined'&&Intl.Segmenter){
+    var seg=new Intl.Segmenter('he',{granularity:'grapheme'});
+    return Array.from(seg.segment(str),function(s){return s.segment;});
+  }
+  var result=[],i=0;
+  while(i<str.length){
+    var code=str.charCodeAt(i);
+    if(code>=0x05D0&&code<=0x05EA){
+      var g=str[i];i++;
+      while(i<str.length){
+        var c=str.charCodeAt(i);
+        if((c>=0x05B0&&c<=0x05C7)||(c>=0x0591&&c<=0x05AF)){g+=str[i];i++;}
+        else break;
+      }
+      result.push(g);
+    } else {result.push(str[i]);i++;}
+  }
+  return result;
+}
+
+function baseOf(g){return g.replace(/[\u05B0-\u05C7\u0591-\u05AF]/g,'');}
+function getColor(g){return colorMap[baseOf(g)]||COLS[0];}
+function shfl(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+
+function startGame(){
+  QUESTIONS=shfl(ALL_Q.slice()).slice(0,TOTAL_Q);
+  qi=0;score=0;wrong=0;results=[];answered=false;gameStart=Date.now();
+  showScreen('s-game');loadQ();
+}
+
+function loadQ(){
+  answered=false;clearInterval(timerInt);
+  document.getElementById('btn-check').disabled=false;
+  var q=QUESTIONS[qi];
+  document.getElementById('tb-q').textContent='שְׁאֵלָה '+(qi+1)+'/'+TOTAL_Q;
+  document.getElementById('prog-fill').style.width=(qi/TOTAL_Q*100)+'%';
+  document.getElementById('tb-score').textContent='✓ '+score;
+
+  // Build color map
+  colorMap={};var ci=0;
+  splitGraphemes(q.answer).forEach(function(g){
+    var b=baseOf(g);if(b&&!colorMap[b])colorMap[b]=COLS[ci++%COLS.length];
+  });
+
+  ansLetters=[];
+  bankLetters=shfl(splitGraphemes(q.answer).map(function(g,i){return{g:g,id:i};}));
+
+  // Sentence HTML
+  var blankId='bls'+qi;
+  var blkHtml='<span class="blank-s" id="'+blankId+'">_____</span>';
+  var hntHtml='<span class="hint-p">'+q.hint+'</span>';
+  var parts=[];
+  if(q.before)parts.push(q.before);
+  parts.push(blkHtml+'\u00a0'+hntHtml);
+  if(q.after)parts.push(q.after);
+  document.getElementById('q-text').innerHTML=parts.join(' ');
+
+  // English translation
+  document.getElementById('q-en').textContent=q.en;
+
+  setFb('','');renderZ();startTimer();
+}
+
+function renderZ(){
+  var bk=document.getElementById('bank-zone');
+  var az=document.getElementById('ans-zone');
+  bk.innerHTML='';az.innerHTML='';
+
+  bankLetters.forEach(function(item,i){
+    var btn=document.createElement('button');
+    btn.className='lb';btn.textContent=item.g;
+    btn.style.background=getColor(item.g);
+    btn.onclick=(function(ii){return function(){if(!answered)m2a(ii);};})(i);
+    bk.appendChild(btn);
+  });
+
+  if(ansLetters.length===0){
+    az.className='ans-zone';
+    var ph=document.createElement('span');
+    ph.style.cssText='font-size:13px;color:#94a3b8;';
+    ph.textContent='לְחַץ עַל אוֹת לְמַעְלָה | Tap a letter above';
+    az.appendChild(ph);
+  } else {
+    az.className='ans-zone live';
+    ansLetters.forEach(function(item,i){
+      var btn=document.createElement('button');
+      btn.className='ab';btn.textContent=item.g;
+      btn.onclick=(function(ii){return function(){if(!answered)m2b(ii);};})(i);
+      az.appendChild(btn);
+    });
+  }
+
+  // Update blank
+  var bls=document.getElementById('bls'+qi);
+  if(bls){
+    var txt=ansLetters.map(function(x){return x.g;}).join('');
+    if(txt){bls.textContent=txt;bls.className='blank-s has';}
+    else{bls.textContent='_____';bls.className='blank-s';}
+  }
+}
+
+function m2a(i){ansLetters.push(bankLetters[i]);bankLetters.splice(i,1);renderZ();}
+function m2b(i){bankLetters.push(ansLetters[i]);ansLetters.splice(i,1);bankLetters=shfl(bankLetters);renderZ();}
+function clearAns(){if(answered)return;bankLetters=bankLetters.concat(ansLetters);ansLetters=[];bankLetters=shfl(bankLetters);renderZ();}
+
+function startTimer(){
+  timerVal=30;updTimer();
+  timerInt=setInterval(function(){timerVal--;updTimer();if(timerVal<=0){clearInterval(timerInt);if(!answered)timeUp();}},1000);
+}
+function updTimer(){
+  var el=document.getElementById('timer-box');
+  el.textContent=timerVal;
+  if(timerVal<=5)el.style.background='#dc2626';
+  else if(timerVal<=10)el.style.background='#ea580c';
+  else if(timerVal<=20)el.style.background='#d97706';
+  else el.style.background='#f59e0b';
+}
+function setFb(msg,cls){
+  var el=document.getElementById('feedback');
+  if(!msg){el.style.display='none';return;}
+  el.style.display='flex';el.textContent=msg;el.className='feedback '+cls;
+}
+
+function checkAns(){
+  if(answered)return;clearInterval(timerInt);answered=true;
+  document.getElementById('btn-check').disabled=true;
+  var q=QUESTIONS[qi];
+  var user=ansLetters.map(function(x){return x.g;}).join('');
+  var ok=(user===q.answer);
+  if(ok){score++;setFb('✅ נָכוֹן! Correct! — '+q.answer,'fb-ok');}
+  else{setFb('❌ הַתְּשׁוּבָה הַנְּכוֹנָה | Correct: '+q.answer,'fb-er');wrong++;}
+  document.getElementById('tb-score').textContent='✓ '+score;
+  results.push({q:q,user:user,ok:ok});
+  setTimeout(advance,ok?1400:2400);
+}
+function timeUp(){
+  answered=true;document.getElementById('btn-check').disabled=true;
+  var q=QUESTIONS[qi];
+  setFb('⏱ פָּג הַזְּמַן! Time up! — '+q.answer,'fb-wn');
+  wrong++;results.push({q:q,user:'—',ok:false});
+  setTimeout(advance,2200);
+}
+function advance(){qi++;if(qi<TOTAL_Q)loadQ();else showResult();}
+
+function showResult(){
+  clearInterval(timerInt);
+  var tt=Math.round((Date.now()-gameStart)/1000);
+  var m=Math.floor(tt/60),s=tt%60;
+  var pct=score/TOTAL_Q;
+  var cel=pct===1?CELEBRATIONS[0]:pct>=.85?CELEBRATIONS[1]:pct>=.65?CELEBRATIONS[2]:pct>=.45?CELEBRATIONS[3]:CELEBRATIONS[4];
+  document.getElementById('cel-emoji').textContent=cel.emoji;
+  document.getElementById('cel-he').textContent=cel.he;
+  document.getElementById('cel-en').textContent=cel.en;
+  document.getElementById('big-score').textContent=score+'/'+TOTAL_Q;
+  document.getElementById('time-lbl').textContent='⏱ זְמַן | Time: '+m+':'+(s<10?'0':'')+s;
+  document.getElementById('st-cor').textContent=score;
+  document.getElementById('st-wrg').textContent=wrong;
+  document.getElementById('st-acc').textContent=Math.round(pct*100)+'%';
+  var tbody=document.getElementById('sum-body');tbody.innerHTML='';
+  results.forEach(function(r){
+    var q=r.q;var tr=document.createElement('tr');
+    var sent=(q.before||'')+' _____ '+(q.after||'');
+    tr.innerHTML='<td style="font-size:.88rem;">'+sent+'</td>'
+      +'<td style="font-weight:700;color:'+(r.ok?'#16a34a':'#dc2626')+';">'+q.answer+'</td>'
+      +'<td>'+(r.ok?'✅':'❌')+'</td>';
+    tbody.appendChild(tr);
+  });
+  showScreen('s-result');
+  if(pct>=0.6)setTimeout(launchConfetti,400);
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+}
+
+var CONF=['#2563eb','#e74c3c','#16a34a','#f59e0b','#8e44ad','#e67e22','#0891b2','#fff'];
+var confActive=false,confParts=[],confAF=null;
+function launchConfetti(){
+  var cv=document.getElementById('conf-cv');
+  cv.style.display='block';cv.width=window.innerWidth;cv.height=window.innerHeight;
+  var ctx=cv.getContext('2d');confParts=[];
+  for(var i=0;i<180;i++)confParts.push({x:Math.random()*cv.width,y:Math.random()*cv.height-cv.height,w:7+Math.random()*9,h:4+Math.random()*7,color:CONF[Math.floor(Math.random()*CONF.length)],rot:Math.random()*360,rs:(Math.random()-.5)*7,vx:(Math.random()-.5)*3,vy:2+Math.random()*4});
+  confActive=true;if(confAF)cancelAnimationFrame(confAF);animConf(ctx,cv);
+  setTimeout(function(){confActive=false;cv.style.display='none';},5500);
+}
+function animConf(ctx,cv){
+  if(!confActive)return;ctx.clearRect(0,0,cv.width,cv.height);
+  confParts.forEach(function(p){p.y+=p.vy;p.x+=p.vx;p.rot+=p.rs;if(p.y>cv.height+10)p.y=-10;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+  confAF=requestAnimationFrame(function(){animConf(ctx,cv);});
+}
+</script>
+</body>
+</html>

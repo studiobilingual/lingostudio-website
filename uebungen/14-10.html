@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מבחן זמן עבר · lingoStudio</title>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root {
+  --navy: #1E2761;
+  --navy-deep: #141B4D;
+  --gold: #C9A84C;
+  --gold-light: #F0D890;
+  --gold-pale: #FDF7E3;
+  --correct: #1E8A5E;
+  --correct-bg: #E8F8F2;
+  --wrong: #C0392B;
+  --wrong-bg: #FDEDEC;
+  --surface: #F4F6FB;
+  --border: #E0E6F0;
+  --text-muted: #7A8BA8;
+  --white: #FFFFFF;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(145deg, #F0F3FC 0%, #EEF0FA 50%, #F5F0FF 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  direction: rtl;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: 24px;
+  box-shadow: 0 4px 6px rgba(30,39,97,.04), 0 20px 60px rgba(30,39,97,.12);
+  padding: 40px 40px 36px;
+  max-width: 580px;
+  width: 100%;
+}
+
+/* ── SCREEN TRANSITIONS ── */
+.screen { display: none; animation: rise .4s cubic-bezier(.22,.68,0,1.3); }
+.screen.active { display: block; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── BRAND ── */
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.brand-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold);
+}
+.brand-name {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--navy);
+  opacity: .5;
+  text-transform: uppercase;
+}
+
+/* ── TITLES ── */
+.screen-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--navy);
+  text-align: center;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+.screen-sub {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+/* ── SETUP: THRESHOLD ── */
+.threshold-card {
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 28px 24px 20px;
+  text-align: center;
+  margin: 24px 0;
+  position: relative;
+  overflow: hidden;
+}
+.threshold-card::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(201,168,76,.12);
+}
+.threshold-card label {
+  display: block;
+  color: rgba(255,255,255,.65);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.threshold-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.threshold-num sup {
+  font-size: 32px;
+  vertical-align: super;
+  color: rgba(201,168,76,.7);
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,.2);
+  outline: none;
+  margin: 16px 0 8px;
+  cursor: pointer;
+  position: relative;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--navy);
+  box-shadow: 0 2px 10px rgba(0,0,0,.3);
+  cursor: pointer;
+  transition: transform .15s;
+}
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.4);
+  font-size: 11px;
+}
+
+/* ── INFO BOX ── */
+.info-box {
+  background: var(--gold-pale);
+  border-right: 4px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  color: var(--navy);
+  line-height: 1.7;
+}
+.info-box strong { color: var(--gold); }
+
+/* ── BUTTONS ── */
+.btn {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .2s;
+  margin-top: 10px;
+  display: block;
+  text-align: center;
+}
+.btn-primary {
+  background: var(--navy);
+  color: white;
+  letter-spacing: .3px;
+}
+.btn-primary:hover {
+  background: var(--navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(30,39,97,.28);
+}
+.btn-ghost {
+  background: var(--surface);
+  color: var(--navy);
+  font-size: 14px;
+  padding: 12px;
+}
+.btn-ghost:hover { background: var(--border); }
+
+/* ── VERB LIST ── */
+.verb-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.verb-item {
+  background: var(--surface);
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.verb-he { font-size: 22px; font-weight: 700; color: var(--navy); }
+.verb-inf { font-size: 11px; color: var(--text-muted); }
+.verb-de { font-size: 12px; color: var(--gold); font-weight: 600; direction: ltr; text-align: left; }
+
+/* ── QUIZ SCREEN ── */
+.progress-wrap { margin-bottom: 20px; }
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.progress-track {
+  height: 6px;
+  background: var(--surface);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 100%);
+  border-radius: 3px;
+  transition: width .5s ease;
+}
+
+.q-badge {
+  display: inline-block;
+  background: var(--gold-pale);
+  color: var(--gold);
+  border: 1.5px solid var(--gold-light);
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  padding: 4px 12px;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.q-prompt {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.q-main {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 5vw, 44px);
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.15;
+  margin-bottom: 8px;
+  direction: rtl;
+  min-height: 60px;
+}
+
+.q-main.de-mode {
+  font-size: 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  direction: ltr;
+  text-align: center;
+  color: var(--navy-deep);
+}
+
+.q-hint {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  direction: rtl;
+}
+
+/* ── OPTIONS ── */
+.options { display: grid; gap: 9px; margin-bottom: 14px; }
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  cursor: pointer;
+  transition: all .18s;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--navy);
+  text-align: right;
+  direction: rtl;
+}
+.opt:hover:not(:disabled) {
+  border-color: var(--navy);
+  background: var(--surface);
+  transform: translateX(-2px);
+}
+.opt:disabled { cursor: default; }
+.opt.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); font-weight: 700; }
+.opt.wrong   { border-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong); }
+
+.opt-letter {
+  width: 28px; height: 28px; min-width: 28px;
+  background: var(--surface);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-right: auto;
+}
+.opt.correct .opt-letter { background: var(--correct); color: white; }
+.opt.wrong   .opt-letter { background: var(--wrong);   color: white; }
+
+/* ── FEEDBACK ── */
+.feedback {
+  text-align: center;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity .25s;
+  padding: 8px;
+}
+.feedback.show { opacity: 1; }
+.feedback.ok  { background: var(--correct-bg); color: var(--correct); }
+.feedback.err { background: var(--wrong-bg);   color: var(--wrong); }
+
+/* ── RESULTS SCREEN ── */
+.score-ring-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+.score-ring-wrap svg { transform: rotate(-90deg); }
+.score-overlay {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.score-pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+}
+.score-raw { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+.verdict {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 14px 20px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+.verdict.pass { background: var(--correct-bg); color: var(--correct); }
+.verdict.fail { background: var(--wrong-bg);   color: var(--wrong); }
+
+.threshold-info {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.breakdown { border-top: 2px solid var(--border); padding-top: 20px; margin-top: 4px; }
+.breakdown h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 12px;
+  opacity: .6;
+}
+
+.bd-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  direction: rtl;
+}
+.bd-item.ok  { background: var(--correct-bg); }
+.bd-item.err { background: var(--wrong-bg); }
+.bd-icon { font-size: 15px; margin-top: 2px; }
+.bd-q { flex: 1; }
+.bd-he { font-size: 17px; font-weight: 700; color: var(--navy); }
+.bd-type { font-size: 11px; color: var(--text-muted); }
+.bd-correct { font-size: 12px; color: var(--correct); font-weight: 600; margin-top: 2px; }
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* Scrollbar */
+.verb-grid::-webkit-scrollbar { width: 4px; }
+.verb-grid::-webkit-scrollbar-track { background: transparent; }
+.verb-grid::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     SETUP SCREEN
+══════════════════════════════ -->
+<div class="card">
+<div id="scr-setup" class="screen active">
+
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">lingoStudio · עִבְרִית בְּ-500 מִילִּים</div>
+    <div class="brand-dot"></div>
+  </div>
+
+  <div class="screen-title">מִבְחַן זְמַן עָבָר</div>
+  <div class="screen-sub">Vergangenheitstest · 20 Fragen · 15 Verben</div>
+
+  <div class="info-box">
+    <strong>📋 כיתה — לפני שמתחילים:</strong><br>
+    החליטו יחד: מהו ציון העובר? הזינו את ה-% שהחלטתם עליו. כולם יעשו את אותן שאלות — רק בסדר שונה.
+  </div>
+
+  <div class="threshold-card">
+    <label>🎯 ציון עובר של הכיתה / Bestehensgrenze</label>
+    <div class="threshold-num" id="thr-num">70<sup>%</sup></div>
+    <input type="range" id="thr-slider" min="50" max="100" value="70" step="5"
+           oninput="setThreshold(this.value)">
+    <div class="range-labels">
+      <span>50%</span><span>60%</span><span>70%</span><span>80%</span><span>90%</span><span>100%</span>
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="startQuiz()">
+    ▶ &nbsp;הַתְחֵל מִבְחָן &nbsp;/&nbsp; Quiz starten
+  </button>
+  <button class="btn btn-ghost" onclick="goTo('scr-verbs')">
+    📚 &nbsp;רְשִׁימַת הַפְּעָלִים &nbsp;/&nbsp; Wortliste
+  </button>
+
+</div>
+
+<!-- ══════════════════════════════
+     VERB LIST SCREEN
+══════════════════════════════ -->
+<div id="scr-verbs" class="screen">
+
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">15 פְּעָלִים לַמִּבְחָן</div>
+    <div class="brand-dot"></div>
+  </div>
+
+  <div class="screen-title" style="font-size:24px;margin-bottom:16px">
+    פְּעָלִים בִּזְמַן עָבָר
+  </div>
+
+  <div class="verb-grid" id="verb-grid-container"></div>
+
+  <button class="btn btn-primary" onclick="goTo('scr-setup')">← חֲזֹור</button>
+
+</div>
+
+<!-- ══════════════════════════════
+     QUIZ SCREEN
+══════════════════════════════ -->
+<div id="scr-quiz" class="screen">
+
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="q-counter">שאלה 1 מתוך 20</span>
+      <span id="q-score-live">0 ✓</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="q-badge" id="q-badge">—</div>
+  <div class="q-prompt" id="q-prompt"></div>
+  <div class="q-main" id="q-main"></div>
+  <div class="q-hint" id="q-hint"></div>
+
+  <div class="options" id="options"></div>
+  <div class="feedback" id="feedback"></div>
+
+</div>
+
+<!-- ══════════════════════════════
+     RESULTS SCREEN
+══════════════════════════════ -->
+<div id="scr-results" class="screen">
+
+  <div class="brand">
+    <div class="brand-dot"></div>
+    <div class="brand-name">תוצאות המבחן</div>
+    <div class="brand-dot"></div>
+  </div>
+
+  <div class="screen-title" style="font-size:26px;margin-bottom:20px">תוֹצָאָה סוֹפִית</div>
+
+  <div class="score-ring-wrap">
+    <svg width="160" height="160" viewBox="0 0 160 160">
+      <circle cx="80" cy="80" r="66" fill="none" stroke="#E8EBF5" stroke-width="12"/>
+      <circle cx="80" cy="80" r="66" fill="none" id="score-arc"
+        stroke="var(--navy)" stroke-width="12"
+        stroke-dasharray="414.69" stroke-dashoffset="414.69"
+        stroke-linecap="round"
+        style="transition: stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1), stroke .6s"/>
+    </svg>
+    <div class="score-overlay">
+      <div class="score-pct" id="res-pct">0%</div>
+      <div class="score-raw" id="res-raw">0 / 20</div>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict">—</div>
+  <div class="threshold-info" id="thr-info"></div>
+
+  <button class="btn btn-primary" onclick="restartQuiz()">
+    🔄 &nbsp;עוֹד פַּעַם &nbsp;/&nbsp; Nochmal
+  </button>
+  <button class="btn btn-ghost" onclick="goTo('scr-setup')" style="margin-bottom:20px">
+    ← &nbsp;סַף חָדָשׁ &nbsp;/&nbsp; Neuer Schwellenwert
+  </button>
+
+  <div class="breakdown">
+    <h3>פֵּרוּט תְּשׁוּבוֹת</h3>
+    <div id="breakdown"></div>
+  </div>
+
+</div>
+</div><!-- /card -->
+
+<script>
+// ─────────────────────────────────────────
+// VERBS — 15 most common daily-life verbs
+// ─────────────────────────────────────────
+const VERBS = [
+  { he: "לָמַד",  inf: "לִלְמֹוד",  de: "lernen" },
+  { he: "עָבַד",  inf: "לַעֲבֹוד",  de: "arbeiten" },
+  { he: "הָלַךְ", inf: "לָלֶכֶת",   de: "gehen" },
+  { he: "אָכַל",  inf: "לֶאֱכֹול",  de: "essen" },
+  { he: "שָׁתָה",  inf: "לִשְׁתּוֹת", de: "trinken" },
+  { he: "רָאָה",  inf: "לִרְאוֹת",   de: "sehen" },
+  { he: "עָשָׂה",  inf: "לַעֲשׂוֹת",  de: "machen/tun" },
+  { he: "הָיָה",  inf: "לִהְיוֹת",   de: "sein" },
+  { he: "קָנָה",  inf: "לִקְנוֹת",   de: "kaufen" },
+  { he: "רָצָה",  inf: "לִרְצוֹת",   de: "wollen" },
+  { he: "יָצָא",  inf: "לָצֵאת",    de: "hinausgehen" },
+  { he: "יָדַע",  inf: "לָדַעַת",   de: "wissen" },
+  { he: "פָּגַשׁ", inf: "לִפְגּוֹשׁ", de: "treffen" },
+  { he: "קָרָא",  inf: "לִקְרֹוא",  de: "lesen" },
+  { he: "נָסַע",  inf: "לִנְסוֹעַ", de: "reisen/fahren" },
+];
+
+// ─────────────────────────────────────────
+// QUESTION POOL — 20 fixed questions
+// Types: A = form→meaning · B = meaning→form · C = inf+pronoun→form
+// ─────────────────────────────────────────
+const POOL = [
+  // ── TYPE A: See Hebrew form → choose German meaning ──
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"לָמַדְתִּי", hint:"שֵׁם הַפֹּעַל: לִלְמֹוד",
+    correct:"Ich lernte (אֲנִי)", dist:["Er lernte (הוּא)","Wir lernten (אֲנַחְנוּ)","Ihr lerntet (אַתֶּם)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"הָלַכְנוּ", hint:"שֵׁם הַפֹּעַל: לָלֶכֶת",
+    correct:"Wir gingen (אֲנַחְנוּ)", dist:["Sie gingen (הֵם)","Ihr gingt (אַתֶּם)","Er ging (הוּא)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"עָשִׂיתָ", hint:"שֵׁם הַפֹּעַל: לַעֲשׂוֹת",
+    correct:"Du machtest (אַתָּה)", dist:["Ich machte (אֲנִי)","Er machte (הוּא)","Du machtest (אַתְּ)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"רָצִית", hint:"שֵׁם הַפֹּעַל: לִרְצוֹת",
+    correct:"Du wolltest (אַתְּ – נקבה)", dist:["Du wolltest (אַתָּה – זכר)","Ich wollte (אֲנִי)","Sie wollte (הִיא)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"יָצָאנוּ", hint:"שֵׁם הַפֹּעַל: לָצֵאת",
+    correct:"Wir gingen hinaus (אֲנַחְנוּ)", dist:["Sie gingen hinaus (הֵם)","Ich ging hinaus (אֲנִי)","Ihr gingt hinaus (אַתֶּם)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"עָבַדְתָּ", hint:"שֵׁם הַפֹּעַל: לַעֲבֹוד",
+    correct:"Du arbeitetest (אַתָּה – זכר)", dist:["Du arbeitetest (אַתְּ – נקבה)","Er arbeitete (הוּא)","Ich arbeitete (אֲנִי)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"יָדַעְתֶּם", hint:"שֵׁם הַפֹּעַל: לָדַעַת",
+    correct:"Ihr wusstet (אַתֶּם)", dist:["Sie wussten (הֵם)","Wir wussten (אֲנַחְנוּ)","Du wusstest (אַתָּה)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"פָּגַשְׁנוּ", hint:"שֵׁם הַפֹּעַל: לִפְגּוֹשׁ",
+    correct:"Wir trafen (אֲנַחְנוּ)", dist:["Sie trafen (הֵם)","Ich traf (אֲנִי)","Er traf (הוּא)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"קָרְאָה", hint:"שֵׁם הַפֹּעַל: לִקְרֹוא",
+    correct:"Sie las (הִיא)", dist:["Ich las (אֲנִי)","Er las (הוּא)","Wir lasen (אֲנַחְנוּ)"] },
+
+  { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
+    main:"הָיִינוּ", hint:"שֵׁם הַפֹּעַל: לִהְיוֹת",
+    correct:"Wir waren (אֲנַחְנוּ)", dist:["Sie waren (הֵם)","Ich war (אֲנִי)","Ihr wart (אַתֶּם)"] },
+
+  // ── TYPE B: See German meaning → choose Hebrew form ──
+  { badge:"✍️ אֵיזוֹ צוּרָה נְכוֹנָה?", prompt:'Wie lautet die hebräische Form für:', mainClass:"de-mode",
+    main:'"Sie (f) aß"', hint:"שֵׁם הַפֹּעַל: לֶאֱכֹול",
+    correct:"אָכְלָה", dist:["אָכַלְתִּי","אָכַל","אָכַלְנוּ"] },
+
+  { badge:"✍️ אֵיזוֹ צוּרָה נְכוֹנָה?", prompt:'Wie lautet die hebräische Form für:', mainClass:"de-mode",
+    main:'"Wir tranken"', hint:"שֵׁם הַפֹּעַל: לִשְׁתּוֹת",
+    correct:"שָׁתִינוּ", dist:["שְׁתִיתֶם","שָׁתוּ","שָׁתִיתִי"] },
+
+  { badge:"✍️ אֵיזוֹ צוּרָה נְכוֹנָה?", prompt:'Wie lautet die hebräische Form für:', mainClass:"de-mode",
+    main:'"Er sah"', hint:"שֵׁם הַפֹּעַל: לִרְאוֹת",
+    correct:"רָאָה", dist:["רָאִיתִי","רָאוּ","רָאִינוּ"] },
+
+  { badge:"✍️ אֵיזוֹ צוּרָה נְכוֹנָה?", prompt:'Wie lautet die hebräische Form für:', mainClass:"de-mode",
+    main:'"Ich reiste"', hint:"שֵׁם הַפֹּעַל: לִנְסוֹעַ",
+    correct:"נָסַעְתִּי", dist:["נָסַע","נָסְעוּ","נָסַעְנוּ"] },
+
+  { badge:"✍️ אֵיזוֹ צוּרָה נְכוֹנָה?", prompt:'Wie lautet die hebräische Form für:', mainClass:"de-mode",
+    main:'"Du gingst (m)"', hint:"שֵׁם הַפֹּעַל: לָלֶכֶת",
+    correct:"הָלַכְתָּ", dist:["הָלַכְתְּ","הָלַךְ","הָלַכְנוּ"] },
+
+  // ── TYPE C: Infinitive + pronoun → correct conjugated form ──
+  { badge:"🔗 חַבֵּר צוּרָה!", prompt:"לִלְמֹוד + אַתְּ — welche Form?", mainClass:"",
+    main:"לִלְמֹוד + אַתְּ = ?", hint:"זָכְרִי: צוּרַת נְקֵבָה",
+    correct:"לָמַדְתְּ", dist:["לָמַדְתָּ","לָמַדְנוּ","לָמְדָה"] },
+
+  { badge:"🔗 חַבֵּר צוּרָה!", prompt:"לִקְנוֹת + אֲנַחְנוּ — welche Form?", mainClass:"",
+    main:"לִקְנוֹת + אֲנַחְנוּ = ?", hint:"שֵׁם הַפֹּעַל: לִקְנוֹת",
+    correct:"קָנִינוּ", dist:["קָנָה","קָנִיתִי","קָנוּ"] },
+
+  { badge:"🔗 חַבֵּר צוּרָה!", prompt:"לַעֲבֹוד + הֵם — welche Form?", mainClass:"",
+    main:"לַעֲבֹוד + הֵם = ?", hint:"שֵׁם הַפֹּעַל: לַעֲבֹוד",
+    correct:"עָבְדוּ", dist:["עָבַד","עָבַדְנוּ","עֲבַדְתֶּם"] },
+
+  { badge:"🔗 חַבֵּר צוּרָה!", prompt:"לִהְיוֹת + אַתֶּם — welche Form?", mainClass:"",
+    main:"לִהְיוֹת + אַתֶּם = ?", hint:"שֵׁם הַפֹּעַל: לִהְיוֹת",
+    correct:"הֱיִיתֶם", dist:["הָיִינוּ","הָיוּ","הָיִיתִי"] },
+
+  { badge:"🔗 חַבֵּר צוּרָה!", prompt:"לַעֲשׂוֹת + הִיא — welche Form?", mainClass:"",
+    main:"לַעֲשׂוֹת + הִיא = ?", hint:"שֵׁם הַפֹּעַל: לַעֲשׂוֹת",
+    correct:"עָשְׂתָה", dist:["עָשִׂיתִי","עָשִׂינוּ","עָשׂוּ"] },
+];
+
+// ─────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────
+let threshold = 70;
+let queue = [];
+let curIdx = 0;
+let score = 0;
+let log = [];
+let curOptions = [];
+let isAnswered = false;
+
+// ─────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function setThreshold(v) {
+  threshold = parseInt(v);
+  document.getElementById('thr-num').innerHTML = v + '<sup>%</sup>';
+}
+
+// ─────────────────────────────────────────
+// INIT VERB LIST
+// ─────────────────────────────────────────
+function buildVerbList() {
+  const c = document.getElementById('verb-grid-container');
+  c.innerHTML = VERBS.map(v => `
+    <div class="verb-item">
+      <span class="verb-he">${v.he}</span>
+      <span class="verb-inf">${v.inf}</span>
+      <span class="verb-de">${v.de}</span>
+    </div>
+  `).join('');
+}
+
+// ─────────────────────────────────────────
+// QUIZ
+// ─────────────────────────────────────────
+function startQuiz() {
+  queue   = shuffle(POOL);
+  curIdx  = 0;
+  score   = 0;
+  log     = [];
+  goTo('scr-quiz');
+  renderQ();
+}
+
+function restartQuiz() {
+  queue   = shuffle(POOL);
+  curIdx  = 0;
+  score   = 0;
+  log     = [];
+  goTo('scr-quiz');
+  renderQ();
+}
+
+function renderQ() {
+  const q     = queue[curIdx];
+  const total = queue.length;
+  isAnswered  = false;
+
+  // progress
+  const pct = Math.round((curIdx / total) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('q-counter').textContent = `שאלה ${curIdx + 1} מתוך ${total}`;
+  document.getElementById('q-score-live').textContent = `${score} ✓`;
+
+  // question
+  document.getElementById('q-badge').textContent  = q.badge;
+  document.getElementById('q-prompt').textContent = q.prompt;
+  const mainEl = document.getElementById('q-main');
+  mainEl.textContent  = q.main;
+  mainEl.className    = 'q-main ' + (q.mainClass || '');
+  document.getElementById('q-hint').textContent   = q.hint;
+
+  // options
+  curOptions = shuffle([q.correct, ...q.dist]);
+  const letters = ['א','ב','ג','ד'];
+  document.getElementById('options').innerHTML = curOptions.map((opt, i) => `
+    <button class="opt" onclick="pick(${i})">
+      <span>${opt}</span>
+      <span class="opt-letter">${letters[i]}</span>
+    </button>
+  `).join('');
+
+  // clear feedback
+  const fb = document.getElementById('feedback');
+  fb.textContent = '';
+  fb.className   = 'feedback';
+}
+
+function pick(idx) {
+  if (isAnswered) return;
+  isAnswered = true;
+
+  const q       = queue[curIdx];
+  const chosen  = curOptions[idx];
+  const correct = q.correct;
+  const ok      = chosen === correct;
+
+  if (ok) score++;
+  log.push({ main: q.main, prompt: q.prompt, correct, chosen, ok });
+
+  // style buttons
+  document.querySelectorAll('.opt').forEach((btn, i) => {
+    btn.disabled = true;
+    if (curOptions[i] === correct) btn.classList.add('correct');
+    else if (i === idx && !ok)     btn.classList.add('wrong');
+  });
+
+  // feedback
+  const fb = document.getElementById('feedback');
+  fb.textContent = ok ? '✅ נָכוֹן! Richtig!' : `❌ לֹא נָכוֹן. הנכון: ${correct}`;
+  fb.className   = 'feedback show ' + (ok ? 'ok' : 'err');
+
+  // advance
+  document.getElementById('q-score-live').textContent = `${score} ✓`;
+  setTimeout(() => {
+    curIdx++;
+    if (curIdx < queue.length) renderQ();
+    else showResults();
+  }, ok ? 1400 : 2200);
+}
+
+// ─────────────────────────────────────────
+// RESULTS
+// ─────────────────────────────────────────
+function showResults() {
+  goTo('scr-results');
+
+  const total     = queue.length;
+  const pct       = Math.round((score / total) * 100);
+  const passed    = pct >= threshold;
+  const circum    = 2 * Math.PI * 66; // 414.69
+
+  document.getElementById('res-pct').textContent = pct + '%';
+  document.getElementById('res-raw').textContent = `${score} / ${total}`;
+
+  // ring animation
+  setTimeout(() => {
+    const arc = document.getElementById('score-arc');
+    arc.style.strokeDashoffset = circum - (pct / 100) * circum;
+    arc.style.stroke = passed ? 'var(--correct)' : 'var(--wrong)';
+  }, 120);
+
+  const v = document.getElementById('verdict');
+  v.textContent = passed
+    ? `🎉 עָבַרְתָּ! Bestanden!`
+    : `❌ לֹא עָבַרְתָּ — Nicht bestanden`;
+  v.className = 'verdict ' + (passed ? 'pass' : 'fail');
+
+  document.getElementById('thr-info').textContent =
+    `סַף הַכִּיתָּה: ${threshold}% · Klassengrenze: ${threshold}%`;
+
+  // breakdown
+  document.getElementById('breakdown').innerHTML = log.map((item, i) => `
+    <div class="bd-item ${item.ok ? 'ok' : 'err'}">
+      <span class="bd-icon">${item.ok ? '✅' : '❌'}</span>
+      <div class="bd-q">
+        <div class="bd-he">${item.main}</div>
+        <div class="bd-type">${item.prompt}</div>
+        ${!item.ok ? `<div class="bd-correct">✓ ${item.correct}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─────────────────────────────────────────
+// INIT
+// ─────────────────────────────────────────
+buildVerbList();
+setThreshold(70);
+</script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>שֵׁם הַמְּדִינָה - מִשְׂחַק הַתְאָמָה </title>
+<style>
+:root {
+  --bg-page:#f0f2f5; --bg-card:#ffffff; --primary:#1a237e;
+  --primary-hover:#283593; --primary-light:#e8eaf6;
+  --correct:#2e7d32; --correct-bg:#e8f5e9;
+  --wrong:#c62828; --wrong-bg:#ffebee;
+  --text-main:#1a1a2e; --text-muted:#6b7280; --text-hint:#9ca3af;
+  --border:#e2e8f0; --border-med:#cbd5e1;
+  --chip-bg:#1a237e; --chip-hover:#283593;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;
+  display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:42px;height:42px;border-radius:10px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.2rem;}
+.topbar-title{font-weight:900;font-size:1.2rem;color:var(--primary);}
+.topbar-sub{font-size:0.8rem;color:var(--text-muted);font-weight:400;}
+
+.main{max-width:860px;margin:0 auto;padding:24px 16px 80px;}
+
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;
+  padding:16px 20px;margin-bottom:20px;display:flex;gap:12px;align-items:flex-start;}
+.instr-icon{font-size:24px;flex-shrink:0;}
+.instr-he{font-weight:800;color:#5d4037;font-size:1.15rem;line-height:1.5;}
+.instr-en{font-weight:500;color:#795548;font-size:0.9rem;margin-top:4px;}
+
+.score-bar{background:#fff;border:1px solid var(--border);border-radius:14px;
+  padding:14px 20px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;}
+.score-info{font-size:1rem;font-weight:700;color:var(--primary);}
+.score-num{font-size:1.8rem;font-weight:900;color:var(--primary);}
+
+.round-label{text-align:center;font-size:1rem;font-weight:700;color:var(--text-muted);
+  margin-bottom:12px;letter-spacing:0.5px;}
+
+/* MATCH LAYOUT – Hebrew right, Translation left */
+.match-container{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;}
+.match-column{display:flex;flex-direction:column;gap:12px;}
+.col-header{text-align:center;font-size:0.85rem;font-weight:800;color:var(--text-muted);
+  padding:6px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;}
+
+.match-item{padding:18px 20px;border-radius:16px;border:2.5px solid var(--border);
+  background:#fff;font-size:1.45rem;font-weight:800;cursor:pointer;transition:all 0.18s;
+  text-align:center;min-height:68px;display:flex;align-items:center;justify-content:center;
+  line-height:1.3;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  box-shadow:0 2px 6px rgba(0,0,0,0.04);}
+.match-item:hover{border-color:var(--primary);background:var(--primary-light);transform:translateY(-2px);}
+.match-item:active{transform:scale(0.97);}
+.match-item.selected{border-color:var(--primary);background:var(--primary-light);
+  box-shadow:0 0 0 4px rgba(26,35,126,0.2);transform:translateY(-2px);}
+.match-item.matched{border-color:#43a047;background:var(--correct-bg);color:var(--correct);
+  cursor:default;transform:none;}
+.match-item.matched:hover{transform:none;}
+.match-item.wrong-flash{border-color:#e53935;background:var(--wrong-bg);animation:shake 0.4s ease;}
+
+.feedback-bar{min-height:44px;font-size:1.1rem;font-weight:800;padding:10px 20px;
+  border-radius:12px;text-align:center;transition:all 0.3s;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:center;gap:8px;}
+.feedback-bar.correct{background:var(--correct-bg);color:var(--correct);}
+.feedback-bar.wrong{background:var(--wrong-bg);color:var(--wrong);}
+.feedback-bar.hidden{visibility:hidden;}
+
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.btn-primary{background:var(--primary);color:#fff;padding:14px 36px;border-radius:12px;
+  border:none;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;
+  box-shadow:0 3px 10px rgba(26,35,126,0.3);cursor:pointer;transition:all 0.18s;touch-action:manipulation;}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-2px);}
+.btn-secondary{background:#fff;color:var(--text-muted);border:1.5px solid var(--border);
+  padding:14px 28px;border-radius:12px;font-size:1.1rem;font-weight:700;
+  font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;}
+.btn-secondary:hover{background:var(--bg-page);}
+
+/* SCORE SCREEN */
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.visible{display:block;}
+.score-circle{width:160px;height:160px;border-radius:50%;background:var(--primary);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 24px;box-shadow:0 6px 24px rgba(26,35,126,0.3);}
+.score-pct{font-size:3rem;font-weight:900;line-height:1;}
+.score-label-sm{font-size:0.9rem;opacity:0.85;margin-top:4px;}
+.score-title{font-size:1.6rem;font-weight:900;color:var(--text-main);margin-bottom:24px;}
+.score-table{width:100%;border-radius:16px;border:1px solid var(--border);
+  border-collapse:collapse;margin:20px 0;overflow:hidden;}
+.score-table th{background:var(--primary-light);color:var(--primary);font-weight:800;
+  padding:14px 16px;text-align:right;font-size:1rem;}
+.score-table td{padding:14px 16px;border-bottom:1px solid var(--border);font-size:1rem;font-weight:600;}
+.score-table tr:last-child td{border-bottom:none;}
+.mark-correct{color:var(--correct);font-weight:900;font-size:1.2rem;}
+.mark-wrong{color:var(--wrong);font-weight:900;font-size:1.2rem;}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+@keyframes pop{0%{transform:scale(0.8);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+
+@media(max-width:640px){
+  .match-item{font-size:1.2rem;min-height:58px;padding:14px 12px;}
+  .match-container{gap:10px;}
+}
+@media(max-width:440px){
+  .match-container{grid-template-columns:1fr;gap:8px;}
+  .col-header{display:none;}
+  .match-column:nth-child(2){order:-1;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">🌍</div>
+  <div>
+    <div class="topbar-title">שֵׁם הַמְּדִינָה -הַתְאָמָה</div>
+    <div class="topbar-sub">Countries Match Game | Lesson 1</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+
+  <div class="instructions">
+    <span class="instr-icon">💡</span>
+    <div>
+      <div class="instr-he">לְחַץ עַל שֵׁם מְדִינָה בְּעִבְרִית, אַחַר כָּךְ לְחַץ עַל הַתַּרְגּוּם שֶׁלָּהּ!</div>
+      <div class="instr-en">Click on a country name in Hebrew, then click on its translation. Match all pairs!</div>
+    </div>
+  </div>
+
+  <div class="score-bar">
+    <div class="score-info">זוּגוֹת | Pairs: <span id="pairsLeft">0</span></div>
+    <div class="score-num" id="scoreNum">⭐ 0</div>
+    <div class="score-info">סִבּוּב | Round: <span id="roundNum">1</span>/3</div>
+  </div>
+
+  <div class="round-label" id="roundLabel">סִבּוּב 1 – Round 1</div>
+
+  <div class="match-container">
+    <div class="match-column" id="heColumn">
+      <div class="col-header">🇮🇱 עִבְרִית | Hebrew</div>
+    </div>
+    <div class="match-column" id="enColumn">
+      <div class="col-header">🌐 תַּרְגּוּם | Translation</div>
+    </div>
+  </div>
+
+  <div class="feedback-bar hidden" id="feedback"></div>
+
+  <div class="actions">
+    <button class="btn-secondary" onclick="skipRound()" id="btnSkip">דַּלֵּג | Skip</button>
+    <button class="btn-primary" onclick="nextRound()" id="btnNext" style="display:none;">הַמִּשְׂחָק הַבָּא | Next Round →</button>
+  </div>
+
+</div>
+
+<!-- SCORE SCREEN -->
+<div class="score-screen" id="scoreScreen">
+  <div class="score-circle">
+    <div class="score-pct" id="scorePct">0%</div>
+    <div class="score-label-sm">ציון | Score</div>
+  </div>
+  <div class="score-title" id="scoreTitle"></div>
+  <table class="score-table">
+    <thead><tr>
+      <th>עִבְרִית | Hebrew</th>
+      <th>תַּרְגּוּם | Translation</th>
+      <th>✓/✗</th>
+    </tr></thead>
+    <tbody id="scoreBody"></tbody>
+  </table>
+  <div class="actions" style="margin-top:24px;">
+    <button class="btn-secondary" onclick="restartGame()">🔄 שַׂחֵק שׁוּב | Play Again</button>
+      </div>
+</div>
+
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+// ALL COUNTRIES DATA
+const allCountries = [
+  { he:'אַנְגְּלִיָּה',   en:'England 🇬🇧',    phonetic:'Anglia' },
+  { he:'אָמֵרִיקָה',   en:'USA 🇺🇸',          phonetic:'Amerika' },
+  { he:'תֵּימָן',       en:'Yemen 🇾🇪',        phonetic:'Teyman' },
+  { he:'אִירָן',       en:'Iran 🇮🇷',          phonetic:'Iran' },
+  { he:'פּוֹלִין',      en:'Poland 🇵🇱',       phonetic:'Polin' },
+  { he:'מָרוֹקוֹ',      en:'Morocco 🇲🇦',      phonetic:'Maroko' },
+  { he:'צָרְפַת',      en:'France 🇫🇷',        phonetic:'Tzarfat' },
+  { he:'שְׁוַויְץ',     en:'Switzerland 🇨🇭',  phonetic:'Shvaitz' },
+  { he:'גֶּרְמַנְיָה',  en:'Germany 🇩🇪',      phonetic:'Germania' },
+  { he:'אוֹסְטְרִיָּה', en:'Austria 🇦🇹',      phonetic:'Ostriya' },
+];
+
+// Split into 3 rounds of ~3-4 pairs
+const rounds = [
+  allCountries.slice(0,4),
+  allCountries.slice(4,7),
+  allCountries.slice(7,10),
+];
+
+let currentRound = 0;
+let score = 0;
+let totalPairs = 0;
+let matchedPairs = 0;
+let selectedHe = null;
+let selectedEn = null;
+let results = [];
+let errors = 0;
+
+function shuffle(arr) { return [...arr].sort(()=>Math.random()-0.5); }
+
+function renderRound(roundIdx) {
+  const pairs = rounds[roundIdx];
+  matchedPairs = 0;
+  selectedHe = null;
+  selectedEn = null;
+  errors = 0;
+
+  document.getElementById('roundLabel').textContent = `סִבּוּב ${roundIdx+1} – Round ${roundIdx+1}`;
+  document.getElementById('roundNum').textContent = roundIdx+1;
+  document.getElementById('pairsLeft').textContent = pairs.length;
+  document.getElementById('btnNext').style.display = 'none';
+  document.getElementById('btnSkip').style.display = 'inline-flex';
+  hideFeedback();
+
+  const heCol = document.getElementById('heColumn');
+  const enCol = document.getElementById('enColumn');
+  heCol.innerHTML = `<div class="col-header">🇮🇱 עִבְרִית | Hebrew</div>`;
+  enCol.innerHTML = `<div class="col-header">🌐 תַּרְגּוּם | Translation</div>`;
+
+  const shuffledEn = shuffle(pairs);
+
+  pairs.forEach((pair, i) => {
+    const heEl = document.createElement('div');
+    heEl.className = 'match-item';
+    heEl.innerHTML = `${pair.he}<br><small style="font-size:0.7rem;font-weight:500;color:var(--text-muted);font-style:italic;">${pair.phonetic}</small>`;
+    heEl.dataset.index = i;
+    heEl.dataset.side = 'he';
+    heEl.onclick = () => onClickHe(heEl, i);
+    heCol.appendChild(heEl);
+  });
+
+  shuffledEn.forEach((pair) => {
+    const origIdx = pairs.indexOf(pair);
+    const enEl = document.createElement('div');
+    enEl.className = 'match-item';
+    enEl.textContent = pair.en;
+    enEl.dataset.index = origIdx;
+    enEl.dataset.side = 'en';
+    enEl.onclick = () => onClickEn(enEl, origIdx);
+    enCol.appendChild(enEl);
+  });
+}
+
+function onClickHe(el, idx) {
+  if (el.classList.contains('matched')) return;
+  // Deselect previous
+  document.querySelectorAll('.match-item[data-side="he"]').forEach(e => e.classList.remove('selected'));
+  selectedHe = { el, idx };
+  el.classList.add('selected');
+  tryMatch();
+}
+
+function onClickEn(el, idx) {
+  if (el.classList.contains('matched')) return;
+  document.querySelectorAll('.match-item[data-side="en"]').forEach(e => e.classList.remove('selected'));
+  selectedEn = { el, idx };
+  el.classList.add('selected');
+  tryMatch();
+}
+
+function tryMatch() {
+  if (!selectedHe || !selectedEn) return;
+  const isCorrect = selectedHe.idx === selectedEn.idx;
+
+  if (isCorrect) {
+    selectedHe.el.classList.remove('selected');
+    selectedEn.el.classList.remove('selected');
+    selectedHe.el.classList.add('matched');
+    selectedEn.el.classList.add('matched');
+    selectedHe.el.style.animation = 'pop 0.3s ease';
+    selectedEn.el.style.animation = 'pop 0.3s ease';
+    matchedPairs++;
+    score++;
+    totalPairs++;
+    document.getElementById('scoreNum').textContent = `⭐ ${score}`;
+    document.getElementById('pairsLeft').textContent = rounds[currentRound].length - matchedPairs;
+
+    const pair = rounds[currentRound][selectedHe.idx];
+    results.push({ he: pair.he, en: pair.en, isCorrect: true });
+
+    showFeedback(true, '');
+    selectedHe = null;
+    selectedEn = null;
+
+    if (matchedPairs === rounds[currentRound].length) {
+      setTimeout(() => {
+        if (currentRound < rounds.length - 1) {
+          document.getElementById('btnNext').style.display = 'inline-flex';
+          document.getElementById('btnSkip').style.display = 'none';
+        } else {
+          setTimeout(() => endGame(), 800);
+        }
+      }, 600);
+    }
+  } else {
+    errors++;
+    selectedHe.el.classList.add('wrong-flash');
+    selectedEn.el.classList.add('wrong-flash');
+    showFeedback(false, '');
+    setTimeout(() => {
+      if (selectedHe) selectedHe.el.classList.remove('wrong-flash', 'selected');
+      if (selectedEn) selectedEn.el.classList.remove('wrong-flash', 'selected');
+      selectedHe = null;
+      selectedEn = null;
+      hideFeedback();
+    }, 800);
+  }
+}
+
+function showFeedback(ok, msg) {
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback-bar ' + (ok ? 'correct' : 'wrong');
+  fb.textContent = ok ? '✅ מְצֻיָּן! Excellent!' : '❌ נַסֵּה שׁוּב! Try again!';
+}
+function hideFeedback() {
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback-bar hidden';
+  fb.textContent = '';
+}
+
+function nextRound() {
+  currentRound++;
+  renderRound(currentRound);
+}
+
+function skipRound() {
+  // Mark remaining as wrong
+  const pairs = rounds[currentRound];
+  pairs.forEach(pair => {
+    if (!results.find(r => r.he === pair.he)) {
+      results.push({ he: pair.he, en: pair.en, isCorrect: false });
+    }
+  });
+  if (currentRound < rounds.length - 1) {
+    currentRound++;
+    renderRound(currentRound);
+  } else {
+    endGame();
+  }
+}
+
+function endGame() {
+  document.getElementById('gameArea').style.display = 'none';
+  const ss = document.getElementById('scoreScreen');
+  ss.className = 'score-screen visible';
+  const pct = Math.round(score / allCountries.length * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreTitle').textContent =
+    pct >= 80 ? '🏆 כָּל הַכָּבוֹד! Excellent!' :
+    pct >= 60 ? '👍 יָפֶה מְאוֹד! Well done!' :
+                '💪 נַסֵּה שׁוּב! Try again!';
+  const tbody = document.getElementById('scoreBody');
+  tbody.innerHTML = '';
+  results.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-size:1.2rem;font-weight:800;">${r.he}</td>
+      <td style="font-size:1.1rem;">${r.en}</td>
+      <td class="${r.isCorrect ? 'mark-correct' : 'mark-wrong'}">${r.isCorrect ? '✓' : '✗'}</td>`;
+    tbody.appendChild(tr);
+  });
+  if (pct >= 60) launchConfetti();
+}
+
+function launchConfetti() {
+  const colors=['#1a237e','#5c6bc0','#1e88e5','#f9a825','#43a047','#e53935'];
+  const c=document.getElementById('confetti'); c.innerHTML='';
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div');
+    const size=Math.random()*10+6;
+    el.style.cssText=`position:absolute;width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      left:${Math.random()*100}%;top:-20px;
+      animation:confetti-fall ${2+Math.random()*3}s ease-in ${Math.random()*1.5}s forwards;`;
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},6000);
+}
+
+function restartGame() {
+  currentRound=0; score=0; totalPairs=0; results=[];
+  document.getElementById('gameArea').style.display='block';
+  document.getElementById('scoreScreen').className='score-screen';
+  document.getElementById('confetti').innerHTML='';
+  document.getElementById('scoreNum').textContent='⭐ 0';
+  renderRound(0);
+}
+
+// START
+renderRound(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>רְשִׁימָה 16 — עִבְרִית — לִמּוּד וּמִשְׂחָק</title>
+<style>
+:root {
+  --bg-page:#f0f2f5; --bg-card:#ffffff; --primary:#1a237e;
+  --primary-hover:#283593; --primary-light:#e8eaf6;
+  --correct:#2e7d32; --correct-bg:#e8f5e9;
+  --wrong:#c62828; --wrong-bg:#ffebee;
+  --text-main:#1a1a2e; --text-muted:#6b7280; --text-hint:#9ca3af;
+  --border:#e2e8f0; --border-med:#cbd5e1;
+  --ans-blue:#1e88e5; --ans-red:#e53935; --ans-yellow:#f9a825; --ans-green:#43a047;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;
+  display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;flex-shrink:0;}
+.topbar-title{font-weight:900;font-size:1.1rem;color:var(--primary);}
+.topbar-sub{font-size:0.75rem;color:var(--text-muted);font-weight:400;}
+.main{max-width:860px;margin:0 auto;padding:28px 16px 80px;}
+.mode-selector{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.mode-card{background:#fff;border:2px solid var(--border);border-radius:18px;
+  padding:24px 20px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.mode-card:hover{border-color:var(--primary);background:var(--primary-light);}
+.mode-icon{font-size:2.5rem;margin-bottom:10px;}
+.mode-title{font-size:1.15rem;font-weight:900;color:var(--primary);}
+.mode-title-en{font-size:0.78rem;color:var(--text-muted);margin-top:3px;}
+.mode-desc{font-size:0.82rem;color:var(--text-muted);margin-top:6px;line-height:1.5;}
+.section-title{font-size:1.3rem;font-weight:900;color:var(--primary);margin-bottom:16px;
+  display:flex;align-items:center;gap:8px;}
+#studyMode{display:none;}
+.study-progress{margin-bottom:18px;}
+.study-progress-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;
+  display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:7px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);
+  height:100%;border-radius:99px;transition:width 0.4s ease;}
+.flip-scene{width:100%;margin-bottom:18px;cursor:pointer;}
+.flip-card{width:100%;background:#fff;border:2px solid var(--border);border-radius:22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:48px 32px;min-height:220px;box-shadow:0 4px 18px rgba(0,0,0,0.07);
+  transition:border-color 0.3s,background 0.3s;}
+.flip-card.revealed{border-color:var(--primary);background:var(--primary-light);}
+.flip-hint{font-size:0.78rem;color:var(--text-hint);margin-bottom:12px;letter-spacing:0.03em;}
+.flip-word{font-size:2.8rem;font-weight:900;color:var(--text-main);line-height:1.3;text-align:center;}
+.flip-number{font-size:0.85rem;color:var(--text-hint);margin-top:12px;}
+.flip-translation{font-size:2rem;font-weight:800;color:var(--primary);margin-top:14px;display:none;}
+.study-nav{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+.nav-btn{padding:12px 28px;border-radius:12px;border:none;font-size:1rem;
+  font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;
+  touch-action:manipulation;}
+.nav-btn-prev{background:#fff;border:2px solid var(--border);color:var(--text-muted);}
+.nav-btn-prev:hover{border-color:var(--primary);color:var(--primary);}
+.nav-btn-next{background:var(--primary);color:#fff;}
+.nav-btn-next:hover{background:var(--primary-hover);}
+.nav-btn-skip{background:#fff;border:2px solid #f9a825;color:#e65100;}
+.nav-btn-skip:hover{background:#fff8e1;}
+.nav-btn-quiz{background:var(--correct);color:#fff;padding:12px 32px;}
+.nav-btn-quiz:hover{filter:brightness(0.9);}
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:8px;}
+.word-chip{background:#fff;border:1px solid var(--border);border-radius:10px;
+  padding:10px 12px;cursor:pointer;transition:all 0.15s;text-align:center;}
+.word-chip:hover{border-color:var(--primary);background:var(--primary-light);}
+.word-chip.current{border-color:var(--primary);background:var(--primary-light);font-weight:800;}
+.word-chip.seen{border-color:#a5d6a7;background:#f1f8e9;}
+.word-chip-he{font-size:1rem;font-weight:700;color:var(--text-main);}
+.word-chip-en{font-size:0.72rem;color:var(--text-muted);margin-top:2px;}
+#quizMode{display:none;}
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;
+  padding:14px 20px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start;}
+.instr-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem;}
+.instr-en{font-weight:400;color:#795548;font-size:0.82rem;margin-top:2px;}
+.progress-wrap{margin-bottom:18px;}
+.progress-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;
+  display:flex;justify-content:space-between;}
+.prog-dots{display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.prog-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);
+  background:#fff;color:var(--text-muted);font-size:0.72rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done-ok{background:#2e7d32;border-color:#2e7d32;color:#fff;}
+.prog-dot.done-err{background:#c62828;border-color:#c62828;color:#fff;}
+.prog-dot.done-skip{background:#f9a825;border-color:#e65100;color:#fff;}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;
+  padding:28px 28px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:18px;}
+.question-text{font-size:1.8rem;font-weight:700;line-height:1.6;color:var(--text-main);}
+.answers-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;}
+.answer-btn{padding:20px 16px;border-radius:14px;border:none;font-size:1.25rem;
+  font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;
+  min-height:70px;text-align:center;color:#fff;touch-action:manipulation;}
+.answer-btn:nth-child(1){background:var(--ans-blue);}
+.answer-btn:nth-child(2){background:var(--ans-red);}
+.answer-btn:nth-child(3){background:var(--ans-yellow);}
+.answer-btn:nth-child(4){background:var(--ans-green);}
+.answer-btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.08);}
+.answer-btn:active:not([disabled]){transform:scale(0.97);}
+.answer-btn.correct{background:#2e7d32!important;}
+.answer-btn.wrong{background:#c62828!important;animation:shake 0.4s ease;}
+.answer-btn[disabled]{cursor:not-allowed;opacity:0.75;}
+.feedback{border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;
+  text-align:center;transition:all 0.3s;display:none;margin-top:14px;}
+.feedback.show{display:flex;align-items:center;justify-content:center;gap:8px;}
+.feedback.correct-fb{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong-fb{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.skip-fb{background:#fff8e1;color:#e65100;}
+.btn-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.btn-action{padding:13px 30px;border-radius:12px;border:none;font-size:1rem;
+  font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;
+  display:none;touch-action:manipulation;}
+.btn-action:hover{transform:translateY(-2px);}
+.btn-next{background:var(--correct);color:#fff;}
+.btn-next:hover{filter:brightness(0.9);}
+.btn-skip{background:#fff;border:2px solid #f9a825;color:#e65100;}
+.btn-skip:hover{background:#fff8e1;}
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.show{display:block;}
+.score-circle{width:160px;height:160px;border-radius:50%;background:var(--primary);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 24px;box-shadow:0 6px 24px rgba(26,35,126,0.3);}
+.score-pct{font-size:3rem;font-weight:900;line-height:1;}
+.score-lbl{font-size:0.85rem;opacity:0.85;}
+.score-action-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:24px;}
+.score-btn{padding:13px 32px;border-radius:12px;border:none;font-size:1rem;
+  font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;}
+.score-btn:hover{transform:translateY(-2px);}
+.score-btn-study{background:#fff;border:2px solid var(--primary);color:var(--primary);}
+.score-btn-again{background:var(--primary);color:#fff;}
+@media(max-width:640px){
+  .answers-grid{grid-template-columns:1fr;}
+  .answer-btn{font-size:1.05rem;min-height:58px;}
+  .question-text{font-size:1.35rem;}
+  .flip-word{font-size:2.1rem;}
+  .mode-selector{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .main{padding:14px 10px 60px;}
+  .card{padding:16px 12px;}
+  .topbar{padding:10px 14px;}
+  .flip-card{padding:36px 20px;min-height:180px;}
+}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">י״ו</div>
+  <div>
+    <div class="topbar-title">📚 רְשִׁימָה 16 — עִבְרִית</div>
+    <div class="topbar-sub">Hebrew Lesson 16 | לִמּוּד וּמִשְׂחָק</div>
+  </div>
+</div>
+
+<div class="main" id="mainArea">
+
+  <!-- HOME -->
+  <div id="homeScreen">
+    <div class="section-title">🏠 בְּחַר מוֹד | Choose Mode</div>
+    <div class="mode-selector">
+      <div class="mode-card" onclick="startStudy()">
+        <div class="mode-icon">🃏</div>
+        <div class="mode-title">לִמּוּד — כַּרְטִיסִיּוֹת</div>
+        <div class="mode-title-en">Study Flashcards</div>
+        <div class="mode-desc">לְמַד אֶת הַמִּלִּים עִם כַּרְטִיסִיּוֹת.<br>Click to reveal the translation.</div>
+      </div>
+      <div class="mode-card" onclick="startQuiz()">
+        <div class="mode-icon">🎮</div>
+        <div class="mode-title">מִשְׂחָק — חִידוֹן</div>
+        <div class="mode-title-en">Play Quiz</div>
+        <div class="mode-desc">תַּרְגּוּם נָכוֹן — 4 אֶפְשָׁרוּיוֹת.<br>Choose the correct translation.</div>
+      </div>
+    </div>
+    <div class="section-title" style="margin-top:8px;">📋 רְשִׁימַת הַמִּלִּים | Word List</div>
+    <div class="word-grid" id="homeWordList"></div>
+  </div>
+
+  <!-- STUDY MODE -->
+  <div id="studyMode">
+    <div class="section-title">🃏 לִמּוּד כַּרְטִיסִיּוֹת | Flashcard Study</div>
+    <div class="study-progress">
+      <div class="study-progress-label">
+        <span id="study-counter">כַּרְטִיסִיָּה 1 מִתּוֹךְ 20</span>
+        <span id="study-seen">נִצְפּוּ: 0</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="study-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+    <div class="flip-scene" onclick="toggleReveal()">
+      <div class="flip-card" id="flipCard">
+        <div class="flip-hint" id="flip-hint">לְחַץ לְגִילּוּי | Click to reveal</div>
+        <div class="flip-word" id="flip-he"></div>
+        <div class="flip-number" id="flip-num"></div>
+        <span class="flip-translation" id="flip-en"></span>
+      </div>
+    </div>
+    <div class="study-nav">
+      <button class="nav-btn nav-btn-prev" onclick="studyNav(-1)">← קוֹדֵם | Prev</button>
+      <button class="nav-btn nav-btn-skip" onclick="studySkip()">⏭ דַּלֵּג | Skip</button>
+      <button class="nav-btn nav-btn-next" onclick="studyNav(1)">הַבָּא | Next →</button>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px;">
+      <button class="nav-btn nav-btn-quiz" onclick="startQuiz()">🎮 עֲבֹר לְמִשְׂחָק | Go to Quiz</button>
+      <button class="nav-btn nav-btn-prev" onclick="showHome()">🏠 דַּף הַבַּיִת | Home</button>
+    </div>
+    <div class="section-title" style="font-size:1rem;">כָּל הַמִּלִּים | All Words</div>
+    <div class="word-grid" id="studyWordGrid"></div>
+  </div>
+
+  <!-- QUIZ MODE -->
+  <div id="quizMode">
+    <div class="instructions">
+      <span class="instr-icon">💡</span>
+      <div>
+        <div class="instr-he">בְּחַר אֶת הַתַּרְגּוּם הַנָּכוֹן לְכָל מִלָּה.</div>
+        <div class="instr-en">Choose the correct English translation for each Hebrew word.</div>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="q-counter">שְׁאֵלָה 1 מִתּוֹךְ 20</span>
+        <span id="score-counter">⭐ 0</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="prog-dots" id="dots-container"></div>
+    </div>
+    <div class="card">
+      <div class="question-text" id="q-text"></div>
+      <div class="answers-grid" id="answers-container"></div>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="btn-row">
+      <button class="btn-action btn-skip" id="btn-skip" onclick="skipQuestion()">⏭ דַּלֵּג | Skip</button>
+      <button class="btn-action btn-next" id="btn-next" onclick="nextQuestion()">הַבָּא | Next ←</button>
+    </div>
+  </div>
+
+  <!-- SCORE SCREEN -->
+  <div class="score-screen" id="score-screen">
+    <div class="score-circle">
+      <div class="score-pct" id="score-number">0%</div>
+      <div class="score-lbl">ציון | Score</div>
+    </div>
+    <div style="font-size:1.6rem;font-weight:900;margin-bottom:10px;" id="score-title"></div>
+    <div style="font-size:1rem;color:var(--text-muted);margin-bottom:6px;" id="score-subtitle"></div>
+    <div style="font-size:0.9rem;color:#f9a825;font-weight:700;margin-bottom:20px;" id="score-skipped"></div>
+    <div class="score-action-row">
+      <button class="score-btn score-btn-study" onclick="startStudy()">🃏 לִמּוּד שׁוּב | Study Again</button>
+      <button class="score-btn score-btn-again" onclick="startQuiz()">🔄 שַׂחֵק שׁוּב | Play Again</button>
+      <button class="score-btn score-btn-study" onclick="showHome()">🏠 בַּיִת | Home</button>
+    </div>
+  </div>
+
+</div>
+
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+const VOCAB = [
+  { num:1, he:'אוֹרֵחַ', en:'guest', wrong:['host','friend','neighbor'] },
+  { num:2, he:'עוּגָה', en:'cake', wrong:['bread','cookie','pie'] },
+  { num:3, he:'כּוֹס', en:'cup / glass', wrong:['bottle','plate','bowl'] },
+  { num:4, he:'יָקָר', en:'expensive / dear', wrong:['cheap','beautiful','heavy'] },
+  { num:5, he:'קָרוֹב', en:'near / close', wrong:['far','next','side'] },
+  { num:6, he:'חָמוּץ', en:'sour', wrong:['sweet','bitter','spicy'] },
+  { num:7, he:'מָתוֹק', en:'sweet', wrong:['sour','salty','bitter'] },
+  { num:8, he:'רָעֵב', en:'hungry', wrong:['full','thirsty','tired'] },
+  { num:9, he:'שָׂבֵעַ', en:'full / satiated', wrong:['hungry','empty','thirsty'] },
+  { num:10, he:'לְבַקֵּר', en:'to visit', wrong:['to arrive','to invite','to leave'] },
+  { num:11, he:'שָׂם', en:'put / placed (past)', wrong:['took','gave','moved'] },
+  { num:12, he:'לְהַזְמִין', en:'to invite / to order', wrong:['to visit','to bring','to host'] },
+  { num:13, he:'הֵבִיא', en:'brought (past)', wrong:['took','gave','sent'] },
+  { num:14, he:'לְכַבֵּד', en:'to honor / to respect', wrong:['to thank','to greet','to love'] },
+  { num:15, he:'מְקַבֵּל', en:'receives / welcomes (m.)', wrong:['gives','brings','sends'] },
+  { num:16, he:'הִנֵּה', en:'here (they are) / behold', wrong:['there','where','now'] },
+  { num:17, he:'אִתּוֹ', en:'with him', wrong:['with her','with us','with them'] },
+  { num:18, he:'כְּשֶׁ-', en:'when / as (conjunction)', wrong:['because','if','that'] },
+  { num:19, he:'אוּלַי', en:'maybe / perhaps', wrong:['really','never','always'] },
+  { num:20, he:'חֲבָל', en:'a pity / what a shame', wrong:['wonderful','strange','difficult'] },
+];
+
+// ── STATE ──
+let studyIdx=0, studySeen=new Set(), studySkipped=new Set(), cardRevealed=false;
+let quizQuestions=[], currentQ=0, score=0, answered=false, results=[], skipped=0;
+
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+
+// ── small windows: bring the question, the card and the Next button into view ──
+function toView(id,block){
+  const el=document.getElementById(id);
+  el.style.scrollMarginTop=(document.querySelector('.topbar').offsetHeight+8)+'px';
+  el.style.scrollMarginBottom='10px';
+  el.scrollIntoView({block:block});
+}
+function showNext(){
+  document.getElementById('btn-next').style.display='inline-flex';
+  toView('btn-next','nearest');
+}
+
+// ── HOME ──
+function showHome(){
+  document.getElementById('homeScreen').style.display='block';
+  document.getElementById('studyMode').style.display='none';
+  document.getElementById('quizMode').style.display='none';
+  document.getElementById('score-screen').className='score-screen';
+  renderHomeWordList();
+}
+function renderHomeWordList(){
+  const el=document.getElementById('homeWordList');
+  el.innerHTML=VOCAB.map(v=>`
+    <div class="word-chip" onclick="startStudyAt(${v.num-1})">
+      <div class="word-chip-he">${v.num}. ${v.he}</div>
+      <div class="word-chip-en">${v.en}</div>
+    </div>`).join('');
+}
+
+// ── STUDY ──
+function startStudy(){
+  studyIdx=0; studySeen=new Set(); studySkipped=new Set(); cardRevealed=false;
+  document.getElementById('homeScreen').style.display='none';
+  document.getElementById('quizMode').style.display='none';
+  document.getElementById('score-screen').className='score-screen';
+  document.getElementById('studyMode').style.display='block';
+  renderStudyCard(); renderStudyGrid();
+}
+function startStudyAt(idx){ startStudy(); studyIdx=idx; renderStudyCard(); toView('flipCard','start'); }
+
+function renderStudyCard(){
+  const v=VOCAB[studyIdx];
+  studySeen.add(studyIdx);
+  cardRevealed=false;
+  const card=document.getElementById('flipCard');
+  card.classList.remove('revealed');
+  document.getElementById('flip-en').style.display='none';
+  document.getElementById('flip-hint').textContent='לְחַץ לְגִילּוּי | Click to reveal';
+  document.getElementById('flip-he').textContent=v.he;
+  document.getElementById('flip-en').textContent=v.en;
+  document.getElementById('flip-num').textContent=`${v.num} / ${VOCAB.length}`;
+  document.getElementById('study-counter').textContent=`כַּרְטִיסִיָּה ${studyIdx+1} מִתּוֹךְ ${VOCAB.length}`;
+  document.getElementById('study-seen').textContent=`נִצְפּוּ: ${studySeen.size}`;
+  document.getElementById('study-progress-fill').style.width=`${(studySeen.size/VOCAB.length)*100}%`;
+  renderStudyGrid();
+}
+function toggleReveal(){
+  cardRevealed=!cardRevealed;
+  const card=document.getElementById('flipCard');
+  const answer=document.getElementById('flip-en');
+  const hint=document.getElementById('flip-hint');
+  if(cardRevealed){
+    answer.style.display='block';
+    card.classList.add('revealed');
+    hint.textContent='לְחַץ לְהַסְתָּרָה | Click to hide';
+  } else {
+    answer.style.display='none';
+    card.classList.remove('revealed');
+    hint.textContent='לְחַץ לְגִילּוּי | Click to reveal';
+  }
+}
+function studyNav(dir){
+  studyIdx=(studyIdx+dir+VOCAB.length)%VOCAB.length;
+  renderStudyCard();
+}
+function studySkip(){ studySkipped.add(studyIdx); studyNav(1); }
+function renderStudyGrid(){
+  const el=document.getElementById('studyWordGrid');
+  el.innerHTML=VOCAB.map((v,i)=>{
+    let cls='word-chip';
+    if(i===studyIdx) cls+=' current';
+    else if(studySeen.has(i)) cls+=' seen';
+    return `<div class="${cls}" onclick="studyJump(${i})">
+      <div class="word-chip-he">${v.num}. ${v.he}</div>
+      <div class="word-chip-en">${studySeen.has(i)?v.en:'...'}</div>
+    </div>`;
+  }).join('');
+}
+function studyJump(i){ studyIdx=i; renderStudyCard(); toView('flipCard','start'); }
+
+// ── QUIZ ──
+function startQuiz(){
+  quizQuestions=buildQuiz();
+  currentQ=0; score=0; answered=false; results=[]; skipped=0;
+  document.getElementById('homeScreen').style.display='none';
+  document.getElementById('studyMode').style.display='none';
+  document.getElementById('score-screen').className='score-screen';
+  document.getElementById('quizMode').style.display='block';
+  buildDots(); renderQuestion();
+}
+function buildQuiz(){
+  return shuffle(VOCAB).map(v=>{
+    const distractors=shuffle(v.wrong).slice(0,3);
+    return { question:`מַה פֵּירוּשׁ: ${v.he}`, correct:v.en, distractors };
+  });
+}
+function buildDots(){
+  const c=document.getElementById('dots-container');
+  c.innerHTML=quizQuestions.map((_,i)=>`<div class="prog-dot" id="dot-${i}">${i+1}</div>`).join('');
+}
+function updateDots(){
+  const total=quizQuestions.length;
+  document.getElementById('progress-fill').style.width=`${(currentQ/total)*100}%`;
+  document.getElementById('q-counter').textContent=`שְׁאֵלָה ${currentQ+1} מִתּוֹךְ ${total}`;
+  document.getElementById('score-counter').textContent=`⭐ ${score}`;
+  for(let i=0;i<total;i++){
+    const dot=document.getElementById(`dot-${i}`);if(!dot)continue;
+    if(i<currentQ){
+      if(results[i]==='skip') dot.className='prog-dot done-skip';
+      else dot.className='prog-dot '+(results[i]?'done-ok':'done-err');
+    } else if(i===currentQ) dot.className='prog-dot active';
+    else dot.className='prog-dot';
+  }
+}
+function renderQuestion(){
+  const q=quizQuestions[currentQ]; updateDots();
+  document.getElementById('q-text').textContent=q.question;
+  const options=shuffle([q.correct,...q.distractors]);
+  const container=document.getElementById('answers-container'); container.innerHTML='';
+  options.forEach(opt=>{
+    const btn=document.createElement('button');
+    btn.className='answer-btn'; btn.textContent=opt; btn._answerKey=opt;
+    btn.addEventListener('click',()=>onAnswer(btn,q.correct));
+    container.appendChild(btn);
+  });
+  answered=false; hideFeedback();
+  document.getElementById('btn-next').style.display='none';
+  document.getElementById('btn-skip').style.display='inline-flex';
+}
+function onAnswer(btn,correct){
+  if(answered)return; answered=true;
+  const isCorrect=btn._answerKey===correct; if(isCorrect)score++;
+  document.querySelectorAll('.answer-btn').forEach(b=>{
+    b.disabled=true;
+    if(b._answerKey===correct)b.classList.add('correct');
+  });
+  if(!isCorrect)btn.classList.add('wrong');
+  results.push(isCorrect);
+  showFeedback(isCorrect?'ok':'err',correct);
+  document.getElementById('score-counter').textContent=`⭐ ${score}`;
+  document.getElementById('btn-skip').style.display='none';
+  setTimeout(showNext,900);
+}
+function skipQuestion(){
+  if(answered)return; skipped++; results.push('skip');
+  const q=quizQuestions[currentQ];
+  document.querySelectorAll('.answer-btn').forEach(b=>b.disabled=true);
+  showFeedback('skip',q.correct);
+  document.getElementById('btn-skip').style.display='none';
+  setTimeout(showNext,600);
+  answered=true;
+}
+function showFeedback(type,correct){
+  const fb=document.getElementById('feedback');
+  if(type==='ok'){ fb.className='feedback show correct-fb'; fb.textContent='✅ מְצֻיָּן! Correct!'; }
+  else if(type==='err'){ fb.className='feedback show wrong-fb'; fb.textContent=`❌ לֹא נָכוֹן | הַתְּשׁוּבָה: ${correct}`; }
+  else { fb.className='feedback show skip-fb'; fb.textContent=`⏭ הֶמְשֵׁךְ | הַתְּשׁוּבָה: ${correct}`; }
+}
+function hideFeedback(){
+  const fb=document.getElementById('feedback'); fb.className='feedback'; fb.textContent='';
+}
+function nextQuestion(){
+  currentQ++; answered=false; hideFeedback();
+  document.getElementById('btn-next').style.display='none';
+  document.getElementById('btn-skip').style.display='none';
+  if(currentQ>=quizQuestions.length){ showScoreScreen(); toView('score-screen','start'); return; }
+  renderQuestion(); toView('q-text','start');
+}
+function showScoreScreen(){
+  const total=quizQuestions.length, answered_count=total-skipped;
+  const pct=answered_count>0?Math.round((score/answered_count)*100):0;
+  document.getElementById('quizMode').style.display='none';
+  const screen=document.getElementById('score-screen'); screen.className='score-screen show';
+  document.getElementById('score-number').textContent=pct+'%';
+  document.getElementById('score-title').textContent=
+    pct>=80?'🏆 מְצֻיָּן! Excellent!':pct>=60?'🎉 כָּל הַכָּבוֹד! Well done!':'💪 נַסֵּה שׁוּב! Keep trying!';
+  document.getElementById('score-subtitle').textContent=
+    `עָנִיתָ נָכוֹן עַל ${score} שְׁאֵלוֹת מִתּוֹךְ ${answered_count}`;
+  document.getElementById('score-skipped').textContent=
+    skipped>0?`⏭ דִּילּוּג עַל ${skipped} שְׁאֵלוֹת`:'';
+  if(pct>=60)launchConfetti();
+}
+function launchConfetti(){
+  const colors=['#1a237e','#43a047','#f9a825','#e53935','#1e88e5','#ab47bc'];
+  const container=document.getElementById('confetti'); container.innerHTML='';
+  for(let i=0;i<70;i++){
+    const piece=document.createElement('div'), sz=6+Math.random()*9;
+    piece.style.cssText=`position:absolute;left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${sz}px;height:${sz}px;border-radius:${Math.random()>0.5?'50%':'2px'};animation:confetti-fall ${2+Math.random()*2}s ease-in ${Math.random()*1.2}s forwards;`;
+    container.appendChild(piece);
+  }
+  setTimeout(()=>container.innerHTML='',5000);
+}
+
+showHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>אֵיפֹה אַתָּה גָּר? | מִשְׂחַק הַמִּלָּה הַחֲסֵרָה</title>
+<style>
+:root {
+  --bg-page:#f0f2f5; --bg-card:#ffffff; --primary:#1a237e;
+  --primary-hover:#283593; --primary-light:#e8eaf6;
+  --correct:#2e7d32; --correct-bg:#e8f5e9;
+  --wrong:#c62828; --wrong-bg:#ffebee;
+  --text-main:#1a1a2e; --text-muted:#6b7280; --text-hint:#9ca3af;
+  --border:#e2e8f0; --chip-bg:#1a237e; --chip-hover:#283593;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;
+  display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:42px;height:42px;border-radius:10px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;}
+.topbar-title{font-weight:900;font-size:1.2rem;color:var(--primary);}
+.topbar-sub{font-size:0.8rem;color:var(--text-muted);}
+
+.main{max-width:860px;margin:0 auto;padding:20px 16px 80px;}
+
+/* Reference tables */
+.ref-wrap{display:flex;gap:14px;margin-bottom:18px;flex-wrap:wrap;}
+.ref-card{background:#fff;border:1.5px solid #9fa8da;border-radius:14px;padding:14px 16px;flex:1;min-width:190px;}
+.ref-title{font-weight:900;font-size:0.88rem;color:var(--primary);margin-bottom:8px;text-align:center;}
+.ref-table{width:100%;border-collapse:collapse;font-size:0.88rem;}
+.ref-table th{background:var(--primary-light);color:var(--primary);font-weight:800;padding:5px 8px;text-align:center;}
+.ref-table td{padding:4px 8px;text-align:center;font-weight:700;border-bottom:1px solid var(--border);}
+.ref-table tr:last-child td{border-bottom:none;}
+.he{font-size:1rem;color:var(--primary);}
+.en{font-size:0.75rem;color:var(--text-muted);}
+
+.progress-wrap{margin-bottom:16px;}
+.progress-label{font-size:0.85rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:8px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width 0.4s ease;}
+.prog-dots{display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.prog-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);
+  background:#fff;color:var(--text-muted);font-size:0.8rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;
+  padding:22px 26px 18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:16px;}
+
+.topic-badge{display:inline-block;font-size:0.78rem;font-weight:800;padding:3px 10px;
+  border-radius:99px;margin-bottom:6px;}
+.t1{background:#e3f2fd;color:#1565c0;}
+.t2{background:#fff8e1;color:#e65100;}
+.t3{background:#e8f5e9;color:#2e7d32;}
+
+.question-label{font-size:0.8rem;font-weight:800;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:4px;}
+.hint-box{font-size:0.97rem;font-weight:700;color:var(--primary);margin-bottom:12px;
+  background:var(--primary-light);border-radius:10px;padding:9px 13px;}
+
+.sentence-area{font-size:1.55rem;font-weight:700;line-height:3.4rem;color:var(--text-main);
+  display:block;padding-bottom:28px;}
+
+.drop-zone{display:inline-flex;align-items:center;justify-content:center;
+  min-width:140px;height:54px;border:2.5px dashed #c5cae9;border-radius:12px;
+  background:#f5f7ff;font-size:1.35rem;font-weight:900;transition:all 0.18s;
+  cursor:pointer;vertical-align:middle;margin:0 5px;position:relative;padding:0 14px;color:var(--text-main);}
+.dz-hint{font-size:0.74rem;color:var(--text-muted);font-weight:600;
+  position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);
+  white-space:nowrap;background:var(--bg-page);padding:2px 6px;border-radius:6px;
+  border:1px solid var(--border);pointer-events:none;}
+.drop-zone.drag-over{border-color:var(--primary);background:var(--primary-light);transform:scale(1.05);}
+.drop-zone.filled{border-style:solid;border-color:#9fa8da;background:var(--primary-light);}
+.drop-zone.correct{border-color:#43a047;background:var(--correct-bg);color:var(--correct);border-style:solid;}
+.drop-zone.wrong{border-color:#e53935;background:var(--wrong-bg);color:var(--wrong);animation:shake 0.4s;border-style:solid;}
+
+.word-bank-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:16px;}
+.wb-label{font-size:0.83rem;font-weight:800;color:var(--text-muted);margin-bottom:10px;}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+
+.chip{background:var(--chip-bg);color:#fff;font-size:1.2rem;font-weight:800;
+  padding:11px 24px;border-radius:12px;cursor:grab;border:none;
+  box-shadow:0 2px 6px rgba(26,35,126,0.25);transition:all 0.15s;
+  user-select:none;touch-action:none;display:inline-block;-webkit-user-select:none;line-height:1.2;}
+.chip:hover{background:var(--chip-hover);transform:translateY(-2px);}
+.chip.dragging{opacity:0.35;transform:scale(0.95);}
+.chip.used{opacity:0;pointer-events:none;width:0;padding:0;overflow:hidden;margin:0;}
+.chip.selected-chip{outline:3px solid #f9a825;background:var(--chip-hover);}
+
+.feedback{min-height:42px;font-size:1rem;font-weight:800;padding:10px 18px;
+  border-radius:12px;text-align:center;transition:all 0.3s;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:center;}
+.feedback.correct{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.hidden{visibility:hidden;}
+
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--primary);color:#fff;padding:13px 32px;border-radius:12px;border:none;
+  font-size:1.05rem;font-weight:800;font-family:'Heebo',sans-serif;
+  box-shadow:0 3px 10px rgba(26,35,126,0.3);cursor:pointer;transition:all 0.18s;
+  touch-action:manipulation;display:inline-flex;align-items:center;gap:6px;}
+.btn-primary:hover:not([disabled]){background:var(--primary-hover);transform:translateY(-2px);}
+.btn-primary[disabled]{opacity:0.35;cursor:not-allowed;}
+.btn-secondary{background:#fff;color:var(--text-muted);border:1.5px solid var(--border);
+  padding:13px 26px;border-radius:12px;font-size:1.05rem;font-weight:700;
+  font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;}
+.btn-secondary:hover{background:var(--bg-page);}
+.btn-next{background:#2e7d32;color:#fff;padding:13px 32px;border-radius:12px;border:none;
+  font-size:1.05rem;font-weight:800;font-family:'Heebo',sans-serif;
+  box-shadow:0 3px 10px rgba(46,125,50,0.3);cursor:pointer;transition:all 0.18s;
+  display:none;align-items:center;gap:6px;touch-action:manipulation;}
+.btn-next:hover{background:#1b5e20;transform:translateY(-2px);}
+
+/* Score screen */
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.visible{display:block;}
+.score-circle{width:160px;height:160px;border-radius:50%;background:var(--primary);color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 24px;box-shadow:0 6px 24px rgba(26,35,126,0.3);}
+.score-pct{font-size:3rem;font-weight:900;line-height:1;}
+.score-label-sm{font-size:0.9rem;opacity:0.85;}
+.score-title{font-size:1.5rem;font-weight:900;color:var(--text-main);margin-bottom:24px;}
+.score-table{width:100%;border-radius:14px;border:1px solid var(--border);border-collapse:collapse;margin:20px 0;}
+.score-table th{background:var(--primary-light);color:var(--primary);font-weight:800;padding:12px;text-align:right;}
+.score-table td{padding:11px 13px;border-bottom:1px solid var(--border);font-size:0.93rem;font-weight:600;}
+.score-table tr:last-child td{border-bottom:none;}
+.mark-correct{color:var(--correct);font-weight:900;font-size:1.2rem;}
+.mark-wrong{color:var(--wrong);font-weight:900;font-size:1.2rem;}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+@media(max-width:640px){
+  .sentence-area{font-size:1.2rem;line-height:3rem;}
+  .drop-zone{min-width:100px;height:46px;font-size:1.1rem;}
+  .chip{font-size:1rem;padding:10px 16px;}
+  .card{padding:16px 14px;}
+  .ref-wrap{flex-direction:column;}
+}
+@media(max-width:480px){.prog-dots{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">🏠</div>
+  <div>
+    <div class="topbar-title">אֵיפֹה אַתָּה גָּר?</div>
+    <div class="topbar-sub">Where do you live? | Missing Word Game</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+
+  <!-- REFERENCE TABLES — always visible -->
+  <div class="ref-wrap">
+    <div class="ref-card">
+      <div class="ref-title">📌 הַפֹּעַל "גָּר" | The verb "to live / reside"</div>
+      <table class="ref-table">
+        <thead><tr><th>זָכָר ♂</th><th>English</th><th>נְקֵבָה ♀</th></tr></thead>
+        <tbody>
+          <tr><td class="he">אֲנִי גָּר</td><td class="en">I live (m)</td><td class="he">אֲנִי גָּרָה</td></tr>
+          <tr><td class="he">אַתָּה גָּר</td><td class="en">you live (m)</td><td class="he">אַתְּ גָּרָה</td></tr>
+          <tr><td class="he">הוּא גָּר</td><td class="en">he lives</td><td class="he">הִיא גָּרָה</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ref-card">
+      <div class="ref-title">🔢 מִסְפָּרִים | Numbers 1–5</div>
+      <table class="ref-table">
+        <thead><tr><th>#</th><th>עִבְרִית</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="he">אַחַת</td><td class="en">one</td></tr>
+          <tr><td>2</td><td class="he">שְׁתַּיִם</td><td class="en">two</td></tr>
+          <tr><td>3</td><td class="he">שָׁלוֹשׁ</td><td class="en">three</td></tr>
+          <tr><td>4</td><td class="he">אַרְבַּע</td><td class="en">four</td></tr>
+          <tr><td>5</td><td class="he">חָמֵשׁ</td><td class="en">five</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ref-card">
+      <div class="ref-title">📍 מִלּוֹת מָקוֹם | Place words</div>
+      <table class="ref-table">
+        <thead><tr><th>עִבְרִית</th><th>English</th></tr></thead>
+        <tbody>
+          <tr><td class="he">פֹּה / כָּאן</td><td class="en">here</td></tr>
+          <tr><td class="he">שָׁם</td><td class="en">there</td></tr>
+          <tr><td class="he">אֵיפֹה?</td><td class="en">where?</td></tr>
+          <tr><td class="he">עַכְשָׁיו</td><td class="en">now</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progressText">שְׁאֵלָה 1 מִתּוֹךְ 12 | Question 1 of 12</span>
+      <span id="scoreText">⭐ ניקוד: 0</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+    <div class="prog-dots" id="progDots"></div>
+  </div>
+
+  <div class="card" id="questionCard">
+    <div id="topicBadge" class="topic-badge t1"></div>
+    <div class="question-label" id="questionLabel"></div>
+    <div class="hint-box" id="hintBox"></div>
+    <div class="sentence-area" id="sentenceArea"></div>
+  </div>
+
+  <div class="word-bank-card">
+    <div class="wb-label">מַחְסַן מִלִּים | Word Bank — גְּרֹר אוֹ לְחַץ | Drag or tap</div>
+    <div class="word-bank" id="wordBank"></div>
+  </div>
+
+  <div class="feedback hidden" id="feedback"></div>
+
+  <div class="actions">
+    <button class="btn-secondary" onclick="clearAnswer()">↺ נַקֵּה | Clear</button>
+    <button class="btn-primary" id="btnCheck" onclick="checkAnswer()" disabled>בְּדֹק ✓ | Check</button>
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">הַבָּא | Next ←</button>
+  </div>
+
+</div>
+
+<!-- SCORE SCREEN -->
+<div class="score-screen" id="scoreScreen">
+  <div class="score-circle">
+    <div class="score-pct" id="scorePct">0%</div>
+    <div class="score-label-sm">ציון | Score</div>
+  </div>
+  <div class="score-title" id="scoreTitle"></div>
+  <table class="score-table">
+    <thead><tr>
+      <th>מִשְׁפָּט | Sentence</th>
+      <th>תְּשׁוּבָה | Answer</th>
+      <th>✓/✗</th>
+    </tr></thead>
+    <tbody id="scoreBody"></tbody>
+  </table>
+  <div class="actions" style="margin-top:24px;">
+    <button class="btn-secondary" onclick="restartGame()">🔄 שַׂחֵק שׁוּב | Play Again</button>
+  </div>
+</div>
+
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+// ─────────────────────────────────────────────
+// QUESTIONS  3 topics × 4 = 12
+// Topic 1 (blue)  : גָּר vs גָּרָה
+// Topic 2 (amber) : house numbers 1–5
+// Topic 3 (green) : פֹּה / שָׁם
+// ─────────────────────────────────────────────
+const Q = [
+
+  // ══ TOPIC 1: גָּר vs גָּרָה ══
+  { t:1, badge:'🧑 גָּר / גָּרָה',
+    label:'✏️ הַשְׁלֵם | Complete',
+    hint:'The speaker is male (אֲנִי = I, m) — which verb form is correct?',
+    parts:['אֲנִי ',' בִּירוּשָׁלַיִם.'], answer:'גָּר',
+    words:['גָּר','גָּרָה','גָּרִים','יָשַׁב'], dzHint:'פועל (זכר)' },
+
+  { t:1, badge:'👩 גָּר / גָּרָה',
+    label:'✏️ הַשְׁלֵם | Complete',
+    hint:'הִיא means "she" — which form of the verb fits a female subject?',
+    parts:['הִיא ',' בְּחֵיפָה.'], answer:'גָּרָה',
+    words:['גָּרָה','גָּר','גָּרִים','בָּאָה'], dzHint:'פועל (נקבה)' },
+
+  { t:1, badge:'🧑 גָּר / גָּרָה',
+    label:'✏️ הַשְׁלֵם | Complete',
+    hint:'הוּא means "he" — which verb form is used for a male subject?',
+    parts:['הוּא ',' בִּבְּאֵר שֶׁבַע.'], answer:'גָּר',
+    words:['גָּר','גָּרָה','גָּרִים','הָלַךְ'], dzHint:'פועל (זכר)' },
+
+  { t:1, badge:'👩 גָּר / גָּרָה',
+    label:'✏️ הַשְׁלֵם | Complete',
+    hint:'אַתְּ is the feminine form of "you" — which verb form agrees with it?',
+    parts:['אַתְּ ',' בְּתֵל אָבִיב?'], answer:'גָּרָה',
+    words:['גָּרָה','גָּר','גָּרִים','יוֹשֶׁבֶת'], dzHint:'פועל (נקבה)' },
+
+  // ══ TOPIC 2: מִסְפְּרֵי בָּתִּים ══
+  { t:2, badge:'🔢 מִסְפְּרֵי בָּתִּים',
+    label:'🔢 מִסְפָּר | Number',
+    hint:'David lives on Herzl Street, house number 3 — which Hebrew number is 3?',
+    parts:['אֲנִי גָּר בִּרְחוֹב הֵרְצְל, מִסְפַּר ','.'], answer:'שָׁלוֹשׁ',
+    words:['שָׁלוֹשׁ','אַחַת','אַרְבַּע','חָמֵשׁ'], dzHint:'מִסְפַּר' },
+
+  { t:2, badge:'🔢 מִסְפְּרֵי בָּתִּים',
+    label:'🔢 מִסְפָּר | Number',
+    hint:'Benjamin lives on Bialik Street, number 2 — which Hebrew number is 2?',
+    parts:['בִּנְיָמִין גָּר בִּרְחוֹב בְּיָאלִיק, מִסְפַּר ','.'], answer:'שְׁתַּיִם',
+    words:['שְׁתַּיִם','אַחַת','שָׁלוֹשׁ','אַרְבַּע'], dzHint:'מִסְפַּר' },
+
+  { t:2, badge:'🔢 מִסְפְּרֵי בָּתִּים',
+    label:'🔢 מִסְפָּר | Number',
+    hint:'She lives at house number 5 — which Hebrew word means 5?',
+    parts:['הִיא גָּרָה בְּבַיִת מִסְפַּר ','.'], answer:'חָמֵשׁ',
+    words:['חָמֵשׁ','שְׁתַּיִם','אַרְבַּע','שָׁלוֹשׁ'], dzHint:'מִסְפַּר' },
+
+  { t:2, badge:'🔢 מִסְפְּרֵי בָּתִּים',
+    label:'🔢 מִסְפָּר | Number',
+    hint:'The first street is number 1 — which Hebrew word means 1?',
+    parts:['הָרְחוֹב הָרִאשׁוֹן — מִסְפַּר ',' בַּבַּיִת.'], answer:'אַחַת',
+    words:['אַחַת','שְׁתַּיִם','שָׁלוֹשׁ','חָמֵשׁ'], dzHint:'מִסְפַּר' },
+
+  // ══ TOPIC 3: פֹּה / שָׁם ══
+  { t:3, badge:'📍 פֹּה / שָׁם',
+    label:'📍 מָקוֹם | Place',
+    hint:'The speaker is currently in Jerusalem (right here!) — which word means "here"?',
+    parts:['עַכְשָׁיו אֲנִי ',' בִּירוּשָׁלַיִם.'], answer:'פֹּה',
+    words:['פֹּה','שָׁם','לֹא','כֵּן'], dzHint:'כָּאן / שָׁם' },
+
+  { t:3, badge:'📍 פֹּה / שָׁם',
+    label:'📍 מָקוֹם | Place',
+    hint:"Tzvi Shapira lives in Be'er Sheva — over there, not here. Which word means \"there\"?",
+    parts:['צְבִי שַׁפִּירָא גָּר ',' בִּבְּאֵר שֶׁבַע.'], answer:'שָׁם',
+    words:['שָׁם','פֹּה','גַּם','עַכְשָׁיו'], dzHint:'כָּאן / שָׁם' },
+
+  { t:3, badge:'📍 פֹּה / שָׁם',
+    label:'📍 מָקוֹם | Place',
+    hint:'David is not at home — he is NOT "here." Which word means "here"?',
+    parts:['אֵיפֹה דָּוִד? — הוּא לֹא ',' — הוּא לֹא בַּבַּיִת.'], answer:'פֹּה',
+    words:['פֹּה','שָׁם','גָּר','עַכְשָׁיו'], dzHint:'כָּאן / שָׁם' },
+
+  { t:3, badge:'📍 פֹּה / שָׁם',
+    label:'📍 מָקוֹם | Place',
+    hint:'Benjamin is surprised the family is also living here (in the same place as him!) — which word means "here"?',
+    parts:['גַּם מִשְׁפַּחַת רוֹזֶנְבְּלַט גָּרָה ','?!'], answer:'פֹּה',
+    words:['פֹּה','שָׁם','אֵיפֹה','כֵּן'], dzHint:'כָּאן / שָׁם' },
+];
+
+const TBADGE = {1:'t1', 2:'t2', 3:'t3'};
+let cur=0, score=0, answered=false, results=[];
+
+function shuffle(a){ return [...a].sort(()=>Math.random()-0.5); }
+
+function initProgress(){
+  const d=document.getElementById('progDots'); d.innerHTML='';
+  Q.forEach((_,i)=>{
+    const dot=document.createElement('div');
+    dot.className='prog-dot'+(i===0?' active':'');
+    dot.id='dot'+i; dot.textContent=i+1; d.appendChild(dot);
+  });
+}
+
+function updateProgress(){
+  const pct=cur/Q.length*100;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`שְׁאֵלָה ${cur+1} מִתּוֹךְ ${Q.length} | Question ${cur+1} of ${Q.length}`;
+  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  Q.forEach((_,i)=>{
+    const d=document.getElementById('dot'+i); if(!d) return;
+    d.className='prog-dot'+(i<cur?' done':i===cur?' active':'');
+  });
+}
+
+function renderQuestion(){
+  answered=false;
+  const q=Q[cur];
+  const badge=document.getElementById('topicBadge');
+  badge.textContent=q.badge; badge.className='topic-badge '+TBADGE[q.t];
+  document.getElementById('questionLabel').textContent=q.label;
+  document.getElementById('hintBox').textContent='💡 '+q.hint;
+  document.getElementById('btnCheck').disabled=true;
+  document.getElementById('btnNext').style.display='none';
+  hideFeedback(); updateProgress();
+
+  const area=document.getElementById('sentenceArea');
+  area.innerHTML='';
+  if(q.parts[0]) area.appendChild(document.createTextNode(q.parts[0]));
+
+  const dz=document.createElement('div');
+  dz.className='drop-zone'; dz.id='mainDZ';
+  dz.dataset.correct=q.answer;
+  dz.onclick=()=>onDZClick(dz);
+  if(q.dzHint){
+    const s=document.createElement('span'); s.className='dz-hint'; s.textContent=q.dzHint; dz.appendChild(s);
+  }
+  area.appendChild(dz);
+  if(q.parts[1]) area.appendChild(document.createTextNode(q.parts[1]));
+
+  const wb=document.getElementById('wordBank'); wb.innerHTML='';
+  shuffle(q.words).forEach(word=>{
+    const c=document.createElement('div');
+    c.className='chip'; c.textContent=word; c.dataset.word=word;
+    c.onclick=()=>onChipClick(c); wb.appendChild(c);
+  });
+}
+
+// ─── DRAG & CLICK ───
+let dragItem=null,dragClone=null,dragOffset={x:0,y:0};
+let selChip=null, mdChip=null, mdX=0, mdY=0, dragging=false;
+const THRESH=6;
+
+document.addEventListener('mousedown',e=>{
+  const c=e.target.closest('.chip');
+  if(!c||c.classList.contains('used')) return;
+  mdChip=c; mdX=e.clientX; mdY=e.clientY; dragging=false;
+});
+document.addEventListener('mousemove',e=>{
+  if(!mdChip) return;
+  const dx=e.clientX-mdX, dy=e.clientY-mdY;
+  if(!dragging && dx*dx+dy*dy>THRESH*THRESH){
+    dragging=true; dragItem=mdChip; dragItem.classList.add('dragging'); mkClone(mdX,mdY);
+  }
+  if(dragging){ mvClone(e.clientX,e.clientY); hlDZ(e.clientX,e.clientY); }
+});
+document.addEventListener('mouseup',e=>{
+  if(dragging) drop(getDZ(e.clientX,e.clientY));
+  mdChip=null; dragging=false;
+});
+document.addEventListener('touchstart',e=>{
+  const t=e.touches[0], el=document.elementFromPoint(t.clientX,t.clientY);
+  if(!el) return;
+  const c=el.closest('.chip'); if(!c||c.classList.contains('used')) return;
+  mdChip=c; mdX=t.clientX; mdY=t.clientY; dragging=false;
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(!mdChip) return;
+  const t=e.touches[0], dx=t.clientX-mdX, dy=t.clientY-mdY;
+  if(!dragging && dx*dx+dy*dy>THRESH*THRESH){
+    dragging=true; dragItem=mdChip; dragItem.classList.add('dragging'); mkClone(mdX,mdY);
+  }
+  if(dragging){ e.preventDefault(); mvClone(t.clientX,t.clientY); hlDZ(t.clientX,t.clientY); }
+},{passive:false});
+document.addEventListener('touchend',e=>{
+  if(dragging){ const t=e.changedTouches[0]; drop(getDZ(t.clientX,t.clientY)); }
+  mdChip=null; dragging=false;
+});
+
+function mkClone(x,y){
+  const r=dragItem.getBoundingClientRect();
+  dragOffset={x:x-r.left,y:y-r.top};
+  dragClone=dragItem.cloneNode(true);
+  dragClone.style.cssText=`position:fixed;z-index:9998;pointer-events:none;opacity:0.9;
+    left:${x-dragOffset.x}px;top:${y-dragOffset.y}px;transform:scale(1.08) rotate(-2deg);transition:none;`;
+  dragClone.classList.remove('dragging','used');
+  document.body.appendChild(dragClone);
+}
+function mvClone(x,y){ dragClone.style.left=(x-dragOffset.x)+'px'; dragClone.style.top=(y-dragOffset.y)+'px'; }
+function hlDZ(x,y){
+  document.querySelectorAll('.drop-zone').forEach(d=>d.classList.remove('drag-over'));
+  const el=getDZ(x,y); if(el) el.classList.add('drag-over');
+}
+function getDZ(x,y){
+  if(dragClone) dragClone.style.display='none';
+  const el=document.elementFromPoint(x,y);
+  if(dragClone) dragClone.style.display='';
+  if(!el) return null;
+  return el.classList.contains('drop-zone')?el:el.closest('.drop-zone');
+}
+function drop(dz){
+  if(dragClone){dragClone.remove();dragClone=null;}
+  document.querySelectorAll('.drop-zone').forEach(d=>d.classList.remove('drag-over'));
+  if(!dragItem) return;
+  dragItem.classList.remove('dragging');
+  if(dz&&!dz.classList.contains('correct')){ fillDZ(dz,dragItem.dataset.word); dragItem.classList.add('used'); }
+  dragItem=null;
+}
+
+function fillDZ(dz,word){
+  const prev=dz.dataset.filled;
+  if(prev){ const c=document.querySelector(`.chip[data-word="${prev}"]`); if(c) c.classList.remove('used'); }
+  dz.dataset.filled=word;
+  dz.innerHTML='';
+  const s=document.createElement('span');
+  s.textContent=word;
+  s.style.cssText='font-size:1.35rem;font-weight:900;color:var(--primary);';
+  dz.appendChild(s);
+  dz.classList.add('filled');
+  document.getElementById('btnCheck').disabled=false;
+}
+
+function onChipClick(chip){
+  if(chip.classList.contains('used')) return;
+  if(selChip) selChip.classList.remove('selected-chip');
+  if(selChip===chip){ selChip=null; return; }
+  selChip=chip; chip.classList.add('selected-chip');
+}
+
+function onDZClick(dz){
+  if(dz.classList.contains('correct')) return;
+  if(selChip){
+    fillDZ(dz,selChip.dataset.word);
+    selChip.classList.add('used'); selChip.classList.remove('selected-chip'); selChip=null;
+  } else if(dz.dataset.filled&&!answered){
+    const word=dz.dataset.filled;
+    const chip=document.querySelector(`.chip[data-word="${word}"]`);
+    if(chip) chip.classList.remove('used');
+    delete dz.dataset.filled; dz.innerHTML='';
+    const q=Q[cur]; if(q.dzHint){const s=document.createElement('span');s.className='dz-hint';s.textContent=q.dzHint;dz.appendChild(s);}
+    dz.classList.remove('filled','correct','wrong');
+    document.getElementById('btnCheck').disabled=true; hideFeedback();
+  }
+}
+
+function clearAnswer(){
+  if(answered) return;
+  const dz=document.getElementById('mainDZ'); if(!dz) return;
+  const w=dz.dataset.filled;
+  if(w){ const c=document.querySelector(`.chip[data-word="${w}"]`); if(c) c.classList.remove('used'); }
+  delete dz.dataset.filled; dz.innerHTML='';
+  const q=Q[cur]; if(q.dzHint){const s=document.createElement('span');s.className='dz-hint';s.textContent=q.dzHint;dz.appendChild(s);}
+  dz.classList.remove('filled','correct','wrong');
+  document.getElementById('btnCheck').disabled=true; hideFeedback();
+}
+
+function checkAnswer(){
+  if(answered) return;
+  const dz=document.getElementById('mainDZ');
+  const q=Q[cur]; const ua=dz.dataset.filled||''; const ok=ua===q.answer;
+  answered=true;
+  dz.classList.add(ok?'correct':'wrong');
+  if(ok) score++;
+  showFB(ok,q.answer);
+  results.push({sentence:q.parts.join('___'),userAnswer:ua,correct:q.answer,isCorrect:ok});
+  document.getElementById('btnCheck').disabled=true;
+  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  setTimeout(()=>{ document.getElementById('btnNext').style.display='inline-flex'; },900);
+}
+function showFB(ok,correct){
+  const fb=document.getElementById('feedback');
+  fb.className='feedback '+(ok?'correct':'wrong');
+  fb.textContent=ok?'✅ מְצֻיָּן! Correct!':'❌ הַתְּשׁוּבָה הַנְּכוֹנָה: '+correct+' | Correct answer: '+correct;
+}
+function hideFeedback(){ const fb=document.getElementById('feedback'); fb.className='feedback hidden'; fb.textContent=''; }
+
+function nextQuestion(){
+  cur++; answered=false;
+  if(cur>=Q.length){ endGame(); return; }
+  hideFeedback();
+  document.getElementById('btnNext').style.display='none';
+  renderQuestion();
+}
+
+function endGame(){
+  document.getElementById('gameArea').style.display='none';
+  const ss=document.getElementById('scoreScreen'); ss.className='score-screen visible';
+  const pct=Math.round(score/Q.length*100);
+  document.getElementById('scorePct').textContent=pct+'%';
+  document.getElementById('scoreTitle').textContent=
+    pct>=80?'🏆 כָּל הַכָּבוֹד! Excellent!':pct>=60?'👍 יָפֶה מְאוֹד! Well done!':'💪 נַסֵּה שׁוּב! Try again!';
+  const tb=document.getElementById('scoreBody'); tb.innerHTML='';
+  results.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${i+1}. ${r.sentence.replace('___','[ ]')}</td>
+      <td style="font-weight:800;font-size:1.05rem;">${r.correct}</td>
+      <td class="${r.isCorrect?'mark-correct':'mark-wrong'}">${r.isCorrect?'✓':'✗'}</td>`;
+    tb.appendChild(tr);
+  });
+  if(pct>=60) launchConfetti();
+}
+
+function launchConfetti(){
+  const colors=['#1a237e','#5c6bc0','#1e88e5','#f9a825','#43a047','#e53935'];
+  const c=document.getElementById('confetti'); c.innerHTML='';
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div'); const sz=Math.random()*10+6;
+    el.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>.5?'50%':'2px'};left:${Math.random()*100}%;top:-20px;
+      animation:confetti-fall ${2+Math.random()*3}s ease-in ${Math.random()*1.5}s forwards;`;
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},6000);
+}
+
+function restartGame(){
+  cur=0; score=0; answered=false; results=[];
+  document.getElementById('gameArea').style.display='block';
+  document.getElementById('scoreScreen').className='score-screen';
+  document.getElementById('confetti').innerHTML='';
+  initProgress(); renderQuestion();
+}
+
+initProgress();
+renderQuestion();
+</script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hebrew Verbs · lingoStudio</title>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --ls-grad:linear-gradient(110deg,#5B6FD4 0%,#7B55B2 50%,#C2447A 100%);
+  --ls-purple:#7B55B2;--ls-blue:#5B6FD4;--ls-orange:#F5A623;
+  --bg:#ffffff;--bg-alt:#f5f4fb;--bg-section:#eeedfb;
+  --border:#c8c4e8;--text:#12102a;--text-mid:#3a3560;--text-dim:#6e6a90;
+  --present:#1e7dc4;--present-bg:#eaf3fb;
+  --past:#7B55B2;--past-bg:#f2eefb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito Sans',sans-serif;background:var(--bg-alt);color:var(--text);min-height:100vh}
+header{background:var(--ls-grad);padding:1rem 2rem;position:sticky;top:0;z-index:100;box-shadow:0 3px 16px rgba(91,111,212,.3)}
+.hdr{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1rem}
+.logo{font-family:'Nunito',sans-serif;font-size:1.3rem;font-weight:900;color:#fff}
+.logo b{color:var(--ls-orange)}
+.controls{max-width:1100px;margin:0 auto;padding:1rem 1.5rem .5rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.search-wrap{position:relative;flex:1;min-width:140px;max-width:240px}
+.search-wrap input{width:100%;padding:.45rem .8rem .45rem 2rem;border:2px solid var(--border);border-radius:8px;font-family:'Nunito Sans',sans-serif;font-size:.85rem;font-weight:600;outline:none;background:#fff}
+.search-wrap input:focus{border-color:var(--ls-blue)}
+.search-icon{position:absolute;left:.55rem;top:50%;transform:translateY(-50%);color:var(--text-dim);pointer-events:none}
+
+.parts-outer{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+.parts-bar{display:flex;gap:.4rem;border-bottom:2px solid var(--border);padding-top:.5rem}
+.tab{padding:.55rem 1.3rem;border:2px solid transparent;border-bottom:none;border-radius:10px 10px 0 0;background:none;font-family:'Nunito',sans-serif;font-size:.85rem;font-weight:800;cursor:pointer;color:var(--text-dim);transition:all .15s;position:relative;bottom:-2px}
+.tab:hover{background:var(--bg-section);color:var(--text-mid)}
+.tab.on{background:#fff;border-color:var(--border);color:var(--ls-purple);border-bottom-color:#fff}
+.tense-bar{display:flex;gap:.4rem;padding:.8rem 0 0;border-bottom:2px solid var(--border)}
+.ttab{padding:.45rem 1rem;border:2px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;background:none;font-family:'Nunito',sans-serif;font-size:.8rem;font-weight:800;cursor:pointer;color:var(--text-dim);transition:all .15s;position:relative;bottom:-2px}
+.ttab:hover{background:var(--bg-section)}
+.ttab.on.present{color:var(--present);background:var(--present-bg);border-color:var(--present);border-bottom-color:var(--present-bg)}
+.ttab.on.past{color:var(--ls-purple);background:var(--past-bg);border-color:var(--ls-purple);border-bottom-color:var(--past-bg)}
+.main{max-width:1100px;margin:0 auto;padding:1rem 1.5rem 3rem}
+.card{background:#fff;border:2px solid var(--border);border-radius:14px;margin-bottom:.75rem;overflow:hidden;box-shadow:0 2px 8px rgba(91,111,212,.06);transition:box-shadow .15s}
+.card:hover{box-shadow:0 4px 18px rgba(91,111,212,.13)}
+.card-summary{display:flex;align-items:center;gap:1rem;padding:.85rem 1.3rem;cursor:pointer;flex-wrap:wrap}
+.sum-heb{font-size:1.9rem;font-weight:700;direction:rtl;line-height:1.3;min-width:100px}
+.sum-eng{font-size:.88rem;font-weight:700;color:var(--text-dim);font-style:italic;direction:ltr}
+.sum-right{margin-left:auto}
+.chevron{font-size:1.1rem;color:var(--text-dim);transition:transform .25s}
+.card.open .chevron{transform:rotate(180deg)}
+.card-body{max-height:0;overflow:hidden;transition:max-height .3s ease;border-top:0 solid var(--border)}
+.card.open .card-body{max-height:1000px;border-top:2px solid var(--border)}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--bg-section);color:var(--text-dim);font-family:'Nunito',sans-serif;font-size:.7rem;font-weight:900;text-transform:uppercase;letter-spacing:.09em;padding:.6rem 1.3rem;text-align:left;border-bottom:2px solid var(--border)}
+th.th-heb{text-align:right}
+tbody tr:nth-child(odd){background:var(--bg-alt)}
+tbody tr:nth-child(even){background:#fff}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:last-child{border:none}
+td{padding:.7rem 1.3rem;vertical-align:middle}
+.td-pron{width:28%;font-size:.9rem;font-weight:700;color:var(--text-dim)}
+.td-heb{width:42%;text-align:right;direction:rtl;font-size:1.45rem;font-weight:700;line-height:1.6}
+.td-tr{width:30%;font-family:'Courier New',monospace;font-size:.9rem;font-weight:700;color:var(--text-mid)}
+.example-box{margin:.2rem 1.3rem .9rem;padding:.7rem 1rem;background:#fff8ed;border-right:4px solid var(--ls-orange);border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:.2rem}
+.part-badge{display:inline-block;font-family:'Nunito',sans-serif;font-size:.7rem;font-weight:900;padding:.15rem .55rem;border-radius:20px;background:var(--bg-section);color:var(--ls-purple);border:1.5px solid var(--border);white-space:nowrap}
+.example-heb{font-size:1.1rem;font-weight:700;direction:rtl;line-height:1.6}
+.example-eng{font-size:.82rem;font-weight:700;color:var(--text-dim);direction:ltr;font-style:italic}
+mark{background:rgba(245,166,35,.28);color:#7a4d00;border-radius:3px;padding:0 2px}
+.empty{text-align:center;padding:4rem 2rem;color:var(--text-dim);display:none}
+footer{background:var(--ls-grad);padding:.8rem 2rem;text-align:center;font-size:.78rem;font-weight:700;color:rgba(255,255,255,.6)}
+footer a{color:var(--ls-orange);text-decoration:none}
+@media(max-width:600px){.sum-heb{font-size:1.5rem}.td-heb{font-size:1.2rem}td{padding:.55rem .8rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr">
+    <div class="logo">lingo<b>Studio</b> <span style="font-size:.9rem;font-weight:600;color:rgba(255,255,255,.7)">· Hebrew Verbs</span></div>
+  </div>
+</header>
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+    <input id="search" type="text" placeholder="Search…" oninput="render()"/>
+  </div>
+    </div>
+<div class="parts-outer">
+  <div class="parts-bar">
+    <button class="tab on" data-p="1">Part 1 · פָּעַל שלמים</button>
+    <button class="tab"    data-p="2">Part 2 · פָּעַל </button>
+    <button class="tab"    data-p="3">Part 3 · הִפְעִיל / פִּיעֵל</button>
+  </div>
+  <div class="tense-bar">
+    <button class="ttab on present" data-t="present">🕐 Present</button>
+    <button class="ttab past"       data-t="past">📖 Past</button>
+  </div>
+</div>
+<div class="main">
+  <div id="cards"></div>
+  <div class="empty" id="empty">No verbs found.</div>
+</div>
+<footer><a href="https://lingostudio.ch" target="_blank">lingostudio.ch</a> · Hebrew Verbs</footer>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   VERBS DATA
+═══════════════════════════════════════════════════════════════ */
+const VERBS = [
+  /* PART 1 */
+  {id:"אָכַל",part:1,infinitive:{hebrew:"לֶאֱכֹל",translit:"le-echol",english:"to eat"},example:{hebrew:"הוּא אָכַל אֶת הָעוּגָה.",english:"He ate the cake."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"אוֹכֵל",translit:"ochel"},{pronoun:"I / She (f.)",hebrew:"אוֹכֶלֶת",translit:"ochelet"},{pronoun:"We / They (m.)",hebrew:"אוֹכְלִים",translit:"ochlim"},{pronoun:"We / They (f.)",hebrew:"אוֹכְלוֹת",translit:"ochlot"}],past:[{pronoun:"I",hebrew:"אָכַלְתִּי",translit:"achalti"},{pronoun:"You (m.)",hebrew:"אָכַלְתָּ",translit:"achalta"},{pronoun:"You (f.)",hebrew:"אָכַלְתְּ",translit:"achalt"},{pronoun:"He",hebrew:"אָכַל",translit:"achal"},{pronoun:"She",hebrew:"אָכְלָה",translit:"achla"},{pronoun:"We",hebrew:"אָכַלְנוּ",translit:"achalnu"},{pronoun:"You pl. (m.)",hebrew:"אֲכַלְתֶּם",translit:"achaltem"},{pronoun:"You pl. (f.)",hebrew:"אֲכַלְתֶּן",translit:"achalten"},{pronoun:"They",hebrew:"אָכְלוּ",translit:"achlu"}]}},
+  {id:"שָׁתָה",part:2,infinitive:{hebrew:"לִשְׁתּוֹת",translit:"lishtot",english:"to drink"},example:{hebrew:"הִיא שָׁתְתָה אֶת הַמַּיִם.",english:"She drank the water."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"שׁוֹתֶה",translit:"shoteh"},{pronoun:"I / She (f.)",hebrew:"שׁוֹתָה",translit:"shotah"},{pronoun:"We / They (m.)",hebrew:"שׁוֹתִים",translit:"shotim"},{pronoun:"We / They (f.)",hebrew:"שׁוֹתוֹת",translit:"shotot"}],past:[{pronoun:"I",hebrew:"שָׁתִיתִי",translit:"shatiti"},{pronoun:"You (m.)",hebrew:"שָׁתִיתָ",translit:"shatita"},{pronoun:"You (f.)",hebrew:"שָׁתִית",translit:"shatit"},{pronoun:"He",hebrew:"שָׁתָה",translit:"shata"},{pronoun:"She",hebrew:"שָׁתְתָה",translit:"shatta"},{pronoun:"We",hebrew:"שָׁתִינוּ",translit:"shatinu"},{pronoun:"You pl. (m.)",hebrew:"שְׁתִיתֶם",translit:"shtitem"},{pronoun:"You pl. (f.)",hebrew:"שְׁתִיתֶן",translit:"shtiten"},{pronoun:"They",hebrew:"שָׁתוּ",translit:"shatu"}]}},
+  {id:"רָאָה",part:2,infinitive:{hebrew:"לִרְאוֹת",translit:"lirot",english:"to see"},example:{hebrew:"הֵם רָאוּ אֶת הַסֶּרֶט.",english:"They watched the film."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"רוֹאֶה",translit:"roeh"},{pronoun:"I / She (f.)",hebrew:"רוֹאָה",translit:"roah"},{pronoun:"We / They (m.)",hebrew:"רוֹאִים",translit:"roim"},{pronoun:"We / They (f.)",hebrew:"רוֹאוֹת",translit:"root"}],past:[{pronoun:"I",hebrew:"רָאִיתִי",translit:"raiti"},{pronoun:"You (m.)",hebrew:"רָאִיתָ",translit:"raita"},{pronoun:"You (f.)",hebrew:"רָאִית",translit:"rait"},{pronoun:"He",hebrew:"רָאָה",translit:"raa"},{pronoun:"She",hebrew:"רָאֲתָה",translit:"raata"},{pronoun:"We",hebrew:"רָאִינוּ",translit:"rainu"},{pronoun:"You pl. (m.)",hebrew:"רְאִיתֶם",translit:"raitem"},{pronoun:"You pl. (f.)",hebrew:"רְאִיתֶן",translit:"raiten"},{pronoun:"They",hebrew:"רָאוּ",translit:"rau"}]}},
+  {id:"שָׁמַע",part:1,infinitive:{hebrew:"לִשְׁמֹעַ",translit:"lishmoah",english:"to hear"},example:{hebrew:"אֲנַחְנוּ שָׁמַעְנוּ מוּזִיקָה.",english:"We heard music."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"שׁוֹמֵעַ",translit:"shomeah"},{pronoun:"I / She (f.)",hebrew:"שׁוֹמַעַת",translit:"shomaat"},{pronoun:"We / They (m.)",hebrew:"שׁוֹמְעִים",translit:"shomim"},{pronoun:"We / They (f.)",hebrew:"שׁוֹמְעוֹת",translit:"shomot"}],past:[{pronoun:"I",hebrew:"שָׁמַעְתִּי",translit:"shamati"},{pronoun:"You (m.)",hebrew:"שָׁמַעְתָּ",translit:"shamata"},{pronoun:"You (f.)",hebrew:"שָׁמַעְתְּ",translit:"shamat"},{pronoun:"He",hebrew:"שָׁמַע",translit:"shama"},{pronoun:"She",hebrew:"שָׁמְעָה",translit:"shamah"},{pronoun:"We",hebrew:"שָׁמַעְנוּ",translit:"shamanu"},{pronoun:"You pl. (m.)",hebrew:"שְׁמַעְתֶּם",translit:"shamatem"},{pronoun:"You pl. (f.)",hebrew:"שְׁמַעְתֶּן",translit:"shamaten"},{pronoun:"They",hebrew:"שָׁמְעוּ",translit:"shamu"}]}},
+  {id:"לָקַח",part:1,infinitive:{hebrew:"לָקַחַת",translit:"lakachat",english:"to take"},example:{hebrew:"אַתָּה לָקַחְתָּ סֵפֶר טוֹב.",english:"You took a good book."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"לוֹקֵחַ",translit:"lokech"},{pronoun:"I / She (f.)",hebrew:"לוֹקַחַת",translit:"lokachat"},{pronoun:"We / They (m.)",hebrew:"לוֹקְחִים",translit:"lokchim"},{pronoun:"We / They (f.)",hebrew:"לוֹקְחוֹת",translit:"lokchot"}],past:[{pronoun:"I",hebrew:"לָקַחְתִּי",translit:"lakachti"},{pronoun:"You (m.)",hebrew:"לָקַחְתָּ",translit:"lakachta"},{pronoun:"You (f.)",hebrew:"לָקַחְתְּ",translit:"lakacht"},{pronoun:"He",hebrew:"לָקַח",translit:"lakach"},{pronoun:"She",hebrew:"לָקְחָה",translit:"lakcha"},{pronoun:"We",hebrew:"לָקַחְנוּ",translit:"lakachnu"},{pronoun:"You pl. (m.)",hebrew:"לְקַחְתֶּם",translit:"lakachtem"},{pronoun:"You pl. (f.)",hebrew:"לְקַחְתֶּן",translit:"lakachten"},{pronoun:"They",hebrew:"לָקְחוּ",translit:"lakchu"}]}},
+  {id:"מָצָא",part:2,infinitive:{hebrew:"לִמְצֹא",translit:"limtso",english:"to find"},example:{hebrew:"הִיא מָצְאָה מַפְתֵּחַ.",english:"She found a key."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"מוֹצֵא",translit:"motse"},{pronoun:"I / She (f.)",hebrew:"מוֹצֵאת",translit:"motseet"},{pronoun:"We / They (m.)",hebrew:"מוֹצְאִים",translit:"motsim"},{pronoun:"We / They (f.)",hebrew:"מוֹצְאוֹת",translit:"motsot"}],past:[{pronoun:"I",hebrew:"מָצָאתִי",translit:"matsati"},{pronoun:"You (m.)",hebrew:"מָצָאתָ",translit:"matsata"},{pronoun:"You (f.)",hebrew:"מָצָאת",translit:"matsat"},{pronoun:"He",hebrew:"מָצָא",translit:"matsa"},{pronoun:"She",hebrew:"מָצְאָה",translit:"matsaa"},{pronoun:"We",hebrew:"מָצָאנוּ",translit:"matsanu"},{pronoun:"You pl. (m.)",hebrew:"מְצָאתֶם",translit:"matsatem"},{pronoun:"You pl. (f.)",hebrew:"מְצָאתֶן",translit:"matsaten"},{pronoun:"They",hebrew:"מָצְאוּ",translit:"matsau"}]}},
+  {id:"כָּתַב",part:1,infinitive:{hebrew:"לִכְתֹּב",translit:"lichtov",english:"to write"},example:{hebrew:"אֲנִי כָּתַבְתִּי סִפּוּר.",english:"I wrote a story."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"כּוֹתֵב",translit:"kotev"},{pronoun:"I / She (f.)",hebrew:"כּוֹתֶבֶת",translit:"kotevet"},{pronoun:"We / They (m.)",hebrew:"כּוֹתְבִים",translit:"kotvim"},{pronoun:"We / They (f.)",hebrew:"כּוֹתְבוֹת",translit:"kotvot"}],past:[{pronoun:"I",hebrew:"כָּתַבְתִּי",translit:"katavti"},{pronoun:"You (m.)",hebrew:"כָּתַבְתָּ",translit:"katavta"},{pronoun:"You (f.)",hebrew:"כָּתַבְתְּ",translit:"katavt"},{pronoun:"He",hebrew:"כָּתַב",translit:"katav"},{pronoun:"She",hebrew:"כָּתְבָה",translit:"katva"},{pronoun:"We",hebrew:"כָּתַבְנוּ",translit:"katavnu"},{pronoun:"You pl. (m.)",hebrew:"כְּתַבְתֶּם",translit:"ktavtem"},{pronoun:"You pl. (f.)",hebrew:"כְּתַבְתֶּן",translit:"ktavten"},{pronoun:"They",hebrew:"כָּתְבוּ",translit:"katvu"}]}},
+  {id:"קָרָא",part:2,infinitive:{hebrew:"לִקְרֹא",translit:"likro",english:"to read"},example:{hebrew:"הוּא קָרָא סֵפֶר.",english:"He read a book."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"קוֹרֵא",translit:"kore"},{pronoun:"I / She (f.)",hebrew:"קוֹרֵאת",translit:"koreet"},{pronoun:"We / They (m.)",hebrew:"קוֹרְאִים",translit:"korim"},{pronoun:"We / They (f.)",hebrew:"קוֹרְאוֹת",translit:"korot"}],past:[{pronoun:"I",hebrew:"קָרָאתִי",translit:"karati"},{pronoun:"You (m.)",hebrew:"קָרָאתָ",translit:"karata"},{pronoun:"You (f.)",hebrew:"קָרָאת",translit:"karat"},{pronoun:"He",hebrew:"קָרָא",translit:"kara"},{pronoun:"She",hebrew:"קָרְאָה",translit:"karaa"},{pronoun:"We",hebrew:"קָרָאנוּ",translit:"karanu"},{pronoun:"You pl. (m.)",hebrew:"קְרָאתֶם",translit:"kratem"},{pronoun:"You pl. (f.)",hebrew:"קְרָאתֶן",translit:"kraten"},{pronoun:"They",hebrew:"קָרְאוּ",translit:"karu"}]}},
+  {id:"פָּתַח",part:1,infinitive:{hebrew:"לִפְתֹּחַ",translit:"liftoach",english:"to open"},example:{hebrew:"הֵם פָּתְחוּ אֶת הַדֶּלֶת.",english:"They opened the door."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"פּוֹתֵחַ",translit:"poteach"},{pronoun:"I / She (f.)",hebrew:"פּוֹתַחַת",translit:"potachat"},{pronoun:"We / They (m.)",hebrew:"פּוֹתְחִים",translit:"potchim"},{pronoun:"We / They (f.)",hebrew:"פּוֹתְחוֹת",translit:"potchot"}],past:[{pronoun:"I",hebrew:"פָּתַחְתִּי",translit:"patachti"},{pronoun:"You (m.)",hebrew:"פָּתַחְתָּ",translit:"patachta"},{pronoun:"You (f.)",hebrew:"פָּתַחְתְּ",translit:"patacht"},{pronoun:"He",hebrew:"פָּתַח",translit:"patach"},{pronoun:"She",hebrew:"פָּתְחָה",translit:"patcha"},{pronoun:"We",hebrew:"פָּתַחְנוּ",translit:"patachnu"},{pronoun:"You pl. (m.)",hebrew:"פְּתַחְתֶּם",translit:"ptachtem"},{pronoun:"You pl. (f.)",hebrew:"פְּתַחְתֶּן",translit:"ptachten"},{pronoun:"They",hebrew:"פָּתְחוּ",translit:"patchu"}]}},
+  {id:"סָגַר",part:1,infinitive:{hebrew:"לִסְגֹּר",translit:"lisgor",english:"to close"},example:{hebrew:"אֲנַחְנוּ סָגַרְנוּ אֶת הַחַלּוֹן.",english:"We closed the window."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"סוֹגֵר",translit:"soger"},{pronoun:"I / She (f.)",hebrew:"סוֹגֶרֶת",translit:"sogeret"},{pronoun:"We / They (m.)",hebrew:"סוֹגְרִים",translit:"sogrim"},{pronoun:"We / They (f.)",hebrew:"סוֹגְרוֹת",translit:"sogrot"}],past:[{pronoun:"I",hebrew:"סָגַרְתִּי",translit:"sagarti"},{pronoun:"You (m.)",hebrew:"סָגַרְתָּ",translit:"sagarta"},{pronoun:"You (f.)",hebrew:"סָגַרְתְּ",translit:"sagart"},{pronoun:"He",hebrew:"סָגַר",translit:"sagar"},{pronoun:"She",hebrew:"סָגְרָה",translit:"sagra"},{pronoun:"We",hebrew:"סָגַרְנוּ",translit:"sagarnu"},{pronoun:"You pl. (m.)",hebrew:"סְגַרְתֶּם",translit:"sgartem"},{pronoun:"You pl. (f.)",hebrew:"סְגַרְתֶּן",translit:"sgarten"},{pronoun:"They",hebrew:"סָגְרוּ",translit:"sagru"}]}},
+  /* PART 2 */
+  {id:"שָׁאַל",part:1,infinitive:{hebrew:"לִשְׁאֹל",translit:"lishol",english:"to ask"},example:{hebrew:"הִיא שָׁאֲלָה שְׁאֵלָה.",english:"She asked a question."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"שׁוֹאֵל",translit:"shoel"},{pronoun:"I / She (f.)",hebrew:"שׁוֹאֶלֶת",translit:"shoelet"},{pronoun:"We / They (m.)",hebrew:"שׁוֹאֲלִים",translit:"shoalim"},{pronoun:"We / They (f.)",hebrew:"שׁוֹאֲלוֹת",translit:"shoalot"}],past:[{pronoun:"I",hebrew:"שָׁאַלְתִּי",translit:"shaalti"},{pronoun:"You (m.)",hebrew:"שָׁאַלְתָּ",translit:"shaalta"},{pronoun:"You (f.)",hebrew:"שָׁאַלְתְּ",translit:"shaalt"},{pronoun:"He",hebrew:"שָׁאַל",translit:"shaal"},{pronoun:"She",hebrew:"שָׁאֲלָה",translit:"shaala"},{pronoun:"We",hebrew:"שָׁאַלְנוּ",translit:"shaalnu"},{pronoun:"You pl. (m.)",hebrew:"שְׁאַלְתֶּם",translit:"shaaltem"},{pronoun:"You pl. (f.)",hebrew:"שְׁאַלְתֶּן",translit:"shaalten"},{pronoun:"They",hebrew:"שָׁאֲלוּ",translit:"shaalu"}]}},
+  {id:"אָהַב",part:2,infinitive:{hebrew:"לֶאֱהֹב",translit:"leehov",english:"to love"},example:{hebrew:"אֲנִי אָהַבְתִּי אֶת הַסֵּפֶר.",english:"I loved the book."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"אוֹהֵב",translit:"ohev"},{pronoun:"I / She (f.)",hebrew:"אוֹהֶבֶת",translit:"ohevet"},{pronoun:"We / They (m.)",hebrew:"אוֹהֲבִים",translit:"ohavim"},{pronoun:"We / They (f.)",hebrew:"אוֹהֲבוֹת",translit:"ohavot"}],past:[{pronoun:"I",hebrew:"אָהַבְתִּי",translit:"ahavti"},{pronoun:"You (m.)",hebrew:"אָהַבְתָּ",translit:"ahavta"},{pronoun:"You (f.)",hebrew:"אָהַבְתְּ",translit:"ahavt"},{pronoun:"He",hebrew:"אָהַב",translit:"ahav"},{pronoun:"She",hebrew:"אָהֲבָה",translit:"ahava"},{pronoun:"We",hebrew:"אָהַבְנוּ",translit:"ahavnu"},{pronoun:"You pl. (m.)",hebrew:"אֲהַבְתֶּם",translit:"ahavtem"},{pronoun:"You pl. (f.)",hebrew:"אֲהַבְתֶּן",translit:"ahavten"},{pronoun:"They",hebrew:"אָהֲבוּ",translit:"ahavu"}]}},
+  {id:"שָׁמַר",part:1,infinitive:{hebrew:"לִשְׁמֹר",translit:"lishmor",english:"to keep / guard"},example:{hebrew:"הוּא שָׁמַר אֶת הַמִּכְתָּב.",english:"He kept the letter."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"שׁוֹמֵר",translit:"shomer"},{pronoun:"I / She (f.)",hebrew:"שׁוֹמֶרֶת",translit:"shomeret"},{pronoun:"We / They (m.)",hebrew:"שׁוֹמְרִים",translit:"shomrim"},{pronoun:"We / They (f.)",hebrew:"שׁוֹמְרוֹת",translit:"shomrot"}],past:[{pronoun:"I",hebrew:"שָׁמַרְתִּי",translit:"shamarti"},{pronoun:"You (m.)",hebrew:"שָׁמַרְתָּ",translit:"shamarta"},{pronoun:"You (f.)",hebrew:"שָׁמַרְתְּ",translit:"shamart"},{pronoun:"He",hebrew:"שָׁמַר",translit:"shamar"},{pronoun:"She",hebrew:"שָׁמְרָה",translit:"shamra"},{pronoun:"We",hebrew:"שָׁמַרְנוּ",translit:"shamarnu"},{pronoun:"You pl. (m.)",hebrew:"שְׁמַרְתֶּם",translit:"shmartem"},{pronoun:"You pl. (f.)",hebrew:"שְׁמַרְתֶּן",translit:"shmarten"},{pronoun:"They",hebrew:"שָׁמְרוּ",translit:"shamru"}]}},
+  {id:"לָבַשׁ",part:1,infinitive:{hebrew:"לִלְבֹּשׁ",translit:"lilbosh",english:"to wear"},example:{hebrew:"הִיא לָבְשָׁה שִׂמְלָה.",english:"She wore a dress."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"לוֹבֵשׁ",translit:"lovesh"},{pronoun:"I / She (f.)",hebrew:"לוֹבֶשֶׁת",translit:"loveshet"},{pronoun:"We / They (m.)",hebrew:"לוֹבְשִׁים",translit:"lovshim"},{pronoun:"We / They (f.)",hebrew:"לוֹבְשׁוֹת",translit:"lovshot"}],past:[{pronoun:"I",hebrew:"לָבַשְׁתִּי",translit:"lavashti"},{pronoun:"You (m.)",hebrew:"לָבַשְׁתָּ",translit:"lavashta"},{pronoun:"You (f.)",hebrew:"לָבַשְׁתְּ",translit:"lavasht"},{pronoun:"He",hebrew:"לָבַשׁ",translit:"lavash"},{pronoun:"She",hebrew:"לָבְשָׁה",translit:"lavsha"},{pronoun:"We",hebrew:"לָבַשְׁנוּ",translit:"lavashnu"},{pronoun:"You pl. (m.)",hebrew:"לְבַשְׁתֶּם",translit:"lvashtem"},{pronoun:"You pl. (f.)",hebrew:"לְבַשְׁתֶּן",translit:"lvashten"},{pronoun:"They",hebrew:"לָבְשׁוּ",translit:"lavshu"}]}},
+  {id:"נָתַן",part:2,infinitive:{hebrew:"לָתֵת",translit:"latet",english:"to give"},example:{hebrew:"הוּא נָתַן מַתָּנָה.",english:"He gave a gift."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"נוֹתֵן",translit:"noten"},{pronoun:"I / She (f.)",hebrew:"נוֹתֶנֶת",translit:"notenet"},{pronoun:"We / They (m.)",hebrew:"נוֹתְנִים",translit:"notnim"},{pronoun:"We / They (f.)",hebrew:"נוֹתְנוֹת",translit:"notnot"}],past:[{pronoun:"I",hebrew:"נָתַתִּי",translit:"natati"},{pronoun:"You (m.)",hebrew:"נָתַתָּ",translit:"natata"},{pronoun:"You (f.)",hebrew:"נָתַתְּ",translit:"natat"},{pronoun:"He",hebrew:"נָתַן",translit:"natan"},{pronoun:"She",hebrew:"נָתְנָה",translit:"natna"},{pronoun:"We",hebrew:"נָתַנּוּ",translit:"natanu"},{pronoun:"You pl. (m.)",hebrew:"נְתַתֶּם",translit:"ntatem"},{pronoun:"You pl. (f.)",hebrew:"נְתַתֶּן",translit:"ntaten"},{pronoun:"They",hebrew:"נָתְנוּ",translit:"natnu"}]}},
+  {id:"קָנָה",part:2,infinitive:{hebrew:"לִקְנוֹת",translit:"liknot",english:"to buy"},example:{hebrew:"אֲנַחְנוּ קָנִינוּ חֻולְצָה.",english:"We bought a shirt."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"קוֹנֶה",translit:"koneh"},{pronoun:"I / She (f.)",hebrew:"קוֹנָה",translit:"konah"},{pronoun:"We / They (m.)",hebrew:"קוֹנִים",translit:"konim"},{pronoun:"We / They (f.)",hebrew:"קוֹנוֹת",translit:"konot"}],past:[{pronoun:"I",hebrew:"קָנִיתִי",translit:"kaniti"},{pronoun:"You (m.)",hebrew:"קָנִיתָ",translit:"kanita"},{pronoun:"You (f.)",hebrew:"קָנִית",translit:"kanit"},{pronoun:"He",hebrew:"קָנָה",translit:"kana"},{pronoun:"She",hebrew:"קָנְתָה",translit:"kanta"},{pronoun:"We",hebrew:"קָנִינוּ",translit:"kaninu"},{pronoun:"You pl. (m.)",hebrew:"קְנִיתֶם",translit:"knitem"},{pronoun:"You pl. (f.)",hebrew:"קְנִיתֶן",translit:"kniten"},{pronoun:"They",hebrew:"קָנוּ",translit:"kanu"}]}},
+  {id:"הִזְמִין",part:3,infinitive:{hebrew:"לְהַזְמִין",translit:"lehazmin",english:"to invite / order"},example:{hebrew:"הִיא הִזְמִינָה חֲבֵרִים.",english:"She invited friends."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"מַזְמִין",translit:"mazmin"},{pronoun:"I / She (f.)",hebrew:"מַזְמִינָה",translit:"mazminah"},{pronoun:"We / They (m.)",hebrew:"מַזְמִינִים",translit:"mazminim"},{pronoun:"We / They (f.)",hebrew:"מַזְמִינוֹת",translit:"mazminot"}],past:[{pronoun:"I",hebrew:"הִזְמַנְתִּי",translit:"hizmanti"},{pronoun:"You (m.)",hebrew:"הִזְמַנְתָּ",translit:"hizmanta"},{pronoun:"You (f.)",hebrew:"הִזְמַנְתְּ",translit:"hizmant"},{pronoun:"He",hebrew:"הִזְמִין",translit:"hizmin"},{pronoun:"She",hebrew:"הִזְמִינָה",translit:"hizminah"},{pronoun:"We",hebrew:"הִזְמַנּוּ",translit:"hizmanu"},{pronoun:"You pl. (m.)",hebrew:"הִזְמַנְתֶּם",translit:"hizmantem"},{pronoun:"You pl. (f.)",hebrew:"הִזְמַנְתֶּן",translit:"hizmanten"},{pronoun:"They",hebrew:"הִזְמִינוּ",translit:"hizminu"}]}},
+  {id:"בָּחַר",part:1,infinitive:{hebrew:"לִבְחֹר",translit:"livchor",english:"to choose"},example:{hebrew:"אֲנַחְנוּ בָּחַרְנוּ סֶרֶט.",english:"We chose a film."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"בּוֹחֵר",translit:"bocher"},{pronoun:"I / She (f.)",hebrew:"בּוֹחֶרֶת",translit:"bocheret"},{pronoun:"We / They (m.)",hebrew:"בּוֹחֲרִים",translit:"bocharim"},{pronoun:"We / They (f.)",hebrew:"בּוֹחֲרוֹת",translit:"bocharot"}],past:[{pronoun:"I",hebrew:"בָּחַרְתִּי",translit:"bacharti"},{pronoun:"You (m.)",hebrew:"בָּחַרְתָּ",translit:"bacharta"},{pronoun:"You (f.)",hebrew:"בָּחַרְתְּ",translit:"bachart"},{pronoun:"He",hebrew:"בָּחַר",translit:"bachar"},{pronoun:"She",hebrew:"בָּחֲרָה",translit:"bachara"},{pronoun:"We",hebrew:"בָּחַרְנוּ",translit:"bacharnu"},{pronoun:"You pl. (m.)",hebrew:"בְּחַרְתֶּם",translit:"bchartem"},{pronoun:"You pl. (f.)",hebrew:"בְּחַרְתֶּן",translit:"bcharten"},{pronoun:"They",hebrew:"בָּחֲרוּ",translit:"bacharu"}]}},
+  {id:"הִכִּיר",part:3,infinitive:{hebrew:"לְהַכִּיר",translit:"lehakir",english:"to know / meet"},example:{hebrew:"הֵם הִכִּירוּ מוֹרֶה חָדָשׁ.",english:"They met a new teacher."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"מַכִּיר",translit:"makir"},{pronoun:"I / She (f.)",hebrew:"מַכִּירָה",translit:"makirah"},{pronoun:"We / They (m.)",hebrew:"מַכִּירִים",translit:"makirim"},{pronoun:"We / They (f.)",hebrew:"מַכִּירוֹת",translit:"makirot"}],past:[{pronoun:"I",hebrew:"הִכַּרְתִּי",translit:"hikarti"},{pronoun:"You (m.)",hebrew:"הִכַּרְתָּ",translit:"hikarta"},{pronoun:"You (f.)",hebrew:"הִכַּרְתְּ",translit:"hikart"},{pronoun:"He",hebrew:"הִכִּיר",translit:"hikir"},{pronoun:"She",hebrew:"הִכִּירָה",translit:"hikira"},{pronoun:"We",hebrew:"הִכַּרְנוּ",translit:"hikarnu"},{pronoun:"You pl. (m.)",hebrew:"הִכַּרְתֶּם",translit:"hikartem"},{pronoun:"You pl. (f.)",hebrew:"הִכַּרְתֶּן",translit:"hikarten"},{pronoun:"They",hebrew:"הִכִּירוּ",translit:"hikiru"}]}},
+  {id:"לָמַד",part:1,infinitive:{hebrew:"לִלְמֹד",translit:"lilmod",english:"to learn / study"},example:{hebrew:"אֲנִי לָמַדְתִּי שִׁיר חָדָשׁ.",english:"I learned a new song."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"לוֹמֵד",translit:"lomed"},{pronoun:"I / She (f.)",hebrew:"לוֹמֶדֶת",translit:"lomedet"},{pronoun:"We / They (m.)",hebrew:"לוֹמְדִים",translit:"lomdim"},{pronoun:"We / They (f.)",hebrew:"לוֹמְדוֹת",translit:"lomdot"}],past:[{pronoun:"I",hebrew:"לָמַדְתִּי",translit:"lamadti"},{pronoun:"You (m.)",hebrew:"לָמַדְתָּ",translit:"lamadta"},{pronoun:"You (f.)",hebrew:"לָמַדְתְּ",translit:"lamadt"},{pronoun:"He",hebrew:"לָמַד",translit:"lamad"},{pronoun:"She",hebrew:"לָמְדָה",translit:"lamda"},{pronoun:"We",hebrew:"לָמַדְנוּ",translit:"lamadnu"},{pronoun:"You pl. (m.)",hebrew:"לְמַדְתֶּם",translit:"lmadtem"},{pronoun:"You pl. (f.)",hebrew:"לְמַדְתֶּן",translit:"lmadten"},{pronoun:"They",hebrew:"לָמְדוּ",translit:"lamdu"}]}},
+  /* PART 3 */
+  {id:"רָצָה",part:2,infinitive:{hebrew:"לִרְצוֹת",translit:"lirtsot",english:"to want"},example:{hebrew:"הִיא רָצְתָה עוּגָה.",english:"She wanted a cake."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"רוֹצֶה",translit:"rotseh"},{pronoun:"I / She (f.)",hebrew:"רוֹצָה",translit:"rotsah"},{pronoun:"We / They (m.)",hebrew:"רוֹצִים",translit:"rotsim"},{pronoun:"We / They (f.)",hebrew:"רוֹצוֹת",translit:"rotsot"}],past:[{pronoun:"I",hebrew:"רָצִיתִי",translit:"ratsiti"},{pronoun:"You (m.)",hebrew:"רָצִיתָ",translit:"ratsita"},{pronoun:"You (f.)",hebrew:"רָצִית",translit:"ratsit"},{pronoun:"He",hebrew:"רָצָה",translit:"ratsa"},{pronoun:"She",hebrew:"רָצְתָה",translit:"ratsta"},{pronoun:"We",hebrew:"רָצִינוּ",translit:"ratsinu"},{pronoun:"You pl. (m.)",hebrew:"רְצִיתֶם",translit:"rtsitem"},{pronoun:"You pl. (f.)",hebrew:"רְצִיתֶן",translit:"rtsiten"},{pronoun:"They",hebrew:"רָצוּ",translit:"ratsu"}]}},
+  {id:"פָּגַשׁ",part:1,infinitive:{hebrew:"לִפְגֹּשׁ",translit:"lifgosh",english:"to meet"},example:{hebrew:"הוּא פָּגַשׁ שָׁכֵן.",english:"He met a neighbor."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"פּוֹגֵשׁ",translit:"pogesh"},{pronoun:"I / She (f.)",hebrew:"פּוֹגֶשֶׁת",translit:"pogeshet"},{pronoun:"We / They (m.)",hebrew:"פּוֹגְשִׁים",translit:"pogshim"},{pronoun:"We / They (f.)",hebrew:"פּוֹגְשׁוֹת",translit:"pogshot"}],past:[{pronoun:"I",hebrew:"פָּגַשְׁתִּי",translit:"pagashti"},{pronoun:"You (m.)",hebrew:"פָּגַשְׁתָּ",translit:"pagashta"},{pronoun:"You (f.)",hebrew:"פָּגַשְׁתְּ",translit:"pagasht"},{pronoun:"He",hebrew:"פָּגַשׁ",translit:"pagash"},{pronoun:"She",hebrew:"פָּגְשָׁה",translit:"pagsha"},{pronoun:"We",hebrew:"פָּגַשְׁנוּ",translit:"pagashnu"},{pronoun:"You pl. (m.)",hebrew:"פְּגַשְׁתֶּם",translit:"pgashtem"},{pronoun:"You pl. (f.)",hebrew:"פְּגַשְׁתֶּן",translit:"pgashten"},{pronoun:"They",hebrew:"פָּגְשׁוּ",translit:"pagshu"}]}},
+  {id:"שָׂנֵא",part:2,infinitive:{hebrew:"לִשְׂנֹא",translit:"lisno",english:"to hate"},example:{hebrew:"אֲנִי שָׂנֵאתִי אֶת הָרַעַשׁ.",english:"I hated the noise."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"שׂוֹנֵא",translit:"sone"},{pronoun:"I / She (f.)",hebrew:"שׂוֹנֵאת",translit:"soneet"},{pronoun:"We / They (m.)",hebrew:"שׂוֹנְאִים",translit:"sonim"},{pronoun:"We / They (f.)",hebrew:"שׂוֹנְאוֹת",translit:"sonot"}],past:[{pronoun:"I",hebrew:"שָׂנֵאתִי",translit:"saneiti"},{pronoun:"You (m.)",hebrew:"שָׂנֵאתָ",translit:"saneita"},{pronoun:"You (f.)",hebrew:"שָׂנֵאת",translit:"saneit"},{pronoun:"He",hebrew:"שָׂנֵא",translit:"sane"},{pronoun:"She",hebrew:"שָׂנְאָה",translit:"sanaa"},{pronoun:"We",hebrew:"שָׂנֵאנוּ",translit:"saneinu"},{pronoun:"You pl. (m.)",hebrew:"שְׂנֵאתֶם",translit:"sneitem"},{pronoun:"You pl. (f.)",hebrew:"שְׂנֵאתֶן",translit:"sneiten"},{pronoun:"They",hebrew:"שָׂנְאוּ",translit:"sanau"}]}},
+  {id:"בָּנָה",part:2,infinitive:{hebrew:"לִבְנוֹת",translit:"livnot",english:"to build"},example:{hebrew:"אֲנַחְנוּ בָּנִינוּ בַּיִת קָטָן.",english:"We built a small house."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"בּוֹנֶה",translit:"boneh"},{pronoun:"I / She (f.)",hebrew:"בּוֹנָה",translit:"bonah"},{pronoun:"We / They (m.)",hebrew:"בּוֹנִים",translit:"bonim"},{pronoun:"We / They (f.)",hebrew:"בּוֹנוֹת",translit:"bonot"}],past:[{pronoun:"I",hebrew:"בָּנִיתִי",translit:"baniti"},{pronoun:"You (m.)",hebrew:"בָּנִיתָ",translit:"banita"},{pronoun:"You (f.)",hebrew:"בָּנִית",translit:"banit"},{pronoun:"He",hebrew:"בָּנָה",translit:"bana"},{pronoun:"She",hebrew:"בָּנְתָה",translit:"banta"},{pronoun:"We",hebrew:"בָּנִינוּ",translit:"baninu"},{pronoun:"You pl. (m.)",hebrew:"בְּנִיתֶם",translit:"bnitem"},{pronoun:"You pl. (f.)",hebrew:"בְּנִיתֶן",translit:"bniten"},{pronoun:"They",hebrew:"בָּנוּ",translit:"banu"}]}},
+  {id:"הָרַס",part:2,infinitive:{hebrew:"לַהֲרֹס",translit:"laharos",english:"to destroy"},example:{hebrew:"הֵם הָרְסוּ אֶת הַקִּיר.",english:"They destroyed the wall."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"הוֹרֵס",translit:"hores"},{pronoun:"I / She (f.)",hebrew:"הוֹרֶסֶת",translit:"horesset"},{pronoun:"We / They (m.)",hebrew:"הוֹרְסִים",translit:"horsim"},{pronoun:"We / They (f.)",hebrew:"הוֹרְסוֹת",translit:"horsot"}],past:[{pronoun:"I",hebrew:"הָרַסְתִּי",translit:"harassti"},{pronoun:"You (m.)",hebrew:"הָרַסְתָּ",translit:"harassta"},{pronoun:"You (f.)",hebrew:"הָרַסְתְּ",translit:"harasst"},{pronoun:"He",hebrew:"הָרַס",translit:"haras"},{pronoun:"She",hebrew:"הָרְסָה",translit:"harsa"},{pronoun:"We",hebrew:"הָרַסְנוּ",translit:"harasnu"},{pronoun:"You pl. (m.)",hebrew:"הֲרַסְתֶּם",translit:"harastem"},{pronoun:"You pl. (f.)",hebrew:"הֲרַסְתֶּן",translit:"harasten"},{pronoun:"They",hebrew:"הָרְסוּ",translit:"harsu"}]}},
+  {id:"הֵבִיא",part:3,infinitive:{hebrew:"לְהָבִיא",translit:"lehaviʾ",english:"to bring"},example:{hebrew:"הוּא הֵבִיא מַתָּנָה.",english:"He brought a gift."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"מֵבִיא",translit:"mevi"},{pronoun:"I / She (f.)",hebrew:"מְבִיאָה",translit:"mevia"},{pronoun:"We / They (m.)",hebrew:"מְבִיאִים",translit:"meviim"},{pronoun:"We / They (f.)",hebrew:"מְבִיאוֹת",translit:"meviot"}],past:[{pronoun:"I",hebrew:"הֵבֵאתִי",translit:"heveti"},{pronoun:"You (m.)",hebrew:"הֵבֵאתָ",translit:"heveta"},{pronoun:"You (f.)",hebrew:"הֵבֵאת",translit:"hevet"},{pronoun:"He",hebrew:"הֵבִיא",translit:"hevi"},{pronoun:"She",hebrew:"הֵבִיאָה",translit:"hevia"},{pronoun:"We",hebrew:"הֵבֵאנוּ",translit:"hevenu"},{pronoun:"You pl. (m.)",hebrew:"הֲבֵאתֶם",translit:"hvetem"},{pronoun:"You pl. (f.)",hebrew:"הֲבֵאתֶן",translit:"hveten"},{pronoun:"They",hebrew:"הֵבִיאוּ",translit:"heviu"}]}},
+  {id:"חִיפֵּשׂ",part:3,infinitive:{hebrew:"לְחַפֵּשׂ",translit:"lechapes",english:"to search / look for"},example:{hebrew:"הִיא חִיפְּשָׂה כַּרְטִיס.",english:"She searched for a ticket."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"מְחַפֵּשׂ",translit:"mechapes"},{pronoun:"I / She (f.)",hebrew:"מְחַפֶּשֶׂת",translit:"mechapeset"},{pronoun:"We / They (m.)",hebrew:"מְחַפְּשִׂים",translit:"mechapsim"},{pronoun:"We / They (f.)",hebrew:"מְחַפְּשׂוֹת",translit:"mechapsot"}],past:[{pronoun:"I",hebrew:"חִיפַּשְׂתִּי",translit:"chipasti"},{pronoun:"You (m.)",hebrew:"חִיפַּשְׂתָּ",translit:"chipasta"},{pronoun:"You (f.)",hebrew:"חִיפַּשְׂתְּ",translit:"chipast"},{pronoun:"He",hebrew:"חִיפֵּשׂ",translit:"chipes"},{pronoun:"She",hebrew:"חִיפְּשָׂה",translit:"chipsa"},{pronoun:"We",hebrew:"חִיפַּשְׂנוּ",translit:"chipasnu"},{pronoun:"You pl. (m.)",hebrew:"חִיפַּשְׂתֶּם",translit:"chipastem"},{pronoun:"You pl. (f.)",hebrew:"חִיפַּשְׂתֶּן",translit:"chipasten"},{pronoun:"They",hebrew:"חִיפְּשׂוּ",translit:"chipsu"}]}},
+  {id:"זָכַר",part:1,infinitive:{hebrew:"לִזְכֹּר",translit:"lizkor",english:"to remember"},example:{hebrew:"הוּא זָכַר אֶת הַבְּדִיחָה.",english:"He remembered the joke."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"זוֹכֵר",translit:"zocher"},{pronoun:"I / She (f.)",hebrew:"זוֹכֶרֶת",translit:"zocheret"},{pronoun:"We / They (m.)",hebrew:"זוֹכְרִים",translit:"zochrim"},{pronoun:"We / They (f.)",hebrew:"זוֹכְרוֹת",translit:"zochrot"}],past:[{pronoun:"I",hebrew:"זָכַרְתִּי",translit:"zacharti"},{pronoun:"You (m.)",hebrew:"זָכַרְתָּ",translit:"zacharta"},{pronoun:"You (f.)",hebrew:"זָכַרְתְּ",translit:"zachart"},{pronoun:"He",hebrew:"זָכַר",translit:"zachar"},{pronoun:"She",hebrew:"זָכְרָה",translit:"zachra"},{pronoun:"We",hebrew:"זָכַרְנוּ",translit:"zacharnu"},{pronoun:"You pl. (m.)",hebrew:"זְכַרְתֶּם",translit:"zchartem"},{pronoun:"You pl. (f.)",hebrew:"זְכַרְתֶּן",translit:"zcharten"},{pronoun:"They",hebrew:"זָכְרוּ",translit:"zachru"}]}},
+  {id:"שָׁכַח",part:1,infinitive:{hebrew:"לִשְׁכֹּחַ",translit:"lishkoach",english:"to forget"},example:{hebrew:"הִיא שָׁכְחָה אֶת הַתְּשׁוּבָה.",english:"She forgot the answer."},tenses:{present:[{pronoun:"I / He (m.)",hebrew:"שׁוֹכֵחַ",translit:"shokheach"},{pronoun:"I / She (f.)",hebrew:"שׁוֹכַחַת",translit:"shokachat"},{pronoun:"We / They (m.)",hebrew:"שׁוֹכְחִים",translit:"shokhchim"},{pronoun:"We / They (f.)",hebrew:"שׁוֹכְחוֹת",translit:"shokhchot"}],past:[{pronoun:"I",hebrew:"שָׁכַחְתִּי",translit:"shachachti"},{pronoun:"You (m.)",hebrew:"שָׁכַחְתָּ",translit:"shachachta"},{pronoun:"You (f.)",hebrew:"שָׁכַחְתְּ",translit:"shachacht"},{pronoun:"He",hebrew:"שָׁכַח",translit:"shachach"},{pronoun:"She",hebrew:"שָׁכְחָה",translit:"shachcha"},{pronoun:"We",hebrew:"שָׁכַחְנוּ",translit:"shachachnu"},{pronoun:"You pl. (m.)",hebrew:"שְׁכַחְתֶּם",translit:"shchachtem"},{pronoun:"You pl. (f.)",hebrew:"שְׁכַחְתֶּן",translit:"shchachten"},{pronoun:"They",hebrew:"שָׁכְחוּ",translit:"shachchu"}]}},
+];
+/* ═══════════════════════════════════════════════════════════════ */
+
+let currentPart=1,currentTense='present',query='';
+
+// Hebrew is compared without vowel points and without ו/י, so לאכול and אכל both find the verb
+const stripN=s=>s.toLowerCase().replace(/[\u0591-\u05C7]/g,'').replace(/[וי](?=[א-ת])/g,'');
+
+function hl(text,q){
+  if(!q) return text;
+  const i=text.toLowerCase().indexOf(q.toLowerCase());
+  if(i<0) return text;
+  return text.slice(0,i)+`<mark>${text.slice(i,i+q.length)}</mark>`+text.slice(i+q.length);
+}
+
+function showH(s){return s;}
+
+function matchesQuery(v,q,tense){
+  if(!q) return true;
+  q=stripN(q);
+  // Search in infinitive, id, english, translit
+  if([v.id,v.infinitive.english,v.infinitive.translit,v.infinitive.hebrew].some(s=>stripN(s).includes(q))) return true;
+  // Search in example
+  if([v.example.hebrew,v.example.english].some(s=>stripN(s).includes(q))) return true;
+  // Search in all tenses (both present and past)
+  for(const t of ['present','past']){
+    if((v.tenses[t]||[]).some(r=>[r.pronoun,r.hebrew,r.translit].some(s=>stripN(s).includes(q)))) return true;
+  }
+  return false;
+}
+
+function render(){
+  query=document.getElementById('search').value.trim().toLowerCase();
+  const container=document.getElementById('cards');
+  const empty=document.getElementById('empty');
+
+  let filtered;
+  const isSearch=!!query;
+
+  if(isSearch){
+    filtered=VERBS.filter(v=>matchesQuery(v,query,currentTense));
+  } else {
+    filtered=VERBS.filter(v=>v.part===currentPart);
+  }
+
+  container.innerHTML='';
+  empty.style.display=filtered.length?'none':'block';
+
+  // Auto-open only if single result
+  const autoOpen=isSearch && filtered.length===1;
+
+  // If results span multiple parts, show part badge on each card
+  const multiPart=isSearch && [...new Set(filtered.map(v=>v.part))].length>1;
+
+  // Update tab highlights
+  if(isSearch && filtered.length>0){
+    const parts=[...new Set(filtered.map(v=>v.part))];
+    document.querySelectorAll('.tab').forEach(t=>{
+      t.classList.remove('on');
+      if(parts.includes(parseInt(t.dataset.p))) t.classList.add('on');
+    });
+  } else if(!isSearch){
+    document.querySelectorAll('.tab').forEach(t=>{
+      t.classList.remove('on');
+      if(parseInt(t.dataset.p)===currentPart) t.classList.add('on');
+    });
+  }
+
+  filtered.forEach(v=>{
+    const rows=v.tenses[currentTense]||[];
+    const card=document.createElement('div');
+    card.className='card'+(autoOpen?' open':'');
+
+    const partBadge=multiPart
+      ? `<span class="part-badge">Part ${v.part}</span>`
+      : '';
+
+    card.innerHTML=`
+      <div class="card-summary">
+        <div>
+          <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap">
+            <div class="sum-heb">${showH(v.infinitive.hebrew)}</div>
+            ${partBadge}
+          </div>
+          <div class="sum-eng">${v.infinitive.english}</div>
+        </div>
+        <div class="sum-right"><span class="chevron">▾</span></div>
+      </div>
+      <div class="card-body">
+        <div class="example-box">
+          <div class="example-heb">${showH(v.example.hebrew)}</div>
+          <div class="example-eng">${v.example.english}</div>
+        </div>
+        <table>
+          <thead><tr><th>Pronoun</th><th class="th-heb">עברית</th><th>How to say it</th></tr></thead>
+          <tbody>${rows.map(r=>`<tr>
+            <td class="td-pron">${r.pronoun}</td>
+            <td class="td-heb">${r.hebrew?showH(r.hebrew):'—'}</td>
+            <td class="td-tr">${hl(r.translit,query)}</td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>`;
+    card.querySelector('.card-summary').addEventListener('click',()=>card.classList.toggle('open'));
+    container.appendChild(card);
+  });
+}
+
+
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  b.classList.add('on');
+  currentPart=parseInt(b.dataset.p);
+  document.getElementById('search').value='';
+  query='';
+  render();
+}));
+document.querySelectorAll('.ttab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.ttab').forEach(t=>t.classList.remove('on'));
+  b.classList.add('on');
+  currentTense=b.dataset.t;
+  render();
+}));
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>שיעור 6 — משחק 5: דקדוק נקבה</title>
+<style>
+:root{--bg-page:#f0f2f5;--bg-card:#ffffff;--primary:#1a237e;--primary-hover:#283593;--primary-light:#e8eaf6;--correct:#2e7d32;--correct-bg:#e8f5e9;--wrong:#c62828;--wrong-bg:#ffebee;--text-main:#1a1a2e;--text-muted:#6b7280;--text-hint:#9ca3af;--border:#e2e8f0;--chip-bg:#1a237e;--chip-hover:#283593;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;}
+.topbar-title{font-weight:900;font-size:1.1rem;color:var(--primary);}
+.topbar-sub{font-size:0.75rem;color:var(--text-muted);}
+.main{max-width:860px;margin:0 auto;padding:28px 16px 80px;}
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;gap:12px;}
+.instr-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem;}
+.instr-en{font-weight:400;color:#795548;font-size:0.82rem;margin-top:2px;}
+.progress-wrap{margin-bottom:18px;}
+.progress-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:7px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width 0.4s ease;}
+.prog-dots{display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.prog-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:#fff;color:var(--text-muted);font-size:0.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done{background:var(--primary);border-color:var(--primary);color:#fff;}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:18px;}
+.subject-badge{background:var(--primary);color:#fff;font-weight:900;font-size:0.95rem;padding:5px 20px;border-radius:999px;display:inline-block;margin-bottom:14px;}
+.verb-title{font-size:1.4rem;font-weight:900;color:var(--primary);margin-bottom:4px;}
+.verb-hint{font-size:0.9rem;color:var(--text-muted);margin-bottom:16px;}
+.conj-table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;}
+.conj-table th{background:var(--primary-light);color:var(--primary);font-weight:800;font-size:0.95rem;padding:11px 14px;text-align:center;}
+.conj-table th:first-child{text-align:right;}
+.conj-table td{border:1px solid var(--border);padding:10px 10px;vertical-align:middle;}
+.conj-table td:first-child{font-weight:700;font-size:0.95rem;background:var(--primary-light);color:var(--primary);white-space:nowrap;padding:10px 14px;}
+.drop-zone{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:2.5px dashed #c5cae9;border-radius:10px;background:#f5f7ff;font-size:1.1rem;font-weight:800;transition:all 0.18s;cursor:pointer;}
+.drop-zone.filled{border-style:solid;border-color:#9fa8da;background:var(--primary-light);}
+.drop-zone.correct{border-color:#43a047;background:var(--correct-bg);color:var(--correct);}
+.drop-zone.wrong{border-color:#e53935;background:var(--wrong-bg);color:var(--wrong);animation:shake 0.4s ease;}
+.chip{background:var(--chip-bg);color:#fff;font-size:1.1rem;font-weight:700;padding:9px 20px;border-radius:12px;cursor:pointer;border:none;box-shadow:0 2px 6px rgba(26,35,126,0.25);transition:all 0.15s;user-select:none;display:inline-block;}
+.chip:hover{background:var(--chip-hover);transform:translateY(-2px);}
+.chip.selected{outline:3px solid #f9a825;}
+.chip.used{opacity:0;pointer-events:none;width:0;padding:0;overflow:hidden;margin:0;}
+.word-bank{display:flex;flex-wrap:wrap;gap:10px;padding:10px 0;justify-content:center;}
+.feedback{min-height:34px;font-size:1rem;font-weight:700;padding:10px 18px;border-radius:10px;text-align:center;margin-bottom:14px;}
+.feedback.correct{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.hidden{visibility:hidden;}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--primary);color:#fff;padding:13px 32px;border-radius:12px;border:none;font-size:1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;display:inline-flex;}
+.btn-primary:hover:not([disabled]){background:var(--primary-hover);transform:translateY(-2px);}
+.btn-primary[disabled]{opacity:0.35;cursor:not-allowed;}
+.btn-secondary{background:#fff;color:var(--text-muted);border:1px solid var(--border);padding:13px 24px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;}
+.btn-next{background:#2e7d32;color:#fff;padding:13px 36px;border-radius:12px;border:none;font-size:1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;display:none;}
+.btn-next:hover{background:#1b5e20;transform:translateY(-2px);}
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.visible{display:block;}
+.score-circle{width:140px;height:140px;border-radius:50%;background:var(--primary);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;}
+.score-pct{font-size:2.6rem;font-weight:900;line-height:1;}
+.score-label-sm{font-size:0.85rem;opacity:0.85;}
+.btn-secondary-lg{background:#fff;color:var(--text-muted);border:1px solid var(--border);padding:13px 24px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;margin-top:14px;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+@media(max-width:640px){.main{padding:16px 12px 60px;}.chip{font-size:0.95rem;padding:8px 14px;}.conj-table th,.conj-table td{font-size:0.85rem;padding:8px 8px;}}
+@media(max-width:480px){.prog-dots{display:none;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">ע</div>
+  <div>
+    <div class="topbar-title">📝 שיעור 6 — משחק 5: הטיית פעלים נקבה</div>
+    <div class="topbar-sub">Feminine Verb Conjugation • עוֹשֶׂה / הוֹלֵךְ / קָם / גּוֹמֵר / בָּא</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+  <div class="instructions">
+    <span class="instr-icon">💡</span>
+    <div>
+      <div class="instr-he">לחץ על מילה מהמחסן ואחר כך על התא הנכון בטבלה.</div>
+      <div class="instr-en">Tap a word from the bank, then tap the correct cell in the table.</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span id="progressText">פועל 1 מתוך 5</span><span id="scoreText">ניקוד: 0</span></div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+    <div class="prog-dots" id="progDots"></div>
+  </div>
+  <div class="card">
+    <div class="subject-badge" id="badge">פועל | Verb</div>
+    <div class="verb-title" id="verbTitle"></div>
+    <div class="verb-hint" id="verbHint"></div>
+    <table class="conj-table">
+      <thead><tr><th>גוף | Person</th><th>🧔 זָכָר | Masc.</th><th>👩 נְקֵבָה יְחִידָה | Fem. Sg.</th><th>👩‍👩 נְקֵבָה רַבּוֹת | Fem. Pl.</th></tr></thead>
+      <tbody id="conjBody"></tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div style="font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;">מַחְסַן מִלִּים | Word Bank</div>
+    <div class="word-bank" id="wordBank"></div>
+  </div>
+  <div class="feedback hidden" id="feedback"></div>
+  <div class="actions">
+    <button class="btn-secondary" onclick="clearAll()">↺ נַקֵּה | Clear All</button>
+    <button class="btn-primary" id="btnCheck" onclick="checkAll()" disabled>בְּדֹק ✓ | Check</button>
+    <button class="btn-next" id="btnNext" onclick="nextVerb()">הַפּוֹעַל הַבָּא ← | Next</button>
+  </div>
+</div>
+
+<div class="score-screen" id="scoreScreen">
+  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-label-sm">ציון | Score</div></div>
+  <h2 id="scoreTitle" style="font-size:1.4rem;margin-bottom:16px;color:var(--text-main);"></h2>
+  <p style="color:var(--text-muted);">השלמת את כל הפעלים! | You completed all verbs!</p>
+  <button class="btn-secondary-lg" onclick="restart()">🔄 שַׂחֵק שׁוּב | Play Again</button>
+</div>
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+// Each verb: rows = [{person, male, femaleSg, femalePl}], allForms includes distractors
+const verbs=[
+  {verb:'לַעֲשׂוֹת — to do / make',hint:'Complete all forms of "to do"',
+   rows:[
+     {person:'אֲנִי / אַתָּה / הוּא',male:'עוֹשֶׂה',femaleSg:'עוֹשָׂה',femalePl:'עוֹשׂוֹת'},
+     {person:'אֲנַחְנוּ / אַתֶּם / הֵם',male:'עוֹשִׂים',femaleSg:'עוֹשׂוֹת',femalePl:'עוֹשׂוֹת'},
+   ],
+   allForms:['עוֹשֶׂה','עוֹשָׂה','עוֹשִׂים','עוֹשׂוֹת','הוֹלְכוֹת','גּוֹמֶרֶת']},
+  {verb:'לָלֶכֶת — to go / walk',hint:'Complete all forms of "to go"',
+   rows:[
+     {person:'אֲנִי / אַתָּה / הוּא',male:'הוֹלֵךְ',femaleSg:'הוֹלֶכֶת',femalePl:'הוֹלְכוֹת'},
+     {person:'אֲנַחְנוּ / אַתֶּם / הֵם',male:'הוֹלְכִים',femaleSg:'הוֹלְכוֹת',femalePl:'הוֹלְכוֹת'},
+   ],
+   allForms:['הוֹלֵךְ','הוֹלֶכֶת','הוֹלְכִים','הוֹלְכוֹת','קָמוֹת','עוֹבְדוֹת']},
+  {verb:'לָקוּם — to get up',hint:'Complete all forms of "to get up"',
+   rows:[
+     {person:'אֲנִי / אַתָּה / הוּא',male:'קָם',femaleSg:'קָמָה',femalePl:'קָמוֹת'},
+     {person:'אֲנַחְנוּ / אַתֶּם / הֵם',male:'קָמִים',femaleSg:'קָמוֹת',femalePl:'קָמוֹת'},
+   ],
+   allForms:['קָם','קָמָה','קָמִים','קָמוֹת','גּוֹמֶרֶת','הוֹלֵךְ']},
+  {verb:'לִגְמוֹר — to finish',hint:'Complete all forms of "to finish"',
+   rows:[
+     {person:'אֲנִי / אַתָּה / הוּא',male:'גּוֹמֵר',femaleSg:'גּוֹמֶרֶת',femalePl:'גּוֹמְרוֹת'},
+     {person:'אֲנַחְנוּ / אַתֶּם / הֵם',male:'גּוֹמְרִים',femaleSg:'גּוֹמְרוֹת',femalePl:'גּוֹמְרוֹת'},
+   ],
+   allForms:['גּוֹמֵר','גּוֹמֶרֶת','גּוֹמְרִים','גּוֹמְרוֹת','עוֹבֶדֶת','קָמָה']},
+  {verb:'לָבוֹא — to come',hint:'Complete all forms of "to come"',
+   rows:[
+     {person:'אֲנִי / אַתָּה / הוּא',male:'בָּא',femaleSg:'בָּאָה',femalePl:'בָּאוֹת'},
+     {person:'אֲנַחְנוּ / אַתֶּם / הֵם',male:'בָּאִים',femaleSg:'בָּאוֹת',femalePl:'בָּאוֹת'},
+   ],
+   allForms:['בָּא','בָּאָה','בָּאִים','בָּאוֹת','הוֹלֶכֶת','גּוֹמֵר']},
+];
+
+let curV=0,score=0,answered=false,selChip=null,totalCells=0;
+
+function initDots(){
+  const d=document.getElementById('progDots');d.innerHTML='';
+  verbs.forEach((_,i)=>{const el=document.createElement('div');el.className='prog-dot'+(i===0?' active':'');el.textContent=i+1;el.id='vd'+i;d.appendChild(el);});
+}
+function upProg(){
+  document.getElementById('progressBar').style.width=(curV/verbs.length*100)+'%';
+  document.getElementById('progressText').textContent=`פועל ${curV+1} מתוך ${verbs.length} | Verb ${curV+1} of ${verbs.length}`;
+  document.getElementById('scoreText').textContent=`ניקוד: ${score}`;
+  verbs.forEach((_,i)=>{const el=document.getElementById('vd'+i);if(el)el.className='prog-dot'+(i<curV?' done':i===curV?' active':'');});
+}
+function render(){
+  answered=false;selChip=null;hideFb();
+  document.getElementById('btnNext').style.display='none';
+  document.getElementById('btnCheck').disabled=true;
+  totalCells=0;
+  const v=verbs[curV];
+  document.getElementById('badge').textContent=`פועל ${curV+1} | Verb ${curV+1}`;
+  document.getElementById('verbTitle').textContent=v.verb;
+  document.getElementById('verbHint').textContent=v.hint;
+  const tbody=document.getElementById('conjBody');tbody.innerHTML='';
+  v.rows.forEach((row,ri)=>{
+    const tr=document.createElement('tr');
+    const ptd=document.createElement('td');ptd.textContent=row.person;tr.appendChild(ptd);
+    // Male (given, read-only, shown)
+    const mtd=document.createElement('td');
+    mtd.style.cssText='text-align:center;font-weight:700;font-size:1.1rem;color:var(--primary);background:#f0f4ff;';
+    mtd.textContent=row.male;tr.appendChild(mtd);
+    // Female singular drop zone
+    ['femaleSg','femalePl'].forEach((key,ki)=>{
+      const td=document.createElement('td');
+      // For plural row, femalePl === femaleSg so only ask femaleSg on row 0
+      // Show drop zone only for row 0 (singular) femaleSg, and row 1 (plural) femalePl
+      let correct,showDZ=true;
+      if(ri===0&&key==='femaleSg'){correct=row.femaleSg;}
+      else if(ri===0&&key==='femalePl'){correct=row.femaleSg; /* same */showDZ=false;}
+      else if(ri===1&&key==='femaleSg'){correct=row.femalePl;showDZ=false;}
+      else{correct=row.femalePl;}
+      if(showDZ||(ri===1&&key==='femalePl')){
+        const dz=document.createElement('div');dz.className='drop-zone';
+        dz.id=`dz_${ri}_${ki}`;dz.dataset.correct=correct;
+        dz.onclick=()=>onDZ(dz);td.appendChild(dz);totalCells++;
+      } else {
+        td.style.cssText='text-align:center;color:var(--text-hint);font-size:0.85rem;';
+        td.textContent='= יחידה';
+      }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  const wb=document.getElementById('wordBank');wb.innerHTML='';
+  [...v.allForms].sort(()=>Math.random()-0.5).forEach(w=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=w;c.dataset.word=w;
+    c.onclick=()=>onChip(c);wb.appendChild(c);
+  });
+  upProg();
+}
+function onChip(chip){
+  if(answered||chip.classList.contains('used'))return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+  if(selChip===chip){selChip=null;return;}
+  selChip=chip;chip.classList.add('selected');
+}
+function onDZ(dz){
+  if(answered||!selChip)return;
+  if(dz.dataset.filled){const prev=document.querySelector(`.chip[data-word="${dz.dataset.filled}"]`);if(prev){prev.classList.remove('used','selected');}}
+  dz.textContent=selChip.dataset.word;dz.dataset.filled=selChip.dataset.word;
+  dz.classList.add('filled');dz.classList.remove('correct','wrong');
+  selChip.classList.add('used');selChip.classList.remove('selected');selChip=null;
+  const filled=document.querySelectorAll('.drop-zone.filled').length;
+  document.getElementById('btnCheck').disabled=(filled<totalCells);
+}
+function clearAll(){
+  if(answered)return;
+  document.querySelectorAll('.drop-zone').forEach(dz=>{
+    if(dz.dataset.filled){const prev=document.querySelector(`.chip[data-word="${dz.dataset.filled}"]`);if(prev)prev.classList.remove('used','selected');}
+    delete dz.dataset.filled;dz.textContent='';dz.classList.remove('filled','correct','wrong');
+  });
+  selChip=null;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('selected'));
+  document.getElementById('btnCheck').disabled=true;hideFb();
+}
+function checkAll(){
+  if(answered)return;
+  answered=true;document.getElementById('btnCheck').disabled=true;
+  let allOk=true;
+  document.querySelectorAll('.drop-zone').forEach(dz=>{
+    const ok=(dz.dataset.filled||'')===dz.dataset.correct;
+    dz.classList.add(ok?'correct':'wrong');
+    if(!ok){allOk=false;setTimeout(()=>{dz.textContent=dz.dataset.correct;},800);}
+  });
+  if(allOk)score++;
+  showFb(allOk);upProg();
+  setTimeout(()=>{document.getElementById('btnNext').style.display='inline-flex';},1000);
+}
+function nextVerb(){curV++;if(curV>=verbs.length)showScore();else render();}
+function showFb(ok){const f=document.getElementById('feedback');f.className='feedback '+(ok?'correct':'wrong');f.textContent=ok?'✅ מְצֻיָּן! All correct!':'❌ יֵשׁ טָעֻיּוֹת — הוּצְגוּ הַתְּשׁוּבוֹת הַנְּכוֹנוֹת | Corrections shown above.';}
+function hideFb(){const f=document.getElementById('feedback');f.className='feedback hidden';f.textContent='';}
+function showScore(){
+  document.getElementById('gameArea').style.display='none';
+  const ss=document.getElementById('scoreScreen');ss.className='score-screen visible';
+  const p=Math.round(score/verbs.length*100);
+  document.getElementById('scorePct').textContent=p+'%';
+  document.getElementById('scoreTitle').textContent=p>=80?'🏆 כָּל הַכָּבוֹד! Excellent!':p>=60?'👍 יָפֶה מְאוֹד! Well done!':'💪 נַסֵּה שׁוּב! Try again!';
+  if(p>=50)confetti();
+}
+function confetti(){
+  const cols=['#1a237e','#5c6bc0','#1e88e5','#f9a825','#43a047','#e53935'];
+  const c=document.getElementById('confetti');c.innerHTML='';
+  for(let i=0;i<85;i++){const el=document.createElement('div');const s=Math.random()*10+6;el.style.cssText=`position:absolute;width:${s}px;height:${s}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};left:${Math.random()*100}%;top:-20px;animation:confetti-fall ${2+Math.random()*3}s ease-in ${Math.random()*1.5}s forwards;`;c.appendChild(el);}
+  setTimeout(()=>{c.innerHTML='';},6000);
+}
+function restart(){curV=0;score=0;answered=false;selChip=null;document.getElementById('gameArea').style.display='block';document.getElementById('scoreScreen').className='score-screen';document.getElementById('confetti').innerHTML='';initDots();render();}
+
+initDots();render();
+</script>
+</body>
+</html>

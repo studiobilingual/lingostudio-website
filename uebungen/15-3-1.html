@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מִילִים מְיוּחָדוֹת + שֵׁם הַפּוֹעַל</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Heebo', Arial, sans-serif;
+    background: #f5f0e8;
+    color: #2a2a2a;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 16px;
+  }
+  .container { max-width: 480px; width: 100%; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* MENU */
+  .menu-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 28px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .menu-card h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a3a5c;
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+  .menu-subtitle {
+    font-size: 0.88rem;
+    color: #777;
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+  .menu-btn {
+    display: block;
+    width: 100%;
+    padding: 18px 16px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: right;
+    margin-bottom: 12px;
+    transition: all 0.15s;
+  }
+  .menu-btn:hover { border-color: #1a3a5c; background: #f6f9fc; }
+  .menu-btn .btn-icon { font-size: 1.5rem; float: left; margin-top: 4px; }
+  .menu-btn .btn-title { font-size: 1.05rem; font-weight: 700; color: #1a3a5c; display: block; }
+  .menu-btn .btn-desc { font-size: 0.82rem; color: #888; margin-top: 2px; display: block; }
+
+  /* LEARN */
+  .learn-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .learn-progress { font-size: 0.8rem; color: #aaa; text-align: center; margin-bottom: 10px; }
+  .learn-group-label {
+    font-size: 0.75rem; font-weight: 700; color: #fff;
+    background: #6a6aaa; display: inline-block;
+    padding: 3px 10px; border-radius: 10px; margin-bottom: 12px;
+  }
+  .learn-group-label.grp-b { background: #2e8b57; }
+  .learn-group-label.grp-c { background: #b8860b; }
+  .learn-word { font-size: 1.6rem; font-weight: 800; color: #1a3a5c; text-align: center; margin-bottom: 4px; }
+  .learn-trans { font-size: 1rem; color: #888; text-align: center; direction: ltr; margin-bottom: 16px; }
+
+  .conj-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 0.88rem; }
+  .conj-table th { background: #f0f4f8; padding: 7px 8px; font-weight: 600; color: #555; border-bottom: 1px solid #e0e0e0; text-align: center; }
+  .conj-table td { padding: 7px 8px; border-bottom: 1px solid #f0f0f0; text-align: center; }
+  .conj-table td:first-child { color: #888; font-size: 0.8rem; }
+
+  .learn-ex {
+    background: #fff8e8; border-radius: 8px; padding: 12px 14px;
+    border: 1px solid #e8d9b0; line-height: 1.9; font-size: 0.93rem; margin-bottom: 6px;
+  }
+  .learn-ex .ex-lbl { font-size: 0.73rem; font-weight: 700; color: #b8860b; margin-bottom: 3px; }
+  .learn-ex .ex-de { display: block; font-size: 0.82rem; color: #666; direction: ltr; text-align: left; margin-top: 2px; }
+
+  .hl { color: #c0392b; font-weight: 700; }
+  .inf { color: #2e8b57; font-weight: 700; }
+
+  .learn-note {
+    background: #f0f0f8; border-right: 3px solid #6a6aaa; border-radius: 8px;
+    padding: 10px 14px; font-size: 0.83rem; line-height: 1.7; margin-top: 10px;
+  }
+  .learn-note .nde { display: block; font-size: 0.78rem; color: #666; direction: ltr; text-align: left; margin-top: 4px; }
+
+  .nav-row { display: flex; gap: 10px; margin-top: 16px; }
+  .nav-btn {
+    flex: 1; padding: 12px; border: none; border-radius: 10px;
+    font-size: 0.95rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .nav-btn.primary { background: #1a3a5c; color: #fff; }
+  .nav-btn.primary:hover { background: #15304d; }
+  .nav-btn.secondary { background: #e8e8e8; color: #555; }
+  .nav-btn.secondary:hover { background: #ddd; }
+
+  /* QUIZ */
+  .quiz-card {
+    background: #fff; border-radius: 12px; padding: 24px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .progress { font-size: 0.85rem; color: #888; margin-bottom: 12px; text-align: center; }
+  .q-sentence { font-size: 1.15rem; font-weight: 600; line-height: 2; text-align: center; margin-bottom: 8px; min-height: 56px; }
+  .q-prompt { font-size: 0.9rem; color: #666; text-align: center; margin-bottom: 20px; line-height: 1.6; }
+  .btn-row { display: flex; gap: 12px; margin-bottom: 16px; }
+  .ans-btn {
+    flex: 1; padding: 14px; border: 2px solid #ccc; border-radius: 10px;
+    background: #fff; font-size: 1.05rem; font-weight: 700;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .ans-btn:hover { border-color: #1a3a5c; background: #f0f4f8; }
+  .ans-btn:disabled { cursor: default; }
+  .ans-btn.correct { background: #d4edda; border-color: #2e8b57; color: #2e8b57; }
+  .ans-btn.wrong { background: #f8d7da; border-color: #c0392b; color: #c0392b; }
+
+  .fb { min-height: 0; padding: 0; border-radius: 8px; font-size: 0.88rem; line-height: 1.7; margin-bottom: 16px; }
+  .fb.has-content { padding: 12px 16px; min-height: 70px; }
+  .fb.cfb { background: #eaf4ee; color: #1a5632; }
+  .fb.wfb { background: #fdf0f0; color: #8b1a1a; }
+
+  .nxt-btn {
+    display: none; width: 100%; padding: 12px; background: #1a3a5c; color: #fff;
+    border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
+    cursor: pointer; font-family: inherit;
+  }
+
+  /* RESULTS */
+  .res-card {
+    background: #fff; border-radius: 12px; padding: 24px 20px;
+    text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .res-card h2 { font-size: 1.2rem; margin-bottom: 12px; color: #1a3a5c; }
+  .sc { font-size: 2.5rem; font-weight: 800; color: #2e8b57; margin-bottom: 8px; }
+  .sc-msg { font-size: 0.95rem; color: #555; line-height: 1.6; white-space: pre-line; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- MENU -->
+  <div class="screen active" id="menuScreen">
+    <div class="menu-card">
+      <h1>מִילִים מְיוּחָדוֹת<br>+ שֵׁם הַפּוֹעַל</h1>
+      <div class="menu-subtitle">Besondere Wörter + Infinitiv</div>
+      <button class="menu-btn" onclick="goLearn()">
+        <span class="btn-icon">📖</span>
+        <span class="btn-title">לִלְמוֹד — Lernen</span>
+        <span class="btn-desc">הַכֵּר אֶת הַמִּילִים הַמְּיוּחָדוֹת — Lerne die besonderen Wörter kennen</span>
+      </button>
+      <button class="menu-btn" onclick="goQuiz()">
+        <span class="btn-icon">🎯</span>
+        <span class="btn-title">לְתַרְגֵּל — Üben</span>
+        <span class="btn-desc">כְּבָר לָמַדְתִּי, בּוֹאוּ נַתְחִיל! — Ich hab schon gelernt, los geht's!</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- LEARN -->
+  <div class="screen" id="learnScreen">
+    <div class="learn-card">
+      <div class="learn-progress" id="lProg"></div>
+      <div id="lContent"></div>
+      <div class="nav-row" id="lNav"></div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="screen" id="quizScreen">
+    <div class="quiz-card">
+      <div class="progress" id="qProg"></div>
+      <div class="q-sentence" id="qSent"></div>
+      <div class="q-prompt" id="qPrompt"></div>
+      <div class="btn-row">
+        <button class="ans-btn" id="btnY" onclick="ans(true)">נָכוֹן ✅</button>
+        <button class="ans-btn" id="btnN" onclick="ans(false)">לֹא נָכוֹן ❌</button>
+      </div>
+      <div class="fb" id="fb"></div>
+      <button class="nxt-btn" id="nxtBtn" onclick="nxt()">הַשְּׁאֵלָה הַבָּאָה ←</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="screen" id="resScreen">
+    <div class="res-card">
+      <h2>סִיַּמְתָּ! 🎉</h2>
+      <div class="sc" id="scDisp"></div>
+      <div class="sc-msg" id="scMsg"></div>
+      <div class="nav-row" style="margin-top:20px;">
+        <button class="nav-btn secondary" onclick="goMenu()">תַּפְרִיט ←</button>
+        <button class="nav-btn primary" onclick="goQuiz()">שׁוּב פַּעַם</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function goMenu(){show('menuScreen');}
+
+// ========== LEARN ==========
+const LC=[
+  // --- GROUP A: words that conjugate ---
+  {
+    grp:'קְבוּצָה א׳ — מִילִים שֶׁמִּשְׁתַּנּוֹת לְפִי גּוּף', grpCls:'',
+    word:'רוֹצֶה', tr:'möchten / wollen',
+    tbl:[['אֲנִי','רוֹצֶה','רוֹצָה'],['אַתָּה / אַתְּ','רוֹצֶה','רוֹצָה'],['הוּא / הִיא','רוֹצֶה','רוֹצָה'],['אֲנַחְנוּ','רוֹצִים','רוֹצוֹת'],['הֵם / הֵן','רוֹצִים','רוֹצוֹת']],
+    ex:'אֲנִי <span class="hl">רוֹצֶה</span> <span class="inf">לִלְמוֹד</span> עִבְרִית.',
+    exDe:'Ich <b>möchte</b> Hebräisch <b>lernen</b>.',
+    note:'💡 "רוֹצֶה" עוֹבֵד בְּדִיּוּק כְּמוֹ möchten: אַחֲרָיו תָּמִיד בָּא שֵׁם הַפּוֹעַל!',
+    noteDe:'„rotze" funktioniert genau wie „möchten": danach kommt immer der Infinitiv!'
+  },
+  {
+    grp:'קְבוּצָה א׳ — מִילִים שֶׁמִּשְׁתַּנּוֹת לְפִי גּוּף', grpCls:'',
+    word:'יָכוֹל', tr:'können',
+    tbl:[['אֲנִי','יָכוֹל','יְכוֹלָה'],['אַתָּה / אַתְּ','יָכוֹל','יְכוֹלָה'],['הוּא / הִיא','יָכוֹל','יְכוֹלָה'],['אֲנַחְנוּ','יְכוֹלִים','יְכוֹלוֹת'],['הֵם / הֵן','יְכוֹלִים','יְכוֹלוֹת']],
+    ex:'הוּא <span class="hl">יָכוֹל</span> <span class="inf">לָבוֹא</span> מָחָר.',
+    exDe:'Er <b>kann</b> morgen <b>kommen</b>.',
+    note:'💡 כְּמוֹ können בְּגֶרְמָנִית — מְבַטֵּא יְכוֹלֶת.',
+    noteDe:'Wie „können" — drückt Fähigkeit aus.'
+  },
+  {
+    grp:'קְבוּצָה א׳ — מִילִים שֶׁמִּשְׁתַּנּוֹת לְפִי גּוּף', grpCls:'',
+    word:'צָרִיךְ', tr:'müssen / brauchen',
+    tbl:[['אֲנִי','צָרִיךְ','צְרִיכָה'],['אַתָּה / אַתְּ','צָרִיךְ','צְרִיכָה'],['הוּא / הִיא','צָרִיךְ','צְרִיכָה'],['אֲנַחְנוּ','צְרִיכִים','צְרִיכוֹת'],['הֵם / הֵן','צְרִיכִים','צְרִיכוֹת']],
+    ex:'הִיא <span class="hl">צְרִיכָה</span> <span class="inf">לָלֶכֶת</span> לָרוֹפֵא.',
+    exDe:'Sie <b>muss</b> zum Arzt <b>gehen</b>.',
+    note:'💡 כְּמוֹ müssen — מְבַטֵּא צוֹרֶךְ אוֹ חוֹבָה.',
+    noteDe:'Wie „müssen" — drückt Bedürfnis oder Pflicht aus.'
+  },
+  {
+    grp:'קְבוּצָה א׳ — מִילִים שֶׁמִּשְׁתַּנּוֹת לְפִי גּוּף', grpCls:'',
+    word:'חַיָּב', tr:'müssen (stärker)',
+    tbl:[['אֲנִי','חַיָּב','חַיֶּבֶת'],['אַתָּה / אַתְּ','חַיָּב','חַיֶּבֶת'],['הוּא / הִיא','חַיָּב','חַיֶּבֶת'],['אֲנַחְנוּ','חַיָּבִים','חַיָּבוֹת'],['הֵם / הֵן','חַיָּבִים','חַיָּבוֹת']],
+    ex:'הוּא <span class="hl">חַיָּב</span> <span class="inf">לִישׁוֹן</span>.',
+    exDe:'Er <b>muss</b> (unbedingt) <b>schlafen</b>.',
+    note:'💡 יוֹתֵר חָזָק מִ"צָרִיךְ" — כְּמוֹ "unbedingt müssen".',
+    noteDe:'Stärker als „tzarikh" — wie „unbedingt müssen".'
+  },
+  {
+    grp:'קְבוּצָה א׳ — מִילִים שֶׁמִּשְׁתַּנּוֹת לְפִי גּוּף', grpCls:'',
+    word:'מוּכָן', tr:'bereit sein',
+    tbl:[['אֲנִי','מוּכָן','מוּכָנָה'],['אַתָּה / אַתְּ','מוּכָן','מוּכָנָה'],['הוּא / הִיא','מוּכָן','מוּכָנָה'],['אֲנַחְנוּ','מוּכָנִים','מוּכָנוֹת'],['הֵם / הֵן','מוּכָנִים','מוּכָנוֹת']],
+    ex:'אֲנִי <span class="hl">מוּכָנָה</span> <span class="inf">לְנַסּוֹת</span>.',
+    exDe:'Ich <b>bin bereit</b> es zu <b>versuchen</b>.',
+    note:'💡 כְּמוֹ "bereit sein + zu" בְּגֶרְמָנִית.',
+    noteDe:'Wie „bereit sein + zu" im Deutschen.'
+  },
+  // --- GROUP B: invariable ---
+  {
+    grp:'קְבוּצָה ב׳ — מִילִים שֶׁלֹּא מִשְׁתַּנּוֹת', grpCls:'grp-b',
+    word:'אֶפְשָׁר', tr:'man kann / man darf',
+    tbl:null,
+    ex:'<span class="hl">אֶפְשָׁר</span> <span class="inf">לָשֶׁבֶת</span> כָּאן.',
+    exDe:'<b>Man darf</b> hier <b>sitzen</b>.',
+    note:'💡 "אֶפְשָׁר" לֹא מִשְׁתַּנֶּה — תָּמִיד אוֹתָהּ מִילָה, לְכׇל גּוּף. קַל לִזְכּוֹר!',
+    noteDe:'„efschar" verändert sich nie — immer das gleiche Wort, für alle Personen. Leicht zu merken!'
+  },
+  {
+    grp:'קְבוּצָה ב׳ — מִילִים שֶׁלֹּא מִשְׁתַּנּוֹת', grpCls:'grp-b',
+    word:'אָסוּר / מוּתָּר', tr:'verboten / erlaubt',
+    tbl:null,
+    ex:'<span class="hl">אָסוּר</span> <span class="inf">לְדַבֵּר</span> בַּכִּיתָּה.',
+    exDe:'Es ist <b>verboten</b>, im Unterricht zu <b>sprechen</b>.',
+    ex2:'<span class="hl">מוּתָּר</span> <span class="inf">לָשִׁיר</span> כָּאן.',
+    ex2De:'Es ist <b>erlaubt</b>, hier zu <b>singen</b>.',
+    note:'💡 אָסוּר = verboten, מוּתָּר = erlaubt. זוּג נִיגוּדִים — קַל לִזְכּוֹר יַחַד!',
+    noteDe:'assur = verboten, mutar = erlaubt. Ein Gegensatzpaar — zusammen leicht zu merken!'
+  },
+  // --- GROUP C: summary ---
+  {
+    grp:'סִיכּוּם — כׇּל הַמִּילִים', grpCls:'grp-c',
+    word:null, tr:null, tbl:null, summary:true,
+    ex:null,
+    note:'💡 כְּלָל חָשׁוּב: כְּשֶׁיֵּשׁ שְׁנֵי פְּעָלִים בְּמִשְׁפָּט, הַשֵּׁנִי תָּמִיד בָּא כְּשֵׁם הַפּוֹעַל.',
+    noteDe:'Wichtige Regel: Wenn es zwei Verben im Satz gibt, steht das zweite immer im Infinitiv.'
+  }
+];
+
+let lIdx=0;
+function goLearn(){lIdx=0;show('learnScreen');renderL();}
+
+function renderL(){
+  const c=LC[lIdx], t=LC.length;
+  document.getElementById('lProg').textContent=(lIdx+1)+' / '+t;
+
+  let h='<div class="learn-group-label '+c.grpCls+'">'+c.grp+'</div>';
+
+  if(c.summary){
+    h+='<div style="text-align:center;margin-bottom:14px;">';
+    h+='<div style="font-size:1.05rem;font-weight:700;color:#1a3a5c;margin-bottom:10px;">כׇּל הַמִּילִים הַמְּיוּחָדוֹת:</div>';
+    const ws=[['רוֹצֶה','möchten'],['יָכוֹל','können'],['צָרִיךְ','müssen'],['חַיָּב','müssen (stark)'],['מוּכָן','bereit sein'],['אֶפְשָׁר','man kann'],['אָסוּר','verboten'],['מוּתָּר','erlaubt']];
+    h+='<table class="conj-table"><tr><th>עִבְרִית</th><th>Deutsch</th></tr>';
+    for(const [he,de] of ws) h+='<tr><td style="font-weight:700;font-size:1rem;color:#1a3a5c;">'+he+'</td><td style="direction:ltr;color:#555;">'+de+'</td></tr>';
+    h+='</table>';
+    h+='<div style="font-size:1rem;text-align:center;font-weight:600;color:#2e8b57;">⬇️ אַחֲרֵי כֻּלָּן → שֵׁם הַפּוֹעַל (Infinitiv)</div></div>';
+  } else {
+    h+='<div class="learn-word">'+c.word+'</div>';
+    h+='<div class="learn-trans">'+c.tr+'</div>';
+    if(c.tbl){
+      h+='<table class="conj-table"><tr><th></th><th>זָכָר ♂</th><th>נְקֵבָה ♀</th></tr>';
+      for(const r of c.tbl) h+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';
+      h+='</table>';
+    } else {
+      h+='<div style="background:#eaf4ee;border-radius:8px;padding:10px 14px;margin-bottom:14px;text-align:center;font-size:0.88rem;color:#2e8b57;font-weight:600;">לֹא מִשְׁתַּנֶּה — תָּמִיד אוֹתוֹ דָּבָר! ✨<br><span style="font-size:0.78rem;color:#666;direction:ltr;">Verändert sich nicht — immer gleich!</span></div>';
+    }
+    if(c.ex){
+      h+='<div class="learn-ex"><div class="ex-lbl">דּוּגְמָה / Beispiel:</div>'+c.ex+'<span class="ex-de">'+c.exDe+'</span></div>';
+    }
+    if(c.ex2){
+      h+='<div class="learn-ex" style="margin-top:8px;"><div class="ex-lbl">דּוּגְמָה / Beispiel:</div>'+c.ex2+'<span class="ex-de">'+c.ex2De+'</span></div>';
+    }
+  }
+
+  if(c.note){
+    h+='<div class="learn-note">'+c.note;
+    if(c.noteDe) h+='<span class="nde">'+c.noteDe+'</span>';
+    h+='</div>';
+  }
+
+  document.getElementById('lContent').innerHTML=h;
+
+  let nav='';
+  if(lIdx>0) nav+='<button class="nav-btn secondary" onclick="lIdx--;renderL();">← הַקּוֹדֵם</button>';
+  if(lIdx<t-1) nav+='<button class="nav-btn primary" onclick="lIdx++;renderL();">הַבָּא →</button>';
+  else nav+='<button class="nav-btn primary" onclick="goQuiz()">🎯 לַתִּרְגּוּל!</button>';
+  document.getElementById('lNav').innerHTML=nav;
+}
+
+// ========== QUIZ ==========
+const QN=15;
+const QB=[
+  // 15 correct
+  {s:'אֲנִי רוֹצָה לִלְמוֹד עִבְרִית.',c:true,f:'✅ אַחֲרֵי "רוֹצָה" בָּא שֵׁם הַפּוֹעַל "לִלְמוֹד".<br>Nach „rotza" kommt der Infinitiv „lilmod".'},
+  {s:'הוּא צָרִיךְ לֶאֱכוֹל אֲרוּחַת בּוֹקֶר.',c:true,f:'✅ אַחֲרֵי "צָרִיךְ" בָּא שֵׁם הַפּוֹעַל "לֶאֱכוֹל".<br>Nach „tzarikh" kommt der Infinitiv „leekhol".'},
+  {s:'אֶפְשָׁר לָשֶׁבֶת כָּאן.',c:true,f:'✅ אַחֲרֵי "אֶפְשָׁר" בָּא שֵׁם הַפּוֹעַל "לָשֶׁבֶת".<br>Nach „efschar" kommt der Infinitiv „laschevet".'},
+  {s:'הִיא רוֹצָה לִשְׁתּוֹת מַיִם.',c:true,f:'✅ אַחֲרֵי "רוֹצָה" בָּא שֵׁם הַפּוֹעַל "לִשְׁתּוֹת".<br>Nach „rotza" kommt der Infinitiv „lischtot".'},
+  {s:'אֲנַחְנוּ צְרִיכִים לָלֶכֶת.',c:true,f:'✅ אַחֲרֵי "צְרִיכִים" בָּא שֵׁם הַפּוֹעַל "לָלֶכֶת".<br>Nach „tzrikhim" kommt der Infinitiv „lalekhet".'},
+  {s:'אָסוּר לְדַבֵּר בַּכִּיתָּה.',c:true,f:'✅ אַחֲרֵי "אָסוּר" בָּא שֵׁם הַפּוֹעַל "לְדַבֵּר".<br>Nach „assur" kommt der Infinitiv „ledaber".'},
+  {s:'הוּא יָכוֹל לָבוֹא מָחָר.',c:true,f:'✅ אַחֲרֵי "יָכוֹל" בָּא שֵׁם הַפּוֹעַל "לָבוֹא".<br>Nach „jakhol" kommt der Infinitiv „lavo".'},
+  {s:'אֲנִי מוּכָנָה לְנַסּוֹת.',c:true,f:'✅ אַחֲרֵי "מוּכָנָה" בָּא שֵׁם הַפּוֹעַל "לְנַסּוֹת".<br>Nach „mukhana" kommt der Infinitiv „lenassot".'},
+  {s:'מוּתָּר לָשִׁיר כָּאן.',c:true,f:'✅ אַחֲרֵי "מוּתָּר" בָּא שֵׁם הַפּוֹעַל "לָשִׁיר".<br>Nach „mutar" kommt der Infinitiv „laschir".'},
+  {s:'הֵם חַיָּבִים לִקְרוֹא אֶת הַסֵּפֶר.',c:true,f:'✅ אַחֲרֵי "חַיָּבִים" בָּא שֵׁם הַפּוֹעַל "לִקְרוֹא".<br>Nach „khayavim" kommt der Infinitiv „likro".'},
+  {s:'אַתָּה יָכוֹל לִכְתּוֹב.',c:true,f:'✅ אַחֲרֵי "יָכוֹל" בָּא שֵׁם הַפּוֹעַל "לִכְתּוֹב".<br>Nach „jakhol" kommt der Infinitiv „likhtov".'},
+  {s:'אֲנִי רוֹצֶה לָנוּחַ.',c:true,f:'✅ אַחֲרֵי "רוֹצֶה" בָּא שֵׁם הַפּוֹעַל "לָנוּחַ".<br>Nach „rotze" kommt der Infinitiv „lanuach".'},
+  {s:'הִיא צְרִיכָה לִישׁוֹן.',c:true,f:'✅ אַחֲרֵי "צְרִיכָה" בָּא שֵׁם הַפּוֹעַל "לִישׁוֹן".<br>Nach „tzrikha" kommt der Infinitiv „lischon".'},
+  {s:'אֶפְשָׁר לָצֵאת?',c:true,f:'✅ אַחֲרֵי "אֶפְשָׁר" בָּא שֵׁם הַפּוֹעַל "לָצֵאת".<br>Nach „efschar" kommt der Infinitiv „latzet".'},
+  {s:'אָסוּר לָרוּץ כָּאן.',c:true,f:'✅ אַחֲרֵי "אָסוּר" בָּא שֵׁם הַפּוֹעַל "לָרוּץ".<br>Nach „assur" kommt der Infinitiv „larutz".'},
+  // 10 incorrect
+  {s:'אֲנִי רוֹצָה אוֹכֶלֶת.',c:false,f:'❌ אַחֲרֵי "רוֹצָה" צָרִיךְ שֵׁם הַפּוֹעַל:<br>אֲנִי רוֹצָה <b>לֶאֱכוֹל</b> ✔️ (לֹא: אוֹכֶלֶת ✖️)<br>Nach „rotza" muss der Infinitiv kommen:<br>ani rotza <b>leekhol</b> ✔️ (nicht: okhelet ✖️)'},
+  {s:'הִיא צְרִיכָה הוֹלֶכֶת לַבַּיִת.',c:false,f:'❌ אַחֲרֵי "צְרִיכָה" צָרִיךְ שֵׁם הַפּוֹעַל:<br>הִיא צְרִיכָה <b>לָלֶכֶת</b> לַבַּיִת ✔️ (לֹא: הוֹלֶכֶת ✖️)<br>Nach „tzrikha" muss der Infinitiv kommen:<br>hi tzrikha <b>lalekhet</b> ✔️ (nicht: holekhet ✖️)'},
+  {s:'הוּא חַיָּב יוֹשֵׁב כָּאן.',c:false,f:'❌ אַחֲרֵי "חַיָּב" צָרִיךְ שֵׁם הַפּוֹעַל:<br>הוּא חַיָּב <b>לָשֶׁבֶת</b> כָּאן ✔️ (לֹא: יוֹשֵׁב ✖️)<br>Nach „khayav" muss der Infinitiv kommen:<br>hu khayav <b>laschevet</b> ✔️ (nicht: joschev ✖️)'},
+  {s:'אֲנִי יְכוֹלָה כּוֹתֶבֶת.',c:false,f:'❌ אַחֲרֵי "יְכוֹלָה" צָרִיךְ שֵׁם הַפּוֹעַל:<br>אֲנִי יְכוֹלָה <b>לִכְתּוֹב</b> ✔️ (לֹא: כּוֹתֶבֶת ✖️)<br>Nach „jekhola" muss der Infinitiv kommen:<br>ani jekhola <b>likhtov</b> ✔️ (nicht: kotevet ✖️)'},
+  {s:'הוּא רוֹצֶה שׁוֹתֶה מַיִם.',c:false,f:'❌ אַחֲרֵי "רוֹצֶה" צָרִיךְ שֵׁם הַפּוֹעַל:<br>הוּא רוֹצֶה <b>לִשְׁתּוֹת</b> מַיִם ✔️ (לֹא: שׁוֹתֶה ✖️)<br>Nach „rotze" muss der Infinitiv kommen:<br>hu rotze <b>lischtot</b> ✔️ (nicht: schote ✖️)'},
+  {s:'אָסוּר מְדַבְּרִים בַּכִּיתָּה.',c:false,f:'❌ אַחֲרֵי "אָסוּר" צָרִיךְ שֵׁם הַפּוֹעַל:<br>אָסוּר <b>לְדַבֵּר</b> בַּכִּיתָּה ✔️ (לֹא: מְדַבְּרִים ✖️)<br>Nach „assur" muss der Infinitiv kommen:<br>assur <b>ledaber</b> ✔️ (nicht: medabrim ✖️)'},
+  {s:'הֵם צְרִיכִים קוֹרְאִים אֶת הַסֵּפֶר.',c:false,f:'❌ אַחֲרֵי "צְרִיכִים" צָרִיךְ שֵׁם הַפּוֹעַל:<br>הֵם צְרִיכִים <b>לִקְרוֹא</b> אֶת הַסֵּפֶר ✔️ (לֹא: קוֹרְאִים ✖️)<br>Nach „tzrikhim" muss der Infinitiv kommen:<br>hem tzrikhim <b>likro</b> ✔️ (nicht: korim ✖️)'},
+  {s:'מוּתָּר יוֹשְׁבִים כָּאן.',c:false,f:'❌ אַחֲרֵי "מוּתָּר" צָרִיךְ שֵׁם הַפּוֹעַל:<br>מוּתָּר <b>לָשֶׁבֶת</b> כָּאן ✔️ (לֹא: יוֹשְׁבִים ✖️)<br>Nach „mutar" muss der Infinitiv kommen:<br>mutar <b>laschevet</b> ✔️ (nicht: joschvim ✖️)'},
+  {s:'הִיא מוּכָנָה עוֹזֶרֶת.',c:false,f:'❌ אַחֲרֵי "מוּכָנָה" צָרִיךְ שֵׁם הַפּוֹעַל:<br>הִיא מוּכָנָה <b>לַעֲזוֹר</b> ✔️ (לֹא: עוֹזֶרֶת ✖️)<br>Nach „mukhana" muss der Infinitiv kommen:<br>hi mukhana <b>laazor</b> ✔️ (nicht: ozeret ✖️)'},
+  {s:'הוּא יָכוֹל בָּא מָחָר.',c:false,f:'❌ אַחֲרֵי "יָכוֹל" צָרִיךְ שֵׁם הַפּוֹעַל:<br>הוּא יָכוֹל <b>לָבוֹא</b> מָחָר ✔️ (לֹא: בָּא ✖️)<br>Nach „jakhol" muss der Infinitiv kommen:<br>hu jakhol <b>lavo</b> ✔️ (nicht: ba ✖️)'}
+];
+
+let qs=[],ci=0,sc=0;
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function goQuiz(){
+  qs=shuf([...QB]).slice(0,QN);
+  ci=0;sc=0;
+  show('quizScreen');showQ();
+}
+
+function showQ(){
+  const q=qs[ci];
+  document.getElementById('qProg').textContent=(ci+1)+' / '+qs.length;
+  document.getElementById('qSent').textContent=q.s;
+  document.getElementById('qPrompt').innerHTML='הַאִם הַמִּשְׁפָּט הַזֶּה נָכוֹן?<br><span style="direction:ltr;display:inline-block;font-size:0.8rem;color:#888;">Ist dieser Satz richtig?</span>';
+  const fb=document.getElementById('fb');
+  fb.className='fb';fb.innerHTML='';
+  document.getElementById('btnY').disabled=false;
+  document.getElementById('btnN').disabled=false;
+  document.getElementById('btnY').className='ans-btn';
+  document.getElementById('btnN').className='ans-btn';
+  document.getElementById('nxtBtn').style.display='none';
+}
+
+function ans(userSaid){
+  const q=qs[ci],right=(userSaid===q.c);
+  const fb=document.getElementById('fb'),bY=document.getElementById('btnY'),bN=document.getElementById('btnN');
+  bY.disabled=true;bN.disabled=true;
+  if(right){
+    sc++;fb.className='fb has-content cfb';
+    if(userSaid)bY.className='ans-btn correct';else bN.className='ans-btn correct';
+  }else{
+    fb.className='fb has-content wfb';
+    if(userSaid)bY.className='ans-btn wrong';else bN.className='ans-btn wrong';
+    if(q.c)bY.className='ans-btn correct';else bN.className='ans-btn correct';
+  }
+  fb.innerHTML=q.f;
+  document.getElementById('nxtBtn').style.display='block';
+}
+
+function nxt(){ci++;if(ci>=qs.length)showRes();else showQ();}
+
+function showRes(){
+  show('resScreen');
+  document.getElementById('scDisp').textContent=sc+' / '+qs.length;
+  const p=sc/qs.length;
+  let m='';
+  if(p===1)m='מְצוּיָן! הֵבַנְתָּ הַכֹּל!\nAusgezeichnet! Du hast alles verstanden!';
+  else if(p>=0.8)m='כִּמְעַט מוּשְׁלָם! נַסֶּה שׁוּב.\nFast perfekt! Versuch es nochmal.';
+  else if(p>=0.5)m='לֹא רַע — נַסֶּה שׁוּב.\nNicht schlecht — versuch es nochmal.';
+  else m='לֹא נוֹרָא — נַסֶּה שׁוּב.\nMacht nichts — versuch es nochmal.';
+  document.getElementById('scMsg').textContent=m;
+}
+</script>
+</body>
+</html>

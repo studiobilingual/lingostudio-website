@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>שיעור 6 — משחק 6: תרגיל סיכום</title>
+<style>
+:root{--bg-page:#f0f2f5;--bg-card:#ffffff;--primary:#1a237e;--primary-hover:#283593;--primary-light:#e8eaf6;--correct:#2e7d32;--correct-bg:#e8f5e9;--wrong:#c62828;--wrong-bg:#ffebee;--text-main:#1a1a2e;--text-muted:#6b7280;--border:#e2e8f0;--ans-blue:#1e88e5;--ans-red:#e53935;--ans-yellow:#f9a825;--ans-green:#43a047;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;}
+.topbar-title{font-weight:900;font-size:1.1rem;color:var(--primary);}
+.topbar-sub{font-size:0.75rem;color:var(--text-muted);}
+.main{max-width:860px;margin:0 auto;padding:28px 16px 80px;}
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;gap:12px;}
+.instr-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem;}
+.instr-en{font-weight:400;color:#795548;font-size:0.82rem;margin-top:2px;}
+.progress-wrap{margin-bottom:18px;}
+.progress-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:7px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width 0.4s ease;}
+.prog-dots{display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.prog-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--border);background:#fff;color:var(--text-muted);font-size:0.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done{background:var(--primary);border-color:var(--primary);color:#fff;}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:18px;}
+.subject-badge{background:var(--primary);color:#fff;font-weight:900;font-size:0.95rem;padding:5px 20px;border-radius:999px;display:inline-block;margin-bottom:14px;}
+.q-subject{display:inline-block;background:#e8eaf6;color:var(--primary);font-weight:900;font-size:1.1rem;padding:6px 18px;border-radius:10px;margin-bottom:12px;border:2px solid #c5cae9;}
+.q-subject-label{font-size:0.75rem;color:var(--text-muted);font-weight:700;display:block;margin-bottom:4px;}
+.sentence-text{font-size:1.55rem;font-weight:700;line-height:1.6;color:var(--text-main);margin-bottom:6px;direction:rtl;}
+.sentence-en{font-size:0.95rem;color:var(--text-muted);}
+.answers-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;}
+.answer-btn{padding:16px 14px;border-radius:14px;border:none;font-size:1.2rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;min-height:66px;text-align:center;color:#fff;touch-action:manipulation;line-height:1.3;direction:rtl;}
+.answer-btn:nth-child(1){background:var(--ans-blue);}
+.answer-btn:nth-child(2){background:var(--ans-red);}
+.answer-btn:nth-child(3){background:var(--ans-yellow);}
+.answer-btn:nth-child(4){background:var(--ans-green);}
+.answer-btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.08);}
+.answer-btn.correct{background:#2e7d32!important;transform:scale(1.03);}
+.answer-btn.wrong{background:#c62828!important;animation:shake 0.4s ease;}
+.answer-btn[disabled]{cursor:not-allowed;opacity:0.75;}
+.feedback{min-height:34px;font-size:1rem;font-weight:700;padding:10px 18px;border-radius:10px;text-align:center;margin-bottom:14px;direction:rtl;}
+.feedback.correct{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.hidden{visibility:hidden;}
+.actions{display:flex;gap:12px;justify-content:center;}
+.btn-next{background:#2e7d32;color:#fff;padding:13px 36px;border-radius:12px;border:none;font-size:1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;display:none;}
+.btn-next:hover{background:#1b5e20;transform:translateY(-2px);}
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.visible{display:block;}
+.score-circle{width:140px;height:140px;border-radius:50%;background:var(--primary);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 6px 24px rgba(26,35,126,0.3);}
+.score-pct{font-size:2.6rem;font-weight:900;line-height:1;}
+.score-label-sm{font-size:0.85rem;opacity:0.85;}
+.score-table{width:100%;border-radius:16px;border:1px solid var(--border);border-collapse:collapse;margin:20px 0;}
+.score-table th{background:var(--primary-light);color:var(--primary);font-weight:800;padding:12px 16px;text-align:right;font-size:0.88rem;}
+.score-table td{padding:11px 16px;border-bottom:1px solid var(--border);font-size:0.88rem;direction:rtl;}
+.score-table tr:last-child td{border-bottom:none;}
+.mark-correct{color:var(--correct);font-weight:900;}
+.mark-wrong{color:var(--wrong);font-weight:900;}
+.btn-secondary{background:#fff;color:var(--text-muted);border:1px solid var(--border);padding:13px 24px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;margin-top:14px;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+@media(max-width:640px){.main{padding:16px 12px 60px;}.sentence-text{font-size:1.25rem;}.answer-btn{font-size:1rem;min-height:60px;}}
+@media(max-width:480px){.answers-grid{grid-template-columns:1fr;}.prog-dots{display:none;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">ע</div>
+  <div>
+    <div class="topbar-title">⚡ שיעור 6 — משחק 6: תרגיל סיכום</div>
+    <div class="topbar-sub">Final Challenge — Subject-Verb Agreement • מה התשובה הנכונה?</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+  <div class="instructions">
+    <span class="instr-icon">💡</span>
+    <div>
+      <div class="instr-he">בחר את הנושא הנכון. שים לב: האם מדברים <strong>אל</strong> אנשים (אתה/אתם/אתן) או <strong>על</strong> אנשים (הוא/הם/הן)?</div>
+      <div class="instr-en">Choose the correct subject. Key: are we speaking TO people (2nd person) or ABOUT people (3rd person)?</div>
+    </div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span id="progressText">שאלה 1 מתוך 14</span><span id="scoreText">ניקוד: 0</span></div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+    <div class="prog-dots" id="progDots"></div>
+  </div>
+  <div class="card">
+    <div class="subject-badge" id="badge">בחר | Choose</div>
+    <div class="q-subject-label" id="qLabel">המשפט | The sentence:</div>
+    <div class="q-subject" id="qSubject"></div>
+    <div class="sentence-text" id="sentText"></div>
+    <div class="sentence-en" id="sentEn"></div>
+    <div class="answers-grid" id="answersGrid"></div>
+  </div>
+  <div class="feedback hidden" id="feedback"></div>
+  <div class="actions">
+    <button class="btn-next" id="btnNext" onclick="nextQ()">הַבָּא ← | Next</button>
+  </div>
+</div>
+
+<div class="score-screen" id="scoreScreen">
+  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-label-sm">ציון | Score</div></div>
+  <h2 id="scoreTitle" style="font-size:1.4rem;margin-bottom:20px;color:var(--text-main);"></h2>
+  <table class="score-table"><thead><tr><th>משפט | Sentence</th><th>תשובתך | Your Answer</th><th>✓/✗</th></tr></thead><tbody id="scoreBody"></tbody></table>
+  <button class="btn-secondary" onclick="restart()">🔄 שַׂחֵק שׁוּב | Play Again</button>
+</div>
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+/*
+  FIXES APPLIED (inspector report):
+  ש1  — subject ו-correct תוקנו: subject="קוֹרְאִים סֵפֶר", sent="מִי ___ ?", correct="הַיְּלָדִים"
+  ש4  — subject הוסתר; sent מכיל את הפער, correct=הַמַּזְכִּירָה
+  ש5  — subject הוסתר; sent מכיל את הפער, correct=תָּמָר, דִּינָה וְשָׂרָה
+  ש6  — "אַתֶּן" הוסר מתוך המשפט כך שהתשובה לא מופיעה בשאלה
+  ש7  — subject הוסתר; sent מכיל את הפער, correct=הַמּוֹרָה
+  ש8  — subject הוסתר; sent מכיל את הפער, correct=אַתֶּם
+  ש9  — subject תוקן ל-"דָּן", sent מסביר "מי לומד?"
+  ש11 — correct תוקן מ-אַתֶּם ל-הֵם (גוף שלישי זכר רבים)
+*/
+
+const raw = [
+
+  // ש1 — FIXED: was subject=הַיֶּלֶד + correct=קוֹרְאִים (מוטעה). Now: sentence is the cue, choose the matching subject.
+  {
+    label: 'מי קוֹרֵא?',
+    hint: 'הנושא | The subject',
+    sent: '___ קוֹרֵא סֵפֶר.',
+    en: 'Who reads (m. sg.) a book?',
+    correct: 'הַיֶּלֶד',
+    wrong: ['הַיְּלָדִים', 'הַיַּלְדָּה', 'הַיְּלָדוֹת']
+    // correct: זכר יחיד → קוֹרֵא ✓
+  },
+
+  // ש2 — OK (unchanged)
+  {
+    label: 'מי קוֹרְאִים?',
+    hint: 'הנושא | The subject',
+    sent: '___ קוֹרְאִים סֵפֶר.',
+    en: 'Who reads (m. pl.) a book?',
+    correct: 'הַיְּלָדִים',
+    wrong: ['הַיֶּלֶד', 'הַיַּלְדָּה', 'הַיְּלָדוֹת']
+  },
+
+  // ש3 — OK (unchanged)
+  {
+    label: 'מי בָּאִים?',
+    hint: 'הנושא | The subject',
+    sent: 'מֵאֵיפֹה ___ בָּאִים?',
+    en: 'Where do they (m. pl.) come from?',
+    correct: 'הֵם',
+    wrong: ['הִיא', 'הֵן', 'הוּא']
+  },
+
+  // ש4 — FIXED: subject was same as correct. Now subject is hidden; students choose who does the work.
+  {
+    label: 'מי עוֹשָׂה?',
+    hint: 'הנושא | The subject',
+    sent: '___ עוֹשָׂה אֶת הָעֲבוֹדָה.',
+    en: 'Who does the work? (f. sg.)',
+    correct: 'הַמַּזְכִּירָה',
+    wrong: ['הַמַּזְכִּירוֹת', 'הַמְּנַהֵל', 'הַמַּזְכִּירִים']
+  },
+
+  // ש5 — FIXED: subject was same as correct. Now students choose who studies.
+  {
+    label: 'מי לוֹמְדוֹת?',
+    hint: 'הנושא | The subject',
+    sent: '___ לוֹמְדוֹת עִם הֶחָבֵר הַזֶּה.',
+    en: 'Who (f. pl.) studies with this friend?',
+    correct: 'תָּמָר, דִּינָה וְשָׂרָה',
+    wrong: ['דָּן', 'הוּא', 'מֹשֶׁה וְדָוִד']
+  },
+
+  // ש6 — הֵן/אַתֶּן שתיהן נכונות בהווה → פתרון: הוסף כתובת ישירה לפי הקשר
+  // "את ורות, לְאָן אַתֶּן הוֹלְכוֹת?" — ההקשר מחייב גוף שני (אני מדבר אליהן)
+  {
+    label: 'גוף שני נקבה רבים',
+    hint: 'מדבר אליהן | Speaking TO them',
+    sent: 'שָׂרָה, תָּמָר — לְאָן ___ הוֹלְכוֹת?',
+    en: 'Sara, Tamar — where are ___ going? (I am asking them directly → 2nd person f. pl.)',
+    correct: 'אַתֶּן',
+    wrong: ['הֵן', 'אַתֶּם', 'הֵם']
+    // הֵן שגוי כאן: הדובר פונה ישירות לשתיים → חייב גוף שני (אַתֶּן)
+    // הכינויים הֵם/אַתֶּם שגויים בגלל מין (זכר)
+  },
+
+  // ש7 — FIXED: subject was same as correct. Now students choose who works at home.
+  {
+    label: 'מי עוֹבֶדֶת?',
+    hint: 'הנושא | The subject',
+    sent: '___ עוֹבֶדֶת בַּבַּיִת.',
+    en: 'Who (f. sg.) works at home?',
+    correct: 'הַמּוֹרָה',
+    wrong: ['הַמּוֹרֶה', 'הַמּוֹרִים', 'הַמּוֹרוֹת']
+  },
+
+  // ש8 — הֵם/אַתֶּם שניהם נכונים דקדוקית → פתרון: הוסף שם פרטי שמגדיר גוף שלישי, ואז אַתֶּם שגוי
+  // ← חלופה: שנה את המשפט להקשר של שאלה ישירה (גוף שני), כך הֵם שגוי
+  {
+    label: 'גוף שני זכר רבים',
+    hint: 'מדבר אליהם | Speaking TO them',
+    sent: 'דָּן וּמֹשֶׁה, ___ הוֹלְכִים אֶל בֵּית הַמָּלוֹן?',
+    en: 'Dan and Moshe, are ___ going to the hotel? (Asking them directly → 2nd person m. pl.)',
+    correct: 'אַתֶּם',
+    wrong: ['הֵם', 'אַתֶּן', 'הִיא']
+    // הֵם שגוי: הדובר פונה ישירות לדָּן ומֹשֶׁה → חייב גוף שני (אַתֶּם)
+    // הכינויים אַתֶּן/הִיא שגויים בגלל מין (נקבה)
+  },
+
+  // ש9 — FIXED: subject was "דִּינָה" (contradicted the answer "דָּן"). Corrected subject to match verb.
+  {
+    label: 'מי לוֹמֵד?',
+    hint: 'הנושא | The subject',
+    sent: 'אַחֲרֵי הַשִּׁיעוּר ___ לוֹמֵד בַּבַּיִת.',
+    en: 'After the lesson, who (m. sg.) studies at home?',
+    correct: 'דָּן',
+    wrong: ['דִּינָה וְתָמָר', 'דִּינָה', 'דָּן וּמֹשֶׁה']
+  },
+
+  // ש10 — OK (unchanged)
+  {
+    label: 'מי הוֹלֶכֶת?',
+    hint: 'הנושא | The subject',
+    sent: 'אַחֲרֵי הָעֲבוֹדָה ___ הוֹלֶכֶת הַבַּיְתָה.',
+    en: 'After work, who (f. sg.) goes home?',
+    correct: 'הִיא',
+    wrong: ['הֵן', 'אַתָּה', 'הֵם']
+  },
+
+  // ש11 — הֵם/אַתֶּם שניהם נכונים דקדוקית בהווה → פתרון: הוסף שם פרטי בהקשר (גוף שלישי)
+  // "דָּן וּמֹשֶׁה" = מדברים עליהם, לא אליהם → חייב הֵם
+  {
+    label: 'גוף שלישי זכר רבים',
+    hint: 'מדבר עליהם | Speaking ABOUT them',
+    sent: 'דָּן וּמֹשֶׁה — מָה ___ עוֹשִׂים בָּעֶרֶב?',
+    en: 'Dan and Moshe — what do ___ do in the evening? (Talking ABOUT them → 3rd person m. pl.)',
+    correct: 'הֵם',
+    wrong: ['אַתֶּם', 'דִּינָה', 'הִיא']
+    // אַתֶּם שגוי: "דָּן וּמֹשֶׁה" = גוף שלישי, לא שני
+    // הבחנה: מדברים עליהם (הֵם) ≠ מדברים אליהם (אַתֶּם)
+  },
+
+  // ש12 — OK (unchanged)
+  {
+    label: 'ספירה — זכר',
+    hint: 'המספר קובע | Number determines form',
+    sent: 'שְׁלוֹשָׁה ___ לוֹמְדִים.',
+    en: 'Three ___ (m.) students are learning.',
+    correct: 'חֲבֵרִים',
+    wrong: ['חֲבֵרוֹת', 'חָבֵר', 'חֲבֵרָה']
+  },
+
+  // ש13 — OK (unchanged)
+  {
+    label: 'ספירה — נקבה',
+    hint: 'המספר קובע | Number determines form',
+    sent: 'אַרְבַּע ___ קוֹרְאוֹת.',
+    en: 'Four ___ (f.) are reading.',
+    correct: 'תַּלְמִידוֹת',
+    wrong: ['תַּלְמִידִים', 'תַּלְמִיד', 'תַּלְמִידָה']
+  },
+
+  // ש14 — OK (unchanged)
+  {
+    label: 'שעות ביום',
+    hint: 'כמה? | How many?',
+    sent: 'חַנָּה עוֹבֶדֶת ___ בְּיוֹם.',
+    en: 'Hanna works ___ a day.',
+    correct: 'שֵׁשׁ שָׁעוֹת',
+    wrong: ['שִׁשָּׁה שָׁעוֹת', 'שֵׁשׁ שָׁעִים', 'שִׁשָּׁה שָׁעִים']
+  }
+];
+
+let qs = [], cur = 0, score = 0, results = [], answered = false;
+const sh = a => [...a].sort(() => Math.random() - 0.5);
+
+function build() {
+  qs = sh(raw).map(item => {
+    const opts = sh([item.correct, ...item.wrong]);
+    return { ...item, opts, ci: opts.indexOf(item.correct) };
+  });
+}
+
+function initDots() {
+  const d = document.getElementById('progDots');
+  d.innerHTML = '';
+  qs.forEach((_, i) => {
+    const el = document.createElement('div');
+    el.className = 'prog-dot' + (i === 0 ? ' active' : '');
+    el.textContent = i + 1;
+    el.id = 'qd' + i;
+    d.appendChild(el);
+  });
+}
+
+function upProg() {
+  document.getElementById('progressBar').style.width = (cur / qs.length * 100) + '%';
+  document.getElementById('progressText').textContent = `שאלה ${cur + 1} מתוך ${qs.length} | Question ${cur + 1} of ${qs.length}`;
+  document.getElementById('scoreText').textContent = `ניקוד: ${score}`;
+  qs.forEach((_, i) => {
+    const el = document.getElementById('qd' + i);
+    if (el) el.className = 'prog-dot' + (i < cur ? ' done' : i === cur ? ' active' : '');
+  });
+}
+
+function render() {
+  answered = false;
+  hideFb();
+  document.getElementById('btnNext').style.display = 'none';
+  const q = qs[cur];
+  document.getElementById('badge').textContent = `שאלה ${cur + 1} | Question ${cur + 1}`;
+  document.getElementById('qLabel').textContent = q.hint;
+  document.getElementById('qSubject').textContent = q.label;
+  document.getElementById('sentText').textContent = q.sent;
+  document.getElementById('sentEn').textContent = q.en;
+  const g = document.getElementById('answersGrid');
+  g.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = 'answer-btn';
+    b.textContent = o;
+    b.onclick = () => onAns(b, i, q);
+    g.appendChild(b);
+  });
+  upProg();
+}
+
+function onAns(btn, idx, q) {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.answer-btn').forEach(b => b.disabled = true);
+  const ok = idx === q.ci;
+  btn.classList.add(ok ? 'correct' : 'wrong');
+  if (!ok) document.querySelectorAll('.answer-btn')[q.ci].classList.add('correct');
+  if (ok) score++;
+  showFb(ok, q.correct);
+  results.push({ question: q.sent, userAnswer: q.opts[idx], correct: q.correct, isCorrect: ok });
+  setTimeout(() => { document.getElementById('btnNext').style.display = 'inline-flex'; }, 700);
+}
+
+function nextQ() {
+  cur++;
+  if (cur >= qs.length) showScore();
+  else render();
+}
+
+function showFb(ok, c) {
+  const f = document.getElementById('feedback');
+  f.className = 'feedback ' + (ok ? 'correct' : 'wrong');
+  f.textContent = ok ? '✅ מְצֻיָּן! Correct!' : '❌ לֹא נָכוֹן | התשובה הנכונה: ' + c;
+}
+
+function hideFb() {
+  const f = document.getElementById('feedback');
+  f.className = 'feedback hidden';
+  f.textContent = '';
+}
+
+function showScore() {
+  document.getElementById('gameArea').style.display = 'none';
+  const ss = document.getElementById('scoreScreen');
+  ss.className = 'score-screen visible';
+  const p = Math.round(score / qs.length * 100);
+  document.getElementById('scorePct').textContent = p + '%';
+  document.getElementById('scoreTitle').textContent =
+    p >= 80 ? '🏆 כָּל הַכָּבוֹד! Excellent!' :
+    p >= 60 ? '👍 יָפֶה מְאוֹד! Well done!' : '💪 נַסֵּה שׁוּב! Try again!';
+  const tb = document.getElementById('scoreBody');
+  tb.innerHTML = '';
+  results.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${r.question}</td><td>${r.userAnswer}</td><td class="${r.isCorrect ? 'mark-correct' : 'mark-wrong'}">${r.isCorrect ? '✓' : '✗'}</td>`;
+    tb.appendChild(tr);
+  });
+  if (p >= 60) triggerConfetti();
+}
+
+function triggerConfetti() {
+  const cols = ['#1a237e', '#5c6bc0', '#1e88e5', '#f9a825', '#43a047', '#e53935'];
+  const c = document.getElementById('confetti');
+  c.innerHTML = '';
+  for (let i = 0; i < 85; i++) {
+    const el = document.createElement('div');
+    const s = Math.random() * 10 + 6;
+    el.style.cssText = `position:absolute;width:${s}px;height:${s}px;background:${cols[Math.floor(Math.random() * cols.length)]};border-radius:${Math.random() > .5 ? '50%' : '2px'};left:${Math.random() * 100}%;top:-20px;animation:confetti-fall ${2 + Math.random() * 3}s ease-in ${Math.random() * 1.5}s forwards;`;
+    c.appendChild(el);
+  }
+  setTimeout(() => { c.innerHTML = ''; }, 6000);
+}
+
+function restart() {
+  cur = 0; score = 0; results = []; answered = false;
+  document.getElementById('gameArea').style.display = 'block';
+  document.getElementById('scoreScreen').className = 'score-screen';
+  document.getElementById('confetti').innerHTML = '';
+  build(); initDots(); render();
+}
+
+// iframe auto-height for Google Sites
+(function () {
+  function sendHeight() {
+    const h = document.documentElement.scrollHeight;
+    window.parent.postMessage({ frameHeight: h }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  new MutationObserver(sendHeight).observe(document.body, {
+    childList: true, subtree: true, attributes: true
+  });
+})();
+
+build(); initDots(); render();
+</script>
+</body>
+</html>

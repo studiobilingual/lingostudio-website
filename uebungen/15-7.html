@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מַסָּע בְּאֶרֶץ יִשְׂרָאֵל · A Journey in Israel</title>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:       #B8860B;
+  --gold-lt:    #F0C040;
+  --gold-pale:  #FFFBEE;
+  --navy:       #0D1B36;
+  --navy-soft:  #1E3A6E;
+  --cream:      #F9F6EF;
+  --stone:      #7A6A50;
+  --stone-lt:   #C8BBA0;
+  --white:      #FFFFFF;
+  --text:       #1A1208;
+
+  /* VERB colour – vivid sky blue */
+  --verb:       #0077CC;
+  --verb-bg:    #E6F3FF;
+  --verb-bd:    #99CEFF;
+
+  /* PREPOSITION colour – warm red */
+  --prep:       #CC2200;
+  --prep-bg:    #FFF0EE;
+  --prep-bd:    #FFBBAA;
+
+  /* English hint */
+  --en:         #1A4A8A;
+  --en-bg:      #EEF4FF;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ══════════════════════════════════════
+   LEGEND KEY  (always visible at top)
+══════════════════════════════════════ */
+.legend-bar {
+  background: var(--navy);
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--gold);
+}
+.legend-item {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 12.5px; color: rgba(255,255,255,0.85);
+}
+.legend-swatch {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif Hebrew', serif;
+  font-size: 15px; font-weight: 700;
+  padding: 2px 10px; border-radius: 5px;
+}
+.swatch-v { background: var(--verb-bg); color: var(--verb); border: 1.5px solid var(--verb-bd); }
+.swatch-p { background: var(--prep-bg); color: var(--prep); border: 1.5px solid var(--prep-bd); }
+.legend-label { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 1px; }
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero {
+  background: var(--navy);
+  padding: 44px 24px 58px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(184,134,11,.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 100%, rgba(184,134,11,.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(240,192,64,.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.hero-rule { position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-lt), transparent); }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid rgba(240,192,64,.35);
+  background: rgba(240,192,64,.10);
+  color: var(--gold-lt);
+  font-size: 11px; letter-spacing: 3px; font-weight: 500;
+  padding: 5px 16px; border-radius: 40px;
+  margin-bottom: 16px; position: relative;
+  animation: fadeDown .5s ease both;
+}
+.hero h1 {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-size: clamp(28px, 7vw, 60px);
+  font-weight: 900; color: #fff;
+  line-height: 1.05; position: relative;
+  animation: fadeDown .6s .1s ease both;
+}
+.hero h1 em { color: var(--gold-lt); font-style: normal; }
+.hero-en {
+  font-size: clamp(13px, 2.5vw, 19px);
+  color: rgba(255,255,255,.5); letter-spacing: 1.5px;
+  margin-top: 8px; font-weight: 300; position: relative;
+  animation: fadeDown .6s .2s ease both;
+}
+
+/* ══════════════════════════════════════
+   ROUTE BAR
+══════════════════════════════════════ */
+.routebar {
+  background: var(--navy-soft);
+  overflow-x: auto; scrollbar-width: none; padding: 0 20px;
+}
+.routebar::-webkit-scrollbar { display: none; }
+.rb-inner {
+  display: flex; align-items: center; gap: 0;
+  min-width: max-content; max-width: 900px;
+  margin: 0 auto; padding: 12px 0;
+}
+.rb-stop { display: flex; align-items: center; }
+.rb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-lt); flex-shrink: 0; }
+.rb-name { font-size: 12px; color: rgba(255,255,255,.75); padding: 0 10px; white-space: nowrap; font-weight: 500; }
+.rb-arr { color: var(--gold-lt); font-size: 11px; opacity: .5; }
+
+/* ══════════════════════════════════════
+   MAIN
+══════════════════════════════════════ */
+.main { max-width: 820px; margin: 0 auto; padding: 36px 20px 72px; }
+
+.section-head {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 26px;
+}
+.section-head::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--stone-lt), transparent);
+}
+.section-head span {
+  font-size: 10px; letter-spacing: 3px; color: var(--stone);
+  font-weight: 500; white-space: nowrap;
+}
+
+/* ══════════════════════════════════════
+   TIMELINE
+══════════════════════════════════════ */
+.timeline { display: flex; flex-direction: column; position: relative; }
+.timeline::before {
+  content: ''; position: absolute;
+  top: 24px; bottom: 24px; right: 17px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--stone-lt) 50%, var(--gold) 100%);
+  border-radius: 2px;
+}
+
+.stop { display: grid; grid-template-columns: 36px 1fr; gap: 0 18px; margin-bottom: 22px; }
+
+.pin-col { display: flex; flex-direction: column; align-items: center; padding-top: 8px; }
+.pin {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 2px solid var(--gold); background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0; position: relative; z-index: 1;
+  box-shadow: 0 0 0 4px var(--cream);
+}
+.pin-sm { width: 28px; height: 28px; font-size: 13px; border-color: var(--stone-lt); border-width: 1.5px; }
+
+/* ══════════════════════════════════════
+   CARD
+══════════════════════════════════════ */
+.card {
+  background: var(--white);
+  border: 1px solid var(--stone-lt);
+  border-radius: 14px; overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.card:hover { box-shadow: 0 8px 30px rgba(13,27,54,.10); transform: translateY(-2px); }
+
+.card-top {
+  padding: 13px 18px 10px;
+  border-bottom: 1px solid #F0EBE0;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.card-time { font-size: 10px; color: var(--gold); font-weight: 700; letter-spacing: 2.5px; margin-bottom: 3px; }
+.card-title-he {
+  font-family: 'Noto Serif Hebrew', serif;
+  font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1.2;
+}
+.card-title-en { font-size: 11.5px; color: var(--en); font-weight: 500; margin-top: 2px; }
+
+.tag {
+  display: inline-block; font-size: 10px; font-weight: 600;
+  padding: 3px 10px; border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+}
+.tag-n { background: #DDEEFF; color: #1A4A8A; }
+.tag-g { background: #DDF0DD; color: #1A5A1A; }
+.tag-j { background: #FFF0CC; color: #7A5000; }
+.tag-d { background: #FFE8DD; color: #7A2A10; }
+
+.card-body { padding: 14px 18px 16px; }
+
+/* ══════════════════════════════════════
+   SENTENCE BLOCK  ← the main feature
+══════════════════════════════════════ */
+.sentence-block {
+  background: var(--gold-pale);
+  border: 1px solid #E8D99A;
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  margin-bottom: 13px;
+}
+
+/* The Hebrew sentence line */
+.sentence-he {
+  font-family: 'Noto Serif Hebrew', serif;
+  font-size: 17px;
+  line-height: 2.0;
+  color: var(--text);
+  margin-bottom: 10px;
+  word-spacing: 3px;
+}
+
+/* VERB styling – inline span */
+.v {
+  color: var(--verb);
+  font-weight: 700;
+  font-size: 1.08em;
+  background: var(--verb-bg);
+  border-radius: 4px;
+  padding: 1px 4px;
+  border-bottom: 2px solid var(--verb);
+  white-space: nowrap;
+}
+
+/* PREPOSITION styling – inline span */
+.p {
+  color: var(--prep);
+  font-weight: 700;
+  font-size: 1.08em;
+  background: var(--prep-bg);
+  border-radius: 4px;
+  padding: 1px 4px;
+  border-bottom: 2px solid var(--prep);
+  white-space: nowrap;
+}
+
+/* English translation row */
+.sentence-en {
+  background: var(--en-bg);
+  border-radius: 7px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+  color: var(--en);
+  line-height: 1.6;
+  font-style: italic;
+  direction: ltr;
+  text-align: left;
+}
+.sentence-en::before { content: '🇬🇧  '; font-style: normal; }
+
+/* verb / prep inside English */
+.ve { color: var(--verb); font-weight: 700; font-style: normal; }
+.pe { color: var(--prep); font-weight: 700; font-style: normal; }
+
+/* ══════════════════════════════════════
+   GRAMMAR NOTE strip
+══════════════════════════════════════ */
+.grammar-note {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: #FFFAF0;
+  border: 1px solid #E8D9AA;
+  border-radius: 8px;
+  padding: 8px 11px;
+  margin-bottom: 13px;
+  font-size: 11.5px;
+  color: #5A4000;
+  line-height: 1.55;
+  direction: ltr;
+  text-align: left;
+}
+.grammar-note .gn-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+
+/* ══════════════════════════════════════
+   VIDEOS
+══════════════════════════════════════ */
+.vids-label {
+  font-size: 9.5px; letter-spacing: 2.5px; color: var(--stone);
+  font-weight: 600; margin-bottom: 7px;
+}
+.vids { display: flex; flex-direction: column; gap: 7px; }
+.vid {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  background: var(--cream);
+  border: 1px solid var(--stone-lt);
+  border-radius: 9px; padding: 9px 11px;
+  transition: background .15s, border-color .15s, transform .12s;
+}
+.vid:hover { background: #FFF7E0; border-color: var(--gold); transform: translateX(-3px); }
+.vid-yt {
+  width: 34px; height: 24px; border-radius: 5px;
+  background: #FF0000; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.vid-tri {
+  width: 0; height: 0; border-style: solid;
+  border-width: 5px 0 5px 11px;
+  border-color: transparent transparent transparent white;
+  margin-right: -2px;
+}
+.vid-info { flex: 1; min-width: 0; }
+.vid-title { font-size: 12.5px; font-weight: 600; color: var(--navy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vid-meta { font-size: 11px; color: var(--stone); margin-top: 1px; }
+.vid-badge {
+  font-size: 9px; font-weight: 700; letter-spacing: .5px;
+  padding: 2px 7px; border-radius: 10px; flex-shrink: 0;
+}
+.badge-en   { background: #DDEEFF; color: #1A4A8A; }
+.badge-subs { background: #FFF0CC; color: #7A5000; }
+.badge-anim { background: #F0FFE8; color: #1A6010; }
+
+/* ══════════════════════════════════════
+   SIMPLE STOP (lunch / dinner / sleep)
+══════════════════════════════════════ */
+.simple {
+  background: var(--white);
+  border: 1px dashed var(--stone-lt);
+  border-radius: 9px;
+  padding: 11px 15px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--stone);
+  margin-bottom: 22px;
+}
+.simple-time { font-size: 11px; font-weight: 700; color: var(--navy); }
+
+/* ══════════════════════════════════════
+   VOCAB GRID
+══════════════════════════════════════ */
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 9px;
+}
+.vocab-card {
+  background: var(--white);
+  border: 1px solid var(--stone-lt);
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+.vocab-he {
+  font-family: 'Noto Serif Hebrew', serif;
+  font-size: 18px; font-weight: 700;
+}
+.vocab-en { font-size: 11.5px; color: var(--en); margin-top: 3px; }
+.vocab-type {
+  font-size: 9px; font-weight: 700; letter-spacing: 1px;
+  padding: 1px 7px; border-radius: 10px;
+  display: inline-block; margin-top: 5px;
+}
+.vt-v { background: var(--verb-bg); color: var(--verb); }
+.vt-p { background: var(--prep-bg); color: var(--prep); }
+
+/* ══════════════════════════════════════
+   TIP BOX
+══════════════════════════════════════ */
+.tip {
+  background: var(--en-bg);
+  border: 1.5px solid #BBCFE8;
+  border-radius: 10px;
+  padding: 11px 15px;
+  display: flex; align-items: flex-start; gap: 9px;
+  margin-bottom: 28px;
+  direction: ltr; text-align: left;
+}
+.tip-icon { font-size: 17px; flex-shrink: 0; margin-top: 2px; }
+.tip-text { font-size: 12px; color: var(--en); line-height: 1.55; }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  background: var(--navy);
+  text-align: center;
+  padding: 18px 20px;
+  font-size: 11.5px;
+  color: rgba(255,255,255,.35);
+}
+footer span { color: var(--gold-lt); }
+
+/* ══════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════ */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 520px) {
+  .timeline::before { right: 13px; }
+  .stop { grid-template-columns: 28px 1fr; gap: 0 12px; }
+  .pin { width: 28px; height: 28px; font-size: 13px; }
+  .sentence-he { font-size: 15px; }
+  .legend-bar { gap: 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LEGEND (always on top) ═══ -->
+<div class="legend-bar">
+  <div class="legend-item">
+    <span class="legend-swatch swatch-v">הָלַכְנוּ</span>
+    <div>
+      <div>פֹּעַל · Verb</div>
+      <div class="legend-label">action word – what we did</div>
+    </div>
+  </div>
+  <div style="width:1px; height:32px; background:rgba(255,255,255,.15);"></div>
+  <div class="legend-item">
+    <span class="legend-swatch swatch-p">לְ / בְּ / מֵ</span>
+    <div>
+      <div>מִלַּת יַחַס · Preposition</div>
+      <div class="legend-label">connecting word – to / in / from</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-eyebrow">✦ &nbsp;יוֹם טִיּוּל לִימוּדִי&nbsp; ✦</div>
+  <h1>מַסָּע <em>בְּאֶרֶץ יִשְׂרָאֵל</em></h1>
+  <p class="hero-en">A Journey in the Land of Israel</p>
+  <div class="hero-rule"></div>
+</header>
+
+<!-- ═══ ROUTE BAR ═══ -->
+<nav class="routebar" aria-label="מסלול הטיול">
+  <div class="rb-inner">
+    <div class="rb-stop"><div class="rb-dot"></div><span class="rb-name">🏔️ הַר חֶרְמוֹן</span></div><span class="rb-arr">←</span>
+    <div class="rb-stop"><div class="rb-dot"></div><span class="rb-name">🕌 צְפַת</span></div><span class="rb-arr">←</span>
+    <div class="rb-stop"><div class="rb-dot"></div><span class="rb-name">🍽️ אֲרוּחָה</span></div><span class="rb-arr">←</span>
+    <div class="rb-stop"><div class="rb-dot"></div><span class="rb-name">🕍 יְרוּשָׁלַיִם</span></div><span class="rb-arr">←</span>
+    <div class="rb-stop"><div class="rb-dot"></div><span class="rb-name">🏛️ מְצָדָה</span></div><span class="rb-arr">←</span>
+    <div class="rb-stop"><div class="rb-dot"></div><span class="rb-name">🌙 לִינָה</span></div>
+  </div>
+</nav>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+  <!-- TIP -->
+  <div class="tip">
+    <div class="tip-icon">💡</div>
+    <div class="tip-text">
+      <strong>Color code:</strong>&nbsp;
+      <span style="color:var(--verb); font-weight:700;">Blue = verb</span> (what we did) &nbsp;|&nbsp;
+      <span style="color:var(--prep); font-weight:700;">Red = preposition</span> (to / in / from / until).
+      English translation appears below each Hebrew sentence. Videos are in English — press <strong>CC</strong> for subtitles.
+    </div>
+  </div>
+
+  <div class="section-head"><span>מַסַּע הַיּוֹם · TODAY'S JOURNEY</span></div>
+
+  <div class="timeline">
+
+    <!-- ══ STOP 1 · HERMON ══ -->
+    <div class="stop">
+      <div class="pin-col"><div class="pin">🏔️</div></div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-time">09:00</div>
+            <div class="card-title-he">הַר חֶרְמוֹן</div>
+            <div class="card-title-en">Mount Hermon · The Highest Mountain in Israel</div>
+          </div>
+          <span class="tag tag-n">⬆ North</span>
+        </div>
+        <div class="card-body">
+
+          <div class="sentence-block">
+            <div class="sentence-he">
+              <span class="p">בְּ</span>שָׁעָה 9:00 <span class="v">יָצָאנוּ</span> <span class="p">מֵ</span>הַחֶרְמוֹן <span class="p">לִ</span>צְפַת.
+            </div>
+            <div class="sentence-en">
+              <span class="pe">At</span> 9:00 we <span class="ve">left</span> <span class="pe">from</span> Hermon <span class="pe">to</span> Safed.
+            </div>
+          </div>
+
+          <div class="grammar-note">
+            <span class="gn-icon">📌</span>
+            <span>
+              <strong style="color:var(--prep);">בְּ</strong> = in / at &nbsp;|&nbsp;
+              <strong style="color:var(--prep);">מֵ</strong> = from &nbsp;|&nbsp;
+              <strong style="color:var(--prep);">לְ</strong> = to &nbsp;·&nbsp;
+              <strong style="color:var(--verb);">יָצָאנוּ</strong> = we left (past tense, "we")
+            </span>
+          </div>
+
+          <div class="vids-label">▶ WATCH BEFORE YOU VISIT</div>
+          <div class="vids">
+            <a class="vid" href="https://www.youtube.com/watch?v=15zcpCLF7Jg" target="_blank" rel="noopener">
+              <div class="vid-yt"><div class="vid-tri"></div></div>
+              <div class="vid-info">
+                <div class="vid-title">The Coldest Place in Israel – Mount Hermon</div>
+                <div class="vid-meta">Beautiful views · Simple English</div>
+              </div>
+              <span class="vid-badge badge-en">EN</span>
+            </a>
+            <a class="vid" href="https://www.youtube.com/watch?v=xdr_m-Zzm_g" target="_blank" rel="noopener">
+              <div class="vid-yt"><div class="vid-tri"></div></div>
+              <div class="vid-info">
+                <div class="vid-title">Mount Hermon – Israel Video Tour</div>
+                <div class="vid-meta">Tour guide · CC subtitles available</div>
+              </div>
+              <span class="vid-badge badge-subs">CC</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ STOP 2 · TZFAT ══ -->
+    <div class="stop">
+      <div class="pin-col"><div class="pin">🕌</div></div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-time">10:30</div>
+            <div class="card-title-he">צְפַת – עִיר הַקַּבָּלָה</div>
+            <div class="card-title-en">Safed · City of Mysticism &amp; Art</div>
+          </div>
+          <span class="tag tag-g">🌿 Galilee</span>
+        </div>
+        <div class="card-body">
+
+          <div class="sentence-block">
+            <div class="sentence-he">
+              <span class="p">בְּ</span>-10:30 <span class="v">הִגַּעְנוּ</span> <span class="p">לִ</span>צְפַת. <span class="v">עָלִינוּ</span> <span class="p">עַל</span> הָהָר.
+            </div>
+            <div class="sentence-en">
+              <span class="pe">At</span> 10:30 we <span class="ve">arrived</span> <span class="pe">to</span> Safed. We <span class="ve">went up</span> <span class="pe">on</span> the mountain.
+            </div>
+          </div>
+
+          <div class="grammar-note">
+            <span class="gn-icon">📌</span>
+            <span>
+              <strong style="color:var(--verb);">הִגַּעְנוּ</strong> = we arrived &nbsp;|&nbsp;
+              <strong style="color:var(--verb);">עָלִינוּ</strong> = we went up &nbsp;·&nbsp;
+              <strong style="color:var(--prep);">עַל</strong> = on / upon
+            </span>
+          </div>
+
+          <div class="vids-label">▶ WATCH BEFORE YOU VISIT</div>
+          <div class="vids">
+            <a class="vid" href="https://www.youtube.com/watch?v=91bropG3jBQ" target="_blank" rel="noopener">
+              <div class="vid-yt"><div class="vid-tri"></div></div>
+              <div class="vid-info">
+                <div class="vid-title">Mystical Safed – Sixty Second Sights ⏱ 1 min</div>
+                <div class="vid-meta">Perfect for beginners · Very short · English</div>
+              </div>
+              <span class="vid-badge badge-en">1 MIN</span>
+            </a>
+            <a class="vid" href="https://www.youtube.com/watch?v=uxdwzFuBQ68" target="_blank" rel="noopener">
+              <div class="vid-yt"><div class="vid-tri"></div></div>
+              <div class="vid-info">
+                <div class="vid-title">Tzfat Virtual Tour – Mystical City</div>
+                <div class="vid-meta">Drone + walking · English with CC</div>
+              </div>
+              <span class="vid-badge badge-subs">CC</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ LUNCH ══ -->
+    <div class="stop">
+      <div class="pin-col"><div class="pin">🍽️</div></div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-time">12:00</div>
+            <div class="card-title-he">אֲרוּחַת צָהֳרַיִם בִּטְבֶרְיָה</div>
+            <div class="card-title-en">Lunch Break · Tiberias</div>
+          </div>
+          <span class="tag" style="background:#F0FFF0;color:#2A6A2A;">🍽️ Lunch</span>
+        </div>
+        <div class="card-body">
+          <div class="sentence-block">
+            <div class="sentence-he">
+              <span class="p">בְּ</span>-12:00 <span class="v">עָצַרְנוּ</span> <span class="p">בִּ</span>טְבֶרְיָה <span class="v">וְאָכַלְנוּ</span> אֲרוּחַת צָהֳרַיִם.
+            </div>
+            <div class="sentence-en">
+              <span class="pe">At</span> 12:00 we <span class="ve">stopped</span> <span class="pe">at</span> Tiberias and we <span class="ve">ate</span> lunch.
+            </div>
+          </div>
+          <div class="grammar-note">
+            <span class="gn-icon">📌</span>
+            <span>
+              <strong style="color:var(--verb);">עָצַרְנוּ</strong> = we stopped &nbsp;|&nbsp;
+              <strong style="color:var(--verb);">אָכַלְנוּ</strong> = we ate &nbsp;·&nbsp;
+              <strong style="color:var(--prep);">בְּ</strong> = at (a place) — same preposition, used twice!
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ STOP 3 · KOTEL ══ -->
+    <div class="stop">
+      <div class="pin-col"><div class="pin">🕍</div></div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-time">14:00</div>
+            <div class="card-title-he">יְרוּשָׁלַיִם – הַכֹּתֶל הַמַּעֲרָבִי</div>
+            <div class="card-title-en">Jerusalem · The Western Wall (Kotel)</div>
+          </div>
+          <span class="tag tag-j">✡ Jerusalem</span>
+        </div>
+        <div class="card-body">
+
+          <div class="sentence-block">
+            <div class="sentence-he">
+              <span class="p">בְּ</span>-14:00 <span class="v">הִגַּעְנוּ</span> <span class="p">אֶל</span> יְרוּשָׁלַיִם. <span class="v">הָלַכְנוּ</span> <span class="p">לַ</span>כֹּתֶל הַמַּעֲרָבִי.
+            </div>
+            <div class="sentence-en">
+              <span class="pe">At</span> 14:00 we <span class="ve">arrived</span> <span class="pe">to</span> Jerusalem. We <span class="ve">went</span> <span class="pe">to</span> the Western Wall.
+            </div>
+          </div>
+
+          <div class="grammar-note">
+            <span class="gn-icon">📌</span>
+            <span>
+              <strong style="color:var(--prep);">אֶל</strong> = to (direction, towards a place) &nbsp;|&nbsp;
+              <strong style="color:var(--verb);">הָלַכְנוּ</strong> = we went &nbsp;·&nbsp;
+              Notice: <strong style="color:var(--prep);">לַ</strong> and <strong style="color:var(--prep);">אֶל</strong> both mean "to" — <strong style="color:var(--prep);">לְ</strong> merges with the definite article "the" to become <strong style="color:var(--prep);">לַ</strong> (as in לַכֹּתֶל = "to the Kotel")!
+            </span>
+          </div>
+
+          <div class="vids-label">▶ WATCH BEFORE YOU VISIT</div>
+          <div class="vids">
+            <a class="vid" href="https://www.youtube.com/watch?v=j9_Bd1aiZ4U" target="_blank" rel="noopener">
+              <div class="vid-yt"><div class="vid-tri"></div></div>
+              <div class="vid-info">
+                <div class="vid-title">One Minute Israel – The Western Wall ⏱ 1 min</div>
+                <div class="vid-meta">Just 60 seconds · beautiful &amp; simple</div>
+              </div>
+              <span class="vid-badge badge-en">1 MIN</span>
+            </a>
+            <a class="vid" href="https://www.youtube.com/shorts/vrPLs_QmM3w" target="_blank" rel="noopener">
+              <div class="vid-yt"><div class="vid-tri"></div></div>
+              <div class="vid-info">
+                <div class="vid-title">What is the Western Wall? – Short Explainer</div>
+                <div class="vid-meta">YouTube Short · simple spoken English · CC</div>
+              </div>
+              <span class="vid-badge badge-subs">CC</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ STOP 4 · MASADA ══ -->
+    <div class="stop">
+      <div class="pin-col"><div class="pin">🏛️</div></div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-time">16:00</div>
+            <div class="card-title-he">מְצָדָה – הַמִּבְצָר</div>
+            <div class="card-title-en">Masada · The Ancient Fortress</div>
+          </div>
+          <span class="tag tag-d">🏜 Desert</span>
+        </div>
+        <div class="card-body">
+
+          <div class="sentence-block">
+            <div class="sentence-he">
+              <span class="p">בְּ</span>-16:00 <span class="v">נָסַעְנוּ</span> <span class="p">לִ</span>מְצָדָה. <span class="v">עָלִינוּ</span> <span class="p">עַד</span> רֹאשׁ הָהָר בָּרֶגֶל.
+            </div>
+            <div class="sentence-en">
+              <span class="pe">At</span> 16:00 we <span class="ve">travelled</span> <span class="pe">to</span> Masada. We <span class="ve">climbed</span> <span class="pe">until</span> the top of the mountain on foot.
+            </div>
+          </div>
+
+          <div class="grammar-note">
+            <span class="gn-icon">📌</span>
+            <span>
+              <strong style="color:var(--verb);">נָסַעְנוּ</strong> = we travelled &nbsp;|&nbsp;
+              <strong style="color:var(--prep);">עַד</strong> = until / up to &nbsp;·&nbsp;
+              New word: <strong style="color:var(--prep);">עַד</strong> shows a limit or destination — how far we went!
+            </span>
+          </div>
+
+          <div class="vids-label">▶ WATCH BEFORE YOU VISIT</div>
+          <div class="vids">
+            <a class="vid" href="https://www.youtube.com/watch?v=P583M0GAifY" target="_blank" rel="noopener">
+              <div class="vid-yt"><div class="vid-tri"></div></div>
+              <div class="vid-info">
+                <div class="vid-title">What is Masada? – Animated Explainer ⏱ 2 min</div>
+                <div class="vid-meta">BimBam animation · Very clear English · CC</div>
+              </div>
+              <span class="vid-badge badge-anim">ANIMATED</span>
+            </a>
+            <a class="vid" href="https://www.youtube.com/watch?v=JXQg-H4GsWA" target="_blank" rel="noopener">
+              <div class="vid-yt"><div class="vid-tri"></div></div>
+              <div class="vid-info">
+                <div class="vid-title">Masada – Rick Steves Travel Guide</div>
+                <div class="vid-meta">Short clip · simple English · CC</div>
+              </div>
+              <span class="vid-badge badge-subs">CC</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DINNER ══ -->
+    <div class="stop">
+      <div class="pin-col"><div class="pin">🌆</div></div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-time">18:00</div>
+            <div class="card-title-he">אֲרוּחַת עֶרֶב בַּמִּסְעָדָה</div>
+            <div class="card-title-en">Dinner at the Restaurant</div>
+          </div>
+          <span class="tag" style="background:#FFF0F5;color:#8A1A4A;">🍷 Dinner</span>
+        </div>
+        <div class="card-body">
+          <div class="sentence-block">
+            <div class="sentence-he">
+              <span class="p">בְּ</span>-18:00 <span class="v">אָכַלְנוּ</span> <span class="p">בַּ</span>מִּסְעָדָה אֲרוּחַת עֶרֶב.
+            </div>
+            <div class="sentence-en">
+              <span class="pe">At</span> 18:00 we <span class="ve">ate</span> dinner <span class="pe">at</span> the restaurant.
+            </div>
+          </div>
+          <div class="grammar-note">
+            <span class="gn-icon">📌</span>
+            <span>
+              <strong style="color:var(--prep);">בַּ</strong> = בְּ + הַ = "at the" (the preposition בְּ joins with the word "the" = הַ) &nbsp;·&nbsp;
+              <strong style="color:var(--verb);">אָכַלְנוּ</strong> = we ate — same verb as lunch!
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SLEEP ══ -->
+    <div class="stop">
+      <div class="pin-col"><div class="pin">🌙</div></div>
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <div class="card-time">22:00</div>
+            <div class="card-title-he">לַיְלָה טוֹב! לִישֹׁן בַּמָּלוֹן</div>
+            <div class="card-title-en">Good Night! Sleeping at the Hotel</div>
+          </div>
+          <span class="tag" style="background:#EEEEFF;color:#2A2A8A;">🌙 Night</span>
+        </div>
+        <div class="card-body">
+          <div class="sentence-block">
+            <div class="sentence-he">
+              <span class="p">בְּ</span>-22:00 <span class="v">הָלַכְנוּ</span> לִישֹׁן <span class="p">בַּ</span>מָּלוֹן. לַיְלָה טוֹב!
+            </div>
+            <div class="sentence-en">
+              <span class="pe">At</span> 22:00 we <span class="ve">went</span> to sleep <span class="pe">at</span> the hotel. Good night!
+            </div>
+          </div>
+          <div class="grammar-note">
+            <span class="gn-icon">📌</span>
+            <span>
+              <strong style="color:var(--verb);">הָלַכְנוּ</strong> = we went / we walked &nbsp;·&nbsp;
+              <strong style="color:var(--prep);">בַּ</strong>מָּלוֹן = at the hotel &nbsp;·&nbsp;
+              Notice <strong style="color:var(--verb);">הָלַכְנוּ</strong> appears again — in Hebrew this verb means both "went" AND "walked"!
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline -->
+
+  <!-- ══════════════════════════════════════
+       VOCAB SECTION
+  ══════════════════════════════════════ -->
+  <div style="margin-top: 36px;">
+    <div class="section-head"><span>פְּעָלִים · VERBS FROM TODAY</span></div>
+    <div class="vocab-grid">
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--verb);">יָצָאנוּ</div>
+        <div class="vocab-en">we left / we went out</div>
+        <span class="vocab-type vt-v">VERB</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--verb);">הִגַּעְנוּ</div>
+        <div class="vocab-en">we arrived</div>
+        <span class="vocab-type vt-v">VERB</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--verb);">עָלִינוּ</div>
+        <div class="vocab-en">we went up / we climbed</div>
+        <span class="vocab-type vt-v">VERB</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--verb);">עָצַרְנוּ</div>
+        <div class="vocab-en">we stopped</div>
+        <span class="vocab-type vt-v">VERB</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--verb);">אָכַלְנוּ</div>
+        <div class="vocab-en">we ate</div>
+        <span class="vocab-type vt-v">VERB</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--verb);">נָסַעְנוּ</div>
+        <div class="vocab-en">we travelled / we drove</div>
+        <span class="vocab-type vt-v">VERB</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--verb);">הָלַכְנוּ</div>
+        <div class="vocab-en">we went / we walked</div>
+        <span class="vocab-type vt-v">VERB</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px;">
+    <div class="section-head"><span>מִלּוֹת יַחַס · PREPOSITIONS FROM TODAY</span></div>
+    <div class="vocab-grid">
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--prep);">בְּ / בַּ</div>
+        <div class="vocab-en">in / at</div>
+        <span class="vocab-type vt-p">PREP</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--prep);">מֵ / מִ</div>
+        <div class="vocab-en">from</div>
+        <span class="vocab-type vt-p">PREP</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--prep);">לְ / לַ</div>
+        <div class="vocab-en">to</div>
+        <span class="vocab-type vt-p">PREP</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--prep);">עַל</div>
+        <div class="vocab-en">on / upon</div>
+        <span class="vocab-type vt-p">PREP</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--prep);">אֶל</div>
+        <div class="vocab-en">to (toward)</div>
+        <span class="vocab-type vt-p">PREP</span>
+      </div>
+      <div class="vocab-card">
+        <div class="vocab-he" style="color:var(--prep);">עַד</div>
+        <div class="vocab-en">until / up to</div>
+        <span class="vocab-type vt-p">PREP</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>הוּכַּן לְשִׁיעוּר עִבְרִית רָמָה א2 &nbsp;·&nbsp; Prepared for Hebrew A2 class &nbsp;·&nbsp;
+  <span style="color:var(--verb);">כָּחוֹל = פֹּעַל</span> &nbsp;|&nbsp;
+  <span style="color:var(--prep);">אָדֹם = מִלַּת יַחַס</span></p>
+</footer>
+
+</body>
+</html>

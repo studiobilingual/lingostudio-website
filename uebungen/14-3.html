@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>שיעור 14 — מקומות בנסיעה | Seats & Travel</title>
+<style>
+:root {
+  --bg-page:#f0f2f5; --bg-card:#ffffff; --primary:#1a237e;
+  --primary-hover:#283593; --primary-light:#e8eaf6;
+  --correct:#2e7d32; --correct-bg:#e8f5e9;
+  --wrong:#c62828; --wrong-bg:#ffebee;
+  --skip:#f9a825; --skip-bg:#fff8e1;
+  --text-main:#1a1a2e; --text-muted:#6b7280; --text-hint:#9ca3af;
+  --border:#e2e8f0;
+  --ans-blue:#1e88e5; --ans-red:#e53935; --ans-yellow:#f9a825; --ans-green:#43a047;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;flex-shrink:0;}
+.topbar-info{flex:1;min-width:0;}
+.topbar-title{font-weight:900;font-size:1.05rem;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar-sub{font-size:0.72rem;color:var(--text-muted);font-weight:400;}
+.topbar-progress{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;min-width:90px;}
+.topbar-counter{font-size:0.78rem;font-weight:800;color:var(--primary);direction:ltr;}
+.topbar-counter .sep{opacity:0.4;margin:0 3px;}
+.topbar-counter .total{color:var(--text-muted);}
+.topbar-minibar{width:80px;height:5px;background:var(--border);border-radius:99px;overflow:hidden;}
+.topbar-minibar-fill{height:100%;background:linear-gradient(90deg,var(--primary),#5c6bc0);border-radius:99px;transition:width 0.4s ease;}
+.main{max-width:860px;margin:0 auto;padding:24px 16px 80px;}
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start;}
+.instr-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem;}
+.instr-en{font-weight:400;color:#795548;font-size:0.82rem;margin-top:2px;direction:ltr;text-align:left;font-style:italic;}
+.svg-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 24px;margin-bottom:18px;box-shadow:0 2px 8px rgba(0,0,0,0.06);}
+.svg-title{font-size:0.95rem;font-weight:800;color:var(--primary);margin-bottom:12px;text-align:center;}
+.progress-wrap{margin-bottom:18px;}
+.progress-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:7px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width 0.4s ease;}
+.prog-dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.prog-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:#fff;color:var(--text-muted);font-size:0.78rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:all 0.2s;cursor:pointer;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);transform:scale(1.1);}
+.prog-dot.done-ok{background:#2e7d32;border-color:#2e7d32;color:#fff;}
+.prog-dot.done-err{background:#c62828;border-color:#c62828;color:#fff;}
+.prog-dot.done-skip{background:var(--skip);border-color:var(--skip);color:#fff;}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px 28px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:18px;}
+.q-hebrew{font-size:1.55rem;font-weight:700;line-height:1.6;color:var(--text-main);text-align:center;}
+.q-english{font-size:0.95rem;font-weight:400;color:var(--text-muted);text-align:center;margin-top:8px;font-style:italic;direction:ltr;font-family:Georgia,serif;}
+.answers-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;}
+.answer-btn{padding:18px 14px;border-radius:14px;border:none;font-size:1.1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;min-height:72px;text-align:center;color:#fff;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;line-height:1.3;}
+.answer-btn .ans-he{display:block;}
+.answer-btn .ans-en{display:block;font-size:0.8rem;font-weight:500;opacity:0.92;font-style:italic;direction:ltr;font-family:Georgia,serif;}
+.answer-btn:nth-child(1){background:var(--ans-blue);}
+.answer-btn:nth-child(2){background:var(--ans-red);}
+.answer-btn:nth-child(3){background:var(--ans-yellow);}
+.answer-btn:nth-child(4){background:var(--ans-green);}
+.answer-btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.08);}
+.answer-btn.correct{background:#2e7d32!important;}
+.answer-btn.wrong{background:#c62828!important;animation:shake 0.4s ease;}
+.answer-btn[disabled]{cursor:not-allowed;opacity:0.75;}
+.feedback{border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;text-align:center;transition:all 0.3s;display:none;}
+.feedback.show{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+.feedback.correct-fb{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong-fb{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.skip-fb{background:var(--skip-bg);color:#8d6e00;}
+.btn-row{display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.btn-next{background:var(--correct);color:#fff;padding:14px 36px;border-radius:12px;border:none;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.2s;touch-action:manipulation;display:inline-flex;align-items:center;gap:10px;}
+.btn-next:hover{background:#1b5e20;transform:translateX(-3px);box-shadow:0 4px 12px rgba(46,125,50,0.35);}
+.btn-next .arrow{font-size:1.4em;font-weight:900;line-height:1;animation:pulseArrow 1.4s ease-in-out infinite;}
+.btn-skip{background:#fff;color:var(--skip);border:2px solid var(--skip);padding:12px 26px;border-radius:12px;font-size:1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;touch-action:manipulation;display:inline-flex;align-items:center;gap:8px;}
+.btn-skip:hover{background:var(--skip);color:#fff;}
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.show{display:block;}
+.score-circle{width:160px;height:160px;border-radius:50%;background:var(--primary);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 6px 24px rgba(26,35,126,0.3);}
+.score-pct{font-size:3rem;font-weight:900;line-height:1;}
+.score-lbl{font-size:0.85rem;opacity:0.85;}
+.score-breakdown{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.score-chip{background:#fff;border:1.5px solid var(--border);padding:8px 16px;border-radius:99px;font-size:0.88rem;font-weight:700;}
+.score-chip.ok{color:var(--correct);border-color:#a5d6a7;}
+.score-chip.err{color:var(--wrong);border-color:#ef9a9a;}
+.score-chip.skip{color:#8d6e00;border-color:#ffd54f;}
+@media(max-width:640px){
+  .topbar{padding:10px 14px;gap:10px;}
+  .topbar-title{font-size:0.95rem;}
+  .topbar-sub{font-size:0.68rem;}
+  .topbar-minibar{width:60px;}
+  .answers-grid{grid-template-columns:1fr;}
+  .answer-btn{font-size:1.02rem;min-height:60px;padding:14px 12px;}
+  .q-hebrew{font-size:1.25rem;}
+  .q-english{font-size:0.88rem;}
+}
+@media(max-width:480px){
+  .main{padding:14px 10px 60px;}
+  .card{padding:18px 14px;}
+  .btn-next{padding:12px 26px;font-size:1rem;}
+  .btn-skip{padding:10px 18px;}
+}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+@keyframes pulseArrow{0%,100%{transform:translateX(0);}50%{transform:translateX(-4px);}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">14</div>
+  <div class="topbar-info">
+    <div class="topbar-title">מְקוֹמוֹת בַּנְּסִיעָה</div>
+    <div class="topbar-sub">Lesson 14 · Seats &amp; Travel Quiz</div>
+  </div>
+  <div class="topbar-progress">
+    <div class="topbar-counter">
+      <span id="tb-current">1</span><span class="sep">/</span><span class="total" id="tb-total">10</span>
+    </div>
+    <div class="topbar-minibar"><div class="topbar-minibar-fill" id="tb-minibar" style="width:0%"></div></div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+  <div class="instructions">
+    <span class="instr-icon">🚌</span>
+    <div>
+      <div class="instr-he">קְרָא אֶת טַבְלַת הַמִּלִּים וַעֲנֵה עַל הַשְּׁאֵלוֹת. אִם שְׁאֵלָה קָשָׁה — דַּלֵּג וְחֲזֹר אֵלֶיהָ אַחַר כָּךְ!</div>
+      <div class="instr-en">Read the word chart and answer the questions. If a question is hard — skip and come back to it later!</div>
+    </div>
+  </div>
+
+  <div class="svg-card">
+    <div class="svg-title">🗂️ מִלִּים חֲשׁוּבוֹת — Important Words</div>
+    <svg viewBox="0 0 600 260" width="100%" aria-label="vocabulary grid for travel words" style="display:block;max-width:600px;margin:0 auto;">
+      <rect x="0" y="0" width="600" height="36" rx="6" fill="#1a237e"/>
+      <text x="440" y="24" text-anchor="middle" font-family="Heebo,sans-serif" font-size="15" font-weight="800" fill="white">עִבְרִית</text>
+      <text x="155" y="24" text-anchor="middle" font-family="Heebo,sans-serif" font-size="15" font-weight="800" fill="white">English</text>
+      <rect x="0" y="36" width="600" height="36" fill="#e8eaf6"/>
+      <text x="440" y="59" text-anchor="middle" font-family="Heebo,sans-serif" font-size="14" font-weight="700" fill="#1a237e">מָקוֹם לְיַד הַחַלּוֹן</text>
+      <text x="155" y="59" text-anchor="middle" font-family="Heebo,sans-serif" font-size="13" fill="#333">window seat</text>
+      <rect x="0" y="72" width="600" height="36" fill="white"/>
+      <text x="440" y="95" text-anchor="middle" font-family="Heebo,sans-serif" font-size="14" font-weight="700" fill="#1a237e">מָקוֹם בַּצַּד / בָּאֶמְצַע</text>
+      <text x="155" y="95" text-anchor="middle" font-family="Heebo,sans-serif" font-size="13" fill="#333">aisle / middle seat</text>
+      <rect x="0" y="108" width="600" height="36" fill="#e8eaf6"/>
+      <text x="440" y="131" text-anchor="middle" font-family="Heebo,sans-serif" font-size="14" font-weight="700" fill="#1a237e">שָׁכֵן מְעַשֵּׁן / לֹא מְעַשֵּׁן</text>
+      <text x="155" y="131" text-anchor="middle" font-family="Heebo,sans-serif" font-size="13" fill="#333">smoking / non-smoking neighbor</text>
+      <rect x="0" y="144" width="600" height="36" fill="white"/>
+      <text x="440" y="167" text-anchor="middle" font-family="Heebo,sans-serif" font-size="14" font-weight="700" fill="#1a237e">יֵשׁ אֲוִיר / אֵין רוּחַ</text>
+      <text x="155" y="167" text-anchor="middle" font-family="Heebo,sans-serif" font-size="13" fill="#333">there is air / no wind</text>
+      <rect x="0" y="180" width="600" height="36" fill="#e8eaf6"/>
+      <text x="440" y="203" text-anchor="middle" font-family="Heebo,sans-serif" font-size="14" font-weight="700" fill="#1a237e">שׁוּרָה רִאשׁוֹנָה / אַחֲרוֹנָה</text>
+      <text x="155" y="203" text-anchor="middle" font-family="Heebo,sans-serif" font-size="13" fill="#333">first / last row</text>
+      <rect x="0" y="216" width="600" height="36" fill="white"/>
+      <text x="440" y="239" text-anchor="middle" font-family="Heebo,sans-serif" font-size="14" font-weight="700" fill="#1a237e">נְסִיעָה טוֹבָה!</text>
+      <text x="155" y="239" text-anchor="middle" font-family="Heebo,sans-serif" font-size="13" fill="#333">Have a good trip!</text>
+      <line x1="300" y1="0" x2="300" y2="252" stroke="#e2e8f0" stroke-width="1.5"/>
+      <rect x="0" y="0" width="600" height="252" rx="8" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="q-counter">שְׁאֵלָה 1 מִתּוֹךְ 10</span>
+      <span id="score-counter">⭐ 0 · ⏭️ 0</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="prog-dots" id="dots-container"></div>
+  </div>
+
+  <div class="card" id="questionCard">
+    <div class="q-hebrew" id="q-hebrew"></div>
+    <div class="q-english" id="q-english" style="display:none;"></div>
+    <div class="answers-grid" id="answers-container"></div>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+
+  <div class="btn-row">
+    <button class="btn-skip" id="btn-skip">
+      <span>⏭️</span><span>דַּלֵּג | Skip</span>
+    </button>
+    <button class="btn-next" id="btn-next" style="display:none;">
+      <span>הַבָּא | Next</span>
+      <span class="arrow">⬅</span>
+    </button>
+  </div>
+</div>
+
+<div class="score-screen" id="score-screen">
+  <div class="score-circle"><div class="score-pct" id="score-number">0%</div><div class="score-lbl">ציון | Score</div></div>
+  <div style="font-size:1.6rem;font-weight:900;margin-bottom:12px;" id="score-title"></div>
+  <div style="font-size:1.05rem;color:var(--text-muted);" id="score-subtitle"></div>
+  <div class="score-breakdown" id="score-breakdown"></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap;">
+    <button id="btn-review" style="display:none;background:var(--skip);color:#fff;border:none;padding:14px 28px;border-radius:12px;font-size:1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;">⏭️ חֲזֹר לִשְׁאֵלוֹת שֶׁדִּלַּגְתָּ | Review Skipped</button>
+    <button id="btn-restart" style="background:#fff;color:var(--text-muted);border:1.5px solid var(--border);padding:14px 28px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;">🔄 שַׂחֵק שׁוּב | Play Again</button>
+  </div>
+</div>
+
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// QUIZ DATA — answer text stored as plain JS strings,
+// NEVER embedded inside HTML attribute strings.
+// This prevents apostrophes, slashes, quotes, and any
+// special character from breaking onclick handlers.
+// ═══════════════════════════════════════════════════════
+const QUIZ_DATA = [
+  {
+    q_he: "אֵיפֹה רוֹצֶה לָשֶׁבֶת מִי שֶׁצָּרִיךְ הַרְבֵּה אֲוִיר?",
+    english_mode: "none",
+    correct: { he: "לְיַד הַחַלּוֹן" },
+    distractors: [
+      { he: "בַּשּׁוּרָה הָרִאשׁוֹנָה" },
+      { he: "בָּאֶמְצַע" },
+      { he: "לְיַד הַדֶּלֶת" },
+    ],
+  },
+  {
+    q_he: "מִי שֶׁרוֹצֶה רוּחַ, אֵיפֹה לָשֶׁבֶת?",
+    english_mode: "none",
+    correct: { he: "לְיַד הַחַלּוֹן" },
+    distractors: [
+      { he: "רָחוֹק מִן הַחַלּוֹן" },
+      { he: "בַּשּׁוּרָה הָרִאשׁוֹנָה" },
+      { he: "עַל יַד הַנַּהָג" },
+    ],
+  },
+  {
+    q_he: "מַה פֵּירוּשׁ 'שָׁכֵן מְעַשֵּׁן'?",
+    english_mode: "en_only",
+    correct: { en: "a neighbor who smokes" },
+    distractors: [
+      { en: "a neighbor who sleeps" },
+      { en: "a neighbor who reads" },
+      { en: "a noisy neighbor" },
+    ],
+  },
+  {
+    q_he: "מַה אוֹמְרִים בְּסוֹף נְסִיעָה טוֹבָה?",
+    english_mode: "none",
+    correct: { he: "שָׁלוֹם! לְהִתְרָאוֹת!" },
+    distractors: [
+      { he: "נְסִיעָה טוֹבָה!" },
+      { he: "תּוֹדָה!" },
+      { he: "בְּבַקָּשָׁה!" },
+    ],
+  },
+  {
+    q_he: "מַה אוֹמְרִים בְּהַתְחָלָה שֶׁל נְסִיעָה טוֹבָה?",
+    english_mode: "none",
+    correct: { he: "נְסִיעָה טוֹבָה!" },
+    distractors: [
+      { he: "שָׁלוֹם!" },
+      { he: "תּוֹדָה!" },
+      { he: "בְּבַקָּשָׁה!" },
+    ],
+  },
+  {
+    q_he: "הַקּוּפַּאי שׁוֹאֵל: 'לְיַד הַחַלּוֹן אוֹ בַּצַּד?' —?",
+    q_en: "The cashier asks: 'By the window or on the aisle?' — what is he asking about?",
+    english_mode: "hybrid",
+    correct: { he: "אֵיפֹה לָשֶׁבֶת" },
+    distractors: [
+      { he: "עַל הַמְּחִיר" },
+      { he: "לְאָן נוֹסְעִים" },
+      { he: "עַל הַכַּרְטִיס" },
+    ],
+  },
+  {
+    q_he: "אָדוֹן תַּפּוּחִי רָצָה לָשֶׁבֶת:",
+    q_en: "Mr. Tapuchi wanted to sit:",
+    english_mode: "hybrid",
+    correct: { he: "לֹא בָּרִאשׁוֹנָה, לֹא בָּאַחֲרוֹנָה — בָּאֶמְצַע" },
+    distractors: [
+      { he: "רַק לְיַד הַחַלּוֹן" },
+      { he: "בַּשּׁוּרָה הָרִאשׁוֹנָה" },
+      { he: "עַל יַד הַדֶּלֶת" },
+    ],
+  },
+  // Q8 — THE FIXED QUESTION: apostrophe in "it's" no longer causes breakage
+  // because we use addEventListener, not onclick="..."
+  {
+    q_he: "מַה פֵּירוּשׁ 'יֵשׁ אֲוִיר'?",
+    english_mode: "en_only",
+    correct: { en: "there is air / it's ventilated" },
+    distractors: [
+      { en: "the window is open" },
+      { en: "there is wind" },
+      { en: "there is sun" },
+    ],
+  },
+  {
+    q_he: "מַה פֵּירוּשׁ 'שׁוּרָה אַחֲרוֹנָה'?",
+    english_mode: "en_only",
+    correct: { en: "last row" },
+    distractors: [
+      { en: "first row" },
+      { en: "middle row" },
+      { en: "window row" },
+    ],
+  },
+  {
+    q_he: "אֵיזֶה מָקוֹם הֲכִי טוֹב לְפִי אָדוֹן תַּפּוּחִי?",
+    english_mode: "none",
+    correct: { he: "בָּאֶמְצַע — לֹא רִאשׁוֹן וְלֹא אַחֲרוֹן" },
+    distractors: [
+      { he: "רִאשׁוֹן בָּאוֹטוֹבּוּס" },
+      { he: "לְיַד הַנַּהָג" },
+      { he: "בַּשּׁוּרָה הָאַחֲרוֹנָה" },
+    ],
+  },
+];
+
+// ═══ STATE ═══
+let currentQ = 0;
+let score = 0;
+let skippedCount = 0;
+let answered = false;
+let results = QUIZ_DATA.map(() => ({ status: null }));
+let reviewMode = false;
+let questionOrder = QUIZ_DATA.map((_, i) => i);
+
+// ═══ HELPERS ═══
+function shuffle(arr){ return [...arr].sort(() => Math.random() - 0.5); }
+
+function getAnswerKey(opt, mode){
+  if(mode === "en_only") return opt.en;
+  if(mode === "bilingual") return opt.he + "|" + opt.en;
+  return opt.he;
+}
+
+function renderAnswerHTML(opt, mode){
+  if(mode === "en_only"){
+    return `<span class="ans-he" style="direction:ltr;font-family:Georgia,serif;">${opt.en}</span>`;
+  }
+  if(mode === "bilingual"){
+    return `<span class="ans-he">${opt.he}</span><span class="ans-en">${opt.en}</span>`;
+  }
+  return `<span class="ans-he">${opt.he}</span>`;
+}
+
+// ═══ INIT ═══
+function init(){
+  questionOrder = shuffle(QUIZ_DATA.map((_, i) => i));
+  buildDots();
+  document.getElementById('tb-total').textContent = QUIZ_DATA.length;
+
+  // Wire up static buttons safely — no inline onclick needed
+  document.getElementById('btn-skip').addEventListener('click', skipQuestion);
+  document.getElementById('btn-next').addEventListener('click', nextQuestion);
+  document.getElementById('btn-review').addEventListener('click', reviewSkipped);
+  document.getElementById('btn-restart').addEventListener('click', restartGame);
+
+  renderQuestion();
+}
+
+function buildDots(){
+  const c = document.getElementById('dots-container');
+  c.innerHTML = QUIZ_DATA.map((_, i) =>
+    `<div class="prog-dot" id="dot-${i}" title="קְפֹץ לִשְׁאֵלָה ${i+1}">${i+1}</div>`
+  ).join('');
+  QUIZ_DATA.forEach((_, i) => {
+    document.getElementById(`dot-${i}`).addEventListener('click', () => jumpToQuestion(i));
+  });
+}
+
+function updateProgress(){
+  const total = QUIZ_DATA.length;
+  const done = results.filter(r => r.status !== null).length;
+  const pct = (done / total) * 100;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+  document.getElementById('tb-minibar').style.width = `${pct}%`;
+  document.getElementById('q-counter').textContent = `שְׁאֵלָה ${currentQ + 1} מִתּוֹךְ ${total}`;
+  document.getElementById('tb-current').textContent = currentQ + 1;
+  document.getElementById('score-counter').textContent = `⭐ ${score} · ⏭️ ${skippedCount}`;
+  for(let i = 0; i < total; i++){
+    const dot = document.getElementById(`dot-${i}`);
+    if(!dot) continue;
+    const r = results[i];
+    if(i === currentQ)         dot.className = 'prog-dot active';
+    else if(r.status === 'ok') dot.className = 'prog-dot done-ok';
+    else if(r.status === 'err')dot.className = 'prog-dot done-err';
+    else if(r.status === 'skip')dot.className = 'prog-dot done-skip';
+    else                       dot.className = 'prog-dot';
+  }
+}
+
+// ═══ RENDER ═══
+function renderQuestion(){
+  const q = QUIZ_DATA[questionOrder[currentQ]];
+  updateProgress();
+
+  document.getElementById('q-hebrew').innerHTML = q.q_he;
+  const enEl = document.getElementById('q-english');
+  if(q.english_mode === "hybrid" && q.q_en){
+    enEl.textContent = q.q_en;
+    enEl.style.display = 'block';
+  } else {
+    enEl.style.display = 'none';
+    enEl.textContent = '';
+  }
+
+  const opts = shuffle([q.correct, ...q.distractors]);
+  const correctKey = getAnswerKey(q.correct, q.english_mode);
+
+  const container = document.getElementById('answers-container');
+  container.innerHTML = opts.map(opt =>
+    `<button class="answer-btn">${renderAnswerHTML(opt, q.english_mode)}</button>`
+  ).join('');
+
+  // Store each answer key as a JS property on the DOM node (not as an HTML attribute).
+  // This is 100% safe — no escaping needed, handles any character.
+  const btnEls = container.querySelectorAll('.answer-btn');
+  btnEls.forEach((btn, idx) => {
+    btn._answerKey = getAnswerKey(opts[idx], q.english_mode);
+    btn.addEventListener('click', () => onAnswer(btn, btn._answerKey, correctKey));
+  });
+
+  answered = false;
+  hideFeedback();
+  document.getElementById('btn-next').style.display = 'none';
+  document.getElementById('btn-skip').style.display = 'inline-flex';
+}
+
+// ═══ ANSWER ═══
+function onAnswer(btn, chosen, correct){
+  if(answered) return;
+  answered = true;
+  const isCorrect = chosen === correct;
+
+  const wasAnswered = results[currentQ].status === 'ok' || results[currentQ].status === 'err';
+  const wasSkipped  = results[currentQ].status === 'skip';
+
+  if(!wasAnswered){
+    if(isCorrect) score++;
+    if(wasSkipped) skippedCount = Math.max(0, skippedCount - 1);
+  }
+
+  results[currentQ].status = isCorrect ? 'ok' : 'err';
+
+  document.querySelectorAll('.answer-btn').forEach(b => {
+    b.disabled = true;
+  });
+
+  // Highlight buttons using _answerKey stored on each DOM node
+  const container = document.getElementById('answers-container');
+  container.querySelectorAll('.answer-btn').forEach(b => {
+    if(b._answerKey === correct) b.classList.add('correct');
+    else if(b === btn && !isCorrect) b.classList.add('wrong');
+  });
+
+  showFeedback(isCorrect ? 'ok' : 'err', correct);
+  document.getElementById('btn-skip').style.display = 'none';
+  setTimeout(() => { document.getElementById('btn-next').style.display = 'inline-flex'; }, 800);
+  updateProgress();
+}
+
+function skipQuestion(){
+  if(answered) return;
+  if(results[currentQ].status === null) skippedCount++;
+  results[currentQ].status = 'skip';
+  answered = true;
+  showFeedback('skip');
+  document.getElementById('btn-skip').style.display = 'none';
+  setTimeout(() => { document.getElementById('btn-next').style.display = 'inline-flex'; }, 500);
+  updateProgress();
+}
+
+function jumpToQuestion(i){
+  if(i === currentQ) return;
+  currentQ = i;
+  answered = false;
+  hideFeedback();
+  renderQuestion();
+  window.scrollTo({ top: document.getElementById('questionCard').offsetTop - 80, behavior: 'smooth' });
+}
+
+function nextQuestion(){
+  if(reviewMode){
+    let next = -1;
+    for(let i = currentQ + 1; i < QUIZ_DATA.length; i++){
+      if(results[i].status === 'skip'){ next = i; break; }
+    }
+    if(next === -1){
+      for(let i = 0; i < currentQ; i++){
+        if(results[i].status === 'skip'){ next = i; break; }
+      }
+    }
+    if(next === -1){ showScoreScreen(); return; }
+    currentQ = next;
+  } else {
+    currentQ++;
+    if(currentQ >= QUIZ_DATA.length){
+      const skipped = results.filter(r => r.status === 'skip').length;
+      showScoreScreen(skipped > 0);
+      return;
+    }
+  }
+  answered = false;
+  hideFeedback();
+  document.getElementById('btn-next').style.display = 'none';
+  renderQuestion();
+}
+
+function reviewSkipped(){
+  reviewMode = true;
+  const firstSkipped = results.findIndex(r => r.status === 'skip');
+  if(firstSkipped === -1) return;
+  currentQ = firstSkipped;
+  document.getElementById('gameArea').style.display = 'block';
+  document.getElementById('score-screen').className = 'score-screen';
+  answered = false;
+  hideFeedback();
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showFeedback(type, correct){
+  const fb = document.getElementById('feedback');
+  if(type === 'ok'){
+    fb.className = 'feedback show correct-fb';
+    fb.textContent = '✅ מְצֻיָּן! Correct!';
+  } else if(type === 'err'){
+    fb.className = 'feedback show wrong-fb';
+    // Safe: setting textContent, not innerHTML — no escaping needed
+    fb.textContent = `❌ לֹא נָכוֹן | הַתְּשׁוּבָה: ${correct}`;
+  } else {
+    fb.className = 'feedback show skip-fb';
+    fb.textContent = '⏭️ דִּלַּגְתָּ — תּוּכַל לַחֲזֹר אֵלֶיהָ בַּסּוֹף | Skipped — you can return to it at the end';
+  }
+}
+
+function hideFeedback(){
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback';
+  fb.textContent = '';
+}
+
+function showScoreScreen(hasSkipped){
+  const total = QUIZ_DATA.length;
+  const errCount  = results.filter(r => r.status === 'err').length;
+  const skipNow   = results.filter(r => r.status === 'skip').length;
+  const pct = Math.round(score / total * 100);
+  document.getElementById('gameArea').style.display = 'none';
+  document.getElementById('score-screen').className = 'score-screen show';
+  document.getElementById('score-number').textContent = pct + '%';
+  document.getElementById('score-title').textContent =
+    pct >= 80 ? '🏆 מְצֻיָּן! Excellent!' :
+    pct >= 60 ? '🎉 כָּל הַכָּבוֹד! Well done!' : '💪 נַסֵּה שׁוּב! Keep trying!';
+  document.getElementById('score-subtitle').textContent =
+    `עָנִיתָ נָכוֹן עַל ${score} שְׁאֵלוֹת מִתּוֹךְ ${total}`;
+  let chips = `<div class="score-chip ok">✅ ${score} נְכוֹנוֹת</div>`;
+  if(errCount > 0) chips += `<div class="score-chip err">❌ ${errCount} שְׁגוּיוֹת</div>`;
+  if(skipNow > 0)  chips += `<div class="score-chip skip">⏭️ ${skipNow} דִּלּוּגִים</div>`;
+  document.getElementById('score-breakdown').innerHTML = chips;
+  document.getElementById('btn-review').style.display = skipNow > 0 ? 'inline-flex' : 'none';
+  if(pct >= 60) launchConfetti();
+}
+
+function restartGame(){
+  currentQ = 0; score = 0; skippedCount = 0;
+  answered = false; reviewMode = false;
+  results = QUIZ_DATA.map(() => ({ status: null }));
+  document.getElementById('gameArea').style.display = 'block';
+  document.getElementById('score-screen').className = 'score-screen';
+  document.getElementById('confetti').innerHTML = '';
+  questionOrder = shuffle(QUIZ_DATA.map((_, i) => i));
+  buildDots();
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function launchConfetti(){
+  const colors = ['#1a237e','#43a047','#f9a825','#e53935','#1e88e5','#ab47bc'];
+  const c = document.getElementById('confetti');
+  c.innerHTML = '';
+  for(let i = 0; i < 70; i++){
+    const p = document.createElement('div'), sz = 6 + Math.random() * 9;
+    p.style.cssText = `position:absolute;left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${sz}px;height:${sz}px;border-radius:${Math.random()>0.5?'50%':'2px'};animation:confetti-fall ${2+Math.random()*2}s ease-in ${Math.random()*1.2}s forwards;`;
+    c.appendChild(p);
+  }
+  setTimeout(() => c.innerHTML = '', 5000);
+}
+
+(function(){
+  function sendHeight(){ window.parent.postMessage({ frameHeight: document.documentElement.scrollHeight }, '*'); }
+  window.addEventListener('load', sendHeight);
+  new MutationObserver(sendHeight).observe(document.body, { childList:true, subtree:true, attributes:true });
+})();
+
+init();
+</script>
+</body>
+</html>
