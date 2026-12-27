@@ -399,7 +399,7 @@ function startQuiz(){
   document.getElementById('studyMode').style.display='none';
   document.getElementById('score-screen').className='score-screen';
   document.getElementById('quizMode').style.display='block';
-  buildDots(); renderQuestion();
+  buildDots(); renderQuestion(); toView('q-text','start');
 }
 function buildQuiz(){
   return shuffle(VOCAB).map(v=>{

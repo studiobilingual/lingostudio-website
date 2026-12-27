@@ -155,6 +155,7 @@ function showH(s){return s;}
 function matchesQuery(v,q,tense){
   if(!q) return true;
   q=stripN(q);
+  if(q.length>2) q=q.replace(/[וי]$/,"");
   // Search in infinitive, id, english, translit
   if([v.id,v.infinitive.english,v.infinitive.translit,v.infinitive.hebrew].some(s=>stripN(s).includes(q))) return true;
   // Search in example
