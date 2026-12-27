@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>כִּנּוּיֵי גּוּף – חִידוֹן | Pronouns Quiz</title>
+<style>
+:root {
+  --bg-page:#f0f2f5; --bg-card:#ffffff; --primary:#1a237e;
+  --primary-hover:#283593; --primary-light:#e8eaf6;
+  --correct:#2e7d32; --correct-bg:#e8f5e9;
+  --wrong:#c62828; --wrong-bg:#ffebee;
+  --text-main:#1a1a2e; --text-muted:#6b7280; --text-hint:#9ca3af;
+  --border:#e2e8f0; --border-med:#cbd5e1;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:14px 24px;
+  display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;
+  box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:42px;height:42px;border-radius:10px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.2rem;}
+.topbar-title{font-weight:900;font-size:1.2rem;color:var(--primary);}
+.topbar-sub{font-size:0.8rem;color:var(--text-muted);font-weight:400;}
+
+.main{max-width:860px;margin:0 auto;padding:24px 16px 80px;}
+
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;
+  padding:16px 20px;margin-bottom:20px;display:flex;gap:12px;align-items:flex-start;}
+.instr-icon{font-size:24px;flex-shrink:0;}
+.instr-he{font-weight:800;color:#5d4037;font-size:1.1rem;line-height:1.6;}
+.instr-en{font-weight:500;color:#795548;font-size:0.88rem;margin-top:4px;}
+
+/* Reference table */
+.ref-table-wrap{background:#fff;border:1px solid var(--border);border-radius:14px;
+  padding:14px 18px;margin-bottom:20px;overflow-x:auto;}
+.ref-label{font-size:0.85rem;font-weight:800;color:var(--text-muted);margin-bottom:10px;}
+.ref-table{width:100%;border-collapse:collapse;font-size:1rem;}
+.ref-table th{background:var(--primary);color:#fff;padding:10px 12px;font-weight:800;text-align:right;font-size:0.95rem;}
+.ref-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-weight:700;}
+.ref-table tr:last-child td{border-bottom:none;}
+.ref-table tr:nth-child(even) td{background:#fafafa;}
+.ref-he{font-size:1.3rem;color:var(--primary);font-weight:900;}
+.ref-phonetic{font-size:0.85rem;color:var(--text-muted);font-weight:500;font-style:italic;}
+.ref-en{font-size:0.9rem;color:var(--text-main);}
+
+.progress-wrap{margin-bottom:18px;}
+.progress-label{font-size:0.88rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;
+  display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:8px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);
+  height:100%;border-radius:99px;transition:width 0.4s ease;}
+.prog-dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.prog-dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--border);
+  background:#fff;color:var(--text-muted);font-size:0.82rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done{background:var(--primary);border-color:var(--primary);color:#fff;}
+
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;
+  padding:28px 28px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:18px;}
+
+.subject-badge{background:var(--primary);color:#fff;font-weight:900;font-size:1.1rem;
+  padding:6px 22px;border-radius:999px;display:inline-block;margin-bottom:16px;}
+
+.question-text{font-size:1.75rem;font-weight:700;line-height:1.7;color:var(--text-main);}
+.question-en{font-size:0.95rem;font-weight:500;color:var(--text-muted);margin-top:6px;direction:ltr;text-align:left;}
+
+.answers-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+.answer-btn{padding:20px 16px;border-radius:14px;border:none;font-size:1.35rem;
+  font-weight:900;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;
+  min-height:74px;text-align:center;color:#fff;touch-action:manipulation;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  line-height:1.2;}
+.answer-btn .btn-phonetic{font-size:0.75rem;font-weight:500;opacity:0.85;font-style:italic;}
+.answer-btn:nth-child(1){background:#1e88e5;}
+.answer-btn:nth-child(2){background:#e53935;}
+.answer-btn:nth-child(3){background:#f9a825;}
+.answer-btn:nth-child(4){background:#43a047;}
+.answer-btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.08);}
+.answer-btn:active:not([disabled]){transform:scale(0.97);}
+.answer-btn.correct{background:#2e7d32!important;border:3px solid #1b5e20;}
+.answer-btn.wrong{background:#c62828!important;animation:shake 0.4s ease;}
+.answer-btn[disabled]{cursor:not-allowed;opacity:0.7;}
+
+.feedback{min-height:44px;font-size:1.1rem;font-weight:800;padding:10px 20px;
+  border-radius:12px;text-align:center;transition:all 0.3s;margin-bottom:16px;
+  display:flex;align-items:center;justify-content:center;}
+.feedback.correct{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.hidden{visibility:hidden;}
+
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-next{background:#2e7d32;color:#fff;padding:14px 36px;border-radius:12px;
+  border:none;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;
+  box-shadow:0 3px 10px rgba(46,125,50,0.3);cursor:pointer;transition:all 0.18s;
+  display:none;align-items:center;gap:6px;touch-action:manipulation;}
+.btn-next:hover{background:#1b5e20;transform:translateY(-2px);}
+.btn-secondary{background:#fff;color:var(--text-muted);border:1.5px solid var(--border);
+  padding:14px 28px;border-radius:12px;font-size:1.1rem;font-weight:700;
+  font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;}
+.btn-secondary:hover{background:var(--bg-page);}
+.btn-primary{background:var(--primary);color:#fff;padding:14px 36px;border-radius:12px;
+  border:none;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;
+  box-shadow:0 3px 10px rgba(26,35,126,0.3);cursor:pointer;transition:all 0.18s;}
+.btn-primary:hover{background:var(--primary-hover);transform:translateY(-2px);}
+
+/* SCORE */
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.visible{display:block;}
+.score-circle{width:160px;height:160px;border-radius:50%;background:var(--primary);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 24px;box-shadow:0 6px 24px rgba(26,35,126,0.3);}
+.score-pct{font-size:3rem;font-weight:900;line-height:1;}
+.score-label-sm{font-size:0.9rem;opacity:0.85;}
+.score-title{font-size:1.6rem;font-weight:900;color:var(--text-main);margin-bottom:24px;}
+.score-table{width:100%;border-radius:16px;border:1px solid var(--border);
+  border-collapse:collapse;margin:20px 0;}
+.score-table th{background:var(--primary-light);color:var(--primary);font-weight:800;
+  padding:14px;text-align:right;font-size:1rem;}
+.score-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:0.95rem;font-weight:600;}
+.score-table tr:last-child td{border-bottom:none;}
+.mark-correct{color:var(--correct);font-weight:900;font-size:1.2rem;}
+.mark-wrong{color:var(--wrong);font-weight:900;font-size:1.2rem;}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+@media(max-width:640px){
+  .question-text{font-size:1.4rem;}
+  .answer-btn{font-size:1.15rem;min-height:65px;}
+  .ref-he{font-size:1.1rem;}
+}
+@media(max-width:480px){
+  .answers-grid{grid-template-columns:1fr;}
+  .question-text{font-size:1.25rem;}
+  .prog-dots{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">👤</div>
+  <div>
+    <div class="topbar-title">כִּנּוּיֵי גּוּף – חִידוֹן</div>
+    <div class="topbar-sub">Pronouns Quiz | Lesson 1</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+
+  <div class="instructions">
+    <span class="instr-icon">💡</span>
+    <div>
+      <div class="instr-he">בְּחַר אֶת כִּנּוּי הַגּוּף הַנָּכוֹן! לְחַץ עַל הַתְּשׁוּבָה.</div>
+      <div class="instr-en">Choose the correct pronoun! Click on your answer. 4 options — only 1 is correct!</div>
+    </div>
+  </div>
+
+  <!-- Reference table – always visible -->
+  <div class="ref-table-wrap">
+    <div class="ref-label">📋 טַבְלַת כִּנּוּיֵי גּוּף | Pronoun Reference Table</div>
+    <table class="ref-table">
+      <thead><tr><th>עִבְרִית | Hebrew</th><th>הֶגֶּה | Phonetic</th><th>פֵּרוּשׁ | Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ref-he">אֲנִי</span></td><td class="ref-phonetic">Ani</td><td class="ref-en">I (singular)</td></tr>
+        <tr><td><span class="ref-he">אַתָּה</span></td><td class="ref-phonetic">Ata</td><td class="ref-en">You (m. singular)</td></tr>
+        <tr><td><span class="ref-he">אַתְּ</span></td><td class="ref-phonetic">At</td><td class="ref-en">You (f. singular)</td></tr>
+        <tr><td><span class="ref-he">הוּא</span></td><td class="ref-phonetic">Hu</td><td class="ref-en">He</td></tr>
+        <tr><td><span class="ref-he">הִיא</span></td><td class="ref-phonetic">Hi</td><td class="ref-en">She</td></tr>
+        <tr><td><span class="ref-he">אֲנַחְנוּ</span></td><td class="ref-phonetic">Anachnu</td><td class="ref-en">We</td></tr>
+        <tr><td><span class="ref-he">אַתֶּם</span></td><td class="ref-phonetic">Atem</td><td class="ref-en">You (m. plural)</td></tr>
+        <tr><td><span class="ref-he">אַתֶּן</span></td><td class="ref-phonetic">Aten</td><td class="ref-en">You (f. plural)</td></tr>
+        <tr><td><span class="ref-he">הֵם</span></td><td class="ref-phonetic">Hem</td><td class="ref-en">They (m.)</td></tr>
+        <tr><td><span class="ref-he">הֵן</span></td><td class="ref-phonetic">Hen</td><td class="ref-en">They (f.)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progressText">שְׁאֵלָה 1 מִתּוֹךְ 14 | Question 1 of 14</span>
+      <span id="scoreText">⭐ ניקוד: 0</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+    <div class="prog-dots" id="progDots"></div>
+  </div>
+
+  <div class="card" id="questionCard">
+    <div class="subject-badge" id="subjectBadge"></div>
+    <div class="question-text" id="questionText"></div>
+    <div class="question-en" id="questionEn"></div>
+    <div class="answers-grid" id="answersGrid"></div>
+  </div>
+
+  <div class="feedback hidden" id="feedback"></div>
+
+  <div class="actions">
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">הַבָּא | Next ←</button>
+  </div>
+
+</div>
+
+<!-- SCORE -->
+<div class="score-screen" id="scoreScreen">
+  <div class="score-circle">
+    <div class="score-pct" id="scorePct">0%</div>
+    <div class="score-label-sm">ציון | Score</div>
+  </div>
+  <div class="score-title" id="scoreTitle"></div>
+  <table class="score-table">
+    <thead><tr>
+      <th>שְׁאֵלָה | Question</th>
+      <th>תְּשׁוּבָה נְכוֹנָה | Correct</th>
+      <th>✓/✗</th>
+    </tr></thead>
+    <tbody id="scoreBody"></tbody>
+  </table>
+  <div class="actions" style="margin-top:24px;">
+    <button class="btn-secondary" onclick="restartGame()">🔄 שַׂחֵק שׁוּב | Play Again</button>
+  </div>
+</div>
+
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+const allQuestions = [
+  // English → Hebrew pronoun
+  { badge:'🔤 אֲנִי | I', question:'כֵּיצַד אוֹמְרִים "I" בְּעִבְרִית?', en:'How do you say "I" in Hebrew?', answers:['אֲנִי','אַתָּה','הוּא','אֲנַחְנוּ'], correct:0 },
+  { badge:'🔤 אַתָּה | You (m)', question:'כֵּיצַד אוֹמְרִים "You" (זָכָר) בְּעִבְרִית?', en:'How do you say "You" (masculine) in Hebrew?', answers:['הוּא','אַתָּה','אַתְּ','הֵם'], correct:1 },
+  { badge:'🔤 אַתְּ | You (f)', question:'כֵּיצַד אוֹמְרִים "You" (נְקֵבָה) בְּעִבְרִית?', en:'How do you say "You" (feminine) in Hebrew?', answers:['אַתָּה','הִיא','אַתְּ','אֲנִי'], correct:2 },
+  { badge:'🔤 הוּא | He', question:'כֵּיצַד אוֹמְרִים "He" בְּעִבְרִית?', en:'How do you say "He" in Hebrew?', answers:['הִיא','הֵם','הוּא','אַתָּה'], correct:2 },
+  { badge:'🔤 הִיא | She', question:'כֵּיצַד אוֹמְרִים "She" בְּעִבְרִית?', en:'How do you say "She" in Hebrew?', answers:['הוּא','אַתְּ','הֵן','הִיא'], correct:3 },
+  { badge:'🔤 אֲנַחְנוּ | We', question:'כֵּיצַד אוֹמְרִים "We" בְּעִבְרִית?', en:'How do you say "We" in Hebrew?', answers:['הֵם','אַתֶּם','אֲנַחְנוּ','הֵן'], correct:2 },
+  { badge:'🔤 הֵם | They (m)', question:'כֵּיצַד אוֹמְרִים "They" (זְכָרִים) בְּעִבְרִית?', en:'How do you say "They" (masculine) in Hebrew?', answers:['הֵן','הֵם','אֲנַחְנוּ','אַתֶּם'], correct:1 },
+
+  // Hebrew → meaning
+  { badge:'🇮🇱 אֲנִי', question:'מָה פֵּרוּשׁ הַמִּלָּה "אֲנִי"?', en:'What does the word "אֲנִי" mean?', answers:['You','He','I','She'], correct:2 },
+  { badge:'🇮🇱 אַתָּה', question:'מָה פֵּרוּשׁ הַמִּלָּה "אַתָּה"?', en:'What does "אַתָּה" mean?', answers:['I','You (m.)','He','We'], correct:1 },
+  { badge:'🇮🇱 הוּא', question:'מָה פֵּרוּשׁ הַמִּלָּה "הוּא"?', en:'What does "הוּא" mean?', answers:['She','We','You','He'], correct:3 },
+  { badge:'🇮🇱 הִיא', question:'מָה פֵּרוּשׁ הַמִּלָּה "הִיא"?', en:'What does "הִיא" mean?', answers:['He','She','They','I'], correct:1 },
+
+  // Context questions  
+  { badge:'💬 דִּיאָלוֹג', question:'יוֹסֵף מְדַבֵּר עַל עַצְמוֹ: "_____ מִתֵּימָן."', en:'Yosef talks about himself: "_____ is from Yemen."', answers:['אַתָּה','הִיא','אֲנִי','הֵם'], correct:2 },
+  { badge:'💬 דִּיאָלוֹג', question:'אַתָּה מְדַבֵּר עַל שָׂרָה: "_____ מֵאִירָן."', en:'You talk about Sarah: "_____ is from Iran."', answers:['הוּא','הִיא','אַתְּ','אֲנִי'], correct:1 },
+  { badge:'💬 דִּיאָלוֹג', question:'אַתָּה מְדַבֵּר עַל יוֹסֵף: "_____ מִתֵּימָן."', en:'You talk about Yosef: "_____ is from Yemen."', answers:['אֲנִי','הִיא','הוּא','אֲנַחְנוּ'], correct:2 },
+];
+
+// Shuffle questions
+function shuffle(arr){ return [...arr].sort(()=>Math.random()-0.5); }
+const questions = shuffle(allQuestions);
+
+let currentQ=0, score=0, answered=false, results=[];
+
+function initProgress(){
+  const dots=document.getElementById('progDots'); dots.innerHTML='';
+  questions.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='prog-dot'+(i===0?' active':''); d.textContent=i+1; d.id='dot'+i;
+    dots.appendChild(d);
+  });
+  updateProgress();
+}
+
+function updateProgress(){
+  const pct=currentQ/questions.length*100;
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`שְׁאֵלָה ${currentQ+1} מִתּוֹךְ ${questions.length} | Question ${currentQ+1} of ${questions.length}`;
+  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  questions.forEach((_,i)=>{
+    const d=document.getElementById('dot'+i); if(!d) return;
+    d.className='prog-dot'+(i<currentQ?' done':i===currentQ?' active':'');
+  });
+}
+
+function renderQuestion(){
+  answered=false;
+  const q=questions[currentQ];
+  document.getElementById('subjectBadge').textContent=q.badge;
+  document.getElementById('questionText').textContent=q.question;
+  document.getElementById('questionEn').textContent=q.en;
+  document.getElementById('btnNext').style.display='none';
+  hideFeedback();
+  updateProgress();
+
+  // Build shuffled answers keeping track of correct
+  const answerData=q.answers.map((ans,i)=>({ans,isCorrect:i===q.correct}));
+  const shuffled=shuffle(answerData);
+
+  const grid=document.getElementById('answersGrid');
+  grid.innerHTML='';
+  shuffled.forEach((item,i)=>{
+    const btn=document.createElement('button');
+    btn.className='answer-btn';
+    // find phonetic for Hebrew answers
+    const phonetics={
+      'אֲנִי':'Ani','אַתָּה':'Ata','אַתְּ':'At','הוּא':'Hu',
+      'הִיא':'Hi','אֲנַחְנוּ':'Anachnu','אַתֶּם':'Atem','אַתֶּן':'Aten','הֵם':'Hem','הֵן':'Hen'
+    };
+    const ph=phonetics[item.ans];
+    btn.innerHTML=`${item.ans}${ph?`<span class="btn-phonetic">${ph}</span>`:''}`;
+    btn.onclick=()=>selectAnswer(btn, item.isCorrect, q.answers[q.correct]);
+    grid.appendChild(btn);
+  });
+}
+
+function selectAnswer(btn, isCorrect, correctText){
+  if(answered) return;
+  answered=true;
+  document.querySelectorAll('.answer-btn').forEach(b=>b.disabled=true);
+  if(isCorrect){ btn.classList.add('correct'); score++; showFeedback(true,''); }
+  else{
+    btn.classList.add('wrong');
+    // highlight correct
+    document.querySelectorAll('.answer-btn').forEach(b=>{
+      if(b.textContent.startsWith(correctText)) b.classList.add('correct');
+    });
+    showFeedback(false, correctText);
+  }
+  const q=questions[currentQ];
+  results.push({ question:q.question, correct:q.answers[q.correct], isCorrect });
+  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  setTimeout(()=>{ document.getElementById('btnNext').style.display='inline-flex'; }, 900);
+}
+
+function showFeedback(ok, correct){
+  const fb=document.getElementById('feedback');
+  fb.className='feedback '+(ok?'correct':'wrong');
+  fb.textContent=ok?'✅ מְצֻיָּן! Correct!':'❌ הַתְּשׁוּבָה הַנְּכוֹנָה: '+correct+' | Correct: '+correct;
+}
+function hideFeedback(){ const fb=document.getElementById('feedback'); fb.className='feedback hidden'; fb.textContent=''; }
+
+function nextQuestion(){
+  currentQ++; answered=false;
+  if(currentQ>=questions.length){ endGame(); return; }
+  hideFeedback();
+  document.getElementById('btnNext').style.display='none';
+  renderQuestion();
+}
+
+function endGame(){
+  document.getElementById('gameArea').style.display='none';
+  const ss=document.getElementById('scoreScreen'); ss.className='score-screen visible';
+  const pct=Math.round(score/questions.length*100);
+  document.getElementById('scorePct').textContent=pct+'%';
+  document.getElementById('scoreTitle').textContent=
+    pct>=80?'🏆 כָּל הַכָּבוֹד! Excellent!':pct>=60?'👍 יָפֶה מְאוֹד! Well done!':'💪 נַסֵּה שׁוּב! Try again!';
+  const tbody=document.getElementById('scoreBody'); tbody.innerHTML='';
+  results.forEach((r,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${i+1}. ${r.question}</td>
+      <td style="font-size:1.2rem;font-weight:900;color:var(--primary);">${r.correct}</td>
+      <td class="${r.isCorrect?'mark-correct':'mark-wrong'}">${r.isCorrect?'✓':'✗'}</td>`;
+    tbody.appendChild(tr);
+  });
+  if(pct>=60) launchConfetti();
+}
+
+function launchConfetti(){
+  const colors=['#1a237e','#5c6bc0','#1e88e5','#f9a825','#43a047','#e53935'];
+  const c=document.getElementById('confetti'); c.innerHTML='';
+  for(let i=0;i<80;i++){
+    const el=document.createElement('div'); const size=Math.random()*10+6;
+    el.style.cssText=`position:absolute;width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      border-radius:${Math.random()>0.5?'50%':'2px'};
+      left:${Math.random()*100}%;top:-20px;
+      animation:confetti-fall ${2+Math.random()*3}s ease-in ${Math.random()*1.5}s forwards;`;
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},6000);
+}
+
+function restartGame(){
+  currentQ=0; score=0; answered=false; results=[];
+  document.getElementById('gameArea').style.display='block';
+  document.getElementById('scoreScreen').className='score-screen';
+  document.getElementById('confetti').innerHTML='';
+  initProgress(); renderQuestion();
+}
+
+// INIT
+initProgress();
+renderQuestion();
+</script>
+</body>
+</html>

@@ -475,6 +475,9 @@ body {
     
     .menu-toggle { display: block; }
     
+    /* room for the fixed ☰ button above the title */
+    .header { padding-top: 70px; }
+    
     .header h1 { font-size: 1.6em; }
     
     .dialogue-line {

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>אוֹתִי | mich – Quiz</title>
+<style>
+:root {
+  --bg-page:#f0f2f5; --bg-card:#ffffff; --primary:#1a237e; --primary-hover:#283593; --primary-light:#e8eaf6;
+  --ans-blue:#1e88e5; --ans-red:#e53935; --ans-yellow:#f9a825; --ans-green:#43a047; --ans-purple:#8e24aa; --ans-teal:#00897b;
+  --correct:#2e7d32; --correct-bg:#e8f5e9; --wrong:#c62828; --wrong-bg:#ffebee;
+  --text-main:#1a1a2e; --text-muted:#6b7280; --text-hint:#9ca3af; --border:#e2e8f0; --border-med:#cbd5e1;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);color:var(--text-main);direction:rtl;height:100dvh;overflow:hidden;}
+.screen{height:100dvh;overflow-y:auto;}
+
+/* ─── START SCREEN ─── */
+#startScreen{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;padding:16px 20px;}
+.brand-mark{width:84px;height:84px;border-radius:24px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:900;box-shadow:0 6px 20px rgba(26,35,126,0.28);}
+.brand-name{font-size:2.2rem;font-weight:900;color:var(--primary);direction:ltr;line-height:1.1;}
+.brand-name span{font-weight:400;}
+.brand-tag{font-size:.95rem;color:var(--text-muted);direction:ltr;margin-top:-6px;}
+.start-divider{width:60px;height:3px;border-radius:3px;background:var(--primary-light);margin:6px 0;}
+.start-title{font-size:1.5rem;font-weight:800;line-height:1.6;}
+.start-sub{font-size:.95rem;color:var(--text-muted);direction:ltr;}
+.btn-primary{background:var(--primary);color:#fff;border:none;padding:14px 30px;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;border-radius:12px;cursor:pointer;width:260px;margin-top:6px;touch-action:manipulation;transition:all .18s;}
+.btn-primary:hover{background:var(--primary-hover);}
+
+/* ─── TOPBAR ─── */
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;}
+.topbar-title{font-weight:900;font-size:1.1rem;color:var(--primary);}
+.topbar-sub{font-size:.75rem;color:var(--text-muted);}
+
+.main{max-width:860px;margin:0 auto;padding:16px 16px 40px;}
+
+/* ─── INSTRUCTIONS ─── */
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:12px 18px;margin-bottom:14px;display:flex;gap:12px;align-items:flex-start;}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem;line-height:1.7;}
+.instr-en{font-weight:400;color:#795548;font-size:.82rem;margin-top:2px;direction:ltr;text-align:left;}
+
+/* ─── PROGRESS ─── */
+.progress-label{font-size:.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:7px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width .4s ease;width:0%;}
+.prog-dots{display:flex;gap:6px;justify-content:center;margin:10px 0 14px;flex-wrap:wrap;direction:ltr;}
+.prog-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:#fff;color:var(--text-muted);font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.prog-dot.done-ok{background:#2e7d32;border-color:#2e7d32;color:#fff;}
+.prog-dot.done-err{background:#c62828;border-color:#c62828;color:#fff;}
+.prog-dot.skip{background:#f9a825;border-color:#f9a825;color:#fff;}
+.prog-dot.active{box-shadow:0 0 0 3px var(--primary-light);border-color:var(--primary);}
+
+/* ─── CARD / QUESTION ─── */
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px 20px 22px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:14px;}
+.question-text{font-size:clamp(1.5em,3.4vw,2.4em);font-weight:700;line-height:1.8;text-align:center;}
+.blank{display:inline-block;min-width:150px;border-bottom:3px solid var(--border-med);color:var(--primary);font-weight:900;padding:0 10px;margin:0 4px;}
+.blank.ok{color:var(--correct);border-bottom-color:var(--correct);background:var(--correct-bg);border-radius:8px 8px 0 0;}
+.blank.err{color:var(--wrong);border-bottom-color:var(--wrong);background:var(--wrong-bg);border-radius:8px 8px 0 0;}
+
+/* ─── ANSWERS ─── */
+.answers-grid{display:grid;gap:14px;margin-top:20px;}
+.answers-grid.cols-2{grid-template-columns:1fr 1fr;}
+.answers-grid.cols-3{grid-template-columns:1fr 1fr 1fr;}
+.answer-btn{padding:16px;border-radius:14px;border:none;font-size:clamp(1em,2.5vw,1.6em);font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all .18s;min-height:clamp(88px,15vh,160px);text-align:center;color:#fff;touch-action:manipulation;}
+.answer-btn:nth-child(1){background:var(--ans-blue);}
+.answer-btn:nth-child(2){background:var(--ans-red);}
+.answer-btn:nth-child(3){background:var(--ans-yellow);}
+.answer-btn:nth-child(4){background:var(--ans-green);}
+.answer-btn:nth-child(5){background:var(--ans-purple);}
+.answer-btn:nth-child(6){background:var(--ans-teal);}
+.answer-btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.08);}
+.answer-btn:active:not([disabled]){transform:scale(.97);}
+.answer-btn.correct{background:var(--correct)!important;opacity:1!important;}
+.answer-btn.wrong{background:var(--wrong)!important;opacity:1!important;animation:shake .4s ease;}
+.answer-btn[disabled]{cursor:not-allowed;opacity:.55;}
+
+/* ─── FEEDBACK / NAV ─── */
+.feedback{border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;text-align:center;display:none;margin-bottom:12px;}
+.feedback.show{display:block;}
+.feedback.ok-fb{background:var(--correct-bg);color:var(--correct);}
+.feedback.err-fb{background:var(--wrong-bg);color:var(--wrong);}
+.nav-row{display:flex;gap:12px;justify-content:center;align-items:center;direction:ltr;flex-wrap:wrap;}
+.nav-btn{border:1.5px solid var(--border);background:#fff;color:var(--text-muted);padding:12px 24px;border-radius:12px;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;touch-action:manipulation;min-width:64px;}
+.nav-btn:hover:not([disabled]){border-color:var(--primary);color:var(--primary);}
+.nav-btn[disabled]{opacity:.35;cursor:not-allowed;}
+.nav-btn.next{background:var(--correct);color:#fff;border-color:var(--correct);}
+.nav-btn.skipbtn{direction:rtl;font-size:1rem;}
+
+/* ─── SCORE ─── */
+#scoreScreen{display:none;text-align:center;padding:40px 20px;}
+#scoreScreen.show{display:block;}
+.score-circle{width:160px;height:160px;border-radius:50%;background:var(--primary);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 6px 24px rgba(26,35,126,.3);}
+.score-pct{font-size:3rem;font-weight:900;line-height:1;}
+.score-lbl{font-size:.85rem;opacity:.85;}
+
+@media(max-width:640px){
+  .answers-grid.cols-2,.answers-grid.cols-3{grid-template-columns:1fr;}
+  .answer-btn{min-height:64px;}
+  .blank{min-width:110px;}
+}
+@media(max-width:480px){ .main{padding:12px 10px 40px;} .card{padding:16px 12px;} .topbar{padding:10px 14px;} }
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen" class="screen">
+  <div class="brand-mark">ל</div>
+  <div class="brand-name">lingo<span>Studio</span></div>
+  <div class="brand-tag">Hebräisch lernen in Zürich</div>
+  <div class="start-divider"></div>
+  <div class="start-title">אוֹתִי, אוֹתוֹ, אוֹתָהּ…</div>
+  <div class="start-sub">Übung: את + אני = אוֹתִי (mich)</div>
+  <button class="btn-primary" id="btnStart">הַתְחֵל | Start</button>
+</div>
+
+<!-- GAME SCREEN -->
+<div id="gameScreen" class="screen" style="display:none;">
+  <div class="topbar">
+    <div class="topbar-logo">ל</div>
+    <div>
+      <div class="topbar-title">אוֹתִי (אֶת + אֲנִי)</div>
+      <div class="topbar-sub">Quiz | 4 Antworten</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="instructions">
+      <span style="font-size:20px;">💡</span>
+      <div>
+        <div class="instr-he">בַּחֲרוּ אֶת הַמִּלָּה הַנְּכוֹנָה כְּדֵי לְהַשְׁלִים אֶת הַמִּשְׁפָּט. שִׂימוּ לֵב לָרֶמֶז שֶׁבַּסּוֹגְרַיִם.</div>
+        <div class="instr-en">Choose the correct word to complete the sentence. Pay attention to the hint in brackets.</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="qCounter"></span><span id="scoreCounter">⭐ 0</span></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <div class="prog-dots" id="dots"></div>
+    </div>
+
+    <div class="card">
+      <div class="question-text" id="qText"></div>
+      <div class="answers-grid cols-2" id="answers"></div>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="btnBack" aria-label="Back">◁</button>
+      <button class="nav-btn skipbtn" id="btnSkip">דַּלֵּג | Skip</button>
+      <button class="nav-btn next" id="btnNext" aria-label="Next" style="display:none;">▷</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE SCREEN -->
+<div id="scoreScreen" class="screen">
+  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-lbl">ציון | Score</div></div>
+  <div style="font-size:1.6rem;font-weight:900;margin-bottom:12px;" id="scoreTitle"></div>
+  <div style="font-size:1.1rem;color:var(--text-muted);" id="scoreSub"></div>
+  <div style="font-size:.95rem;color:var(--text-muted);margin-top:6px;" id="scoreSkip"></div>
+  <div style="font-size:.95rem;color:var(--text-muted);margin-top:6px;" id="scoreTime"></div>
+  <div style="margin-top:24px;">
+    <button class="btn-primary" id="btnRestart" style="background:#fff;color:var(--text-muted);border:1.5px solid var(--border);">🔄 שַׂחֵק שׁוּב | Play Again</button>
+  </div>
+</div>
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+/* ════════════ DATA — החלף רק את הסקציה הזו ════════════ */
+const GAME_TITLE = "אוֹתִי (אֶת + אֲנִי) – תרגיל";
+
+const GAME_DATA = [
+  {
+    question: "הוּא רוֹאֶה ________ (אֶת + אֲנִי).",
+    answers: [
+      { text:"אוֹתִי", correct:true },
+      { text:"אוֹתוֹ", correct:false },
+      { text:"אוֹתָהּ", correct:false },
+      { text:"אוֹתָנוּ", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "הַמּוֹרֶה שׁוֹאֵל ________ (אֶת + אֲנִי) שְׁאֵלָה.",
+    answers: [
+      { text:"אוֹתִי", correct:true },
+      { text:"אוֹתְךָ", correct:false },
+      { text:"אוֹתָם", correct:false },
+      { text:"אוֹתָהּ", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "הֵם אוֹהֲבִים ________ (אֶת + אֲנִי).",
+    answers: [
+      { text:"אוֹתִי", correct:true },
+      { text:"אוֹתָם", correct:false },
+      { text:"אוֹתָנוּ", correct:false },
+      { text:"אוֹתוֹ", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "אַתָּה רוֹאֶה ________ (אֶת + אֲנִי)?",
+    answers: [
+      { text:"אוֹתִי", correct:true },
+      { text:"אוֹתְךָ", correct:false },
+      { text:"אוֹתָךְ", correct:false },
+      { text:"אוֹתוֹ", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "הִיא לֹא מְבִינָה ________ (אֶת + אֲנִי).",
+    answers: [
+      { text:"אוֹתִי", correct:true },
+      { text:"אוֹתָהּ", correct:false },
+      { text:"אוֹתָךְ", correct:false },
+      { text:"אוֹתָנוּ", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "חַנָּה רָאֲתָה ________ (אֶת + אֲנִי) בָּרְחוֹב.",
+    answers: [
+      { text:"אוֹתִי", correct:true },
+      { text:"אוֹתָהּ", correct:false },
+      { text:"אוֹתָן", correct:false },
+      { text:"אוֹתוֹ", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "אֲנִי רוֹאֶה ________ (אֶת + הוּא).",
+    answers: [
+      { text:"אוֹתוֹ", correct:true },
+      { text:"אוֹתִי", correct:false },
+      { text:"אוֹתָהּ", correct:false },
+      { text:"אוֹתָם", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "אֲנִי אוֹהֵב ________ (אֶת + הִיא).",
+    answers: [
+      { text:"אוֹתָהּ", correct:true },
+      { text:"אוֹתוֹ", correct:false },
+      { text:"אוֹתָן", correct:false },
+      { text:"אוֹתִי", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "יוֹסֵף וְחַנָּה הָלְכוּ בָּרְחוֹב. רָאִיתִי ________ (אֶת + הֵם).",
+    answers: [
+      { text:"אוֹתָם", correct:true },
+      { text:"אוֹתָן", correct:false },
+      { text:"אוֹתוֹ", correct:false },
+      { text:"אוֹתָנוּ", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "יוֹסֵף, רָאִיתִי ________ (אֶת + אַתָּה) בַּתַּחֲנָה.",
+    answers: [
+      { text:"אוֹתְךָ", correct:true },
+      { text:"אוֹתָךְ", correct:false },
+      { text:"אוֹתִי", correct:false },
+      { text:"אוֹתוֹ", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "הֵם רָאוּ ________ (אֶת + אֲנַחְנוּ).",
+    answers: [
+      { text:"אוֹתָנוּ", correct:true },
+      { text:"אוֹתִי", correct:false },
+      { text:"אוֹתָם", correct:false },
+      { text:"אֶתְכֶם", correct:false }
+    ],
+    multi:false
+  },
+  {
+    question: "אָמַרְתִּי לָהֶם: רָאִיתִי ________ (אֶת + אַתֶּם).",
+    answers: [
+      { text:"אֶתְכֶם", correct:true },
+      { text:"אוֹתָם", correct:false },
+      { text:"אוֹתָנוּ", correct:false },
+      { text:"אוֹתְךָ", correct:false }
+    ],
+    multi:false
+  }
+];
+
+/* ════════════ ENGINE ════════════ */
+let currentQ = 0, savedAnswers = [], results = [], startTime = 0, sent = false;
+
+function shuffle(a){ const r=[...a]; for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; }
+const $ = id => document.getElementById(id);
+
+function resetState(){
+  currentQ = 0; sent = false; startTime = Date.now();
+  savedAnswers = GAME_DATA.map(() => ({ order:null, chosen:null }));
+  results = GAME_DATA.map(() => null);
+}
+
+function startGame(){
+  resetState();
+  $('startScreen').style.display = 'none';
+  $('scoreScreen').className = 'screen';
+  $('gameScreen').style.display = 'block';
+  buildDots();
+  renderQuestion();
+}
+
+function buildDots(){
+  $('dots').innerHTML = GAME_DATA.map((_,i)=>`<div class="prog-dot" id="dot-${i}">${i+1}</div>`).join('');
+}
+
+function updateProgress(){
+  const total = GAME_DATA.length;
+  const answered = results.filter(r => r==='ok' || r==='err').length;
+  const score = results.filter(r => r==='ok').length;
+  $('progressFill').style.width = (answered/total*100) + '%';
+  $('qCounter').textContent = `שְׁאֵלָה ${currentQ+1} מִתּוֹךְ ${total}`;
+  $('scoreCounter').textContent = `⭐ ${score}`;
+  for(let i=0;i<total;i++){
+    const d = $('dot-'+i); if(!d) continue;
+    let cls = 'prog-dot';
+    if(results[i]==='ok') cls += ' done-ok';
+    else if(results[i]==='err') cls += ' done-err';
+    else if(results[i]==='skip') cls += ' skip';
+    if(i===currentQ) cls += ' active';
+    d.className = cls;
+  }
+}
+
+function renderQuestion(){
+  const q = GAME_DATA[currentQ], st = savedAnswers[currentQ];
+  if(!st.order) st.order = shuffle(q.answers.map((_,i)=>i));
+
+  // question text with blank
+  const qt = $('qText'); qt.innerHTML = '';
+  const m = q.question.match(/_{3,}/);
+  if(m){
+    const idx = q.question.indexOf(m[0]);
+    qt.appendChild(document.createTextNode(q.question.slice(0, idx)));
+    const blank = document.createElement('span'); blank.className = 'blank'; blank.id = 'blank'; blank.textContent = '\u00A0';
+    qt.appendChild(blank);
+    qt.appendChild(document.createTextNode(q.question.slice(idx + m[0].length)));
+  } else qt.textContent = q.question;
+
+  // answers
+  const grid = $('answers');
+  grid.className = 'answers-grid ' + (q.answers.length > 4 ? 'cols-3' : 'cols-2');
+  grid.innerHTML = '';
+  st.order.forEach(() => { const b = document.createElement('button'); b.className = 'answer-btn'; grid.appendChild(b); });
+  grid.querySelectorAll('.answer-btn').forEach((b,pos) => {
+    const key = st.order[pos];
+    b._answerKey = key;
+    b.textContent = q.answers[key].text;
+    b.addEventListener('click', () => onAnswer(b));
+  });
+
+  $('btnBack').disabled = (currentQ === 0);
+  updateProgress();
+  restoreAnswerState();
+}
+
+function onAnswer(btn){
+  const st = savedAnswers[currentQ], q = GAME_DATA[currentQ];
+  if(st.chosen !== null) return;
+  st.chosen = btn._answerKey;
+  results[currentQ] = q.answers[st.chosen].correct ? 'ok' : 'err';
+  applyAnswerState();
+  updateProgress();
+}
+
+function applyAnswerState(){
+  const st = savedAnswers[currentQ], q = GAME_DATA[currentQ];
+  const correctKey = q.answers.findIndex(a => a.correct);
+  const ok = st.chosen === correctKey;
+  document.querySelectorAll('.answer-btn').forEach(b => {
+    b.disabled = true;
+    if(b._answerKey === correctKey) b.classList.add('correct');
+    if(b._answerKey === st.chosen && !ok) b.classList.add('wrong');
+  });
+  const blank = $('blank');
+  if(blank){ blank.textContent = q.answers[st.chosen].text; blank.className = 'blank ' + (ok ? 'ok' : 'err'); }
+  const fb = $('feedback');
+  fb.className = 'feedback show ' + (ok ? 'ok-fb' : 'err-fb');
+  fb.textContent = ok ? '✅ מְצֻיָּן! Correct!' : `❌ לֹא נָכוֹן | Not quite — הַתְּשׁוּבָה: ${q.answers[correctKey].text}`;
+  $('btnNext').style.display = 'inline-block';
+  $('btnSkip').style.display = 'none';
+}
+
+function restoreAnswerState(){
+  const st = savedAnswers[currentQ];
+  if(st.chosen !== null){ applyAnswerState(); return; }
+  $('feedback').className = 'feedback'; $('feedback').textContent = '';
+  $('btnNext').style.display = 'none';
+  $('btnSkip').style.display = 'inline-block';
+}
+
+function goNext(){
+  if(currentQ < GAME_DATA.length - 1){ currentQ++; renderQuestion(); }
+  else finishGame();
+}
+function skipQuestion(){
+  if(savedAnswers[currentQ].chosen === null) results[currentQ] = 'skip';
+  goNext();
+}
+function goBack(){
+  if(currentQ > 0){ currentQ--; renderQuestion(); }
+}
+
+function finishGame(){
+  const total = GAME_DATA.length;
+  const score = results.filter(r => r==='ok').length;
+  const skipped = results.filter(r => r!=='ok' && r!=='err').length;
+  const pct = Math.round(score/total*100);
+  const secs = Math.floor((Date.now()-startTime)/1000);
+
+  $('gameScreen').style.display = 'none';
+  $('scoreScreen').className = 'screen show';
+  $('scorePct').textContent = pct + '%';
+  $('scoreTitle').textContent = pct >= 80 ? '🏆 מְצֻיָּן! Excellent!' : pct >= 60 ? '🎉 כָּל הַכָּבוֹד! Well done!' : '💪 נַסּוּ שׁוּב! Keep trying!';
+  $('scoreSub').textContent = `עֲנִיתֶם נָכוֹן עַל ${score} שְׁאֵלוֹת מִתּוֹךְ ${total} | ${score} / ${total} correct`;
+  $('scoreSkip').textContent = skipped ? `דֻּלְּגוּ | Skipped: ${skipped}` : '';
+  $('scoreTime').textContent = `זְמַן | Zeit: ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;
+  if(pct >= 60) launchConfetti();
+  sendResults(score, total);
+}
+
+async function sendResults(score, total){
+  if(sent) return; sent = true;
+  const details = GAME_DATA.map((q,i) => {
+    const st = savedAnswers[i];
+    return {
+      question: q.question,
+      userAnswer: st.chosen === null ? '' : q.answers[st.chosen].text,
+      correctAnswer: q.answers.find(a => a.correct).text,
+      isCorrect: results[i] === 'ok'
+    };
+  });
+}
+
+function launchConfetti(){
+  const colors = ['#1a237e','#43a047','#f9a825','#e53935','#1e88e5','#ab47bc'];
+  const c = $('confetti'); c.innerHTML = '';
+  for(let i=0;i<70;i++){
+    const p = document.createElement('div'), sz = 6 + Math.random()*9;
+    p.style.cssText = `position:absolute;left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${sz}px;height:${sz}px;border-radius:${Math.random()>.5?'50%':'2px'};animation:confetti-fall ${2+Math.random()*2}s ease-in ${Math.random()*1.2}s forwards;`;
+    c.appendChild(p);
+  }
+  setTimeout(() => c.innerHTML = '', 5000);
+}
+
+function restartGame(){
+  $('confetti').innerHTML = '';
+  $('scoreScreen').className = 'screen';
+  startGame();
+}
+
+$('btnStart').addEventListener('click', startGame);
+$('btnBack').addEventListener('click', goBack);
+$('btnSkip').addEventListener('click', skipQuestion);
+$('btnNext').addEventListener('click', goNext);
+$('btnRestart').addEventListener('click', restartGame);
+</script>
+</body>
+</html>

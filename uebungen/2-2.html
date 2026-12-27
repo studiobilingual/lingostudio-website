@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>עוֹלֶה חָדָשׁ | תַּרְגִּיל מְשֻׁלָּב</title>
+<style>
+:root {
+  --bg:#f0f4f8;
+  --card:#ffffff;
+  --primary:#1a237e;
+  --primary-hover:#283593;
+  --primary-light:#e8eaf6;
+  --accent:#f9a825;
+  --correct:#2e7d32;
+  --correct-bg:#e8f5e9;
+  --wrong:#c62828;
+  --wrong-bg:#ffebee;
+  --text:#1a1a2e;
+  --muted:#6b7280;
+  --border:#e2e8f0;
+  --male-color:#1565c0;
+  --male-bg:#e3f2fd;
+  --female-color:#6a1b9a;
+  --female-bg:#f3e5f5;
+  --poh-color:#2e7d32;
+  --sham-color:#e65100;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg);min-height:100vh;color:var(--text);direction:rtl;}
+
+/* TOPBAR */
+.topbar{
+  background:var(--primary);
+  padding:14px 24px;
+  display:flex;align-items:center;gap:14px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(26,35,126,0.3);
+}
+.topbar-logo{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+}
+.topbar-title{font-weight:900;font-size:1.15rem;color:#fff;}
+.topbar-sub{font-size:0.78rem;color:rgba(255,255,255,0.7);margin-top:2px;}
+
+.main{max-width:820px;margin:0 auto;padding:24px 16px 80px;}
+
+/* PHASE BADGE */
+.phase-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 18px;border-radius:99px;
+  font-weight:800;font-size:0.9rem;margin-bottom:14px;
+  border:2px solid;
+}
+.phase-1{background:#e3f2fd;border-color:var(--male-color);color:var(--male-color);}
+.phase-2{background:#f3e5f5;border-color:var(--female-color);color:var(--female-color);}
+.phase-3{background:#fff8e1;border-color:#f57f17;color:#e65100;}
+
+/* REFERENCE BOX */
+.ref-box{
+  background:#fff;border:1px solid var(--border);border-radius:16px;
+  padding:16px 20px;margin-bottom:18px;
+  display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center;
+}
+.ref-item{text-align:center;min-width:120px;}
+.ref-word{font-size:1.7rem;font-weight:900;line-height:1.2;}
+.ref-phonetic{font-size:0.75rem;font-style:italic;color:var(--muted);margin-top:2px;}
+.ref-meaning{font-size:0.82rem;font-weight:700;color:#444;margin-top:3px;}
+.ref-divider{width:1px;height:60px;background:var(--border);}
+.ref-male .ref-word{color:var(--male-color);}
+.ref-female .ref-word{color:var(--female-color);}
+.ref-poh .ref-word{color:var(--poh-color);}
+.ref-sham .ref-word{color:var(--sham-color);}
+
+/* PROGRESS */
+.progress-wrap{margin-bottom:20px;}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.prog-label{font-size:0.88rem;font-weight:700;color:var(--muted);}
+.prog-score{font-size:0.95rem;font-weight:900;color:var(--primary);}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:10px;overflow:hidden;}
+.progress-bar-fill{
+  background:linear-gradient(90deg,var(--primary),#7986cb);
+  height:100%;border-radius:99px;transition:width 0.5s cubic-bezier(.4,0,.2,1);
+}
+.prog-dots{display:flex;gap:5px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.prog-dot{
+  width:32px;height:32px;border-radius:50%;
+  border:2px solid var(--border);background:#fff;
+  color:var(--muted);font-size:0.8rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;transition:all 0.25s;
+}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done-correct{background:#43a047;border-color:#43a047;color:#fff;}
+.prog-dot.done-wrong{background:#e53935;border-color:#e53935;color:#fff;}
+.prog-dot.phase-marker{border-style:dashed;border-color:#aaa;}
+
+/* CARD */
+.card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:20px;padding:28px 24px;
+  box-shadow:0 4px 20px rgba(0,0,0,0.07);
+  margin-bottom:16px;
+  animation:slideIn 0.3s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.person-display{text-align:center;margin-bottom:22px;}
+.person-icon{font-size:3.8rem;margin-bottom:8px;display:block;}
+.person-name{font-size:2.4rem;font-weight:900;color:var(--primary);line-height:1.2;}
+.person-origin{font-size:1.1rem;font-weight:700;color:var(--muted);margin-top:6px;}
+
+/* For phase 3 */
+.situation-box{
+  background:#fff8e1;border:2px solid #ffe082;border-radius:14px;
+  padding:16px 20px;margin-bottom:20px;text-align:center;
+}
+.situation-text{font-size:1.3rem;font-weight:800;color:#5d4037;line-height:1.7;}
+.situation-sub{font-size:0.88rem;color:#795548;margin-top:4px;}
+
+.question-text{
+  font-size:1.5rem;font-weight:700;text-align:center;
+  color:var(--text);margin-bottom:22px;line-height:1.6;
+}
+
+/* CHOICE BUTTONS */
+.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.choice-btn{
+  padding:20px 14px;border-radius:16px;border:2.5px solid;
+  font-size:1.35rem;font-weight:900;font-family:'Heebo',sans-serif;
+  cursor:pointer;transition:all 0.18s;min-height:78px;
+  text-align:center;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+  touch-action:manipulation;
+}
+.choice-btn .btn-sub{font-size:0.75rem;font-weight:600;opacity:0.8;}
+
+.btn-male{background:var(--male-bg);border-color:var(--male-color);color:var(--male-color);}
+.btn-female{background:var(--female-bg);border-color:var(--female-color);color:var(--female-color);}
+.btn-hu{background:#e3f2fd;border-color:#1565c0;color:#1565c0;}
+.btn-hi{background:#fce4ec;border-color:#880e4f;color:#880e4f;}
+.btn-poh{background:#e8f5e9;border-color:#2e7d32;color:#2e7d32;}
+.btn-sham{background:#fff3e0;border-color:#e65100;color:#e65100;}
+
+.choice-btn:hover:not([disabled]){transform:translateY(-3px);filter:brightness(0.94);}
+.choice-btn:active:not([disabled]){transform:scale(0.97);}
+.choice-btn.correct-ans{
+  background:var(--correct-bg)!important;
+  border-color:#43a047!important;color:var(--correct)!important;
+}
+.choice-btn.wrong-ans{
+  background:var(--wrong-bg)!important;
+  border-color:#e53935!important;color:var(--wrong)!important;
+  animation:shake 0.4s ease;
+}
+.choice-btn[disabled]{cursor:not-allowed;opacity:0.65;}
+
+/* FEEDBACK */
+.feedback{
+  min-height:48px;font-size:1.05rem;font-weight:800;
+  padding:12px 20px;border-radius:14px;text-align:center;
+  transition:all 0.3s;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+.feedback.correct{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.hidden{visibility:hidden;min-height:48px;}
+
+/* RESULT SENTENCE */
+.result-sentence{
+  background:var(--primary-light);border:2px solid #9fa8da;
+  border-radius:14px;padding:16px 20px;text-align:center;
+  font-size:1.25rem;font-weight:800;color:var(--primary);
+  display:none;margin-bottom:14px;line-height:1.9;
+}
+.result-sentence.show{display:block;}
+.result-sentence em{
+  font-style:normal;
+  background:var(--accent);color:#333;
+  padding:2px 8px;border-radius:6px;
+  font-size:1.3rem;
+}
+
+/* NEXT BUTTON */
+.btn-next{
+  background:var(--correct);color:#fff;
+  padding:14px 40px;border-radius:14px;border:none;
+  font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;
+  box-shadow:0 4px 14px rgba(46,125,50,0.3);cursor:pointer;
+  transition:all 0.2s;display:none;align-items:center;gap:8px;
+  touch-action:manipulation;
+}
+.btn-next:hover{background:#1b5e20;transform:translateY(-2px);}
+.actions{display:flex;justify-content:center;margin-top:4px;}
+
+/* SCORE SCREEN */
+.score-screen{display:none;text-align:center;padding:40px 16px 80px;}
+.score-screen.visible{display:block;}
+.score-circle{
+  width:170px;height:170px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),#5c6bc0);
+  color:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  margin:0 auto 28px;
+  box-shadow:0 8px 32px rgba(26,35,126,0.35);
+}
+.score-pct{font-size:3.2rem;font-weight:900;line-height:1;}
+.score-lbl{font-size:0.9rem;opacity:0.85;margin-top:4px;}
+.score-title{font-size:1.6rem;font-weight:900;margin-bottom:28px;}
+
+.score-table{width:100%;border-radius:16px;border:1px solid var(--border);
+  border-collapse:collapse;margin:20px 0;overflow:hidden;}
+.score-table th{
+  background:var(--primary-light);color:var(--primary);
+  font-weight:800;padding:14px;text-align:right;font-size:0.95rem;
+}
+.score-table td{padding:12px 14px;border-bottom:1px solid var(--border);font-size:1rem;font-weight:600;}
+.score-table tr:last-child td{border-bottom:none;}
+.score-table .phase-row td{background:#fafafa;font-size:0.78rem;color:var(--muted);font-weight:700;letter-spacing:0.5px;}
+.mark-ok{color:var(--correct);font-weight:900;font-size:1.3rem;}
+.mark-x{color:var(--wrong);font-weight:900;font-size:1.3rem;}
+
+.score-btns{display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap;}
+.btn-secondary{
+  background:#fff;color:var(--muted);border:2px solid var(--border);
+  padding:14px 28px;border-radius:14px;font-size:1.05rem;font-weight:700;
+  font-family:'Heebo',sans-serif;cursor:pointer;
+}
+.btn-primary-lg{
+  background:var(--primary);color:#fff;padding:14px 36px;
+  border-radius:14px;border:none;font-size:1.05rem;font-weight:800;
+  font-family:'Heebo',sans-serif;cursor:pointer;
+}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes confetti-fall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1;}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0;}
+}
+
+@media(max-width:560px){
+  .choice-grid{grid-template-columns:1fr;}
+  .person-name{font-size:1.9rem;}
+  .question-text{font-size:1.25rem;}
+  .ref-divider{display:none;}
+  .choice-btn{font-size:1.2rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">✡</div>
+  <div>
+    <div class="topbar-title">עוֹלֶה חָדָשׁ | תַּרְגִּיל מְשֻׁלָּב</div>
+    <div class="topbar-sub">3 נושאים · 8 שאלות | 3 Topics · 8 Questions</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+
+  <!-- REFERENCE BOX - changes per phase -->
+  <div id="refBox" class="ref-box"></div>
+
+  <!-- PHASE BADGE -->
+  <div id="phaseBadge"></div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span class="prog-label" id="progLabel">שְׁאֵלָה 1 מִתּוֹךְ 10</span>
+      <span class="prog-score" id="progScore">⭐ 0</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progBar" style="width:0%"></div>
+    </div>
+    <div class="prog-dots" id="progDots"></div>
+  </div>
+
+  <!-- QUESTION CARD -->
+  <div class="card" id="questionCard">
+    <div class="person-display">
+      <span class="person-icon" id="personIcon">👤</span>
+      <div class="person-name" id="personName"></div>
+      <div class="person-origin" id="personOrigin"></div>
+    </div>
+    <div id="situationArea"></div>
+    <div class="question-text" id="questionText"></div>
+    <div class="choice-grid" id="choiceGrid"></div>
+  </div>
+
+  <div class="feedback hidden" id="feedback"></div>
+  <div class="result-sentence" id="resultSentence"></div>
+  <div class="actions">
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">הַבָּא | Next ←</button>
+  </div>
+
+</div>
+
+<!-- SCORE SCREEN -->
+<div class="score-screen" id="scoreScreen">
+  <div class="score-circle">
+    <div class="score-pct" id="scorePct">0%</div>
+    <div class="score-lbl">ציון | Score</div>
+  </div>
+  <div class="score-title" id="scoreTitle"></div>
+  <table class="score-table">
+    <thead><tr>
+      <th>שֵׁם | Name</th>
+      <th>נוֹשֵׂא | Topic</th>
+      <th>תְּשׁוּבָה | Answer</th>
+      <th>✓/✗</th>
+    </tr></thead>
+    <tbody id="scoreBody"></tbody>
+  </table>
+  <div class="score-btns">
+    <button class="btn-secondary" onclick="restartGame()">🔄 שַׂחֵק שׁוּב | Play Again</button>
+    <button class="btn-primary-lg" onclick="alert('תַּרְגִּיל הַבָּא בְּקָרוֹב!')">הַבָּא ← | Next</button>
+  </div>
+</div>
+
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+// ============================================================
+// DATA — 8 questions, 3 phases
+// Shuffle within each phase on every game start
+// ============================================================
+
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const PHASE1 = [
+  {
+    phase: 1,
+    phaseName: 'שְׁלַב א׳ — עוֹלֶה / עוֹלָה',
+    phaseNameEn: 'Phase 1 — New Immigrant M/F',
+    phaseClass: 'phase-1',
+    icon: '👨',
+    name: 'אַבְרָהָם',
+    origin: 'מִגֶּרְמַנְיָה | from Germany',
+    situation: null,
+    question: 'אַבְרָהָם — עוֹלֶה חָדָשׁ אוֹ עוֹלָה חֲדָשָׁה?',
+    choices: [
+      { id:'A', label:'עוֹלֶה חָדָשׁ', sub:'👨 Male · זָכָר', cls:'btn-male', value:'male' },
+      { id:'B', label:'עוֹלָה חֲדָשָׁה', sub:'👩 Female · נְקֵבָה', cls:'btn-female', value:'female' },
+    ],
+    correct: 'male',
+    sentence: 'אַבְרָהָם <em>עוֹלֶה חָדָשׁ</em>.',
+    topic: 'עוֹלֶה / עוֹלָה',
+    correctLabel: 'עוֹלֶה חָדָשׁ',
+  },
+];
+
+const PHASE2 = [
+  {
+    phase: 2,
+    phaseName: 'שְׁלַב ב׳ — הוּא / הִיא',
+    phaseNameEn: 'Phase 2 — He / She',
+    phaseClass: 'phase-2',
+    icon: '👩',
+    name: 'שָׂרָה',
+    origin: 'מֵאָמֵרִיקָה | from America',
+    situation: null,
+    question: 'שָׂרָה עוֹלָה חֲדָשָׁה. ___ פֹּה בְּיִשְׂרָאֵל.',
+    choices: [
+      { id:'A', label:'הוּא', sub:'he · זָכָר', cls:'btn-hu', value:'hu' },
+      { id:'B', label:'הִיא', sub:'she · נְקֵבָה', cls:'btn-hi', value:'hi' },
+    ],
+    correct: 'hi',
+    sentence: 'שָׂרָה עוֹלָה חֲדָשָׁה. <em>הִיא</em> פֹּה בְּיִשְׂרָאֵל.',
+    topic: 'הוּא / הִיא',
+    correctLabel: 'הִיא',
+  },
+  {
+    phase: 2,
+    phaseName: 'שְׁלַב ב׳ — הוּא / הִיא',
+    phaseNameEn: 'Phase 2 — He / She',
+    phaseClass: 'phase-2',
+    icon: '👨',
+    name: 'יוֹסֵף',
+    origin: 'מִשְּׁווַיְץ | from Switzerland',
+    situation: null,
+    question: 'יוֹסֵף עוֹלֶה חָדָשׁ. ___ פֹּה בְּיִשְׂרָאֵל.',
+    choices: [
+      { id:'A', label:'הוּא', sub:'he · זָכָר', cls:'btn-hu', value:'hu' },
+      { id:'B', label:'הִיא', sub:'she · נְקֵבָה', cls:'btn-hi', value:'hi' },
+    ],
+    correct: 'hu',
+    sentence: 'יוֹסֵף עוֹלֶה חָדָשׁ. <em>הוּא</em> פֹּה בְּיִשְׂרָאֵל.',
+    topic: 'הוּא / הִיא',
+    correctLabel: 'הוּא',
+  },
+  {
+    phase: 2,
+    phaseName: 'שְׁלַב ב׳ — הוּא / הִיא',
+    phaseNameEn: 'Phase 2 — He / She',
+    phaseClass: 'phase-2',
+    icon: '👩',
+    name: 'רִבְקָה',
+    origin: 'מִפּוֹלִין | from Poland',
+    situation: null,
+    question: 'רִבְקָה עוֹלָה חֲדָשָׁה. ___ פֹּה בְּיִשְׂרָאֵל.',
+    choices: [
+      { id:'A', label:'הוּא', sub:'he · זָכָר', cls:'btn-hu', value:'hu' },
+      { id:'B', label:'הִיא', sub:'she · נְקֵבָה', cls:'btn-hi', value:'hi' },
+    ],
+    correct: 'hi',
+    sentence: 'רִבְקָה עוֹלָה חֲדָשָׁה. <em>הִיא</em> פֹּה בְּיִשְׂרָאֵל.',
+    topic: 'הוּא / הִיא',
+    correctLabel: 'הִיא',
+  },
+
+];
+
+const PHASE3 = [
+  {
+    phase: 3,
+    phaseName: 'שְׁלַב ג׳ — פֹּה / שָׁם',
+    phaseNameEn: 'Phase 3 — Here / There',
+    phaseClass: 'phase-3',
+    icon: '👨',
+    name: 'עֶזְרָא',
+    origin: '',
+    situation: 'עֶזְרָא עַכְשָׁיו בְּגֶרְמַנְיָה.\nEzra is now in Germany.',
+    question: 'עֶזְרָא — פֹּה בְּיִשְׂרָאֵל אוֹ שָׁם בְּגֶרְמַנְיָה?',
+    choices: [
+      { id:'A', label:'פֹּה בְּיִשְׂרָאֵל', sub:'here · כָּאן', cls:'btn-poh', value:'poh' },
+      { id:'B', label:'שָׁם בְּגֶרְמַנְיָה', sub:'there · שָׁמָּה', cls:'btn-sham', value:'sham' },
+    ],
+    correct: 'sham',
+    sentence: 'עֶזְרָא עַכְשָׁיו בְּגֶרְמַנְיָה. הוּא <em>שָׁם</em>.',
+    topic: 'פֹּה / שָׁם',
+    correctLabel: 'שָׁם בְּגֶרְמַנְיָה',
+  },
+  {
+    phase: 3,
+    phaseName: 'שְׁלַב ג׳ — פֹּה / שָׁם',
+    phaseNameEn: 'Phase 3 — Here / There',
+    phaseClass: 'phase-3',
+    icon: '👩',
+    name: 'חַנָּה',
+    origin: '',
+    situation: 'חַנָּה עַכְשָׁיו בְּיִשְׂרָאֵל.\nHanna is now in Israel.',
+    question: 'חַנָּה — פֹּה בְּיִשְׂרָאֵל אוֹ שָׁם בְּצָרְפַת?',
+    choices: [
+      { id:'A', label:'פֹּה בְּיִשְׂרָאֵל', sub:'here · כָּאן', cls:'btn-poh', value:'poh' },
+      { id:'B', label:'שָׁם בְּצָרְפַת', sub:'there · שָׁמָּה', cls:'btn-sham', value:'sham' },
+    ],
+    correct: 'poh',
+    sentence: 'חַנָּה עַכְשָׁיו בְּיִשְׂרָאֵל. הִיא <em>פֹּה</em>.',
+    topic: 'פֹּה / שָׁם',
+    correctLabel: 'פֹּה בְּיִשְׂרָאֵל',
+  },
+  {
+    phase: 3,
+    phaseName: 'שְׁלַב ג׳ — פֹּה / שָׁם',
+    phaseNameEn: 'Phase 3 — Here / There',
+    phaseClass: 'phase-3',
+    icon: '👨',
+    name: 'שִׁמְעוֹן',
+    origin: '',
+    situation: 'שִׁמְעוֹן עַכְשָׁיו בְּאַנְגְּלִיָּה.\nShimon is now in England.',
+    question: 'שִׁמְעוֹן — פֹּה בְּיִשְׂרָאֵל אוֹ שָׁם בְּאַנְגְּלִיָּה?',
+    choices: [
+      { id:'A', label:'פֹּה בְּיִשְׂרָאֵל', sub:'here · כָּאן', cls:'btn-poh', value:'poh' },
+      { id:'B', label:'שָׁם בְּאַנְגְּלִיָּה', sub:'there · שָׁמָּה', cls:'btn-sham', value:'sham' },
+    ],
+    correct: 'sham',
+    sentence: 'שִׁמְעוֹן עַכְשָׁיו בְּאַנְגְּלִיָּה. הוּא <em>שָׁם</em>.',
+    topic: 'פֹּה / שָׁם',
+    correctLabel: 'שָׁם בְּאַנְגְּלִיָּה',
+  },
+  {
+    phase: 3,
+    phaseName: 'שְׁלַב ג׳ — פֹּה / שָׁם',
+    phaseNameEn: 'Phase 3 — Here / There',
+    phaseClass: 'phase-3',
+    icon: '👩',
+    name: 'אֶסְתֵּר',
+    origin: '',
+    situation: 'אֶסְתֵּר עַכְשָׁיו בְּיִשְׂרָאֵל.\nEsther is now in Israel.',
+    question: 'אֶסְתֵּר — פֹּה בְּיִשְׂרָאֵל אוֹ שָׁם בְּמָרוֹקוֹ?',
+    choices: [
+      { id:'A', label:'פֹּה בְּיִשְׂרָאֵל', sub:'here · כָּאן', cls:'btn-poh', value:'poh' },
+      { id:'B', label:'שָׁם בְּמָרוֹקוֹ', sub:'there · שָׁמָּה', cls:'btn-sham', value:'sham' },
+    ],
+    correct: 'poh',
+    sentence: 'אֶסְתֵּר עַכְשָׁיו בְּיִשְׂרָאֵל. הִיא <em>פֹּה</em>.',
+    topic: 'פֹּה / שָׁם',
+    correctLabel: 'פֹּה בְּיִשְׂרָאֵל',
+  },
+];
+
+function buildQuestions() {
+  return [
+    ...shuffleArray(PHASE1),
+    ...shuffleArray(PHASE2),
+    ...shuffleArray(PHASE3),
+  ];
+}
+
+let ALL_QUESTIONS = buildQuestions();
+
+// ============================================================
+// STATE
+// ============================================================
+let currentQ = 0, score = 0, answered = false, results = [];
+
+// ============================================================
+// REFERENCE BOX
+// ============================================================
+function renderRefBox(phase) {
+  const box = document.getElementById('refBox');
+  if (phase === 1) {
+    box.innerHTML = `
+      <div class="ref-item ref-male">
+        <div class="ref-word">עוֹלֶה חָדָשׁ</div>
+        <div class="ref-phonetic">oleh chadash</div>
+        <div class="ref-meaning">👨 Male immigrant</div>
+      </div>
+      <div class="ref-divider"></div>
+      <div class="ref-item ref-female">
+        <div class="ref-word">עוֹלָה חֲדָשָׁה</div>
+        <div class="ref-phonetic">olah chadashah</div>
+        <div class="ref-meaning">👩 Female immigrant</div>
+      </div>`;
+  } else if (phase === 2) {
+    box.innerHTML = `
+      <div class="ref-item ref-male">
+        <div class="ref-word" style="color:#1565c0;">הוּא</div>
+        <div class="ref-phonetic">hu</div>
+        <div class="ref-meaning">👨 He · זָכָר</div>
+      </div>
+      <div class="ref-divider"></div>
+      <div class="ref-item ref-female">
+        <div class="ref-word" style="color:#880e4f;">הִיא</div>
+        <div class="ref-phonetic">hi</div>
+        <div class="ref-meaning">👩 She · נְקֵבָה</div>
+      </div>
+      <div class="ref-divider"></div>
+      <div class="ref-item">
+        <div class="ref-word" style="color:#2e7d32;font-size:1.3rem;">___ פֹּה בְּיִשְׂרָאֵל</div>
+        <div class="ref-meaning" style="font-size:0.8rem;">Complete the sentence</div>
+      </div>`;
+  } else {
+    box.innerHTML = `
+      <div class="ref-item ref-poh">
+        <div class="ref-word">פֹּה</div>
+        <div class="ref-phonetic">poh · here</div>
+        <div class="ref-meaning">= כָּאן בְּיִשְׂרָאֵל</div>
+      </div>
+      <div class="ref-divider"></div>
+      <div class="ref-item ref-sham">
+        <div class="ref-word">שָׁם</div>
+        <div class="ref-phonetic">sham · there</div>
+        <div class="ref-meaning">= בְּמָקוֹם אַחֵר</div>
+      </div>
+      <div class="ref-divider"></div>
+      <div class="ref-item">
+        <div style="font-size:0.95rem;font-weight:800;color:var(--primary);">קְרָא אֶת הַמָּקוֹם!</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-top:3px;">Read where they are now</div>
+      </div>`;
+  }
+}
+
+// ============================================================
+// PROGRESS DOTS
+// ============================================================
+function initDots() {
+  const wrap = document.getElementById('progDots');
+  wrap.innerHTML = '';
+  ALL_QUESTIONS.forEach((q, i) => {
+    const d = document.createElement('div');
+    d.className = 'prog-dot' + (i === 0 ? ' active' : '');
+    d.id = 'dot' + i;
+    d.textContent = i + 1;
+    wrap.appendChild(d);
+  });
+}
+
+function updateProgress() {
+  const pct = (currentQ / ALL_QUESTIONS.length) * 100;
+  document.getElementById('progBar').style.width = pct + '%';
+  document.getElementById('progLabel').textContent =
+    `שְׁאֵלָה ${currentQ + 1} מִתּוֹךְ ${ALL_QUESTIONS.length} | Question ${currentQ + 1} of ${ALL_QUESTIONS.length}`;
+  document.getElementById('progScore').textContent = `⭐ ${score}`;
+  ALL_QUESTIONS.forEach((_, i) => {
+    const d = document.getElementById('dot' + i);
+    if (!d) return;
+    if (i < currentQ) {
+      d.className = 'prog-dot ' + (results[i] && results[i].isCorrect ? 'done-correct' : 'done-wrong');
+    } else if (i === currentQ) {
+      d.className = 'prog-dot active';
+    } else {
+      d.className = 'prog-dot';
+    }
+  });
+}
+
+// ============================================================
+// RENDER QUESTION
+// ============================================================
+function renderQuestion() {
+  answered = false;
+  const q = ALL_QUESTIONS[currentQ];
+
+  // Phase badge
+  const badge = document.getElementById('phaseBadge');
+  badge.className = 'phase-badge ' + q.phaseClass;
+  badge.innerHTML = `<span>${q.phaseName}</span><span style="font-size:0.78rem;opacity:0.8;">${q.phaseNameEn}</span>`;
+
+  // Ref box
+  renderRefBox(q.phase);
+
+  // Person display
+  document.getElementById('personIcon').textContent = q.icon;
+  document.getElementById('personName').textContent = q.name;
+  document.getElementById('personOrigin').textContent = q.origin || '';
+
+  // Situation box (phase 3)
+  const sitArea = document.getElementById('situationArea');
+  if (q.situation) {
+    const lines = q.situation.split('\n');
+    sitArea.innerHTML = `<div class="situation-box">
+      <div class="situation-text">${lines[0]}</div>
+      ${lines[1] ? `<div class="situation-sub">${lines[1]}</div>` : ''}
+    </div>`;
+  } else {
+    sitArea.innerHTML = '';
+  }
+
+  // Question
+  document.getElementById('questionText').textContent = q.question;
+
+  // Choices
+  const grid = document.getElementById('choiceGrid');
+  grid.innerHTML = '';
+  q.choices.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn ' + ch.cls;
+    btn.id = 'btn_' + ch.id;
+    btn.innerHTML = `${ch.label}<span class="btn-sub">${ch.sub}</span>`;
+    btn.onclick = () => selectAnswer(ch.value, ch.id);
+    grid.appendChild(btn);
+  });
+
+  // Reset UI
+  hideFeedback();
+  document.getElementById('resultSentence').className = 'result-sentence';
+  document.getElementById('btnNext').style.display = 'none';
+  updateProgress();
+}
+
+// ============================================================
+// SELECT ANSWER
+// ============================================================
+function selectAnswer(val, btnId) {
+  if (answered) return;
+  answered = true;
+  const q = ALL_QUESTIONS[currentQ];
+  const ok = val === q.correct;
+
+  // Disable all
+  q.choices.forEach(ch => {
+    const b = document.getElementById('btn_' + ch.id);
+    if (b) b.disabled = true;
+  });
+
+  // Mark chosen
+  const chosen = document.getElementById('btn_' + btnId);
+  if (ok) {
+    chosen.classList.add('correct-ans');
+    showFeedback(true, '');
+    score++;
+  } else {
+    chosen.classList.add('wrong-ans');
+    // Reveal correct
+    q.choices.forEach(ch => {
+      if (ch.value === q.correct) {
+        const b = document.getElementById('btn_' + ch.id);
+        if (b) b.classList.add('correct-ans');
+      }
+    });
+    showFeedback(false, q.correctLabel);
+  }
+
+  // Result sentence
+  const rs = document.getElementById('resultSentence');
+  rs.innerHTML = q.sentence;
+  rs.className = 'result-sentence show';
+
+  results.push({ name: q.name, topic: q.topic, correct: q.correctLabel, isCorrect: ok, phase: q.phase, phaseName: q.phaseName, phaseNameEn: q.phaseNameEn });
+  document.getElementById('progScore').textContent = `⭐ ${score}`;
+  setTimeout(() => { document.getElementById('btnNext').style.display = 'inline-flex'; }, 900);
+}
+
+// ============================================================
+// FEEDBACK
+// ============================================================
+function showFeedback(ok, correctLabel) {
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback ' + (ok ? 'correct' : 'wrong');
+  fb.textContent = ok
+    ? '✅ מְצֻיָּן! Correct!'
+    : '❌ הַתְּשׁוּבָה הַנְּכוֹנָה: ' + correctLabel;
+}
+function hideFeedback() {
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback hidden';
+  fb.textContent = '';
+}
+
+// ============================================================
+// NEXT
+// ============================================================
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= ALL_QUESTIONS.length) { endGame(); return; }
+  hideFeedback();
+  document.getElementById('btnNext').style.display = 'none';
+  renderQuestion();
+}
+
+// ============================================================
+// END
+// ============================================================
+function endGame() {
+  document.getElementById('gameArea').style.display = 'none';
+  const ss = document.getElementById('scoreScreen');
+  ss.className = 'score-screen visible';
+  const pct = Math.round(score / ALL_QUESTIONS.length * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreTitle').textContent =
+    pct >= 80 ? '🏆 כָּל הַכָּבוֹד! Excellent!' :
+    pct >= 60 ? '👍 יָפֶה מְאוֹד! Well done!' : '💪 נַסֵּה שׁוּב! Try again!';
+
+  const tbody = document.getElementById('scoreBody');
+  tbody.innerHTML = '';
+  let lastPhase = 0;
+  results.forEach((r, i) => {
+    if (r.phase !== lastPhase) {
+      lastPhase = r.phase;
+      const tr = document.createElement('tr');
+      tr.className = 'phase-row';
+      tr.innerHTML = `<td colspan="4">▸ ${r.phaseName} — ${r.phaseNameEn}</td>`;
+      tbody.appendChild(tr);
+    }
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-size:1.15rem;font-weight:900;">${r.name}</td>
+      <td style="font-size:0.9rem;color:var(--muted);">${r.topic}</td>
+      <td style="font-size:1.05rem;font-weight:800;color:var(--primary);">${r.correct}</td>
+      <td class="${r.isCorrect ? 'mark-ok' : 'mark-x'}">${r.isCorrect ? '✓' : '✗'}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  if (pct >= 60) launchConfetti();
+}
+
+// ============================================================
+// CONFETTI
+// ============================================================
+function launchConfetti() {
+  const colors = ['#1a237e','#5c6bc0','#f9a825','#43a047','#e53935','#7b1fa2'];
+  const c = document.getElementById('confetti');
+  c.innerHTML = '';
+  for (let i = 0; i < 90; i++) {
+    const el = document.createElement('div');
+    const sz = Math.random() * 10 + 6;
+    el.style.cssText = `position:absolute;width:${sz}px;height:${sz}px;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      border-radius:${Math.random() > 0.5 ? '50%' : '3px'};
+      left:${Math.random() * 100}%;top:-20px;
+      animation:confetti-fall ${2 + Math.random() * 3}s ease-in ${Math.random() * 1.5}s forwards;`;
+    c.appendChild(el);
+  }
+  setTimeout(() => { c.innerHTML = ''; }, 6500);
+}
+
+// ============================================================
+// RESTART
+// ============================================================
+function restartGame() {
+  currentQ = 0; score = 0; answered = false; results = [];
+  ALL_QUESTIONS = buildQuestions();
+  document.getElementById('gameArea').style.display = 'block';
+  document.getElementById('scoreScreen').className = 'score-screen';
+  document.getElementById('confetti').innerHTML = '';
+  initDots();
+  renderQuestion();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+initDots();
+renderQuestion();
+</script>
+</body>
+</html>

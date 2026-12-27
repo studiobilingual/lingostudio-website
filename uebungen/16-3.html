@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תַּרְגִּיל 16.3 – צוּרַת הֶעָבָר</title>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { direction: rtl; font-family: 'David','Times New Roman',serif; font-size: 18px; background: #eef2f7; min-height: 100vh; color: #1a1a2e; }
+.screen { display: none; padding: 24px 18px 60px; max-width: 860px; margin: 0 auto; }
+.screen.active { display: block; }
+
+.home-title { font-family: 'Secular One',sans-serif; font-size: 1.9em; color: #1a5276; text-align: center; margin-bottom: 4px; }
+.home-sub { text-align: center; color: #5d7a9e; font-size: 0.9em; margin-bottom: 24px; }
+
+.instruction-box { background: #fff; border-radius: 14px; border: 1.5px solid #d5e8f5; padding: 18px 22px; margin-bottom: 26px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.lang-block { margin-bottom: 12px; }
+.lang-block:last-child { margin-bottom: 0; }
+.lang-label { font-size: 0.75em; font-weight: bold; letter-spacing: 0.06em; color: #2980b9; margin-bottom: 6px; }
+.lang-text { font-size: 0.95em; line-height: 1.85; color: #333; }
+.lang-text.en { direction: ltr; text-align: left; font-family: Georgia,serif; }
+.instruction-box b { color: #1a5276; }
+.divider-line { border: none; border-top: 1px solid #e0eaf4; margin: 12px 0; }
+
+.stages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media(max-width:480px){ .stages-grid { grid-template-columns: 1fr; } }
+.stage-btn { background: #fff; border: 2px solid #c8ddf0; border-radius: 16px; padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+.stage-btn:hover { border-color: #2980b9; background: #eaf4fb; transform: translateY(-2px); box-shadow: 0 6px 18px rgba(41,128,185,0.18); }
+.stage-btn.exam-btn { border-color: #f0c040; background: #fffbee; grid-column: 1/-1; }
+.stage-btn.exam-btn:hover { border-color: #d4ac0d; background: #fff8d6; }
+.stage-btn .s-num { font-family: 'Secular One',sans-serif; font-size: 1.45em; color: #2980b9; margin-bottom: 5px; }
+.stage-btn.exam-btn .s-num { color: #b7860a; }
+.stage-btn .s-desc { font-size: 0.78em; color: #7a8fa6; line-height: 1.7; margin-bottom: 3px; }
+.stage-btn .s-desc.en { direction: ltr; text-align: left; font-family: Georgia,serif; font-size: 0.74em; color: #9ab0c6; }
+.stage-complete-badge { font-size: 0.78em; color: #1e8449; font-weight: bold; margin-top: 4px; }
+.stage-btn.completed { border-color: #27ae60; background: #eafaf1; }
+.stage-btn.completed .s-num { color: #1e8449; }
+
+.game-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
+.game-title { font-family: 'Secular One',sans-serif; font-size: 1.2em; color: #1a5276; }
+.hearts-display { font-size: 1.55em; letter-spacing: 3px; }
+.back-btn { background: #f0f4f8; border: 1.5px solid #c8ddf0; border-radius: 10px; padding: 7px 16px; font-family: 'David','Times New Roman',serif; font-size: 0.88em; cursor: pointer; color: #2980b9; transition: background 0.15s; }
+.back-btn:hover { background: #ddeaf5; }
+.progress-wrap { background: #dce8f5; border-radius: 20px; height: 9px; margin-bottom: 8px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg,#2980b9,#1abc9c); border-radius: 20px; transition: width 0.4s; }
+.progress-label { text-align: center; font-size: 0.8em; color: #7a8fa6; margin-bottom: 18px; }
+.hint-strip { background: #fff; border: 1px solid #d5e8f5; border-radius: 10px; padding: 9px 14px; margin-bottom: 16px; text-align: center; line-height: 1.7; }
+.hint-strip .he { font-size: 0.88em; color: #5d7a9e; }
+.hint-strip .en { font-size: 0.8em; color: #9ab0c6; direction: ltr; font-family: Georgia,serif; }
+.hint-strip b { color: #2980b9; }
+
+.board { display: grid; grid-template-columns: repeat(5,1fr); gap: 10px; margin-bottom: 20px; }
+@media(max-width:520px){ .board { grid-template-columns: repeat(4,1fr); gap: 8px; } }
+.tile { background: #fff; border: 2px solid #c8ddf0; border-radius: 13px; padding: 12px 6px; text-align: center; cursor: pointer; font-size: 0.98em; line-height: 1.4; min-height: 62px; display: flex; align-items: center; justify-content: center; transition: all 0.17s; box-shadow: 0 2px 6px rgba(0,0,0,0.06); user-select: none; }
+.tile:hover:not(.matched) { border-color: #2980b9; background: #eaf4fb; transform: translateY(-2px); box-shadow: 0 5px 14px rgba(41,128,185,0.18); }
+.tile.selected { border-color: #2980b9; background: #d6ecf8; box-shadow: 0 0 0 3px rgba(41,128,185,0.25); }
+.tile.matched { background: #eafaf1; border-color: #27ae60; color: #1e8449; cursor: default; opacity: 0.45; pointer-events: none; animation: matchPop 0.35s ease; }
+.tile.wrong-flash { background: #fdecea; border-color: #e74c3c; animation: wrongShake 0.4s ease; }
+.tile.compound { font-size: 0.82em; }
+@keyframes matchPop  { 0%{transform:scale(1)} 40%{transform:scale(1.12)} 100%{transform:scale(1)} }
+@keyframes wrongShake{ 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 60%{transform:translateX(6px)} }
+
+.exam-header-note { background: #fffbee; border: 1.5px solid #f0c040; border-radius: 12px; padding: 12px 18px; margin-bottom: 20px; text-align: center; }
+.exam-header-note .he { font-size: 0.92em; color: #7d6008; }
+.exam-header-note .en { font-size: 0.8em; color: #a08020; direction: ltr; font-family: Georgia,serif; }
+.question-card { background: #fff; border: 1.5px solid #dce8f5; border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: border-color 0.3s; }
+.question-card.answered-correct { border-color: #27ae60; background: #f0faf4; }
+.question-card.answered-wrong   { border-color: #e74c3c; background: #fdf3f2; }
+.q-num { font-size: 0.76em; color: #2980b9; font-weight: bold; margin-bottom: 10px; }
+.q-sentence { font-size: 1.15em; line-height: 2; color: #1a1a2e; margin-bottom: 14px; }
+.q-sentence .blank { display: inline-block; min-width: 110px; border-bottom: 2px solid #2980b9; margin: 0 4px; text-align: center; color: #2980b9; font-weight: bold; }
+.q-sentence .clue-hint { color: #5d7a9e; font-size: 0.85em; }
+.options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.opt-btn { padding: 11px 14px; border-radius: 12px; border: 1.5px solid #c8d8e8; background: #f4f8fb; color: #1a2a3a; font-family: 'David','Times New Roman',serif; font-size: 1.1em; cursor: pointer; text-align: center; transition: all 0.18s; direction: rtl; }
+.opt-btn:hover:not(:disabled) { background: #e3f0fa; border-color: #2980b9; color: #1a5276; transform: translateY(-1px); }
+.opt-btn:disabled { cursor: default; }
+.opt-btn.correct { background: #eafaf1; border-color: #27ae60; color: #1e8449; font-weight: bold; }
+.opt-btn.wrong   { background: #fdf0ed; border-color: #e74c3c; color: #c0392b; }
+.opt-btn.reveal  { background: #eafaf1; border-color: #a9dfbf; color: #1e8449; }
+.feedback { margin-top: 10px; font-size: 0.9em; min-height: 22px; text-align: center; font-weight: bold; }
+.feedback.ok  { color: #1e8449; }
+.feedback.bad { color: #c0392b; }
+.exam-score-bar { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; }
+.esb-box { background: #fff; border-radius: 12px; padding: 9px 22px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.07); border: 1.5px solid #e0eaf0; }
+.esb-box .val { font-size: 1.45em; font-family: 'Secular One',sans-serif; font-weight: bold; }
+.esb-box .lbl { font-size: 0.74em; color: #7a8fa6; }
+.esb-box.c .val { color: #1e8449; }
+.esb-box.w .val { color: #c0392b; }
+
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.42); z-index: 100; align-items: center; justify-content: center; }
+.overlay.active { display: flex; }
+.overlay-box { background: #fff; border-radius: 20px; padding: 34px 38px; text-align: center; max-width: 370px; width: 90%; box-shadow: 0 10px 40px rgba(0,0,0,0.2); animation: popIn 0.3s ease; }
+@keyframes popIn { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
+.overlay-box h2 { font-family: 'Secular One',sans-serif; font-size: 1.65em; margin-bottom: 10px; }
+.overlay-box .ov-emoji { font-size: 2.8em; margin-bottom: 10px; }
+.overlay-box p { color: #555; margin-bottom: 20px; font-size: 0.97em; line-height: 1.65; }
+.ov-btn { font-family: 'Secular One',sans-serif; font-size: 0.97em; padding: 10px 26px; border: none; border-radius: 12px; cursor: pointer; margin: 4px; transition: transform 0.15s; }
+.ov-btn:hover { transform: scale(1.04); }
+.ov-btn.primary   { background: #2980b9; color: #fff; }
+.ov-btn.gold      { background: #f0c040; color: #7d6008; }
+.ov-btn.secondary { background: #eef2f7; color: #333; border: 1.5px solid #c8ddf0; }
+@keyframes confetti-fall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(100vh) rotate(720deg);opacity:0} }
+.confetti-piece { position:fixed; border-radius:2px; animation:confetti-fall 2.5s ease-in forwards; pointer-events:none; z-index:999; }
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<div class="screen active" id="homeScreen">
+  <div class="home-title">תַּרְגִּיל 16.3</div>
+  <div class="home-sub">צוּרַת הֶעָבָר &nbsp;|&nbsp; Past Tense Forms</div>
+  <div class="instruction-box">
+    <div class="lang-block">
+      <div class="lang-label">🇮🇱 הוֹרָאוֹת</div>
+      <div class="lang-text">
+        בְּשָׁלָבִים א׳–ד׳: לְחַץ עַל <b>גּוּף + שֵׁם פּוֹעַל</b> (כְּגוֹן: <b>הֵם + לָלֶכֶת</b>) וְאַחַר כָּךְ עַל <b>צוּרַת הֶעָבָר</b> הַמַּתְאִימָה (<b>הָלְכוּ</b>). זוּג נָכוֹן נֶעֱלָם ✅.<br>
+        יֵשׁ לְךָ <b>3 לְבָבוֹת</b> בִּלְבַד — כָּל טָעוּת גּוֹרַעַת לֵב ❤️❤️❤️<br>
+        בְּשָׁלָב ה׳: <b>בֹּוחַן רַב-בְּרֵרָה</b> — בְּחַר אֶת צוּרַת הֶעָבָר הַנְּכוֹנָה מִתּוֹךְ 4 אֶפְשָׁרוּיוֹת.
+      </div>
+    </div>
+    <hr class="divider-line">
+    <div class="lang-block">
+      <div class="lang-label">🇬🇧 Instructions</div>
+      <div class="lang-text en">
+        <b>Stages 1–4 (Matching):</b> Click a <b>subject + infinitive</b> (e.g. <b>הֵם + לָלֶכֶת</b>), then its matching <b>past tense form</b> (<b>הָלְכוּ</b>). A correct pair disappears ✅.<br>
+        You have <b>3 hearts</b> — each mistake costs one heart ❤️❤️❤️<br>
+        <b>Stage 5 (Final Exam):</b> Multiple-choice — choose the correct past tense form from 4 options.
+      </div>
+    </div>
+  </div>
+  <div class="stages-grid" id="stagesGrid"></div>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="gameScreen">
+  <div class="game-header">
+    <button class="back-btn" onclick="goHome()">← תַּפְרִיט / Menu</button>
+    <div class="game-title" id="gameTitle"></div>
+    <div class="hearts-display" id="heartsDisplay"></div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel"></div>
+  <div class="hint-strip">
+    <div class="he">לְחַץ עַל <b>גּוּף + שֵׁם פּוֹעַל</b> וְאַחַר כָּךְ עַל <b>צוּרַת הֶעָבָר</b> שֶׁלּוֹ</div>
+    <div class="en">Click a <b>subject + infinitive</b>, then its matching <b>past tense form</b></div>
+  </div>
+  <div class="board" id="board"></div>
+</div>
+
+<!-- EXAM -->
+<div class="screen" id="examScreen">
+  <div class="game-header">
+    <button class="back-btn" onclick="goHome()">← תַּפְרִיט / Menu</button>
+    <div class="game-title">שָׁלָב ה׳ – בֹּוחַן | Stage 5 – Final Exam</div>
+    <div style="width:80px"></div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="examProgressFill"></div></div>
+  <div class="progress-label" id="examProgressLabel"></div>
+  <div class="exam-header-note">
+    <div class="he">בְּחַר אֶת צוּרַת הֶעָבָר הַנְּכוֹנָה מִתּוֹךְ 4 אֶפְשָׁרוּיוֹת</div>
+    <div class="en">Choose the correct past tense form from 4 options</div>
+  </div>
+  <div class="exam-score-bar">
+    <div class="esb-box c"><div class="val" id="examCorrect">0</div><div class="lbl">נְכוֹנוֹת ✅</div></div>
+    <div class="esb-box w"><div class="val" id="examWrong">0</div><div class="lbl">שְׁגִיאוֹת ❌</div></div>
+  </div>
+  <div id="examArea"></div>
+</div>
+
+<!-- OVERLAYS -->
+<div class="overlay" id="winOverlay">
+  <div class="overlay-box">
+    <div class="ov-emoji">🎉</div>
+    <h2 style="color:#1e8449">כָּל הַכָּבוֹד!</h2>
+    <p id="winMsg"></p>
+    <button class="ov-btn primary"   id="nextBtn"  onclick="nextStage()">שָׁלָב הַבָּא ←</button>
+    <button class="ov-btn gold"      id="examBtn"  onclick="goExam()" style="display:none">בֹּוחַן סוֹפִי 🎓</button>
+    <button class="ov-btn secondary" onclick="replayStage()">שַׂחֵק שׁוּב 🔄</button>
+    <button class="ov-btn secondary" onclick="goHome()">תַּפְרִיט 🏠</button>
+  </div>
+</div>
+<div class="overlay" id="loseOverlay">
+  <div class="overlay-box">
+    <div class="ov-emoji">💔</div>
+    <h2 style="color:#c0392b">נִגְמְרוּ הַלְּבָבוֹת</h2>
+    <p>נַסֵּה שׁוּב! / Try again!</p>
+    <button class="ov-btn primary"   onclick="replayStage()">נַסֵּה שׁוּב 🔄</button>
+    <button class="ov-btn secondary" onclick="goHome()">תַּפְרִיט 🏠</button>
+  </div>
+</div>
+<div class="overlay" id="examEndOverlay">
+  <div class="overlay-box" style="max-width:440px;">
+    <div class="ov-emoji" id="examEndEmoji"></div>
+    <h2 id="examEndTitle" style="margin-bottom:6px;"></h2>
+    <div id="examEndEncourage" style="font-size:1em;color:#2980b9;font-weight:bold;margin-bottom:14px;"></div>
+    <!-- score bar -->
+    <div style="background:#eef2f7;border-radius:12px;padding:14px 18px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:center;gap:20px;margin-bottom:10px;">
+        <div style="text-align:center;">
+          <div style="font-family:'Secular One',sans-serif;font-size:2em;color:#1e8449;" id="scoreCorrectBig"></div>
+          <div style="font-size:0.75em;color:#7a8fa6;">נְכוֹנוֹת ✅</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Secular One',sans-serif;font-size:2em;color:#c0392b;" id="scoreWrongBig"></div>
+          <div style="font-size:0.75em;color:#7a8fa6;">שְׁגִיאוֹת ❌</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Secular One',sans-serif;font-size:2em;color:#2980b9;" id="scorePctBig"></div>
+          <div style="font-size:0.75em;color:#7a8fa6;">ציון / Score</div>
+        </div>
+      </div>
+      <!-- stars -->
+      <div id="scoreStars" style="font-size:1.8em;letter-spacing:4px;"></div>
+    </div>
+    <!-- encouragement text -->
+    <p id="examEndMsg" style="font-size:0.88em;color:#555;margin-bottom:18px;line-height:1.7;"></p>
+    <button class="ov-btn primary"   onclick="restartExam()">נַסֵּה שׁוּב 🔄</button>
+    <button class="ov-btn secondary" onclick="goHome()">תַּפְרִיט 🏠</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// DATA – 4 stages × 5 pairs
+// ══════════════════════════════════════════════════════════════════
+const matchStages = [
+  { label:"שָׁלָב א׳", labelEn:"Stage 1", pairs:[
+    { left:"נֹועַם וְדָנָה + לִלְמֹוד",  right:"לָמְדוּ"    },
+    { left:"הֵם + לִגְמֹור",             right:"גָּמְרוּ"   },
+    { left:"הֵם + לַעֲבֹור",             right:"עָבְרוּ"    },
+    { left:"הֵם + לָלֶכֶת",              right:"הָלְכוּ"   },
+    { left:"הֵם + לִרְאוֹת",             right:"רָאוּ"      },
+  ]},
+  { label:"שָׁלָב ב׳", labelEn:"Stage 2", pairs:[
+    { left:"הֵם + לִרְצוֹת",             right:"רָצוּ"      },
+    { left:"הֵם + לַעֲשׂוֹת",            right:"עָשׂוּ"     },
+    { left:"הֵם + לִשְׁבֹּור",           right:"שָׁבְרוּ"   },
+    { left:"הֵם + לְהַזְמִין",           right:"הִזְמִינוּ" },
+    { left:"חֲבֵרִים + לָבוֹא",          right:"בָּאוּ"     },
+  ]},
+  { label:"שָׁלָב ג׳", labelEn:"Stage 3", pairs:[
+    { left:"כֻּלָּם + לֶאֱכֹל",          right:"אָכְלוּ"    },
+    { left:"הֵם + לְדַבֵּר",             right:"דִּבְּרוּ"  },
+    { left:"הֵן + לִצְחֹק",              right:"צָחֲקוּ"   },
+    { left:"הֵם + לִרְאוֹת (שְׁכֵנִים)",right:"רָאוּ"     },
+    { left:"הֵם + לִשְׂמֹחַ",            right:"שָׂמְחוּ"   },
+  ]},
+  { label:"שָׁלָב ד׳", labelEn:"Stage 4", pairs:[
+    { left:"נֹועַם + לִשְׁבֹּור",        right:"שָׁבַר"     },
+    { left:"אִמָּא + לָבוֹא",             right:"בָּאָה"     },
+    { left:"הִיא + לִשְׁכֹּחַ",          right:"שָׁכְחָה"  },
+    { left:"הִיא + לְהָבִיא",            right:"הֵבִיאָה"  },
+    { left:"נֹועַם + לוֹמַר",            right:"אָמַר"      },
+  ]},
+];
+
+// ══════════════════════════════════════════════════════════════════
+// MCQ DATA – hand-crafted distractors from SAME root, all different
+// correct = right value above
+// w1/w2/w3 = same-root wrong forms (different person/gender/tense)
+// ══════════════════════════════════════════════════════════════════
+const examData = [
+  // שלב א׳
+  // שורש: למד – all forms from same root, all different
+  { clue:"נֹועַם וְדָנָה + לִלְמֹוד",  correct:"לָמְדוּ",    w:["לָמַד",      "לָמְדָה",    "לִמְּדוּ"]       },
+  // שורש: גמר
+  { clue:"הֵם + לִגְמֹור",             correct:"גָּמְרוּ",   w:["גָּמַר",     "גָּמְרָה",   "גָּמַרְתִּי"]    },
+  // שורש: עבר
+  { clue:"הֵם + לַעֲבֹור",             correct:"עָבְרוּ",    w:["עָבַר",      "עָבְרָה",    "עָבַרְתִּי"]     },
+  // שורש: הלך
+  { clue:"הֵם + לָלֶכֶת",              correct:"הָלְכוּ",    w:["הָלַךְ",     "הָלְכָה",    "הָלַכְתִּי"]     },
+  // שורש: ראה – שאלה 5. כוונה: הם רָאוּ (past 3m pl)
+  { clue:"הֵם + לִרְאוֹת",             correct:"רָאוּ",      w:["רָאָה",      "רָאִיתִי",   "רָאִינוּ"]       },
+
+  // שלב ב׳
+  // שורש: רצה
+  { clue:"הֵם + לִרְצוֹת",             correct:"רָצוּ",      w:["רָצָה",      "רָצִיתִי",   "רָצִינוּ"]       },
+  // שורש: עשה
+  { clue:"הֵם + לַעֲשׂוֹת",            correct:"עָשׂוּ",     w:["עָשָׂה",     "עָשִׂיתִי",  "עָשִׂינוּ"]      },
+  // שורש: שבר – שאלה 8: הֵם שָׁבְרוּ (3m pl)
+  { clue:"הֵם + לִשְׁבֹּור",           correct:"שָׁבְרוּ",   w:["שָׁבַר",     "שָׁבְרָה",   "שָׁבַרְתִּי"]    },
+  // שורש: זמן (הפעיל)
+  { clue:"הֵם + לְהַזְמִין",           correct:"הִזְמִינוּ", w:["הִזְמִין",   "הִזְמִינָה", "הִזְמַנְתִּי"]   },
+  // שורש: בוא – חברים בָּאוּ (3m pl)
+  { clue:"חֲבֵרִים + לָבוֹא",          correct:"בָּאוּ",     w:["בָּא",       "בָּאָה",     "בָּאתִי"]        },
+
+  // שלב ג׳
+  // שורש: אכל
+  { clue:"כֻּלָּם + לֶאֱכֹל",          correct:"אָכְלוּ",    w:["אָכַל",      "אָכְלָה",    "אָכַלְתִּי"]     },
+  // שורש: דבר (פיעל)
+  { clue:"הֵם + לְדַבֵּר",             correct:"דִּבְּרוּ",  w:["דִּבֵּר",    "דִּבְּרָה",  "דִּבַּרְתִּי"]   },
+  // שורש: צחק – הֵן (3f pl)
+  { clue:"הֵן + לִצְחֹק",              correct:"צָחֲקוּ",    w:["צָחַק",      "צָחֲקָה",    "צָחַקְתִּי"]     },
+  // שורש: ראה – שאלה 14: הם רָאוּ שכנים (3m pl) – שונה מ-5 רק בהקשר, אותה תשובה.
+  // כדי להימנע מכפילות עם שאלה 5 נשנה את הנושא ל"הֵם + לְגַלּוֹת" (גילו)
+  { clue:"הֵם + לְגַלּוֹת (שְׁכֵנִים)", correct:"גִּלּוּ",   w:["גִּלָּה",    "גִּלִּיתִי", "גִּלִּינוּ"]     },
+  // שורש: שמח
+  { clue:"הֵם + לִשְׂמֹחַ",            correct:"שָׂמְחוּ",   w:["שָׂמַח",     "שָׂמְחָה",   "שָׂמַחְתִּי"]    },
+
+  // שלב ד׳
+  // שורש: שבר – נועם יחיד (3m sg) – שונה מ-8 (הם)
+  { clue:"נֹועַם + לִשְׁבֹּור",        correct:"שָׁבַר",     w:["שָׁבְרוּ",   "שָׁבְרָה",   "שֹׁבֵר"]         },
+  // שורש: בוא – אמא (3f sg) – שונה מ-10 (חברים)
+  { clue:"אִמָּא + לָבוֹא",             correct:"בָּאָה",     w:["בָּאוּ",     "בָּא",       "בָּאתִי"]        },
+  // שורש: שכח
+  { clue:"הִיא + לִשְׁכֹּחַ",          correct:"שָׁכְחָה",   w:["שָׁכְחוּ",   "שָׁכַח",     "שָׁכַחְתִּי"]    },
+  // שורש: הביא (הפעיל)
+  { clue:"הִיא + לְהָבִיא",            correct:"הֵבִיאָה",   w:["הֵבִיאוּ",   "הֵבִיא",     "הֵבֵאתִי"]       },
+  // שורש: אמר
+  { clue:"נֹועַם + לוֹמַר",            correct:"אָמַר",      w:["אָמְרוּ",    "אָמְרָה",    "אָמַרְתִּי"]     },
+];
+
+// ════════ STATE ════════
+let currentStage=0, hearts=3, matchedCount=0;
+let selectedTile=null, locked=false;
+const completed=new Set();
+let examQuestions=[], examAnswered=0, examCorrect=0, examWrong=0;
+
+// ════════ HOME ════════
+function buildHome() {
+  const grid=document.getElementById('stagesGrid'); grid.innerHTML='';
+  matchStages.forEach((s,i)=>{
+    const done=completed.has(i);
+    const btn=document.createElement('div');
+    btn.className='stage-btn'+(done?' completed':'');
+    btn.innerHTML=`<div class="s-num">${s.label}</div>
+      <div class="s-desc">${s.pairs.map(p=>p.right).join(' · ')}</div>
+      <div class="s-desc en">${s.labelEn} – Match the pairs</div>
+      ${done?'<div class="stage-complete-badge">✅ הושלם / Completed</div>':''}`;
+    btn.onclick=()=>startStage(i); grid.appendChild(btn);
+  });
+  const eb=document.createElement('div'); eb.className='stage-btn exam-btn';
+  eb.innerHTML=`<div class="s-num">שָׁלָב ה׳ – בֹּוחַן סוֹפִי 🎓</div>
+    <div class="s-desc">כָּל 20 הַזּוּגוֹת – רַב-בְּרֵרָה</div>
+    <div class="s-desc en">Stage 5 – Final Exam · All 20 pairs · Multiple Choice</div>
+    ${completed.has('exam')?'<div class="stage-complete-badge">✅ הושלם / Completed</div>':''}`;
+  eb.onclick=goExam; grid.appendChild(eb);
+}
+function goHome(){ closeOverlays(); show('homeScreen'); buildHome(); }
+
+// ════════ MATCH ════════
+function startStage(idx){
+  currentStage=idx; hearts=3; matchedCount=0; selectedTile=null; locked=false;
+  closeOverlays(); show('gameScreen');
+  document.getElementById('gameTitle').textContent=matchStages[idx].label+' – '+matchStages[idx].labelEn;
+  updateHearts(); updateProgress(); buildBoard(idx);
+}
+function buildBoard(idx){
+  const board=document.getElementById('board'); board.innerHTML='';
+  const tiles=[];
+  matchStages[idx].pairs.forEach(p=>{
+    tiles.push({word:p.left, type:'left', pair:p.right});
+    tiles.push({word:p.right,type:'right',pair:p.left});
+  });
+  shuffleArr(tiles);
+  tiles.forEach(t=>{
+    const el=document.createElement('div');
+    el.className='tile'+(t.type==='left'?' compound':'');
+    el.textContent=t.word;
+    el.onclick=()=>handleClick(el,t);
+    board.appendChild(el);
+  });
+}
+function handleClick(el,t){
+  if(locked||el.classList.contains('matched')) return;
+  if(selectedTile&&selectedTile.el===el){ el.classList.remove('selected'); selectedTile=null; return; }
+  if(!selectedTile){ el.classList.add('selected'); selectedTile={el,...t}; return; }
+  const first=selectedTile; first.el.classList.remove('selected');
+  const typesOk=first.type!==t.type;
+  const pairOk=first.pair===t.word&&t.pair===first.word;
+  if(typesOk&&pairOk){
+    first.el.classList.add('matched'); el.classList.add('matched');
+    selectedTile=null; matchedCount++; updateProgress();
+    if(matchedCount===matchStages[currentStage].pairs.length) setTimeout(showWin,500);
+  } else {
+    locked=true; first.el.classList.add('wrong-flash'); el.classList.add('wrong-flash');
+    hearts--; updateHearts();
+    setTimeout(()=>{ first.el.classList.remove('wrong-flash'); el.classList.remove('wrong-flash'); selectedTile=null; locked=false; if(hearts<=0) showLose(); },500);
+  }
+}
+function updateHearts(){ document.getElementById('heartsDisplay').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(Math.max(0,3-hearts)); }
+function updateProgress(){
+  const total=matchStages[currentStage].pairs.length;
+  document.getElementById('progressFill').style.width=(matchedCount/total*100)+'%';
+  document.getElementById('progressLabel').textContent=matchedCount+' / '+total;
+}
+function showWin(){
+  completed.add(currentStage);
+  const hasNext=currentStage<matchStages.length-1;
+  const allDone=matchStages.every((_,i)=>completed.has(i));
+  document.getElementById('winMsg').innerHTML=`סִיַּמְתָּ אֶת <b>${matchStages[currentStage].label}</b> עִם ${hearts} לְבָבוֹת! 🎉<br><span style="font-size:0.85em;color:#888">Completed with ${hearts} heart${hearts!==1?'s':''}!</span>`;
+  document.getElementById('nextBtn').style.display=hasNext?'':'none';
+  document.getElementById('examBtn').style.display=allDone?'':'none';
+  document.getElementById('winOverlay').classList.add('active');
+  launchConfetti();
+}
+function showLose(){ document.getElementById('loseOverlay').classList.add('active'); }
+function nextStage(){ closeOverlays(); startStage(currentStage+1); }
+function replayStage(){ closeOverlays(); startStage(currentStage); }
+
+// ════════ EXAM ════════
+function goExam(){
+  closeOverlays();
+  examQuestions=[...examData]; shuffleArr(examQuestions);
+  examAnswered=0; examCorrect=0; examWrong=0;
+  document.getElementById('examCorrect').textContent='0';
+  document.getElementById('examWrong').textContent='0';
+  show('examScreen'); renderExam();
+}
+function renderExam(){
+  const area=document.getElementById('examArea'); area.innerHTML='';
+  examQuestions.forEach((q,idx)=>{
+    const opts=shuffleArr([q.correct,...q.w]);
+    const card=document.createElement('div');
+    card.className='question-card'; card.id=`eq${idx}`;
+    card.innerHTML=`
+      <div class="q-num">שְׁאֵלָה ${idx+1} / Question ${idx+1}</div>
+      <div class="q-sentence">
+        <span class="clue-hint">${q.clue}</span> → <span class="blank">___</span>
+      </div>
+      <div class="options-grid" id="eopts${idx}">
+        ${opts.map((o,i)=>`<button class="opt-btn" id="eo${idx}_${i}" onclick="examChoose(${idx},'${o.replace(/'/g,"\\'")}',this)">${o}</button>`).join('')}
+      </div>
+      <div class="feedback" id="efb${idx}"></div>`;
+    area.appendChild(card);
+  });
+  updateExamProgress();
+}
+function examChoose(idx,chosen,btn){
+  const q=examQuestions[idx];
+  const grid=document.getElementById(`eopts${idx}`);
+  const fb=document.getElementById(`efb${idx}`);
+  const card=document.getElementById(`eq${idx}`);
+  grid.querySelectorAll('.opt-btn').forEach(b=>{ b.disabled=true; if(b.textContent.trim()===q.correct) b.classList.add('reveal'); });
+  examAnswered++;
+  if(chosen===q.correct){
+    btn.classList.remove('reveal'); btn.classList.add('correct');
+    card.classList.add('answered-correct');
+    fb.textContent='✅ נְכוֹן! / Correct!'; fb.className='feedback ok';
+    examCorrect++; document.getElementById('examCorrect').textContent=examCorrect;
+  } else {
+    btn.classList.add('wrong'); card.classList.add('answered-wrong');
+    fb.textContent=`❌ הַתְּשׁוּבָה: ${q.correct}`; fb.className='feedback bad';
+    examWrong++; document.getElementById('examWrong').textContent=examWrong;
+  }
+  updateExamProgress();
+  if(examAnswered===examQuestions.length) setTimeout(showExamEnd,700);
+}
+function updateExamProgress(){
+  document.getElementById('examProgressFill').style.width=(examAnswered/examQuestions.length*100)+'%';
+  document.getElementById('examProgressLabel').textContent=examAnswered+' / '+examQuestions.length;
+}
+function showExamEnd(){
+  completed.add('exam');
+  const pct   = examCorrect / examQuestions.length;
+  const score = Math.round(pct * 100);
+
+  // emoji + title
+  const emoji = pct===1 ? '🏆' : pct>=0.9 ? '🌟' : pct>=0.7 ? '🎉' : pct>=0.5 ? '💪' : '📚';
+  const title = pct===1    ? 'מְצֻיָּן מְאוֹד! Perfect!'
+               : pct>=0.9  ? 'מְצֻיָּן! Excellent!'
+               : pct>=0.7  ? 'כָּל הַכָּבוֹד! Well done!'
+               : pct>=0.5  ? 'יָפֶה! Good effort!'
+               :              'נַסֵּה שׁוּב! Keep going!';
+
+  // stars
+  const stars = pct===1    ? '⭐⭐⭐'
+               : pct>=0.8  ? '⭐⭐'
+               :              '⭐';
+
+  // encouragement line (Hebrew + English)
+  const encourage = pct===1
+    ? 'עָבַדְתָּ מְצֻיָּן! הִשַּׂגְתָּ תּוֹצָאָה מוּשְׁלֶמֶת! 🎊 You got a perfect score!'
+    : pct>=0.9
+    ? 'עֲבוֹדָה נִפְלָאָה! כְּמַעַט מוּשְׁלָם! 👏 Amazing work – almost perfect!'
+    : pct>=0.7
+    ? 'כָּל הַכָּבוֹד! אַתָּה מַכִּיר אֶת הַחוֹמֶר הֵיטֵב! 😊 Great job – you know this material well!'
+    : pct>=0.5
+    ? 'יֵשׁ לְךָ בָּסִיס טוֹב! עוֹד קְצָת תִּרְגּוּל וְתַצְלִיחַ! 💪 Good base – a bit more practice and you\'ll ace it!'
+    : 'אַל תִּתְיָאֵשׁ! נַסֵּה שׁוּב – כָּל תִּרְגּוּל עוֹזֵר! 🌱 Don\'t give up – every practice helps!';
+
+  // detailed message
+  const msgHe = pct>=0.7
+    ? `עָנִיתָ נָכוֹן עַל ${examCorrect} שְׁאֵלוֹת מִתּוֹךְ ${examQuestions.length}.`
+    : `עָנִיתָ נָכוֹן עַל ${examCorrect} שְׁאֵלוֹת מִתּוֹךְ ${examQuestions.length}. חֲזֹר עַל הַחוֹמֶר וְנַסֵּה שׁוּב!`;
+  const msgEn = `You answered ${examCorrect} out of ${examQuestions.length} correctly.`;
+
+  document.getElementById('examEndEmoji').textContent    = emoji;
+  document.getElementById('examEndTitle').textContent    = title;
+  document.getElementById('examEndEncourage').textContent= encourage;
+  document.getElementById('scoreCorrectBig').textContent = examCorrect;
+  document.getElementById('scoreWrongBig').textContent   = examWrong;
+  document.getElementById('scorePctBig').textContent     = score + '%';
+  document.getElementById('scoreStars').textContent      = stars;
+  document.getElementById('examEndMsg').innerHTML        = msgHe + '<br><span style="color:#888;">' + msgEn + '</span>';
+  document.getElementById('examEndOverlay').classList.add('active');
+  if(pct>=0.5) launchConfetti();
+}
+function restartExam(){ closeOverlays(); goExam(); }
+
+// ════════ UTILS ════════
+function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+function closeOverlays(){ document.querySelectorAll('.overlay').forEach(o=>o.classList.remove('active')); }
+function shuffleArr(arr){ for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr; }
+function launchConfetti(){
+  const colors=['#2980b9','#27ae60','#f0c040','#e74c3c','#1abc9c','#8e44ad','#ff8c42'];
+  for(let i=0;i<70;i++){
+    const el=document.createElement('div'); el.className='confetti-piece';
+    el.style.cssText=`left:${Math.random()*100}vw;top:-14px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${7+Math.random()*8}px;height:${7+Math.random()*8}px;animation-delay:${Math.random()*1.2}s;animation-duration:${2+Math.random()*1.5}s;`;
+    document.body.appendChild(el); el.addEventListener('animationend',()=>el.remove());
+  }
+}
+buildHome();
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>שיעור 13 | משחק 4 — אֶת / אוֹתִי</title>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--primary:#1a237e;--pl:#e8eaf6;--ok:#2e7d32;--okbg:#e8f5e9;--err:#c62828;--errbg:#ffebee;--txt:#1a1a2e;--muted:#6b7280;--hint:#9ca3af;--brd:#e2e8f0;--chip:#1a237e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Heebo',sans-serif;background:var(--bg);min-height:100vh;direction:rtl;color:var(--txt)}
+.bar{background:#fff;border-bottom:1px solid var(--brd);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem}
+.bar-title{font-weight:900;font-size:1.1rem;color:var(--primary)}
+.bar-sub{font-size:.75rem;color:var(--muted)}
+.main{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+.instr{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;gap:12px}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem}
+.instr-en{font-weight:400;color:#795548;font-size:.82rem;margin-top:2px}
+/* ref card */
+.ref{background:#fff;border:1px solid var(--brd);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.ref-title{font-size:.78rem;font-weight:800;color:var(--primary);margin-bottom:10px;text-align:center}
+.ref-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ref-item{text-align:center;padding:8px 4px;border-radius:10px;border:1.5px solid #9fa8da;background:var(--pl)}
+.ref-he{font-size:1.05rem;font-weight:900;color:var(--primary)}
+.ref-en{font-size:.65rem;color:var(--muted)}
+.prog-wrap{margin-bottom:18px}
+.prog-label{font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:6px;display:flex;justify-content:space-between}
+.prog-bg{background:var(--brd);border-radius:99px;height:7px;overflow:hidden}
+.prog-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width .4s}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--brd);background:#fff;color:var(--muted);font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.dot.act{border-color:var(--primary);color:var(--primary);background:var(--pl)}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.er{background:var(--err);border-color:var(--err);color:#fff}
+.card{background:#fff;border:1px solid var(--brd);border-radius:18px;padding:22px 24px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:18px}
+.sent{font-size:1.5rem;font-weight:700;line-height:2.2;text-align:center;direction:rtl}
+.dz{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:130px;min-height:50px;border:2.5px dashed #c5cae9;border-radius:10px;background:#f5f7ff;font-size:1.15rem;font-weight:800;cursor:pointer;vertical-align:middle;margin:0 4px;padding:4px 8px;transition:all .18s}
+.dz .hint{font-size:.6rem;color:var(--hint);font-weight:600;white-space:nowrap}
+.dz.drag-over{border-color:var(--primary);background:var(--pl)}
+.dz.filled{border-style:solid;border-color:#9fa8da;background:var(--pl)}
+.dz.ok{border-color:#43a047;background:var(--okbg);color:var(--ok)}
+.dz.er{border-color:#e53935;background:var(--errbg);color:var(--err);animation:shake .4s}
+.bank{display:flex;flex-wrap:wrap;gap:10px;padding:14px 0;justify-content:center}
+.chip{background:var(--chip);color:#fff;font-size:1.1rem;font-weight:700;padding:9px 20px;border-radius:12px;cursor:grab;border:none;box-shadow:0 2px 6px rgba(26,35,126,.25);transition:all .15s;user-select:none;touch-action:none;direction:rtl}
+.chip:hover:not(.used){background:#283593;transform:translateY(-3px)}
+.chip.used{opacity:.2;pointer-events:none}
+.fb{border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;text-align:center;display:none;margin-top:10px}
+.fb.show{display:flex;align-items:center;justify-content:center;gap:8px}
+.fb.ok-fb{background:var(--okbg);color:var(--ok)}
+.fb.er-fb{background:var(--errbg);color:var(--err)}
+.actions{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.btn-chk{background:var(--primary);color:#fff;padding:14px 32px;border-radius:12px;border:none;font-size:1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer}
+.btn-clr{background:#fff;color:var(--muted);border:1.5px solid var(--brd);padding:14px 24px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer}
+.btn-nxt{background:var(--ok);color:#fff;padding:14px 36px;border-radius:12px;border:none;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;display:none}
+.ss{display:none;text-align:center;padding:40px 20px}
+.ss.show{display:block}
+.sc{width:160px;height:160px;border-radius:50%;background:var(--primary);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 6px 24px rgba(26,35,126,.3)}
+.sc-pct{font-size:3rem;font-weight:900;line-height:1}
+@media(max-width:640px){.sent{font-size:1.15rem}.chip{font-size:.95rem;padding:8px 14px}.dz{min-width:100px;font-size:1rem}.ref-grid{grid-template-columns:repeat(2,1fr)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="logo">מ</div>
+  <div>
+    <div class="bar-title">שיעור 13 — מוּשָׂא יָשִׁיר | אֶת / אוֹתִי</div>
+    <div class="bar-sub">Lesson 13 | Game 4 — Direct Object: אֶת + Pronouns</div>
+  </div>
+</div>
+<div class="main" id="gameArea">
+  <div class="instr">
+    <span style="font-size:20px;flex-shrink:0">🎯</span>
+    <div>
+      <div class="instr-he">גְּרוֹר אֶת הַמִּלָּה הַנְּכוֹנָה . שִׂים לֵב: אֶת לִפְנֵי שֵׁם עֶצֶם מְיֻדָּע, אוֹתִי/אוֹתְךָ .</div>
+      <div class="instr-en">Drag the correct form. אֶת before a definite noun; אוֹתִי/אוֹתְךָ .</div>
+    </div>
+  </div>
+
+  <!-- Reference card -->
+  <div class="ref">
+    <div class="ref-title">📋 טַבְלַת מוּשָׂא יָשִׁיר | Direct Object Pronouns</div>
+    <div class="ref-grid">
+      <div class="ref-item"><div class="ref-he">אֶת</div><div class="ref-en">+ def. noun</div></div>
+      <div class="ref-item"><div class="ref-he">אוֹתִי</div><div class="ref-en">me</div></div>
+      <div class="ref-item"><div class="ref-he">אוֹתְךָ</div><div class="ref-en">you (m.)</div></div>
+      <div class="ref-item"><div class="ref-he">אוֹתָךְ</div><div class="ref-en">you (f.)</div></div>
+      <div class="ref-item"><div class="ref-he">אוֹתוֹ</div><div class="ref-en">him</div></div>
+      <div class="ref-item"><div class="ref-he">אוֹתָהּ</div><div class="ref-en">her</div></div>
+      <div class="ref-item"><div class="ref-he">אוֹתָנוּ</div><div class="ref-en">us</div></div>
+      <div class="ref-item"><div class="ref-he">אוֹתָם</div><div class="ref-en">them</div></div>
+    </div>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-label"><span id="qc">מִשְׁפָּט 1 מִתּוֹךְ 8</span><span id="sc">⭐ 0</span></div>
+    <div class="prog-bg"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="card">
+    <div class="sent" id="sent"></div>
+  </div>
+  <div class="card" style="padding:14px 20px">
+    <div class="bank" id="bank"></div>
+  </div>
+  <div class="fb" id="fb"></div>
+  <div class="actions">
+    <button class="btn-chk" id="btnChk" onclick="checkAns()">✓ בְּדֹק | Check</button>
+    <button class="btn-clr" id="btnClr" onclick="clearAns()">↺ נַקֵּה | Clear</button>
+    <button class="btn-nxt" id="btnNxt" onclick="nextQ()">הַבָּא | Next ←</button>
+  </div>
+</div>
+<div class="ss" id="ss">
+  <div class="sc"><div class="sc-pct" id="spct">0%</div><div style="font-size:.85rem;opacity:.85">ציון</div></div>
+  <div style="font-size:1.6rem;font-weight:900;margin-bottom:16px" id="stitle"></div>
+  <div style="font-size:1rem;color:var(--muted)" id="ssub"></div>
+  <div style="margin-top:24px"><button onclick="restart()" style="background:#fff;color:var(--muted);border:1.5px solid var(--brd);padding:14px 28px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer">🔄 שַׂחֵק שׁוּב</button></div>
+</div>
+<div id="conf" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden"></div>
+
+<script>
+// 8 sentences | UNIQUE_ANSWER ✓ | NO_SPLIT_WORD ✓ | Structure variety ✓
+// Bank: correct forms + 2 distractors (אֶת where pronoun needed, לְ as distractor)
+const QS=[
+  {before:"עֶזְרָא רָאָה",after:"הַיֶּלֶד בַּתּוֹר.",correct:"אֶת",hint:"+ definite noun"},
+  {before:"יוֹסֵף וְחַנָּה הָלְכוּ בָּרְחוֹב. רָאִיתִי",after:".",correct:"אוֹתָם",hint:"them"},
+  {before:"אַבְנֵר אָמַר לֶחָבֵר: לֹא רָאִיתִי",after:"הַרְבֵּה זְמַן!",correct:"אוֹתְךָ",hint:"you (m.)"},
+  {before:"הֵם אוֹהֲבִים זֶה",after:"זֶה.",correct:"אֶת",hint:"+ following word"},
+  {before:"אֲנִי רוֹאֶה",after:"הַמִּסְעָדָה הַטּוֹבָה.",correct:"אֶת",hint:"+ definite noun"},
+  {before:"אַבְרָהָם שָׁאַל",after:"מָה שְׁלוֹמְךָ.",correct:"אוֹתוֹ",hint:"him"},
+  {before:"אֲנִי וְעֶזְרָא הָיִינוּ בָּאֻלְפָּן. הַמּוֹרָה לִמְּדָה",after:"עִבְרִית.",correct:"אוֹתָנוּ",hint:"us"},
+  {before:"אָמַרְנוּ לְאַבְרָהָם: רָאִיתָ",after:"וַאֲנַחְנוּ לֹא רָאִינוּ אוֹתְךָ.",correct:"אוֹתָנוּ",hint:"us — the speakers"}
+];
+const BANK_WORDS=["אֶת","אוֹתִי","אוֹתְךָ","אוֹתָם","אוֹתוֹ","אוֹתָנוּ","לְ"];
+let cur=0,score=0,ans=false,dragWord=null;
+const total=QS.length;
+
+function initDots(){const d=document.getElementById('dots');d.innerHTML='';for(let i=0;i<total;i++){const e=document.createElement('div');e.className='dot'+(i===0?' act':'');e.textContent=i+1;e.id='d'+i;d.appendChild(e)}}
+
+function render(){
+  const q=QS[cur];
+  document.getElementById('qc').textContent=`מִשְׁפָּט ${cur+1} מִתּוֹךְ ${total}`;
+  document.getElementById('pf').style.width=`${(cur/total)*100}%`;
+  ans=false;dragWord=null;
+
+  const dzHtml=`<span class="dz" id="dz" onclick="clickDrop()"><span id="dzt"></span><span class="hint">${q.hint}</span></span>`;
+  let s='';
+  if(q.before)s+=q.before+' ';
+  s+=dzHtml;
+  if(q.after)s+=' '+q.after;
+  document.getElementById('sent').innerHTML=s;
+
+  const bk=document.getElementById('bank');bk.innerHTML='';
+  BANK_WORDS.forEach(w=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=w;c.id='chip-'+w;
+    c.setAttribute('draggable','true');
+    c.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',w);c.classList.add('dragging');dragWord=w});
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+    c.addEventListener('touchstart',()=>{dragWord=w;c.style.opacity='.5'},{passive:true});
+    c.addEventListener('touchend',e=>{c.style.opacity='';const t=e.changedTouches[0],el=document.elementFromPoint(t.clientX,t.clientY);if(el&&(el.id==='dz'||el.closest('#dz')))drop(w)});
+    bk.appendChild(c);
+  });
+
+  setTimeout(()=>{
+    const dze=document.getElementById('dz');if(!dze)return;
+    dze.addEventListener('dragover',e=>{e.preventDefault();dze.classList.add('drag-over')});
+    dze.addEventListener('dragleave',()=>dze.classList.remove('drag-over'));
+    dze.addEventListener('drop',e=>{e.preventDefault();dze.classList.remove('drag-over');if(dragWord)drop(dragWord)});
+  },50);
+
+  document.getElementById('fb').className='fb';
+  document.getElementById('btnNxt').style.display='none';
+  document.getElementById('btnChk').style.display='inline-block';
+  document.getElementById('btnClr').style.display='inline-block';
+  for(let i=0;i<total;i++){const d=document.getElementById('d'+i);if(i===cur)d.className='dot act'}
+}
+
+function clickDrop(){if(dragWord)drop(dragWord)}
+function drop(w){
+  const dzt=document.getElementById('dzt'),dz=document.getElementById('dz');if(!dzt||!dz)return;
+  const old=dzt.textContent;if(old){const oc=document.getElementById('chip-'+old);if(oc)oc.classList.remove('used')}
+  dzt.textContent=w;dz.classList.add('filled');dz.querySelector('.hint').style.display='none';
+  const c=document.getElementById('chip-'+w);if(c)c.classList.add('used');
+  dragWord=null;
+}
+function clearAns(){
+  const dzt=document.getElementById('dzt'),dz=document.getElementById('dz');if(!dzt||!dz)return;
+  const old=dzt.textContent;if(old){const oc=document.getElementById('chip-'+old);if(oc)oc.classList.remove('used')}
+  dzt.textContent='';dz.classList.remove('filled','ok','er');dz.querySelector('.hint').style.display='';
+  dragWord=null;
+}
+function checkAns(){
+  if(ans)return;
+  const dzt=document.getElementById('dzt'),dz=document.getElementById('dz');
+  if(!dzt.textContent){const fb=document.getElementById('fb');fb.className='fb show er-fb';fb.textContent='⚠️ גְּרוֹר מִלָּה לַחֲלָל!';return}
+  ans=true;
+  const chosen=dzt.textContent,correct=QS[cur].correct;
+  document.querySelectorAll('.chip').forEach(c=>c.style.pointerEvents='none');
+  const fb=document.getElementById('fb');
+  if(chosen===correct){score++;document.getElementById('sc').textContent=`⭐ ${score}`;dz.classList.remove('filled');dz.classList.add('ok');fb.className='fb show ok-fb';fb.innerHTML='✅ נָכוֹן! Correct!';document.getElementById('d'+cur).className='dot ok'}
+  else{dz.classList.remove('filled');dz.classList.add('er');fb.className='fb show er-fb';fb.innerHTML=`❌ לֹא נָכוֹן — הַתְּשׁוּבָה: <strong>${correct}</strong>`;document.getElementById('d'+cur).className='dot er'}
+  document.getElementById('btnChk').style.display='none';document.getElementById('btnClr').style.display='none';
+  document.getElementById('btnNxt').style.display='inline-block';
+}
+function nextQ(){cur++;if(cur>=total)showScore();else render()}
+function showScore(){
+  document.getElementById('gameArea').style.display='none';
+  document.getElementById('ss').className='ss show';
+  const p=Math.round(score/total*100);
+  document.getElementById('spct').textContent=p+'%';
+  if(p===100){document.getElementById('stitle').textContent='🏆 מְצֻיָּן! Perfect!';doConfetti()}
+  else if(p>=70)document.getElementById('stitle').textContent='👍 טוֹב מְאוֹד!';
+  else document.getElementById('stitle').textContent='💪 נַסֵּה שׁוּב!';
+  document.getElementById('ssub').textContent=`${score} מִתּוֹךְ ${total} נָכוֹן`;
+}
+function restart(){document.getElementById('gameArea').style.display='block';document.getElementById('ss').className='ss';cur=0;score=0;document.getElementById('sc').textContent='⭐ 0';initDots();render()}
+function doConfetti(){const cols=['#1a237e','#43a047','#f9a825','#e53935','#1e88e5'],c=document.getElementById('conf');c.innerHTML='';for(let i=0;i<60;i++){const p=document.createElement('div'),s=8+Math.random()*12;p.style.cssText=`position:absolute;width:${s}px;height:${s}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:2px;left:${Math.random()*100}%;top:-20px;animation:fall ${1.5+Math.random()*2}s ease forwards ${Math.random()}s`;c.appendChild(p)}setTimeout(()=>c.innerHTML='',4000)}
+initDots();render();
+</script>
+</body>
+</html>

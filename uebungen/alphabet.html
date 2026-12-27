@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>אוֹתִיּוֹת הָאָלֶ"פּ-בֵּית | Hebrew Alphabet</title>
+<style>
+:root {
+  --bg-page:#f0f2f5; --bg-card:#ffffff;
+  --primary:#1a237e; --primary-hover:#283593; --primary-light:#e8eaf6;
+  --correct:#2e7d32; --correct-bg:#e8f5e9;
+  --wrong:#c62828;   --wrong-bg:#ffebee;
+  --text-main:#1a1a2e; --text-muted:#6b7280; --text-hint:#9ca3af;
+  --border:#e2e8f0; --border-med:#cbd5e1;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;overflow:hidden;color:var(--text-main);direction:rtl;}
+.screen{height:100dvh;overflow-y:auto;display:none;}
+.screen.active{display:block;}
+
+/* TOPBAR */
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:36px;height:36px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:0.95rem;flex-shrink:0;}
+.topbar-title{font-weight:900;font-size:1rem;color:var(--primary);}
+.topbar-sub{font-size:0.72rem;color:var(--text-muted);font-weight:400;}
+
+/* MAIN */
+.main{max-width:900px;margin:0 auto;padding:20px 16px 80px;}
+
+/* INSTRUCTIONS */
+.instr-box{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:12px 18px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;}
+.instr-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.instr-he{font-weight:700;color:#5d4037;font-size:0.95rem;}
+.instr-en{font-weight:400;color:#795548;font-size:0.78rem;margin-top:3px;}
+
+/* SECTION TITLE */
+.section-title{font-weight:900;font-size:1.1rem;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.section-title span{font-size:0.72rem;font-weight:600;color:var(--text-muted);background:var(--primary-light);padding:3px 10px;border-radius:20px;}
+
+/* ALPHABET GRID */
+.alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;margin-bottom:24px;}
+.alpha-card{
+  background:#fff;border:2px solid var(--border);border-radius:14px;
+  cursor:pointer;transition:all 0.25s;text-align:center;
+  height:90px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;user-select:none;
+  perspective:600px;
+}
+.alpha-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,35,126,0.12);}
+.alpha-card.final-form{border-color:#f9a825;background:#fffde7;}
+.alpha-card-inner{width:100%;height:100%;transition:transform 0.45s;transform-style:preserve-3d;position:relative;}
+.alpha-card.flipped .alpha-card-inner{transform:rotateY(180deg);}
+.alpha-front,.alpha-back{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:6px 4px;
+}
+.alpha-back{transform:rotateY(180deg);}
+
+/* FRONT: letter only (no name visible!) */
+.alpha-letter{font-family:'Arial','Helvetica',sans-serif;font-size:2.1rem;font-weight:700;color:var(--primary);line-height:1;}
+.alpha-dagesh-tag{font-size:0.5rem;font-weight:800;color:var(--text-muted);letter-spacing:0.2px;margin-top:1px;}
+.final-badge{position:absolute;top:3px;right:3px;font-size:0.45rem;font-weight:900;background:#f9a825;color:#fff;padding:1px 4px;border-radius:10px;}
+
+/* BACK: name in English */
+.alpha-name-en{font-size:0.72rem;font-weight:900;color:var(--primary);line-height:1.2;text-align:center;}
+.alpha-sound-small{font-size:0.55rem;color:var(--text-muted);font-weight:600;}
+
+/* GROUP BUTTONS */
+.group-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:10px;letter-spacing:0.5px;text-align:center;}
+.group-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
+.group-btn{background:#fff;border:2px solid var(--border);border-radius:16px;padding:16px 12px;cursor:pointer;transition:all 0.2s;text-align:center;font-family:'Heebo',sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.group-btn:hover{border-color:var(--primary);background:var(--primary-light);}
+.group-btn.selected{border-color:var(--primary);background:var(--primary-light);}
+.group-he{font-size:0.95rem;font-weight:800;color:var(--primary);}
+.group-en{font-size:0.75rem;color:var(--text-muted);font-weight:600;}
+.group-letters{font-size:1.1rem;font-family:'Arial',serif;color:#555;margin-top:2px;}
+
+.start-btn{display:block;width:100%;background:var(--primary);color:#fff;border:none;border-radius:16px;padding:18px;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.2s;margin-top:8px;}
+.start-btn:hover{background:var(--primary-hover);}
+.start-btn:disabled{opacity:0.4;cursor:not-allowed;}
+
+/* GAME TOPBAR */
+.game-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.progress-text{font-size:0.88rem;font-weight:700;color:var(--primary);}
+.score-text{font-size:0.88rem;font-weight:700;color:var(--correct);}
+.shuffle-btn{background:var(--primary-light);border:none;border-radius:10px;padding:7px 14px;font-size:0.78rem;font-weight:700;color:var(--primary);cursor:pointer;font-family:'Heebo',sans-serif;transition:all 0.2s;}
+.shuffle-btn:hover{background:#c5cae9;}
+.back-to-menu{background:transparent;border:none;font-size:0.78rem;font-weight:600;color:var(--text-muted);cursor:pointer;font-family:'Heebo',sans-serif;padding:6px 10px;}
+.back-to-menu:hover{color:var(--primary);}
+
+/* GAME MAIN */
+.game-main{max-width:620px;margin:0 auto;padding:20px 16px 80px;display:flex;flex-direction:column;align-items:center;gap:16px;}
+
+/* PROGRESS */
+.prog-wrap{width:100%;}
+.prog-bar-bg{background:var(--border);border-radius:99px;height:7px;overflow:hidden;}
+.prog-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width 0.4s ease;}
+.prog-dots{display:flex;gap:5px;justify-content:center;margin-top:10px;flex-wrap:wrap;direction:ltr;}
+.prog-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);background:#fff;color:var(--text-muted);font-size:0.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:all 0.2s;cursor:pointer;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done-ok{background:#2e7d32;border-color:#2e7d32;color:#fff;}
+.prog-dot.done-err{background:#c62828;border-color:#c62828;color:#fff;}
+
+/* FLASHCARD */
+.flashcard-wrap{width:100%;perspective:1000px;cursor:pointer;}
+.flashcard{width:100%;border-radius:22px;transition:transform 0.55s cubic-bezier(0.4,0,0.2,1);transform-style:preserve-3d;position:relative;box-shadow:0 8px 32px rgba(26,35,126,0.13);}
+.flashcard.flipped{transform:rotateY(180deg);}
+.card-face{backface-visibility:hidden;border-radius:22px;width:100%;background:#fff;border:2px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;min-height:240px;text-align:center;}
+.card-face.card-back{position:absolute;top:0;left:0;right:0;transform:rotateY(180deg);background:var(--primary-light);border-color:var(--primary);}
+
+.card-letter{font-family:'Arial','Helvetica',sans-serif;font-size:clamp(4rem,16vw,7rem);font-weight:700;color:var(--primary);line-height:1;margin-bottom:6px;}
+/* Small tag under letter on FRONT showing dagesh distinction only */
+.card-dagesh-tag{font-size:0.78rem;color:var(--text-muted);font-weight:700;margin-bottom:4px;}
+.card-final-tag{font-size:0.72rem;color:#f9a825;font-weight:800;}
+.card-name-big{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:900;color:var(--primary);letter-spacing:1px;margin-bottom:8px;}
+.card-name-he{font-size:1rem;font-weight:700;color:#555;margin-bottom:6px;}
+.card-sound{font-size:0.85rem;color:var(--text-muted);background:#fff;padding:4px 14px;border-radius:20px;border:1px solid var(--border);font-weight:600;}
+.card-is-final{font-size:0.7rem;font-weight:900;background:#f9a825;color:#fff;padding:3px 12px;border-radius:20px;margin-top:6px;}
+.flip-hint{font-size:0.75rem;color:var(--text-muted);text-align:center;font-weight:600;}
+
+/* ACTION BUTTONS */
+.action-row{display:flex;gap:14px;width:100%;justify-content:center;}
+.act-btn{flex:1;max-width:160px;padding:14px 10px;border-radius:14px;border:none;font-family:'Heebo',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all 0.18s;display:flex;flex-direction:column;align-items:center;gap:4px;}
+.act-btn .act-icon{font-size:1.5rem;}
+.act-btn .act-label{font-size:0.75rem;}
+.act-correct{background:var(--correct-bg);color:var(--correct);border:2px solid var(--correct);}
+.act-correct:hover{background:var(--correct);color:#fff;}
+.act-wrong{background:var(--wrong-bg);color:var(--wrong);border:2px solid var(--wrong);}
+.act-wrong:hover{background:var(--wrong);color:#fff;}
+.act-btn:disabled{opacity:0.35;cursor:not-allowed;}
+
+/* NAV */
+.nav-row{display:flex;gap:10px;width:100%;}
+.nav-btn{flex:1;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px;font-family:'Heebo',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.18s;color:var(--primary);}
+.nav-btn:hover{border-color:var(--primary);background:var(--primary-light);}
+.nav-btn:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* SCORE SCREEN */
+.score-screen{display:none;height:100dvh;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--bg-page);text-align:center;}
+.score-screen.show{display:flex;}
+.score-circle{width:130px;height:130px;border-radius:50%;background:#fff;border:6px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;color:var(--primary);margin-bottom:20px;box-shadow:0 4px 20px rgba(26,35,126,0.15);}
+.score-title{font-size:1.5rem;font-weight:900;color:var(--primary);margin-bottom:8px;}
+.score-sub{font-size:0.9rem;color:var(--text-muted);margin-bottom:24px;}
+.score-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.score-btn{padding:14px 26px;border-radius:14px;border:none;font-family:'Heebo',sans-serif;font-size:0.95rem;font-weight:800;cursor:pointer;transition:all 0.2s;}
+.score-btn.primary{background:var(--primary);color:#fff;}
+.score-btn.secondary{background:#fff;color:var(--primary);border:2px solid var(--border);}
+.score-btn:hover{transform:translateY(-1px);}
+
+#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;}
+
+@media(max-width:640px){
+  .alpha-grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:7px;}
+  .alpha-letter{font-size:1.8rem;}
+  .card-letter{font-size:clamp(3.5rem,18vw,5.5rem);}
+}
+@media(max-width:480px){
+  .alpha-grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;}
+  .alpha-letter{font-size:1.5rem;}
+  .act-btn{padding:12px 8px;}
+  .act-btn .act-label{font-size:0.65rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1: MENU -->
+<div id="screen-menu" class="screen active">
+  <div class="topbar">
+    <div class="topbar-logo">אב</div>
+    <div>
+      <div class="topbar-title">אוֹתִיּוֹת הָאָלֶ"פּ-בֵּית</div>
+      <div class="topbar-sub">Hebrew Alphabet Flashcards · lingoStudio</div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="instr-box">
+      <div class="instr-icon">💡</div>
+      <div>
+        <div class="instr-he">לְחַץ עַל כָּל אוֹת כְּדֵי לִרְאוֹת אֶת שְׁמָהּ בְּאַנְגְלִית. אַחַר כָּךְ בְּחַר קְבוּצָה וְהַתְחֵל לְשַׂחֵק!</div>
+        <div class="instr-en">Click any letter to flip it and see its English name. Then choose a group and start playing!</div>
+      </div>
+    </div>
+    <div class="section-title">לוּחַ הָאָלֶ"פּ-בֵּית <span>לְחַץ לְהָפֵיךְ · Click to flip</span></div>
+    <div class="alpha-grid" id="alphaGrid"></div>
+    <div class="section-title">בְּחַר קְבוּצָה לְמִשְׂחָק <span>Choose a group</span></div>
+    <div class="group-label">בְּחַר קְבוּצַת אוֹתִיּוֹת לְתַרְגּוּל | Choose which letters to practice</div>
+    <div class="group-grid" id="groupGrid"></div>
+    <button class="start-btn" id="startBtn" onclick="startGame()">▶ הַתְחֵל לְשַׂחֵק! | Start Playing!</button>
+  </div>
+</div>
+
+<!-- SCREEN 2: GAME -->
+<div id="screen-game" class="screen">
+  <div class="game-topbar">
+    <button class="back-to-menu" onclick="goMenu()">◁ חֲזוֹר | Back</button>
+    <div class="progress-text" id="progText">1 / 32</div>
+    <div class="score-text" id="scoreText">✓ 0</div>
+    <button class="shuffle-btn" onclick="shuffleAndRestart()">🔀 עָרְבֵּב</button>
+  </div>
+  <div class="game-main">
+    <div class="prog-wrap">
+      <div class="prog-bar-bg"><div class="prog-bar-fill" id="progBar" style="width:0%"></div></div>
+      <div class="prog-dots" id="progDots"></div>
+    </div>
+    <div class="flashcard-wrap" onclick="flipCard()">
+      <div class="flashcard" id="flashcard">
+        <div class="card-face card-front">
+          <div class="card-letter" id="cardLetter">א</div>
+          <div class="card-dagesh-tag" id="cardDageshTag"></div>
+          <div class="card-final-tag" id="cardFinalTag"></div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-name-big" id="cardNameEn">ALEF</div>
+          <div class="card-name-he" id="cardNameHe">אָלֶף</div>
+          <div class="card-sound" id="cardSound">Sound: silent / A</div>
+          <div class="card-is-final" id="cardFinalBadge" style="display:none">סוֹפִית · Final Form</div>
+        </div>
+      </div>
+    </div>
+    <div class="flip-hint" id="flipHint">👆 לְחַץ לְהָפֵיךְ אֶת הַכַּרְטִיס | Click to flip the card</div>
+    <div class="action-row">
+      <button class="act-btn act-wrong" id="btnWrong" onclick="markAnswer(false)" disabled>
+        <span class="act-icon">✗</span>
+        <span class="act-label">לֹא יָדַעְתִּי | I missed it</span>
+      </button>
+      <button class="act-btn act-correct" id="btnCorrect" onclick="markAnswer(true)" disabled>
+        <span class="act-icon">✓</span>
+        <span class="act-label">יָדַעְתִּי! | I knew it!</span>
+      </button>
+    </div>
+    <div class="nav-row">
+      <button class="nav-btn" id="btnPrev" onclick="navigate(-1)" disabled>◁ הַקּוֹדֶם</button>
+      <button class="nav-btn" id="btnNext" onclick="navigate(1)" disabled>הַבָּא ▷</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCORE SCREEN -->
+<div class="score-screen" id="score-screen">
+  <div class="score-circle" id="score-number">0%</div>
+  <div class="score-title" id="score-title">🏆 מְצֻיָּן!</div>
+  <div class="score-sub" id="score-subtitle"></div>
+  <div class="score-actions">
+    <button class="score-btn primary" onclick="shuffleAndRestart()">🔀 שַׂחֵק שׁוּב עִם עִרְבּוּב | Shuffle & Play Again</button>
+    <button class="score-btn secondary" onclick="restartSame()">↺ מֵהַהַתְחָלָה | Restart Same Order</button>
+    <button class="score-btn secondary" onclick="goMenu()">🏠 תַּפְרִיט | Menu</button>
+  </div>
+</div>
+
+<div id="confetti"></div>
+
+<script>
+/* ═══════════════════════════════════
+   DATA
+   dageshTag: shown on FRONT card only — helps distinguish visually
+   nameHe:    shown on BACK only
+   isFinal:   true = sofit
+   ═══════════════════════════════════ */
+const ALL_LETTERS = [
+  // ── GROUP 1: א – י ──
+  { letter:'א',  nameHe:'אָלֶף',        nameEn:'ALEF',       sound:'Silent / A',        dageshTag:'',                isFinal:false, group:1 },
+  { letter:'בּ', nameHe:'בֵּית',         nameEn:'BET',        sound:'B (as in boy)',     dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:1 },
+  { letter:'ב',  nameHe:'בֵּית (וֵית)',  nameEn:'VET',        sound:'V (as in very)',    dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:1 },
+  { letter:'ג',  nameHe:'גִּימֶל',       nameEn:'GIMEL',      sound:'G (as in go)',      dageshTag:'',                isFinal:false, group:1 },
+  { letter:'ד',  nameHe:'דָּלֶת',        nameEn:'DALET',      sound:'D (as in door)',    dageshTag:'',                isFinal:false, group:1 },
+  { letter:'ה',  nameHe:'הֵא',          nameEn:'HE',         sound:'H (as in house)',   dageshTag:'',                isFinal:false, group:1 },
+  { letter:'ו',  nameHe:'וָו',          nameEn:'VAV',        sound:'V / O / U',         dageshTag:'',                isFinal:false, group:1 },
+  { letter:'ז',  nameHe:'זַיִן',         nameEn:'ZAYIN',      sound:'Z (as in zoo)',     dageshTag:'',                isFinal:false, group:1 },
+  { letter:'ח',  nameHe:'חֵית',         nameEn:'HET',        sound:'KH (guttural H)',   dageshTag:'',                isFinal:false, group:1 },
+  { letter:'ט',  nameHe:'טֵית',         nameEn:'TET',        sound:'T (as in top)',     dageshTag:'',                isFinal:false, group:1 },
+  { letter:'י',  nameHe:'יוֹד',         nameEn:'YOD',        sound:'Y (as in yes)',     dageshTag:'',                isFinal:false, group:1 },
+
+  // ── GROUP 2: כ – ע ──
+  { letter:'כּ', nameHe:'כַּף',          nameEn:'KAF',        sound:'K (as in king)',    dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:2 },
+  { letter:'כ',  nameHe:'כַּף (חַ"ף)',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:2 },
+  { letter:'ך',  nameHe:'כַּף סוֹפִית',  nameEn:'KHAF SOFIT', sound:'KH — end of word',  dageshTag:'',                isFinal:true,  group:2 },
+  { letter:'ל',  nameHe:'לָמֶד',        nameEn:'LAMED',      sound:'L (as in land)',    dageshTag:'',                isFinal:false, group:2 },
+  { letter:'מ',  nameHe:'מֵם',          nameEn:'MEM',        sound:'M (as in mother)',  dageshTag:'',                isFinal:false, group:2 },
+  { letter:'ם',  nameHe:'מֵם סוֹפִית',   nameEn:'MEM SOFIT',  sound:'M — end of word',   dageshTag:'',                isFinal:true,  group:2 },
+  { letter:'נ',  nameHe:'נוּן',         nameEn:'NUN',        sound:'N (as in now)',     dageshTag:'',                isFinal:false, group:2 },
+  { letter:'ן',  nameHe:'נוּן סוֹפִית',  nameEn:'NUN SOFIT',  sound:'N — end of word',   dageshTag:'',                isFinal:true,  group:2 },
+  { letter:'ס',  nameHe:'סָמֶךְ',        nameEn:'SAMEKH',     sound:'S (as in sun)',     dageshTag:'',                isFinal:false, group:2 },
+  { letter:'ע',  nameHe:'עַיִן',         nameEn:'AYIN',       sound:'Silent / guttural', dageshTag:'',                isFinal:false, group:2 },
+
+  // ── GROUP 3: פ – ת ──
+  { letter:'פּ', nameHe:'פֵּא',          nameEn:'PE',         sound:'P (as in pen)',     dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:3 },
+  { letter:'פ',  nameHe:'פֵּא (פֵ)',      nameEn:'FE',         sound:'F (as in fox)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:3 },
+  { letter:'ף',  nameHe:'פֵּא סוֹפִית',  nameEn:'FE SOFIT',   sound:'F — end of word',   dageshTag:'',                isFinal:true,  group:3 },
+  { letter:'צ',  nameHe:'צָדִי',         nameEn:'TZADI',      sound:'TS (as in cats)',   dageshTag:'',                isFinal:false, group:3 },
+  { letter:'ץ',  nameHe:'צָדִי סוֹפִית', nameEn:'TZADI SOFIT',sound:'TS — end of word',  dageshTag:'',                isFinal:true,  group:3 },
+  { letter:'ק',  nameHe:'קוֹף',         nameEn:'QOF',        sound:'K (as in king)',    dageshTag:'',                isFinal:false, group:3 },
+  { letter:'ר',  nameHe:'רֵישׁ',         nameEn:'RESH',       sound:'R (rolled)',        dageshTag:'',                isFinal:false, group:3 },
+  { letter:'שׁ', nameHe:'שִׁין',         nameEn:'SHIN',       sound:'SH (as in she)',    dageshTag:'נְקֻדָּה מִיָּמִין · dot right', isFinal:false, group:3 },
+  { letter:'שׂ', nameHe:'שִׂין (שִׂין)',  nameEn:'SIN',        sound:'S (as in sun)',     dageshTag:'נְקֻדָּה מִשְּׂמֹאל · dot left', isFinal:false, group:3 },
+  { letter:'תּ', nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:3 },
+  { letter:'ת',  nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:3 },
+];
+
+const GROUPS = [
+  { id:1, heLabel:'א עַד י',           enLabel:'Alef to Yod',  letters:'א ב ג ד ה ו', description:'11 letters' },
+  { id:2, heLabel:'כ עַד ע',           enLabel:'Kaf to Ayin',  letters:'כ ל מ נ ס ע', description:'10 letters' },
+  { id:3, heLabel:'פ עַד ת',           enLabel:'Pe to Tav',    letters:'פ צ ק ר ש ת', description:'11 letters' },
+  { id:4, heLabel:'כָּל הָאוֹתִיּוֹת', enLabel:'All Letters',  letters:'א … ת',        description:'32 letters' },
+];
+
+/* STATE */
+let selectedGroup = null;
+let deck = [];
+let currentIdx = 0;
+let isFlipped = false;
+let results = [];
+let score = 0;
+
+/* ═══════ BUILD ALPHA GRID ═══════ */
+function buildAlphaGrid() {
+  const grid = document.getElementById('alphaGrid');
+  grid.innerHTML = '';
+  ALL_LETTERS.forEach(l => {
+    const div = document.createElement('div');
+    div.className = 'alpha-card' + (l.isFinal ? ' final-form' : '');
+    // FRONT: letter + tiny dagesh tag only (NO name shown)
+    const dageshHtml = l.dageshTag
+      ? `<div class="alpha-dagesh-tag">${l.dageshTag.split('·')[1] ? l.dageshTag.split('·')[1].trim() : l.dageshTag}</div>`
+      : '';
+    const finalHtml = l.isFinal ? '<div class="final-badge">סוֹפִית</div>' : '';
+    div.innerHTML = `
+      <div class="alpha-card-inner">
+        <div class="alpha-front">
+          ${finalHtml}
+          <div class="alpha-letter">${l.letter}</div>
+          ${dageshHtml}
+        </div>
+        <div class="alpha-back">
+          <div class="alpha-name-en">${l.nameEn}</div>
+          <div class="alpha-sound-small">${l.sound}</div>
+        </div>
+      </div>`;
+    div.addEventListener('click', () => div.classList.toggle('flipped'));
+    grid.appendChild(div);
+  });
+}
+
+/* ═══════ BUILD GROUP GRID ═══════ */
+function buildGroupGrid() {
+  const grid = document.getElementById('groupGrid');
+  grid.innerHTML = '';
+  GROUPS.forEach(g => {
+    const btn = document.createElement('button');
+    btn.className = 'group-btn';
+    btn.innerHTML = `
+      <div class="group-he">${g.heLabel}</div>
+      <div class="group-en">${g.enLabel}</div>
+      <div class="group-letters">${g.letters}</div>
+      <div style="font-size:0.65rem;color:var(--text-muted);margin-top:2px;">${g.description}</div>`;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.group-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedGroup = g.id;
+      document.getElementById('startBtn').disabled = false;
+    });
+    grid.appendChild(btn);
+  });
+}
+
+/* ═══════ GAME LOGIC ═══════ */
+function startGame() {
+  if (!selectedGroup) return;
+  deck = selectedGroup === 4 ? [...ALL_LETTERS] : ALL_LETTERS.filter(l => l.group === selectedGroup);
+  deck = shuffle(deck);
+  currentIdx = 0;
+  results = new Array(deck.length).fill(null);
+  score = 0;
+  isFlipped = false;
+  showScreen('screen-game');
+  buildProgDots();
+  renderCard();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function shuffleAndRestart() {
+  if (deck.length === 0) return;
+  deck = shuffle(deck);
+  currentIdx = 0;
+  results = new Array(deck.length).fill(null);
+  score = 0;
+  isFlipped = false;
+  document.getElementById('score-screen').className = 'score-screen';
+  document.getElementById('confetti').innerHTML = '';
+  showScreen('screen-game');
+  buildProgDots();
+  renderCard();
+}
+
+function restartSame() {
+  currentIdx = 0;
+  results = new Array(deck.length).fill(null);
+  score = 0;
+  isFlipped = false;
+  document.getElementById('score-screen').className = 'score-screen';
+  document.getElementById('confetti').innerHTML = '';
+  showScreen('screen-game');
+  buildProgDots();
+  renderCard();
+}
+
+function buildProgDots() {
+  const container = document.getElementById('progDots');
+  container.innerHTML = '';
+  deck.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'prog-dot' + (i === 0 ? ' active' : '');
+    dot.textContent = i + 1;
+    dot.addEventListener('click', () => jumpTo(i));
+    container.appendChild(dot);
+  });
+}
+
+function renderCard() {
+  const card = deck[currentIdx];
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+  isFlipped = false;
+
+  // FRONT
+  document.getElementById('cardLetter').textContent = card.letter;
+  document.getElementById('cardDageshTag').textContent = card.dageshTag || '';
+  document.getElementById('cardFinalTag').textContent = card.isFinal ? '⬆ אוֹת סוֹפִית · Final form' : '';
+
+  // BACK
+  document.getElementById('cardNameEn').textContent = card.nameEn;
+  document.getElementById('cardNameHe').textContent = card.nameHe;
+  document.getElementById('cardSound').textContent = 'Sound: ' + card.sound;
+  document.getElementById('cardFinalBadge').style.display = card.isFinal ? 'inline-block' : 'none';
+
+  // Progress
+  document.getElementById('progText').textContent = `${currentIdx + 1} / ${deck.length}`;
+  document.getElementById('scoreText').textContent = `✓ ${score}`;
+  document.getElementById('progBar').style.width = (currentIdx / deck.length * 100) + '%';
+
+  // Dots
+  const dots = document.getElementById('progDots').children;
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].classList.remove('active','done-ok','done-err');
+    if (i === currentIdx)        dots[i].classList.add('active');
+    else if (results[i] === true)  dots[i].classList.add('done-ok');
+    else if (results[i] === false) dots[i].classList.add('done-err');
+  }
+
+  // Lock buttons until flip
+  document.getElementById('btnCorrect').disabled = true;
+  document.getElementById('btnWrong').disabled = true;
+  document.getElementById('btnPrev').disabled = (currentIdx === 0);
+  document.getElementById('btnNext').disabled = true;
+  document.getElementById('flipHint').style.opacity = '1';
+}
+
+function flipCard() {
+  const fc = document.getElementById('flashcard');
+  isFlipped = !isFlipped;
+  fc.classList.toggle('flipped', isFlipped);
+  if (isFlipped) {
+    document.getElementById('btnCorrect').disabled = false;
+    document.getElementById('btnWrong').disabled = false;
+    document.getElementById('flipHint').style.opacity = '0.3';
+  } else {
+    document.getElementById('btnCorrect').disabled = true;
+    document.getElementById('btnWrong').disabled = true;
+    document.getElementById('flipHint').style.opacity = '1';
+  }
+}
+
+function markAnswer(correct) {
+  // Adjust score if re-marking
+  if (results[currentIdx] === null) {
+    if (correct) score++;
+  } else {
+    if (results[currentIdx] === true  && !correct) score--;
+    if (results[currentIdx] === false &&  correct) score++;
+  }
+  results[currentIdx] = correct;
+
+  const dots = document.getElementById('progDots').children;
+  dots[currentIdx].classList.remove('done-ok','done-err','active');
+  dots[currentIdx].classList.add(correct ? 'done-ok' : 'done-err');
+  document.getElementById('scoreText').textContent = `✓ ${score}`;
+  document.getElementById('btnNext').disabled = false;
+
+  if (currentIdx < deck.length - 1) {
+    setTimeout(() => navigate(1), 600);
+  } else {
+    setTimeout(checkFinished, 600);
+  }
+}
+
+function navigate(dir) {
+  const n = currentIdx + dir;
+  if (n < 0 || n >= deck.length) return;
+  currentIdx = n;
+  renderCard();
+  // If this card was already answered, allow moving forward
+  if (results[currentIdx] !== null) {
+    document.getElementById('btnNext').disabled = false;
+  }
+}
+
+function jumpTo(idx) {
+  currentIdx = idx;
+  renderCard();
+  if (results[currentIdx] !== null) {
+    document.getElementById('btnNext').disabled = false;
+  }
+}
+
+function checkFinished() {
+  if (results.every(r => r !== null)) showScore();
+}
+
+function showScore() {
+  const total = deck.length;
+  const pct = Math.round(score / total * 100);
+  document.getElementById('score-number').textContent = pct + '%';
+  document.getElementById('score-title').textContent =
+    pct >= 90 ? '🏆 מְצֻיָּן! Excellent!' :
+    pct >= 70 ? '🎉 כָּל הַכָּבוֹד! Well done!' :
+    pct >= 50 ? '💪 טוֹב! Good job!' :
+                '📚 הֲמְשֵׁךְ לְהִתְאַמֵּן! Keep practicing!';
+  document.getElementById('score-subtitle').textContent =
+    `יָדַעְתָּ ${score} אוֹתִיּוֹת מִתּוֹךְ ${total} | You knew ${score} out of ${total} letters`;
+  document.getElementById('score-screen').className = 'score-screen show';
+  if (pct >= 60) launchConfetti();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const s = document.getElementById(id);
+  if (s) s.classList.add('active');
+}
+
+function goMenu() {
+  document.getElementById('score-screen').className = 'score-screen';
+  document.getElementById('confetti').innerHTML = '';
+  showScreen('screen-menu');
+}
+
+function launchConfetti() {
+  const colors = ['#1a237e','#43a047','#f9a825','#e53935','#1e88e5','#ab47bc'];
+  const container = document.getElementById('confetti');
+  container.innerHTML = '';
+  const style = document.createElement('style');
+  style.textContent = `@keyframes cf{to{transform:translateY(110vh) rotate(720deg);opacity:0;}}`;
+  document.head.appendChild(style);
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    const sz = 6 + Math.random() * 9;
+    p.style.cssText = `position:absolute;left:${Math.random()*100}%;top:-10px;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${sz}px;height:${sz}px;border-radius:${Math.random()>0.5?'50%':'2px'};
+      animation:cf ${2+Math.random()*2}s ease-in ${Math.random()*1.2}s forwards;`;
+    container.appendChild(p);
+  }
+  setTimeout(() => container.innerHTML = '', 5500);
+}
+
+/* INIT */
+document.getElementById('startBtn').disabled = true;
+buildAlphaGrid();
+buildGroupGrid();
+</script>
+</body>
+</html>

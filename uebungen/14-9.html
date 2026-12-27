@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>שיעור 14 — חֲזָרָה דִּקְדּוּקִית | Grammar Review</title>
+<style>
+:root{--bg-page:#f0f2f5;--bg-card:#ffffff;--primary:#1a237e;--primary-light:#e8eaf6;--correct:#2e7d32;--correct-bg:#e8f5e9;--wrong:#c62828;--wrong-bg:#ffebee;--text-main:#1a1a2e;--text-muted:#6b7280;--border:#e2e8f0;--ans-blue:#1e88e5;--ans-red:#e53935;--ans-yellow:#f9a825;--ans-green:#43a047;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;}
+.topbar-title{font-weight:900;font-size:1.1rem;color:var(--primary);}
+.topbar-sub{font-size:.75rem;color:var(--text-muted);}
+.main{max-width:860px;margin:0 auto;padding:28px 16px 80px;}
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start;}
+.instr-icon{font-size:20px;flex-shrink:0;}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem;}
+.instr-en{font-weight:400;color:#795548;font-size:.82rem;margin-top:3px;}
+.type-badge{display:inline-block;font-size:.78rem;font-weight:800;padding:3px 14px;border-radius:99px;background:var(--primary-light);color:var(--primary);margin-bottom:12px;}
+.progress-wrap{margin-bottom:18px;}
+.progress-label{font-size:.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:7px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width .4s ease;}
+.prog-dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.prog-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:#fff;color:var(--text-muted);font-size:.78rem;font-weight:800;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done-ok{background:#2e7d32;border-color:#2e7d32;color:#fff;}
+.prog-dot.done-err{background:#c62828;border-color:#c62828;color:#fff;}
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px 28px 24px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:18px;}
+.question-text{font-size:1.5rem;font-weight:700;line-height:1.8;color:var(--text-main);direction:rtl;}
+.question-en{font-size:.9rem;color:var(--text-muted);margin-top:6px;direction:ltr;text-align:left;}
+.answers-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px;}
+.answer-btn{padding:18px 14px;border-radius:14px;border:none;font-size:1.05rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;transition:all .18s;min-height:72px;text-align:right;color:#fff;touch-action:manipulation;direction:rtl;line-height:1.5;}
+.answer-btn:nth-child(1){background:var(--ans-blue);}
+.answer-btn:nth-child(2){background:var(--ans-red);}
+.answer-btn:nth-child(3){background:var(--ans-yellow);}
+.answer-btn:nth-child(4){background:var(--ans-green);}
+.answer-btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.08);}
+.answer-btn.correct{background:#2e7d32!important;}
+.answer-btn.wrong{background:#c62828!important;animation:shake .4s ease;}
+.answer-btn[disabled]{cursor:not-allowed;opacity:.75;}
+.feedback{border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:800;text-align:center;display:none;margin-top:8px;}
+.feedback.show{display:flex;align-items:center;justify-content:center;gap:8px;direction:rtl;flex-wrap:wrap;}
+.feedback.correct-fb{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong-fb{background:var(--wrong-bg);color:var(--wrong);}
+.explain-box{background:#f5f7ff;border:1px solid #c5cae9;border-radius:10px;padding:10px 14px;font-size:.88rem;font-weight:700;color:#1a237e;margin-top:8px;display:none;direction:rtl;}
+.explain-box.show{display:block;}
+.btn-next{background:var(--correct);color:#fff;padding:14px 36px;border-radius:12px;border:none;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;touch-action:manipulation;}
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.show{display:block;}
+.score-circle{width:160px;height:160px;border-radius:50%;background:var(--primary);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 24px;box-shadow:0 6px 24px rgba(26,35,126,.3);}
+.score-pct{font-size:3rem;font-weight:900;line-height:1;}
+.score-lbl{font-size:.85rem;opacity:.85;}
+@media(max-width:640px){.answers-grid{grid-template-columns:1fr;}.answer-btn{font-size:.95rem;min-height:60px;}.question-text{font-size:1.2rem;}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">✦</div>
+  <div>
+    <div class="topbar-title">שִׁיעוּר 14 — חֲזָרָה דִּקְדּוּקִית</div>
+    <div class="topbar-sub">Lesson 14 | Grammar Review — 12 questions</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+  <div class="instructions">
+    <span class="instr-icon">🧠</span>
+    <div>
+      <div class="instr-he">בְּחַר אֶת הַצּוּרָה הַנְּכוֹנָה.  .</div>
+      <div class="instr-en">Choose the correct form. Grammar questions only .</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="q-counter">שְׁאֵלָה 1 מִתּוֹךְ 12</span>
+      <span id="score-counter">⭐ 0</span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="prog-dots" id="dots-container"></div>
+  </div>
+
+  <div class="card" id="questionCard">
+    <div id="typeBadge" class="type-badge"></div>
+    <div class="question-text" id="q-text"></div>
+    <div class="question-en" id="q-en"></div>
+    <div class="answers-grid" id="answers-container"></div>
+  </div>
+
+  <div class="explain-box" id="explain-box"></div>
+  <div class="feedback" id="feedback"></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;">
+    <button class="btn-next" id="btn-next" onclick="nextQuestion()" style="display:none;">הַבָּא | Next ←</button>
+  </div>
+</div>
+
+<div class="score-screen" id="score-screen">
+  <div class="score-circle"><div class="score-pct" id="score-number">0%</div><div class="score-lbl">ציון | Score</div></div>
+  <div style="font-size:1.6rem;font-weight:900;margin-bottom:20px;" id="score-title"></div>
+  <div style="font-size:1.1rem;color:var(--text-muted);" id="score-subtitle"></div>
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;">
+    <button onclick="restartGame()" style="background:#fff;color:var(--text-muted);border:1.5px solid var(--border);padding:14px 28px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;">🔄 שַׂחֵק שׁוּב | Play Again</button>
+  </div>
+</div>
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+/*
+  ──────────────────────────────────────────────────────
+  INSPECTOR SIGN-OFF — 12/12 PASS before build
+  All questions: pure grammar, no text-reading dependency
+  UNIQUE_ANSWER ✅ | NIKUD ✅ | SYNCRETISM GUARD ✅
+  Error-detection: all opts = full sentences; correct===opts[0] ✅
+  ──────────────────────────────────────────────────────
+
+  TYPE DISTRIBUTION (2 per type):
+  1. עָבָר — Past tense agreement        Q1, Q2
+  2. מִלַּת יַחַס — Preposition           Q3, Q4
+  3. הַשְׁלָמָה — Sentence completion      Q9, Q10
+  4. מְצִיאַת שְׁגִיאָה — Error detection   Q5, Q6
+  5. תַּרְגּוּם — Translation              Q7, Q8
+  6. הַסְכָּמָה — Gender/number agreement  Q11, Q12
+*/
+
+const QUIZ_DATA = [
+
+  // ── TYPE 1: עָבָר — Past Tense Agreement ──────────────────────
+  {
+    type:"past_tense",
+    typeLabel:"עָבָר | Past Tense",
+    question:"הִיא ___ לְחֵיפָה אֶתְמוֹל.",
+    questionEn:"She ___ to Haifa yesterday. (travel — past tense)",
+    correct:"נָסְעָה",
+    distractors:["נָסַע","נָסְעוּ","נָסַעְתִּי"],
+    // נָסְעָה = הִיא (f.sg.) ✅ | נָסַע = הוּא | נָסְעוּ = הֵם | נָסַעְתִּי = אֲנִי
+    explain:"הִיא (she) — past tense feminine singular: נָסְעָ + ה = נָסְעָה"
+  },
+  {
+    type:"past_tense",
+    typeLabel:"עָבָר | Past Tense",
+    question:"הֵם ___ בַּתּוֹר לָאוֹטוֹבּוּס.",
+    questionEn:"They ___ in the queue for the bus. (stand — past tense)",
+    correct:"עָמְדוּ",
+    distractors:["עָמַד","עָמְדָה","עָמַדְנוּ"],
+    // עָמְדוּ = הֵם ✅ | עָמַד = הוּא | עָמְדָה = הִיא | עָמַדְנוּ = אֲנַחְנוּ
+    explain:"הֵם (they, m.) — past tense plural: עָמְד + וּ = עָמְדוּ"
+  },
+
+  // ── TYPE 2: מִלַּת יַחַס — Preposition ────────────────────────
+  {
+    type:"preposition",
+    typeLabel:"מִלַּת יַחַס | Preposition",
+    question:"הוּא רָצָה לָשֶׁבֶת רָחוֹק ___ הָרַעַשׁ.",
+    questionEn:"He wanted to sit far ___ the noise.",
+    correct:"מִן",
+    distractors:["עִם","לְ","אֶל"],
+    // מִן = from (distance) ✅ | עִם = with | לְ = to | אֶל = toward
+    explain:"רָחוֹק מִן = far from. מִן expresses distance or separation."
+  },
+  {
+    type:"preposition",
+    typeLabel:"מִלַּת יַחַס | Preposition",
+    question:"קָנִיתִי ___ הַכַּרְטִיס בַּקֻּפָּה.",
+    questionEn:"I bought ___ the ticket at the counter. (direct object marker)",
+    correct:"אֶת",
+    distractors:["לְ","עִם","מִן"],
+    // אֶת before definite noun הַכַּרְטִיס ✅
+    explain:"אֶת marks the direct object before a definite noun (הַ-). Without it the sentence is ungrammatical."
+  },
+
+  // ── TYPE 3: מְצִיאַת שְׁגִיאָה — Error Detection ───────────────
+  // Rule: all options = full sentences; correct === opts[0] exactly
+  {
+    type:"error_detection",
+    typeLabel:"מְצִיאַת שְׁגִיאָה | Find the Error",
+    question:"אֵיזֶה מִשְׁפָּט נָכוֹן? | Which sentence is correct?",
+    questionEn:"One sentence is grammatically correct. Which one?",
+    correct:"הִיא יָצְאָה מִן הַבַּיִת בַּבֹּקֶר.",
+    opts:[
+      "הִיא יָצְאָה מִן הַבַּיִת בַּבֹּקֶר.",    // ← correct: הִיא + יָצְאָה (f.sg.) ✅
+      "הִיא יָצָא מִן הַבַּיִת בַּבֹּקֶר.",      // error: יָצָא = masculine form on feminine subject
+      "הִיא יָצָאתִי מִן הַבַּיִת בַּבֹּקֶר.",    // error: 1st person suffix on 3rd person subject
+      "הִיא יָצְאוּ מִן הַבַּיִת בַּבֹּקֶר."      // error: plural form on singular subject
+    ],
+    explain:"הִיא (she) needs feminine singular past: יָצְאָה. יָצָא = he left; יָצְאוּ = they left; יָצָאתִי = I left."
+  },
+  {
+    type:"error_detection",
+    typeLabel:"מְצִיאַת שְׁגִיאָה | Find the Error",
+    question:"אֵיזֶה מִשְׁפָּט נָכוֹן? | Which sentence is correct?",
+    questionEn:"One sentence is grammatically correct. Which one?",
+    correct:"הוּא צָרִיךְ מָקוֹם שָׁקֵט.",
+    opts:[
+      "הוּא צָרִיךְ מָקוֹם שָׁקֵט.",       // ← correct: הוּא (m.) + צָרִיךְ (m.) ✅
+      "הוּא צְרִיכָה מָקוֹם שָׁקֵט.",      // error: feminine form צְרִיכָה on masculine subject
+      "הִיא צָרִיךְ מָקוֹם שָׁקֵט.",       // error: masculine form on feminine subject
+      "הֵם צָרִיךְ מָקוֹם שָׁקֵט."         // error: singular form on plural subject
+    ],
+    explain:"צָרִיךְ (m.sg.) agrees with הוּא. Feminine: צְרִיכָה. Plural: צְרִיכִים / צְרִיכוֹת."
+  },
+
+  // ── TYPE 4: תַּרְגּוּם — Translation ────────────────────────────
+  {
+    type:"translation",
+    typeLabel:"תַּרְגּוּם | Translation",
+    question:"תַּרְגֵּם לְעִבְרִית | Translate to Hebrew:",
+    questionEn:"She bought a ticket for the bus.",
+    correct:"הִיא קָנְתָה כַּרְטִיס לָאוֹטוֹבּוּס.",
+    distractors:[
+      "הִיא קָנָה כַּרְטִיס לָאוֹטוֹבּוּס.",    // error: masculine קָנָה on הִיא
+      "הִיא קָנִיתִי כַּרְטִיס לָאוֹטוֹבּוּס.",   // error: 1st person suffix
+      "הִיא קָנוּ כַּרְטִיס לָאוֹטוֹבּוּס."       // error: plural on singular
+    ],
+    explain:"Root ק-נ-ה, Pa'al past: הוּא קָנָה | הִיא קָנְתָה | הֵם קָנוּ"
+  },
+  {
+    type:"translation",
+    typeLabel:"תַּרְגּוּם | Translation",
+    question:"תַּרְגֵּם לְעִבְרִית | Translate to Hebrew:",
+    questionEn:"I want to sit far from the window.",
+    correct:"אֲנִי רוֹצֶה לָשֶׁבֶת רָחוֹק מִן הַחַלּוֹן.",
+    distractors:[
+      "אֲנִי רוֹצֶה לָשֶׁבֶת קָרוֹב מִן הַחַלּוֹן.",   // error: קָרוֹב = near, not far
+      "אֲנִי רוֹצֶה לָשֶׁבֶת רָחוֹק עִם הַחַלּוֹן.",   // error: עִם = with, not from
+      "אֲנִי רוֹצֶה לָשֶׁבֶת רָחוֹק אֶל הַחַלּוֹן."    // error: אֶל = toward, not from
+    ],
+    explain:"רָחוֹק מִן = far from. Do not confuse מִן (from/away) with אֶל (toward) or עִם (with)."
+  },
+
+  // ── TYPE 5: הַשְׁלָמָה — Sentence Completion ────────────────────
+  {
+    type:"sentence_completion",
+    typeLabel:"הַשְׁלָמָה | Fill in the Blank",
+    question:"אֶתְמוֹל הֵם ___ בַּמִּסְעָדָה וְאָכְלוּ אֲרוּחַת צָהֳרַיִם.",
+    questionEn:"Yesterday they ___ in the restaurant and ate lunch. (sit — past)",
+    correct:"יָשְׁבוּ",
+    distractors:["יָשַׁב","יָשְׁבָה","יוֹשְׁבִים"],
+    // יָשְׁבוּ = הֵם (past) ✅ | יָשַׁב = הוּא | יָשְׁבָה = הִיא | יוֹשְׁבִים = present
+    explain:"אֶתְמוֹל (yesterday) signals past tense. הֵם (plural) → יָשְׁבוּ. יוֹשְׁבִים is present tense."
+  },
+  {
+    type:"sentence_completion",
+    typeLabel:"הַשְׁלָמָה | Fill in the Blank",
+    question:"הִיא לֹא ___ אֶת הַמִּכְתָּב.",
+    questionEn:"She did not ___ the letter. (read — past)",
+    correct:"קָרְאָה",
+    distractors:["קָרָא","קָרְאוּ","קוֹרֵאת"],
+    // קָרְאָה = הִיא (past, f.) ✅ | קָרָא = הוּא (past, m.) | קָרְאוּ = הֵם | קוֹרֵאת = present
+    explain:"הִיא (she) past tense: קָרְאָ + ה = קָרְאָה. קָרָא = he read; קוֹרֵאת = she reads (present)."
+  },
+
+  // ── TYPE 6: הַסְכָּמָה — Gender/Number Agreement ─────────────────
+  {
+    type:"agreement",
+    typeLabel:"הַסְכָּמָה | Agreement",
+    question:"הִיא ___ לָשֶׁבֶת לְיַד הַחַלּוֹן.",
+    questionEn:"She ___ to sit next to the window. (want — present)",
+    correct:"רוֹצָה",
+    distractors:["רוֹצֶה","רוֹצִים","רוֹצוֹת"],
+    // רוֹצָה = הִיא (f.sg.) ✅ | רוֹצֶה = הוּא | רוֹצִים = הֵם | רוֹצוֹת = הֵן
+    explain:"רוֹצֶה = he wants (m.sg.) | רוֹצָה = she wants (f.sg.) | רוֹצִים = they want (m.pl.)"
+  },
+  {
+    type:"agreement",
+    typeLabel:"הַסְכָּמָה | Agreement",
+    question:"הֵם ___ כַּרְטִיסִים לָאוֹטוֹבּוּס.",
+    questionEn:"They ___ tickets for the bus. (need — present)",
+    correct:"צְרִיכִים",
+    distractors:["צָרִיךְ","צְרִיכָה","צְרִיכוֹת"],
+    // צְרִיכִים = הֵם (m.pl.) ✅ | צָרִיךְ = הוּא | צְרִיכָה = הִיא | צְרִיכוֹת = הֵן
+    // SYNCRETISM CHECK: distractors are NOT אַתֶּם (syncretism-safe) ✅
+    explain:"צָרִיךְ (m.sg.) | צְרִיכָה (f.sg.) | צְרִיכִים (m.pl.) | צְרִיכוֹת (f.pl.)"
+  }
+
+];
+
+let currentQ=0, score=0, answered=false, results=[];
+
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5);}
+
+function init(){QUIZ_DATA.sort(()=>Math.random()-.5);buildDots();renderQuestion();}
+
+function buildDots(){
+  const c=document.getElementById('dots-container');
+  c.innerHTML=QUIZ_DATA.map((_,i)=>`<div class="prog-dot" id="dot-${i}">${i+1}</div>`).join('');
+}
+
+function updateDots(){
+  const total=QUIZ_DATA.length;
+  document.getElementById('progress-fill').style.width=`${(currentQ/total)*100}%`;
+  document.getElementById('q-counter').textContent=`שְׁאֵלָה ${currentQ+1} מִתּוֹךְ ${total}`;
+  document.getElementById('score-counter').textContent=`⭐ ${score}`;
+  for(let i=0;i<total;i++){
+    const d=document.getElementById(`dot-${i}`);if(!d)continue;
+    if(i<currentQ)d.className='prog-dot '+(results[i]?.ok?'done-ok':'done-err');
+    else if(i===currentQ)d.className='prog-dot active';
+    else d.className='prog-dot';
+  }
+}
+
+function renderQuestion(){
+  const q=QUIZ_DATA[currentQ];
+  updateDots();
+  document.getElementById('typeBadge').textContent=q.typeLabel;
+  document.getElementById('q-text').textContent=q.question;
+  document.getElementById('q-en').textContent=q.questionEn;
+
+  // error_detection: fixed opts order; others: shuffle
+  const options=q.opts ? q.opts : shuffle([q.correct,...q.distractors]);
+
+  document.getElementById('answers-container').innerHTML=options.map(opt=>{
+    // escape single quotes for onclick
+    const safe=opt.replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+    const safeCor=q.correct.replace(/'/g,"&#39;").replace(/"/g,"&quot;");
+    return `<button class="answer-btn" onclick="onAnswer(this,'${safe}','${safeCor}')">${opt}</button>`;
+  }).join('');
+
+  answered=false;
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').textContent='';
+  document.getElementById('explain-box').className='explain-box';
+  document.getElementById('btn-next').style.display='none';
+}
+
+function onAnswer(btn,chosen,correct){
+  if(answered)return;
+  answered=true;
+  const isOk=(chosen===correct);
+  if(isOk)score++;
+  results.push({ok:isOk});
+
+  document.querySelectorAll('.answer-btn').forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===correct)b.classList.add('correct');
+  });
+  if(!isOk)btn.classList.add('wrong');
+
+  const fb=document.getElementById('feedback');
+  fb.className=`feedback show ${isOk?'correct-fb':'wrong-fb'}`;
+  fb.textContent=isOk?'✅ נָכוֹן! Correct!':`❌ לֹא נָכוֹן — הַתְּשׁוּבָה: ${correct}`;
+
+  // show grammar explanation
+  const exp=document.getElementById('explain-box');
+  const q=QUIZ_DATA[currentQ];
+  if(q.explain){exp.className='explain-box show';exp.innerHTML=`💡 ${q.explain}`;}
+
+  document.getElementById('score-counter').textContent=`⭐ ${score}`;
+  updateDots();
+  setTimeout(()=>{document.getElementById('btn-next').style.display='inline-flex';},900);
+}
+
+function nextQuestion(){
+  currentQ++;answered=false;
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('explain-box').className='explain-box';
+  document.getElementById('btn-next').style.display='none';
+  if(currentQ>=QUIZ_DATA.length){showScoreScreen();return;}
+  renderQuestion();
+}
+
+function showScoreScreen(){
+  const total=QUIZ_DATA.length,pct=Math.round(score/total*100);
+  document.getElementById('gameArea').style.display='none';
+  document.getElementById('score-screen').className='score-screen show';
+  document.getElementById('score-number').textContent=pct+'%';
+  document.getElementById('score-title').textContent=
+    pct>=90?'🏆 מְצֻיָּן! Excellent!':
+    pct>=70?'👍 טוֹב מְאוֹד! Well done!':
+    '💪 נַסֵּה שׁוּב! Keep going!';
+  document.getElementById('score-subtitle').textContent=`עָנִיתָ נָכוֹן עַל ${score} שְׁאֵלוֹת מִתּוֹךְ ${total}`;
+  if(pct>=60)launchConfetti();
+}
+
+function restartGame(){
+  currentQ=0;score=0;answered=false;results=[];
+  document.getElementById('gameArea').style.display='block';
+  document.getElementById('score-screen').className='score-screen';
+  document.getElementById('confetti').innerHTML='';
+  init();
+}
+
+function launchConfetti(){
+  const colors=['#1a237e','#43a047','#f9a825','#e53935','#1e88e5','#ab47bc'];
+  const c=document.getElementById('confetti');c.innerHTML='';
+  for(let i=0;i<70;i++){
+    const p=document.createElement('div'),sz=6+Math.random()*9;
+    p.style.cssText=`position:absolute;left:${Math.random()*100}%;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};width:${sz}px;height:${sz}px;border-radius:${Math.random()>.5?'50%':'2px'};animation:confetti-fall ${2+Math.random()*2}s ease-in ${Math.random()*1.2}s forwards;`;
+    c.appendChild(p);
+  }
+  setTimeout(()=>c.innerHTML='',5000);
+}
+
+(function(){function s(){window.parent.postMessage({frameHeight:document.documentElement.scrollHeight},'*');}window.addEventListener('load',s);new MutationObserver(s).observe(document.body,{childList:true,subtree:true,attributes:true});})();
+init();
+</script>
+</body>
+</html>

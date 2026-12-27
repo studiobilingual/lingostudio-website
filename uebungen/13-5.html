@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>משחק פעלים - מי רוצה להיות מליונר</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .instructions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 5px solid #2196f3;
+        }
+
+        .instructions h3 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .instructions ul {
+            list-style-position: inside;
+            color: #333;
+        }
+
+        .instructions li {
+            margin: 5px 0;
+        }
+        
+        .score {
+            font-size: 1.5em;
+            color: #764ba2;
+            font-weight: bold;
+        }
+        
+        .question-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .question {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .answers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .answer-btn {
+            background: white;
+            border: 3px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #333;
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .answer-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .answer-btn.correct {
+            background: #4caf50;
+            border-color: #4caf50;
+            color: white;
+        }
+        
+        .answer-btn.wrong {
+            background: #f44336;
+            border-color: #f44336;
+            color: white;
+        }
+        
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        .next-btn {
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto 0;
+            transition: all 0.3s;
+        }
+        
+        .next-btn:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+        
+        .next-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .result-message {
+            text-align: center;
+            font-size: 1.3em;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .result-message.correct {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+        
+        .result-message.wrong {
+            background: #ffcdd2;
+            color: #c62828;
+        }
+        
+        .final-screen {
+            text-align: center;
+        }
+        
+        .final-screen h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .final-score {
+            font-size: 3em;
+            color: #764ba2;
+            margin: 30px 0;
+        }
+        
+        .restart-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .restart-btn:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🏆 מי רוצה להיות מליונר - פעלים 🏆</h1>
+            
+            <div class="score">ניקוד: <span id="score">0</span> / <span id="total">25</span></div>
+        </div>
+
+        <div id="game-screen">
+            <div class="question-section">
+                <div class="question" id="question"></div>
+                <div class="answers" id="answers"></div>
+            </div>
+            <div id="result-message" class="result-message hidden"></div>
+            <button id="next-btn" class="next-btn hidden">השאלה הבאה ⬅️</button>
+        </div>
+
+        <div id="final-screen" class="final-screen hidden">
+            <h2>🎉 סיימת את המשחק! 🎉</h2>
+            <div class="final-score"><span id="final-score">0</span> / 25</div>
+            <p style="font-size: 1.3em; margin: 20px 0;">
+                <span id="final-message"></span>
+            </p>
+            <button class="restart-btn" onclick="restartGame()">שחק שוב 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        const verbsData = [
+            {
+                infinitive: 'לָצֵאת',
+                english: 'to go out',
+                present: { he: 'יוֹצֵא', she: 'יוֹצֵאת', theyM: 'יוֹצְאִים', theyF: 'יוֹצְאוֹת' },
+                past: { he: 'יָצָא', she: 'יָצְאָה', theyM: 'יָצְאוּ', theyF: 'יָצְאוּ' },
+                future: { he: 'יֵצֵא', she: 'תֵּצֵא', theyM: 'יֵצְאוּ', theyF: 'תֵּצֵאנָה' },
+                imperative: { he: 'צֵא', she: 'צְאִי', theyM: 'צְאוּ', theyF: 'צֵאנָה' }
+            },
+            {
+                infinitive: 'לוֹמַר',
+                english: 'to say',
+                present: { he: 'אוֹמֵר', she: 'אוֹמֶרֶת', theyM: 'אוֹמְרִים', theyF: 'אוֹמְרוֹת' },
+                past: { he: 'אָמַר', she: 'אָמְרָה', theyM: 'אָמְרוּ', theyF: 'אָמְרוּ' },
+                future: { he: 'יֹאמַר', she: 'תֹּאמַר', theyM: 'יֹאמְרוּ', theyF: 'תֹּאמַרְנָה' },
+                imperative: { he: 'אֱמוֹר', she: 'אִמְרִי', theyM: 'אִמְרוּ', theyF: 'אֱמוֹרְנָה' }
+            },
+            {
+                infinitive: 'לִקְרוֹא',
+                english: 'to read',
+                present: { he: 'קוֹרֵא', she: 'קוֹרֵאת', theyM: 'קוֹרְאִים', theyF: 'קוֹרְאוֹת' },
+                past: { he: 'קָרָא', she: 'קָרְאָה', theyM: 'קָרְאוּ', theyF: 'קָרְאוּ' },
+                future: { he: 'יִקְרָא', she: 'תִּקְרָא', theyM: 'יִקְרְאוּ', theyF: 'תִּקְרֶאנָה' },
+                imperative: { he: 'קְרָא', she: 'קִרְאִי', theyM: 'קִרְאוּ', theyF: 'קְרֶאנָה' }
+            },
+            {
+                infinitive: 'לָבוֹא',
+                english: 'to come',
+                present: { he: 'בָּא', she: 'בָּאָה', theyM: 'בָּאִים', theyF: 'בָּאוֹת' },
+                past: { he: 'בָּא', she: 'בָּאָה', theyM: 'בָּאוּ', theyF: 'בָּאוּ' },
+                future: { he: 'יָבוֹא', she: 'תָּבוֹא', theyM: 'יָבוֹאוּ', theyF: 'תָּבוֹאנָה' },
+                imperative: { he: 'בּוֹא', she: 'בּוֹאִי', theyM: 'בּוֹאוּ', theyF: 'בּוֹאנָה' }
+            },
+            {
+                infinitive: 'לָשִׂים',
+                english: 'to put',
+                present: { he: 'שָׂם', she: 'שָׂמָה', theyM: 'שָׂמִים', theyF: 'שָׂמוֹת' },
+                past: { he: 'שָׂם', she: 'שָׂמָה', theyM: 'שָׂמוּ', theyF: 'שָׂמוּ' },
+                future: { he: 'יָשִׂים', she: 'תָּשִׂים', theyM: 'יָשִׂימוּ', theyF: 'תָּשִׂימְנָה' },
+                imperative: { he: 'שִׂים', she: 'שִׂימִי', theyM: 'שִׂימוּ', theyF: 'שִׂימְנָה' }
+            },
+            {
+                infinitive: 'לָקַחַת',
+                english: 'to take',
+                present: { he: 'לוֹקֵחַ', she: 'לוֹקַחַת', theyM: 'לוֹקְחִים', theyF: 'לוֹקְחוֹת' },
+                past: { he: 'לָקַח', she: 'לָקְחָה', theyM: 'לָקְחוּ', theyF: 'לָקְחוּ' },
+                future: { he: 'יִקַּח', she: 'תִּקַּח', theyM: 'יִקְחוּ', theyF: 'תִּקַּחְנָה' },
+                imperative: { he: 'קַח', she: 'קְחִי', theyM: 'קְחוּ', theyF: 'קַחְנָה' }
+            },
+            {
+                infinitive: 'לָתֵת',
+                english: 'to give',
+                present: { he: 'נוֹתֵן', she: 'נוֹתֶנֶת', theyM: 'נוֹתְנִים', theyF: 'נוֹתְנוֹת' },
+                past: { he: 'נָתַן', she: 'נָתְנָה', theyM: 'נָתְנוּ', theyF: 'נָתְנוּ' },
+                future: { he: 'יִתֵּן', she: 'תִּתֵּן', theyM: 'יִתְּנוּ', theyF: 'תִּתֵּנָּה' },
+                imperative: { he: 'תֵּן', she: 'תְּנִי', theyM: 'תְּנוּ', theyF: 'תֵּנָּה' }
+            },
+            {
+                infinitive: 'לָדַעַת',
+                english: 'to know',
+                present: { he: 'יוֹדֵעַ', she: 'יוֹדַעַת', theyM: 'יוֹדְעִים', theyF: 'יוֹדְעוֹת' },
+                past: { he: 'יָדַע', she: 'יָדְעָה', theyM: 'יָדְעוּ', theyF: 'יָדְעוּ' },
+                future: { he: 'יֵדַע', she: 'תֵּדַע', theyM: 'יֵדְעוּ', theyF: 'תֵּדַעְנָה' },
+                imperative: { he: 'דַּע', she: 'דְּעִי', theyM: 'דְּעוּ', theyF: 'דַּעְנָה' }
+            },
+            {
+                infinitive: 'לִרְאוֹת',
+                english: 'to see',
+                present: { he: 'רוֹאֶה', she: 'רוֹאָה', theyM: 'רוֹאִים', theyF: 'רוֹאוֹת' },
+                past: { he: 'רָאָה', she: 'רָאֲתָה', theyM: 'רָאוּ', theyF: 'רָאוּ' },
+                future: { he: 'יִרְאֶה', she: 'תִּרְאֶה', theyM: 'יִרְאוּ', theyF: 'תִּרְאֶינָה' },
+                imperative: { he: 'רְאֵה', she: 'רְאִי', theyM: 'רְאוּ', theyF: 'רְאֶינָה' }
+            },
+            {
+                infinitive: 'לַעֲשׂוֹת',
+                english: 'to do / to make',
+                present: { he: 'עוֹשֶׂה', she: 'עוֹשָׂה', theyM: 'עוֹשִׂים', theyF: 'עוֹשׂוֹת' },
+                past: { he: 'עָשָׂה', she: 'עָשְׂתָה', theyM: 'עָשׂוּ', theyF: 'עָשׂוּ' },
+                future: { he: 'יַעֲשֶׂה', she: 'תַּעֲשֶׂה', theyM: 'יַעֲשׂוּ', theyF: 'תַּעֲשֶׂינָה' },
+                imperative: { he: 'עֲשֵׂה', she: 'עֲשִׂי', theyM: 'עֲשׂוּ', theyF: 'עֲשֶׂינָה' }
+            },
+            {
+                infinitive: 'לִהְיוֹת',
+                english: 'to be',
+                present: { he: 'הוּא', she: 'הִיא', theyM: 'הֵם', theyF: 'הֵן' },
+                past: { he: 'הָיָה', she: 'הָיְתָה', theyM: 'הָיוּ', theyF: 'הָיוּ' },
+                future: { he: 'יִהְיֶה', she: 'תִּהְיֶה', theyM: 'יִהְיוּ', theyF: 'תִּהְיֶינָה' },
+                imperative: { he: 'הֱיֵה', she: 'הֲיִי', theyM: 'הֱיוּ', theyF: 'הֱיֶינָה' }
+            },
+            {
+                infinitive: 'לָלֶכֶת',
+                english: 'to go / to walk',
+                present: { he: 'הוֹלֵךְ', she: 'הוֹלֶכֶת', theyM: 'הוֹלְכִים', theyF: 'הוֹלְכוֹת' },
+                past: { he: 'הָלַךְ', she: 'הָלְכָה', theyM: 'הָלְכוּ', theyF: 'הָלְכוּ' },
+                future: { he: 'יֵלֵךְ', she: 'תֵּלֵךְ', theyM: 'יֵלְכוּ', theyF: 'תֵּלַכְנָה' },
+                imperative: { he: 'לֵךְ', she: 'לְכִי', theyM: 'לְכוּ', theyF: 'לֵכְנָה' }
+            },
+            {
+                infinitive: 'לָרֶדֶת',
+                english: 'to go down',
+                present: { he: 'יוֹרֵד', she: 'יוֹרֶדֶת', theyM: 'יוֹרְדִים', theyF: 'יוֹרְדוֹת' },
+                past: { he: 'יָרַד', she: 'יָרְדָה', theyM: 'יָרְדוּ', theyF: 'יָרְדוּ' },
+                future: { he: 'יֵרֵד', she: 'תֵּרֵד', theyM: 'יֵרְדוּ', theyF: 'תֵּרַדְנָה' },
+                imperative: { he: 'רֵד', she: 'רְדִי', theyM: 'רְדוּ', theyF: 'רֵדְנָה' }
+            },
+            {
+                infinitive: 'לִנְסוֹעַ',
+                english: 'to travel / to drive',
+                present: { he: 'נוֹסֵעַ', she: 'נוֹסַעַת', theyM: 'נוֹסְעִים', theyF: 'נוֹסְעוֹת' },
+                past: { he: 'נָסַע', she: 'נָסְעָה', theyM: 'נָסְעוּ', theyF: 'נָסְעוּ' },
+                future: { he: 'יִסַּע', she: 'תִּסַּע', theyM: 'יִסְעוּ', theyF: 'תִּסַּעְנָה' },
+                imperative: { he: 'סַע', she: 'סְעִי', theyM: 'סְעוּ', theyF: 'סַעְנָה' }
+            },
+            {
+                infinitive: 'לִשְׁמוֹעַ',
+                english: 'to hear',
+                present: { he: 'שׁוֹמֵעַ', she: 'שׁוֹמַעַת', theyM: 'שׁוֹמְעִים', theyF: 'שׁוֹמְעוֹת' },
+                past: { he: 'שָׁמַע', she: 'שָׁמְעָה', theyM: 'שָׁמְעוּ', theyF: 'שָׁמְעוּ' },
+                future: { he: 'יִשְׁמַע', she: 'תִּשְׁמַע', theyM: 'יִשְׁמְעוּ', theyF: 'תִּשְׁמַעְנָה' },
+                imperative: { he: 'שְׁמַע', she: 'שִׁמְעִי', theyM: 'שִׁמְעוּ', theyF: 'שְׁמַעְנָה' }
+            },
+            {
+                infinitive: 'לִשְׁתּוֹת',
+                english: 'to drink',
+                present: { he: 'שׁוֹתֶה', she: 'שׁוֹתָה', theyM: 'שׁוֹתִים', theyF: 'שׁוֹתוֹת' },
+                past: { he: 'שָׁתָה', she: 'שָׁתְתָה', theyM: 'שָׁתוּ', theyF: 'שָׁתוּ' },
+                future: { he: 'יִשְׁתֶּה', she: 'תִּשְׁתֶּה', theyM: 'יִשְׁתּוּ', theyF: 'תִּשְׁתֶּינָה' },
+                imperative: { he: 'שְׁתֵה', she: 'שְׁתִי', theyM: 'שְׁתוּ', theyF: 'שְׁתֶינָה' }
+            },
+            {
+                infinitive: 'לִבְנוֹת',
+                english: 'to build',
+                present: { he: 'בּוֹנֶה', she: 'בּוֹנָה', theyM: 'בּוֹנִים', theyF: 'בּוֹנוֹת' },
+                past: { he: 'בָּנָה', she: 'בָּנְתָה', theyM: 'בָּנוּ', theyF: 'בָּנוּ' },
+                future: { he: 'יִבְנֶה', she: 'תִּבְנֶה', theyM: 'יִבְנוּ', theyF: 'תִּבְנֶינָה' },
+                imperative: { he: 'בְּנֵה', she: 'בְּנִי', theyM: 'בְּנוּ', theyF: 'בְּנֶינָה' }
+            },
+            {
+                infinitive: 'לַעֲלוֹת',
+                english: 'to go up',
+                present: { he: 'עוֹלֶה', she: 'עוֹלָה', theyM: 'עוֹלִים', theyF: 'עוֹלוֹת' },
+                past: { he: 'עָלָה', she: 'עָלְתָה', theyM: 'עָלוּ', theyF: 'עָלוּ' },
+                future: { he: 'יַעֲלֶה', she: 'תַּעֲלֶה', theyM: 'יַעֲלוּ', theyF: 'תַּעֲלֶינָה' },
+                imperative: { he: 'עֲלֵה', she: 'עֲלִי', theyM: 'עֲלוּ', theyF: 'עֲלֶינָה' }
+            },
+            {
+                infinitive: 'לִרְצוֹת',
+                english: 'to want',
+                present: { he: 'רוֹצֶה', she: 'רוֹצָה', theyM: 'רוֹצִים', theyF: 'רוֹצוֹת' },
+                past: { he: 'רָצָה', she: 'רָצְתָה', theyM: 'רָצוּ', theyF: 'רָצוּ' },
+                future: { he: 'יִרְצֶה', she: 'תִּרְצֶה', theyM: 'יִרְצוּ', theyF: 'תִּרְצֶינָה' },
+                imperative: { he: 'רְצֵה', she: 'רְצִי', theyM: 'רְצוּ', theyF: 'רְצֶינָה' }
+            },
+            {
+                infinitive: 'לִמְצוֹא',
+                english: 'to find',
+                present: { he: 'מוֹצֵא', she: 'מוֹצֵאת', theyM: 'מוֹצְאִים', theyF: 'מוֹצְאוֹת' },
+                past: { he: 'מָצָא', she: 'מָצְאָה', theyM: 'מָצְאוּ', theyF: 'מָצְאוּ' },
+                future: { he: 'יִמְצָא', she: 'תִּמְצָא', theyM: 'יִמְצְאוּ', theyF: 'תִּמְצֶאנָה' },
+                imperative: { he: 'מְצָא', she: 'מִצְאִי', theyM: 'מִצְאוּ', theyF: 'מְצֶאנָה' }
+            },
+            {
+                infinitive: 'לָשֶׁבֶת',
+                english: 'to sit',
+                present: { he: 'יוֹשֵׁב', she: 'יוֹשֶׁבֶת', theyM: 'יוֹשְׁבִים', theyF: 'יוֹשְׁבוֹת' },
+                past: { he: 'יָשַׁב', she: 'יָשְׁבָה', theyM: 'יָשְׁבוּ', theyF: 'יָשְׁבוּ' },
+                future: { he: 'יֵשֵׁב', she: 'תֵּשֵׁב', theyM: 'יֵשְׁבוּ', theyF: 'תֵּשַׁבְנָה' },
+                imperative: { he: 'שֵׁב', she: 'שְׁבִי', theyM: 'שְׁבוּ', theyF: 'שֵׁבְנָה' }
+            },
+            {
+                infinitive: 'לַעֲמוֹד',
+                english: 'to stand',
+                present: { he: 'עוֹמֵד', she: 'עוֹמֶדֶת', theyM: 'עוֹמְדִים', theyF: 'עוֹמְדוֹת' },
+                past: { he: 'עָמַד', she: 'עָמְדָה', theyM: 'עָמְדוּ', theyF: 'עָמְדוּ' },
+                future: { he: 'יַעֲמוֹד', she: 'תַּעֲמוֹד', theyM: 'יַעַמְדוּ', theyF: 'תַּעֲמוֹדְנָה' },
+                imperative: { he: 'עֲמוֹד', she: 'עִמְדִי', theyM: 'עִמְדוּ', theyF: 'עֲמוֹדְנָה' }
+            },
+            {
+                infinitive: 'לֶאֱכוֹל',
+                english: 'to eat',
+                present: { he: 'אוֹכֵל', she: 'אוֹכֶלֶת', theyM: 'אוֹכְלִים', theyF: 'אוֹכְלוֹת' },
+                past: { he: 'אָכַל', she: 'אָכְלָה', theyM: 'אָכְלוּ', theyF: 'אָכְלוּ' },
+                future: { he: 'יֹאכַל', she: 'תֹּאכַל', theyM: 'יֹאכְלוּ', theyF: 'תֹּאכַלְנָה' },
+                imperative: { he: 'אֱכוֹל', she: 'אִכְלִי', theyM: 'אִכְלוּ', theyF: 'אֱכוֹלְנָה' }
+            },
+            {
+                infinitive: 'לִכְתּוֹב',
+                english: 'to write',
+                present: { he: 'כּוֹתֵב', she: 'כּוֹתֶבֶת', theyM: 'כּוֹתְבִים', theyF: 'כּוֹתְבוֹת' },
+                past: { he: 'כָּתַב', she: 'כָּתְבָה', theyM: 'כָּתְבוּ', theyF: 'כָּתְבוּ' },
+                future: { he: 'יִכְתּוֹב', she: 'תִּכְתּוֹב', theyM: 'יִכְתְּבוּ', theyF: 'תִּכְתּוֹבְנָה' },
+                imperative: { he: 'כְּתוֹב', she: 'כִּתְבִי', theyM: 'כִּתְבוּ', theyF: 'כְּתוֹבְנָה' }
+            },
+            {
+                infinitive: 'לַחֲזוֹר',
+                english: 'to return',
+                present: { he: 'חוֹזֵר', she: 'חוֹזֶרֶת', theyM: 'חוֹזְרִים', theyF: 'חוֹזְרוֹת' },
+                past: { he: 'חָזַר', she: 'חָזְרָה', theyM: 'חָזְרוּ', theyF: 'חָזְרוּ' },
+                future: { he: 'יַחֲזוֹר', she: 'תַּחֲזוֹר', theyM: 'יַחֲזְרוּ', theyF: 'תַּחֲזוֹרְנָה' },
+                imperative: { he: 'חֲזוֹר', she: 'חִזְרִי', theyM: 'חִזְרוּ', theyF: 'חֲזוֹרְנָה' }
+            }
+        ];
+
+        let questions = [];
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        const questionTypes = [
+            { type: 'present-he', label: 'הווה - הוא', key: 'present', person: 'he' },
+            { type: 'present-she', label: 'הווה - היא', key: 'present', person: 'she' },
+            { type: 'present-theyM', label: 'הווה - הם', key: 'present', person: 'theyM' },
+            { type: 'present-theyF', label: 'הווה - הן', key: 'present', person: 'theyF' },
+            { type: 'past-he', label: 'עבר - הוא', key: 'past', person: 'he' },
+            { type: 'past-she', label: 'עבר - היא', key: 'past', person: 'she' },
+            { type: 'past-theyM', label: 'עבר - הם', key: 'past', person: 'theyM' },
+            { type: 'past-theyF', label: 'עבר - הן', key: 'past', person: 'theyF' },
+            { type: 'meaning', label: 'משמעות', key: 'meaning', person: null }
+        ];
+
+        function shuffle(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        function generateQuestions() {
+            questions = [];
+            const shuffledVerbs = shuffle([...verbsData]);
+            
+            // יצירת 25 שאלות
+            for (let i = 0; i < 25; i++) {
+                const verb = shuffledVerbs[i % shuffledVerbs.length];
+                const qType = questionTypes[i % questionTypes.length];
+                questions.push(createQuestion(verb, qType));
+            }
+            
+            // ערבוב השאלות
+            questions = shuffle(questions);
+        }
+
+        function createQuestion(verb, qType) {
+            // שאלת משמעות
+            if (qType.type === 'meaning') {
+                const correctAnswer = verb.english;
+                const wrongAnswers = [];
+                
+                // איסוף תשובות שגויות מפעלים אחרים
+                const otherVerbs = shuffle(verbsData.filter(v => v.infinitive !== verb.infinitive));
+                for (let i = 0; i < 3 && i < otherVerbs.length; i++) {
+                    wrongAnswers.push(otherVerbs[i].english);
+                }
+                
+                const allAnswers = shuffle([correctAnswer, ...wrongAnswers]);
+                
+                return {
+                    verb: verb,
+                    questionType: qType,
+                    question: `מה המשמעות של "${verb.infinitive}"?`,
+                    answers: allAnswers,
+                    correct: correctAnswer
+                };
+            }
+            
+            // שאלת הטיה
+            const correctAnswer = verb[qType.key][qType.person];
+            
+            // יצירת תשובות שגויות מאותו פועל בצורות אחרות
+            const wrongAnswers = [];
+            const allForms = [];
+            
+            // איסוף כל הצורות של הפועל מהווה ועבר בלבד
+            ['present', 'past'].forEach(tense => {
+                if (verb[tense]) {
+                    ['he', 'she', 'theyM', 'theyF'].forEach(person => {
+                        if (verb[tense][person] && verb[tense][person] !== correctAnswer) {
+                            allForms.push(verb[tense][person]);
+                        }
+                    });
+                }
+            });
+            
+            // הוספת המקור אם הוא שונה מהתשובה הנכונה
+            if (verb.infinitive !== correctAnswer) {
+                allForms.push(verb.infinitive);
+            }
+            
+            // הסרת כפילויות
+            const uniqueForms = [...new Set(allForms)];
+            
+            // בחירת בדיוק 3 תשובות שגויות
+            const shuffledForms = shuffle(uniqueForms);
+            for (let i = 0; i < 3 && i < shuffledForms.length; i++) {
+                wrongAnswers.push(shuffledForms[i]);
+            }
+
+            // ערבוב התשובות - בדיוק 4 תשובות (1 נכונה + 3 שגויות)
+            const allAnswers = shuffle([correctAnswer, wrongAnswers[0], wrongAnswers[1], wrongAnswers[2]]);
+
+            return {
+                verb: verb,
+                questionType: qType,
+                question: `${verb.infinitive} (${verb.english})<br><span style="font-size: 0.9em; color: #666;">${qType.label}</span>`,
+                answers: allAnswers,
+                correct: correctAnswer
+            };
+        }
+
+        function displayQuestion() {
+            answered = false;
+            const q = questions[currentQuestion];
+            
+            document.getElementById('question').innerHTML = q.question;
+            
+            const answersDiv = document.getElementById('answers');
+            answersDiv.innerHTML = '';
+            
+            q.answers.forEach((answer, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'answer-btn';
+                btn.textContent = answer || '';
+                btn.onclick = () => checkAnswer(answer, btn);
+                answersDiv.appendChild(btn);
+            });
+            
+            document.getElementById('result-message').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+            document.getElementById('score').textContent = score;
+        }
+
+        function checkAnswer(selected, btn) {
+            if (answered) return;
+            answered = true;
+            
+            const q = questions[currentQuestion];
+            const buttons = document.querySelectorAll('.answer-btn');
+            
+            buttons.forEach(button => {
+                button.disabled = true;
+                if (button.textContent === q.correct) {
+                    button.classList.add('correct');
+                }
+            });
+            
+            if (selected === q.correct) {
+                score++;
+                document.getElementById('score').textContent = score;
+                showResult(true, `Excellent! ✅ The correct answer is: ${q.correct}`);
+            } else {
+                btn.classList.add('wrong');
+                showResult(false, `Not correct ❌ The correct answer is: ${q.correct}`);
+            }
+            
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function showResult(isCorrect, message) {
+            const resultDiv = document.getElementById('result-message');
+            resultDiv.textContent = message;
+            resultDiv.className = 'result-message ' + (isCorrect ? 'correct' : 'wrong');
+            resultDiv.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                displayQuestion();
+            } else {
+                showFinalScreen();
+            }
+        }
+
+        function showFinalScreen() {
+            document.getElementById('game-screen').classList.add('hidden');
+            document.getElementById('final-screen').classList.remove('hidden');
+            document.getElementById('final-score').textContent = score;
+            
+            let message = '';
+            const percentage = (score / 25) * 100;
+            
+            if (percentage === 100) {
+                message = 'מושלם! אתה אלוף פעלים! 🏆';
+            } else if (percentage >= 90) {
+                message = 'מעולה! ביצוע יוצא דופן! 🌟';
+            } else if (percentage >= 80) {
+                message = 'מצוין מאוד! ממשיך כך! 💪';
+            } else if (percentage >= 70) {
+                message = 'טוב מאוד! יש לך בסיס חזק! 👍';
+            } else if (percentage >= 60) {
+                message = 'לא רע! המשך להתאמן! 📚';
+            } else {
+                message = 'כל הכבוד על המאמץ! תתרגל עוד! 💪';
+            }
+            
+            document.getElementById('final-message').textContent = message;
+        }
+
+        function restartGame() {
+            currentQuestion = 0;
+            score = 0;
+            answered = false;
+            generateQuestions();
+            document.getElementById('game-screen').classList.remove('hidden');
+            document.getElementById('final-screen').classList.add('hidden');
+            displayQuestion();
+        }
+
+        document.getElementById('next-btn').onclick = nextQuestion;
+
+        // התחלת המשחק
+        generateQuestions();
+        displayQuestion();
+    </script>
+</body>
+</html>

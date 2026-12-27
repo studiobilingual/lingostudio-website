@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>משחק מילות יחס</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.3em;
+            color: #333;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .question-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 5px solid #667eea;
+        }
+
+        .question-text {
+            font-size: 1.5em;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 3px solid #667eea;
+            color: #667eea;
+            padding: 15px 10px;
+            font-size: 1.3em;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        .option-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .multi-answer-notice {
+            background: #fff9c4;
+            border: 2px solid #ffd54f;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.1em;
+            color: #f57f17;
+            font-weight: bold;
+        }
+
+        .continue-btn {
+            background: #ffd54f;
+            color: #333;
+            margin-top: 15px;
+        }
+
+        .continue-btn:hover {
+            background: #ffc107;
+        }
+
+        .option-btn.selected {
+            background: #2196f3;
+            border-color: #2196f3;
+            color: white;
+        }
+
+        .option-btn.correct {
+            background: #4caf50;
+            border-color: #4caf50;
+            color: white;
+            animation: pulse 0.5s;
+        }
+
+        .option-btn.incorrect {
+            background: #f44336;
+            border-color: #f44336;
+            color: white;
+            animation: shake 0.5s;
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .feedback {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .feedback.correct {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        .control-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .final-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .final-score {
+            font-size: 3em;
+            color: #667eea;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .stars {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        .mistakes-review {
+            text-align: right;
+            margin: 30px 0;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border-right: 5px solid #ffc107;
+        }
+
+        .mistake-item {
+            margin: 15px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            line-height: 1.8;
+        }
+
+        .mistake-sentence {
+            font-size: 1.2em;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .mistake-answer {
+            font-size: 1.1em;
+        }
+
+        .correct-answer {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .wrong-answer {
+            color: #f44336;
+            font-weight: bold;
+            text-decoration: line-through;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .game-container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .question-text {
+                font-size: 1.2em;
+            }
+
+            .options-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .option-btn {
+                font-size: 1.1em;
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🎯 משחק מילות יחס</h1>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar">0/13</div>
+            </div>
+
+            <div class="score-display">
+                ניקוד: <span id="scoreDisplay">0</span> / <span id="totalQuestions">13</span>
+            </div>
+
+            <div class="question-card">
+                <div id="multiAnswerNotice" class="multi-answer-notice hidden"></div>
+                <div class="question-text" id="questionText"></div>
+                <div class="options-grid" id="optionsGrid"></div>
+            </div>
+
+            <div id="feedback" class="feedback hidden"></div>
+
+            <div class="control-buttons">
+                <button class="btn btn-primary hidden" id="nextBtn">השאלה הבאה ←</button>
+            </div>
+        </div>
+
+        <!-- Final Screen -->
+        <div id="finalScreen" class="final-screen hidden">
+            <h2>🎉 כל הכבוד! סיימת את המשחק!</h2>
+            <div class="final-score" id="finalScore"></div>
+            <div class="stars" id="stars"></div>
+
+            <div id="mistakesSection" class="hidden">
+                <h3 style="color: #ffc107; margin: 20px 0;">📝 בואו נשפר יחד - הטעויות שלך:</h3>
+                <div class="mistakes-review" id="mistakesList"></div>
+            </div>
+
+            <div class="control-buttons">
+                <button class="btn btn-primary" id="newGameBtn">משחק חדש 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const prepositions = ['מִתַּחַת', 'עַל', 'עַל יַד', 'בְּ', 'אֶל', 'עַד', 'בֵּין', 'אֵצֶל', 'אַחֲרֵי'];
+        
+        const questions = [
+            { text: 'הַסֵּפֶר נִמְצָא .......... הַשֻּׁלְחָן.', answers: ['עַל', 'עַל יַד'], selectedAnswers: [] },
+            { text: 'הַצִּפּוֹר עָפָה .......... הַהַר.', answers: ['אֶל', 'עַד'], selectedAnswers: [] },
+            { text: 'הַיְּלָדִים מִתְחַבְּאִים .......... לַשֻּׁלְחָן.', answers: ['מִתַּחַת'], selectedAnswers: [] },
+            { text: 'הִיא יָצְאָה מֵהַבַּיִת .......... שָׁעָה שֶׁבַע.', answers: ['בְּ', 'אַחֲרֵי'], selectedAnswers: [] },
+            { text: 'אֲנִי מְחַכֶּה פֹּה .......... שֶׁתָּבוֹא.', answers: ['עַד'], selectedAnswers: [] },
+            { text: 'אֲנַחְנוּ הוֹלְכִים לְטַיֵּל .......... הָעֲבוֹדָה.', answers: ['אַחֲרֵי'], selectedAnswers: [] },
+            { text: 'הוּא גָּר .......... הַהוֹרִים שֶׁלּוֹ.', answers: ['אֵצֶל', 'עַל יַד'], selectedAnswers: [] },
+            { text: 'יֵשׁ רְחוֹב .......... שְׁנֵי הַבִּנְיָינִים.', answers: ['בֵּין'], selectedAnswers: [] },
+            { text: 'אֲנִי נוֹסֵעַ .......... תֵּל אָבִיב מָחָר.', answers: ['אֶל', 'עַד'], selectedAnswers: [] },
+            { text: 'הוּא יָצָא מֵהַבַּיִת .......... 7 בַּבּוֹקֶר.', answers: ['בְּ', 'אַחֲרֵי'], selectedAnswers: [] },
+            { text: 'הוּא עוֹמֵד .......... הַדֶּלֶת וּמְחַכֶּה.', answers: ['עַל יַד'], selectedAnswers: [] },
+            { text: 'יֵשׁ עִיר .......... הַר לְהַר.', answers: ['בֵּין'], selectedAnswers: [] },
+            { text: 'יֵשׁ כִּסֵּא קָטָן .......... הַמִּטָּה.', answers: ['עַל יַד'], selectedAnswers: [] }
+        ];
+
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let mistakes = [];
+
+        // Initialize game
+        function initGame() {
+            currentQuestions = shuffleArray([...questions]);
+            currentQuestionIndex = 0;
+            score = 0;
+            mistakes = [];
+            document.getElementById('gameScreen').classList.remove('hidden');
+            document.getElementById('finalScreen').classList.add('hidden');
+            showQuestion();
+        }
+
+        // Shuffle array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Show question
+        function showQuestion() {
+            const question = currentQuestions[currentQuestionIndex];
+            question.selectedAnswers = []; // Reset selected answers
+            
+            document.getElementById('questionText').textContent = question.text;
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('totalQuestions').textContent = questions.length;
+            
+            // Update progress bar
+            const progress = ((currentQuestionIndex) / questions.length) * 100;
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = `${currentQuestionIndex}/${questions.length}`;
+
+            // Show multi-answer notice if applicable
+            const multiAnswerNotice = document.getElementById('multiAnswerNotice');
+            if (question.answers.length > 1) {
+                multiAnswerNotice.textContent = `💡 שים לב: יש ${question.answers.length} תשובות נכונות למשפט הזה!`;
+                multiAnswerNotice.classList.remove('hidden');
+            } else {
+                multiAnswerNotice.classList.add('hidden');
+            }
+
+            // Create options
+            const optionsGrid = document.getElementById('optionsGrid');
+            optionsGrid.innerHTML = '';
+            
+            prepositions.forEach(prep => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = prep;
+                button.onclick = () => selectAnswer(prep, button);
+                optionsGrid.appendChild(button);
+            });
+
+            // Hide feedback and show appropriate button
+            document.getElementById('feedback').classList.add('hidden');
+            document.getElementById('nextBtn').classList.add('hidden');
+        }
+
+        // Select answer (for multi-answer questions)
+        function selectAnswer(selectedAnswer, button) {
+            const question = currentQuestions[currentQuestionIndex];
+            
+            // Check if already selected
+            const index = question.selectedAnswers.indexOf(selectedAnswer);
+            if (index > -1) {
+                // Deselect
+                question.selectedAnswers.splice(index, 1);
+                button.classList.remove('selected');
+            } else {
+                // Select
+                question.selectedAnswers.push(selectedAnswer);
+                button.classList.add('selected');
+            }
+
+            // Check if this answer is correct
+            if (question.answers.includes(selectedAnswer)) {
+                button.classList.add('correct');
+                button.classList.remove('selected');
+                button.disabled = true;
+                
+                // Check if all correct answers have been found
+                const allCorrectFound = question.answers.every(ans => 
+                    question.selectedAnswers.includes(ans)
+                );
+                
+                if (allCorrectFound) {
+                    // All correct answers found!
+                    showFeedback(true, question.answers.length > 1);
+                    disableAllButtons();
+                } else {
+                    // Still more correct answers to find
+                    const remaining = question.answers.length - question.selectedAnswers.filter(ans => 
+                        question.answers.includes(ans)
+                    ).length;
+                    
+                    const feedback = document.getElementById('feedback');
+                    feedback.innerHTML = `✓ נכון! יש עוד ${remaining} ${remaining === 1 ? 'תשובה נכונה' : 'תשובות נכונות'}. המשך לחפש!`;
+                    feedback.className = 'feedback correct';
+                    feedback.classList.remove('hidden');
+                }
+            } else {
+                // Wrong answer
+                button.classList.add('incorrect');
+                button.classList.remove('selected');
+                showFeedback(false, question.answers.length > 1, selectedAnswer);
+                disableAllButtons();
+                highlightCorrectAnswers();
+            }
+        }
+
+        // Show feedback
+        function showFeedback(isCorrect, hasMultipleAnswers, wrongAnswer = null) {
+            const question = currentQuestions[currentQuestionIndex];
+            const feedback = document.getElementById('feedback');
+            
+            if (isCorrect) {
+                if (hasMultipleAnswers) {
+                    feedback.innerHTML = `✓ מְעוֹלֶה! מצאת את כל התשובות הנכונות: <strong>${question.answers.join(', ')}</strong>`;
+                } else {
+                    feedback.textContent = '✓ מְעוֹלֶה! תשובה נכונה!';
+                }
+                feedback.className = 'feedback correct';
+                score++;
+            } else {
+                const correctAnswersText = question.answers.length > 1 
+                    ? `התשובות הנכונות הן: <strong>${question.answers.join(', ')}</strong>`
+                    : `התשובה הנכונה היא: <strong>${question.answers[0]}</strong>`;
+                    
+                feedback.innerHTML = `✗ לא נכון. ${correctAnswersText}`;
+                feedback.className = 'feedback incorrect';
+                
+                // Save mistake
+                mistakes.push({
+                    sentence: question.text,
+                    correct: question.answers.join(', '),
+                    wrong: wrongAnswer || question.selectedAnswers.filter(ans => !question.answers.includes(ans)).join(', ')
+                });
+            }
+            
+            feedback.classList.remove('hidden');
+            document.getElementById('nextBtn').classList.remove('hidden');
+            document.getElementById('scoreDisplay').textContent = score;
+        }
+
+        // Disable all buttons
+        function disableAllButtons() {
+            const allButtons = document.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => btn.disabled = true);
+        }
+
+        // Highlight correct answers
+        function highlightCorrectAnswers() {
+            const question = currentQuestions[currentQuestionIndex];
+            const allButtons = document.querySelectorAll('.option-btn');
+            
+            allButtons.forEach(btn => {
+                if (question.answers.includes(btn.textContent) && !btn.classList.contains('correct')) {
+                    btn.classList.add('correct');
+                }
+            });
+        }
+
+        // Next question
+        document.getElementById('nextBtn').onclick = function() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuestions.length) {
+                showQuestion();
+            } else {
+                showFinalScreen();
+            }
+        };
+
+        // Show final screen
+        function showFinalScreen() {
+            document.getElementById('gameScreen').classList.add('hidden');
+            const finalScreen = document.getElementById('finalScreen');
+            finalScreen.classList.remove('hidden');
+
+            const percentage = Math.round((score / questions.length) * 100);
+            document.getElementById('finalScore').textContent = `${score} / ${questions.length} (${percentage}%)`;
+
+            // Stars based on score
+            let stars = '';
+            if (percentage >= 90) stars = '⭐⭐⭐⭐⭐';
+            else if (percentage >= 75) stars = '⭐⭐⭐⭐';
+            else if (percentage >= 60) stars = '⭐⭐⭐';
+            else if (percentage >= 40) stars = '⭐⭐';
+            else stars = '⭐';
+            
+            document.getElementById('stars').textContent = stars;
+
+            // Show mistakes if any
+            if (mistakes.length > 0) {
+                document.getElementById('mistakesSection').classList.remove('hidden');
+                const mistakesList = document.getElementById('mistakesList');
+                mistakesList.innerHTML = mistakes.map((mistake, index) => `
+                    <div class="mistake-item">
+                        <div class="mistake-sentence">${mistake.sentence}</div>
+                        <div class="mistake-answer">
+                            <span class="wrong-answer">התשובה שלך: ${mistake.wrong}</span> → 
+                            <span class="correct-answer">התשובה הנכונה: ${mistake.correct}</span>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                document.getElementById('mistakesSection').classList.add('hidden');
+            }
+        }
+
+        // New game
+        document.getElementById('newGameBtn').onclick = initGame;
+
+        // Start game on load
+        initGame();
+    </script>
+</body>
+</html>

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>תַּרְגִּיל 2 | Übung 2 – השלמת משפטים</title>
+    <link href="/fonts/fonts.css" rel="stylesheet">
+    <script src="/js/confetti.browser.js"></script>
+    <style>
+        :root {
+            --primary: #1a237e;
+            --primary-light: #e8eaf6;
+            --secondary: #50e3c2;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #1a1a2e;
+            --correct: #2e7d32;
+            --correct-bg: #e8f5e9;
+            --wrong: #c62828;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .container {
+            width: 98%;
+            max-width: 900px;
+            height: 98dvh;
+            background: var(--card-bg);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        /* מסך פתיחה — lingoStudio */
+        #loginScreen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            height: 100%;
+            text-align: center;
+            padding: 16px 20px;
+            overflow-y: auto;
+        }
+        .brand-mark {
+            width: 84px; height: 84px;
+            border-radius: 24px;
+            background: var(--primary);
+            color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; font-weight: 900;
+            box-shadow: 0 6px 20px rgba(26,35,126,0.28);
+        }
+        .brand-name {
+            font-size: 2.2rem; font-weight: 900; color: var(--primary);
+            letter-spacing: 0.5px; direction: ltr; line-height: 1.1;
+        }
+        .brand-name span { font-weight: 400; }
+        .brand-tag { font-size: 0.95rem; color: #6b7280; direction: ltr; margin-top: -6px; }
+        .start-divider { width: 60px; height: 3px; border-radius: 3px; background: var(--primary-light); margin: 6px 0; }
+        .start-title { font-size: 1.5rem; font-weight: 800; color: var(--text); line-height: 1.6; }
+        .start-sub { font-size: 0.95rem; color: #6b7280; direction: ltr; }
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            font-size: 1.1rem;
+            font-family: 'Heebo', sans-serif;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 260px;
+            font-weight: 800;
+            margin-top: 6px;
+            touch-action: manipulation;
+        }
+        .action-btn:hover { background: #283593; }
+        h1 { font-size: 1.8rem; margin: 0; text-align: center; color: var(--primary); font-weight: 900; }
+        /* מסך משחק */
+        #gameScreen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+        header {
+            flex-shrink: 0;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+        h2 { font-size: 1.2rem; margin: 5px 0; color: var(--primary); font-weight: 900; }
+        #timer { font-size: 14px; color: #6b7280; }
+        /* הוראות דו-לשוניות */
+        .instructions {
+            flex-shrink: 0;
+            background: #fff8e1;
+            border: 1px solid #ffe082;
+            border-radius: 10px;
+            padding: 8px 14px;
+            margin-top: 8px;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .instr-he { font-weight: 700; color: #5d4037; font-size: 1rem; line-height: 1.7; }
+        .instr-en { font-weight: 400; color: #795548; font-size: 0.82rem; margin-top: 2px; direction: ltr; text-align: left; }
+        #gameArea {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px;
+            margin: 10px 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+        .sentence-box {
+            background: #f8f9fa;
+            border-right: 4px solid var(--primary);
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 2.1;
+            direction: rtl;      /* משפטים בעברית */
+            text-align: right;
+        }
+        .blank {
+            display: inline-block;
+            min-width: 90px;
+            border-bottom: 2px solid #ccc;
+            text-align: center;
+            cursor: pointer;
+            margin: 0 5px;
+            color: var(--primary);
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+        .blank.active {
+            background: rgba(26, 35, 126, 0.12);
+            border-bottom: 2px solid var(--primary);
+        }
+        .blank.filled {
+            color: var(--correct);
+            border-bottom: none;
+            background: var(--correct-bg);
+            border-radius: 4px;
+        }
+        .blank.error {
+            color: var(--wrong);
+            text-decoration: line-through;
+        }
+        .correction {
+            color: var(--correct);
+            font-weight: 800;
+            margin-right: 5px;
+            font-size: 0.9em;
+        }
+        footer {
+            flex-shrink: 0;
+            background: #fff;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            direction: rtl;
+            margin-bottom: 10px;
+        }
+        .word-card {
+            padding: 8px 16px;
+            background: #fff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 19px;
+            font-weight: 700;
+            transition: 0.2s;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        .word-card:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .word-card.used {
+            opacity: 0.3;
+            pointer-events: none;
+            background: #ddd;
+            color: #555;
+        }
+        #checkBtn {
+            width: 100%;
+            padding: 12px;
+            background: var(--secondary);
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            font-family: 'Heebo', sans-serif;
+            cursor: pointer;
+            font-size: 16px;
+            display: none;
+        }
+        /* מסך סיום */
+        #endScreen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+        }
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 900;
+            margin: 20px 0;
+        }
+        #feedbackText { font-size: 18px; margin: 10px 0; }
+        #timeText { font-size: 16px; color: #6b7280; }
+        /* low windows (phone on its side, small frame): the whole page scrolls */
+        @media (max-height: 700px) {
+            body { height: auto; min-height: 100dvh; overflow: auto; align-items: flex-start; }
+            .container { height: auto; min-height: 98dvh; }
+            #gameScreen { height: auto; overflow: visible; }
+            #gameArea { overflow: visible; }
+            footer { position: sticky; bottom: 0; }
+            .word-bank { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 6px; }
+            .word-card { flex-shrink: 0; }
+        }
+        @media (max-height: 600px) {
+            h1, h2 { font-size: 1rem; }
+            .sentence-box { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loginScreen">
+            <div class="brand-mark">ל</div>
+            <div class="brand-name">lingo<span>Studio</span></div>
+            <div class="brand-tag">Hebräisch lernen in Zürich</div>
+            <div class="start-divider"></div>
+            <div class="start-title">תַּרְגִּיל 2 – הַשְׁלָמַת מִשְׁפָּטִים</div>
+            <div class="start-sub">Übung 2 – Sätze vervollständigen</div>
+            <button class="action-btn" onclick="startGame()">הַתְחֵל | Start</button>
+        </div>
+
+        <div id="gameScreen">
+            <header>
+                <h2 id="gameTitle">תרגול</h2>
+                <div id="timer">00:00</div>
+                <div class="instructions">
+                    <span>💡</span>
+                    <div>
+                        <div class="instr-he">לִחְצוּ עַל מִלָּה מִן הַמִּלִּים שֶׁלְּמַטָּה כְּדֵי לְהַשְׁלִים אֶת הַמִּשְׁפָּט. לִחְצוּ עַל מִלָּה שֶׁכְּבָר בַּמִּשְׁפָּט כְּדֵי לְהַחְזִיר אוֹתָהּ.</div>
+                        <div class="instr-en">Tap a word below to complete the sentence. Tap a word already in the sentence to put it back.</div>
+                    </div>
+                </div>
+            </header>
+            <div id="gameArea"></div>
+            <footer>
+                <div class="word-bank" id="wordBank"></div>
+                <button id="checkBtn" onclick="checkAnswers()">בְּדֹק תְּשׁוּבוֹת | Check answers</button>
+            </footer>
+        </div>
+
+        <div id="endScreen">
+            <h2>🏆 תּוֹצָאוֹת | Ergebnis</h2>
+            <div class="score-circle" id="finalScore"></div>
+            <p id="feedbackText"></p>
+            <p id="timeText"></p>
+        </div>
+    </div>
+
+    <script>
+        const GAME_TITLE = "תרגיל 2 – השלמת משפטים";
+
+        // alt = תשובות חלופיות מתקבלות (אופציונלי)
+        const sentences = [
+            { text: "אֲבִיגְדוֹר וְעֶזְרָא בָּאוּ אֶל {1}.", answer: "הַתַּחֲנָה הַמֶּרְכָּזִית" },
+            { text: "הַרְבֵּה {2} יָצְאוּ מֵהָאוֹטוֹבּוּס וּמִהֲרוּ הַבַּיְתָה.", answer: "אֲנָשִׁים", alt: ["נוֹסְעִים"] },
+            { text: "אֲבִיגְדוֹר עָמַד בַּתּוֹר לִקְנוֹת {3} בַּקֻּפָּה.", answer: "כַּרְטִיס", alt: ["עִיתּוֹן"] },
+            { text: "עַל יַד הַקֻּפָּה עָמְדוּ רַבִּים בַּ{4}.", answer: "תּוֹר" },
+            { text: "אֲבִיגְדוֹר הָיָה {5} בַּתּוֹר.", answer: "אַחֲרוֹן" },
+            { text: "עֶזְרָא קָנָה {6} וְהָלַךְ חֲזָרָה אֶל הַקֻּפָּה.", answer: "עִיתּוֹן" },
+            { text: "אֲבִיגְדוֹר אָמַר לְעֶזְרָא שֶׁהֵם {7} לַמּוֹשָׁב.", answer: "נוֹסְעִים" },
+            { text: "אוּלַי בַּמּוֹשָׁב יֵשׁ {8} לְעֶזְרָא.", answer: "עֲבוֹדָה" },
+            { text: "אֲבִיגְדוֹר {9} אֶת הַלִּמּוּדִים לִפְנֵי שְׁנָתַיִים.", answer: "גָּמַר" },
+            { text: "לְהִתְרָאוֹת, {10} לְכָל הַמִּשְׁפָּחָה!", answer: "דְּרִישַׁת שָׁלוֹם" }
+        ];
+
+        const extraWords = [];
+
+        let userDetails = {};
+        let selectedBlankId = null;
+        let startTime;
+        let timerInterval;
+
+        function startGame() {
+            userDetails = { name: "—", class: "" };
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('gameScreen').style.display = 'flex';
+            document.getElementById('gameTitle').innerText = GAME_TITLE;
+            startTimer();
+            initGame();
+        }
+
+        function startTimer() {
+            startTime = Date.now();
+            timerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const min = String(Math.floor(elapsed / 60)).padStart(2, '0');
+            const sec = String(elapsed % 60).padStart(2, '0');
+            document.getElementById('timer').innerText = `${min}:${sec}`;
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+            return Math.floor((Date.now() - startTime) / 1000);
+        }
+
+        function initGame() {
+            const area = document.getElementById('gameArea');
+            const bank = document.getElementById('wordBank');
+            let wordList = [];
+
+            sentences.forEach((s, index) => {
+                const div = document.createElement('div');
+                div.className = 'sentence-box';
+                const parts = s.text.split(`{${index + 1}}`);
+                const blankHtml = `<span class="blank" id="blank-${index}" onclick="selectBlank(${index})">___</span>`;
+                div.innerHTML = parts[0] + blankHtml + parts[1];
+                area.appendChild(div);
+                wordList.push({ word: s.answer, id: index });
+            });
+
+            extraWords.forEach(w => wordList.push({ word: w, id: -1 }));
+            wordList.sort(() => Math.random() - 0.5);
+
+            wordList.forEach((w) => {
+                const div = document.createElement('div');
+                div.className = 'word-card';
+                div.innerText = w.word;
+                div.onclick = () => fillBlank(w.word, div);
+                bank.appendChild(div);
+            });
+
+            selectBlank(0);
+        }
+
+        function selectBlank(index) {
+            const el = document.getElementById(`blank-${index}`);
+            if (el.classList.contains('filled')) {
+                const text = el.dataset.word;
+                el.innerText = "___";
+                delete el.dataset.word;
+                el.classList.remove('filled');
+                restoreWordToBank(text);
+                updateCheckButton();
+                highlightBlank(index);
+                return;
+            }
+            highlightBlank(index);
+        }
+
+        function highlightBlank(index) {
+            document.querySelectorAll('.blank').forEach(b => b.classList.remove('active'));
+            selectedBlankId = index;
+            const el = document.getElementById(`blank-${index}`);
+            if (el) el.classList.add('active');
+        }
+
+        function fillBlank(word, wordElement) {
+            if (selectedBlankId === null) {
+                findNextBlank();
+                if (selectedBlankId === null) return;
+            }
+            const blank = document.getElementById(`blank-${selectedBlankId}`);
+            if (blank.dataset.word) return;
+            blank.innerText = word;
+            blank.dataset.word = word;
+            blank.classList.remove('active');
+            blank.classList.add('filled');
+            wordElement.classList.add('used');
+            findNextBlank();
+            updateCheckButton();
+        }
+
+        function findNextBlank() {
+            const blanks = document.querySelectorAll('.blank');
+            selectedBlankId = null;
+            for (let i = 0; i < blanks.length; i++) {
+                if (!blanks[i].classList.contains('filled')) {
+                    selectBlank(i);
+                    break;
+                }
+            }
+        }
+
+        function restoreWordToBank(wordText) {
+            const cards = document.querySelectorAll('.word-card.used');
+            for (let card of cards) {
+                if (card.innerText === wordText) {
+                    card.classList.remove('used');
+                    break;
+                }
+            }
+        }
+
+        function updateCheckButton() {
+            const total = sentences.length;
+            const filled = document.querySelectorAll('.blank.filled').length;
+            document.getElementById('checkBtn').style.display = filled === total ? 'block' : 'none';
+        }
+
+        async function checkAnswers() {
+            const btn = document.getElementById('checkBtn');
+            btn.innerText = "בּוֹדֵק... | Prüfe...";
+            btn.disabled = true;
+            let score = 0;
+            let details = [];
+
+            sentences.forEach((s, index) => {
+                const el = document.getElementById(`blank-${index}`);
+                const userAns = el.dataset.word || '';
+                const isCorrect = userAns === s.answer || (s.alt || []).includes(userAns);
+                if (isCorrect) {
+                    score++;
+                    el.style.color = "#2e7d32";
+                } else {
+                    el.classList.add('error');
+                    const fix = document.createElement('span');
+                    fix.className = 'correction';
+                    fix.innerText = `(${s.answer})`;
+                    el.parentNode.insertBefore(fix, el.nextSibling);
+                }
+                el.onclick = null;
+                el.style.cursor = 'default';
+                details.push({
+                    question: s.text.replace(`{${index + 1}}`, "___"),
+                    userAnswer: userAns,
+                    correctAnswer: s.answer,
+                    isCorrect: isCorrect
+                });
+            });
+
+            document.getElementById('wordBank').style.display = 'none';
+            btn.style.display = 'none';
+
+
+            setTimeout(() => { showEndScreen(score, sentences.length); }, 2000);
+        }
+
+        function showEndScreen(score, total) {
+            const timeTaken = stopTimer();
+            const min = Math.floor(timeTaken / 60);
+            const sec = timeTaken % 60;
+            const pct = Math.round((score / total) * 100);
+            document.getElementById('gameScreen').style.display = 'none';
+            document.getElementById('endScreen').style.display = 'flex';
+            document.getElementById('finalScore').innerText = pct + "%";
+            document.getElementById('feedbackText').innerText = `תְּשׁוּבוֹת נְכוֹנוֹת | Richtig: ${score}/${total}`;
+            document.getElementById('timeText').innerText = `זְמַן | Zeit: ${min}:${sec < 10 ? '0' + sec : sec}`;
+            if (pct >= 60) {
+                confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            }
+        }
+    </script>
+</body>
+</html>

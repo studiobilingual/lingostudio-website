@@ -531,6 +531,18 @@ margin: 0 10px;
             .promo-banner { padding: 10px 45px 10px 15px; }
             .promo-text { font-size: 0.9rem; }
         }
+
+        /* === Mobiles Menü (☰) === */
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--primary); font-size: 1.6rem; line-height: 1; padding: 4px 8px; cursor: pointer; }
+        @media (max-width: 768px) {
+            .mobile-menu-btn { display: block; }
+            .navbar .nav-links { display: none; }
+            .navbar .nav-links.active {
+                display: flex; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; align-items: center; gap: 15px; padding: 20px;
+                background: var(--white); box-shadow: 0 10px 20px rgba(0,0,0,0.15); z-index: 1000;
+            }
+        }
     </style>
 
 
@@ -538,7 +550,8 @@ margin: 0 10px;
     <nav class="navbar">
         <div class="nav-content">
             <a href="/" class="nav-logo">lingoStudio</a>
-            <div class="nav-links">
+            <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Open menu" aria-controls="navLinks">☰</button>
+            <div class="nav-links" id="navLinks">
                 <a href="/hebraeisch-lehrer-zuerich">Über uns</a>
                 <a href="/hebraeisch-kurs-zuerich">Kurse</a>
                 <a href="/bewertungen.html">Bewertungen</a>
@@ -625,6 +638,11 @@ margin: 0 10px;
 </footer>
 
     <script>
+        // Mobiles Menü (☰) öffnen/schliessen
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
     // ============================================
     // CONFIGURATION - Change this URL after setup!
     // ============================================

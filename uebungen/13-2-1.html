@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>זְמַנִּים בְּיָחִיד וּבְרַבִּים</title>
+<style>
+:root {
+  --bg-page:#f0f2f5; --bg-card:#ffffff; --primary:#1a237e;
+  --primary-hover:#283593; --primary-light:#e8eaf6;
+  --correct:#2e7d32; --correct-bg:#e8f5e9;
+  --wrong:#c62828; --wrong-bg:#ffebee;
+  --text-main:#1a1a2e; --text-muted:#6b7280; --text-hint:#9ca3af;
+  --border:#e2e8f0;
+  --ans-blue:#1e88e5; --ans-red:#e53935; --ans-yellow:#f9a825; --ans-green:#43a047;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;
+  display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:var(--primary);
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;}
+.topbar-title{font-weight:900;font-size:1.1rem;color:var(--primary);}
+.topbar-sub{font-size:0.75rem;color:var(--text-muted);font-weight:400;}
+
+.main{max-width:860px;margin:0 auto;padding:28px 16px 80px;}
+
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;
+  padding:14px 20px;margin-bottom:18px;display:flex;gap:12px;align-items:flex-start;}
+.instr-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem;}
+.instr-en{font-weight:400;color:#795548;font-size:0.85rem;margin-top:3px;direction:ltr;text-align:left;}
+
+.progress-wrap{margin-bottom:18px;}
+.progress-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:6px;display:flex;justify-content:space-between;}
+.progress-bar-bg{background:var(--border);border-radius:99px;height:7px;overflow:hidden;}
+.progress-bar-fill{background:linear-gradient(90deg,var(--primary),#5c6bc0);height:100%;border-radius:99px;transition:width 0.4s ease;}
+.prog-dots{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap;}
+.prog-dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--border);
+  background:#fff;color:var(--text-muted);font-size:0.72rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.prog-dot.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+.prog-dot.done{background:var(--primary);border-color:var(--primary);color:#fff;}
+.prog-dot.done-wrong{background:var(--wrong);border-color:var(--wrong);color:#fff;}
+
+.phase-title{text-align:center;font-size:1.1rem;font-weight:800;color:var(--primary);
+  background:var(--primary-light);border-radius:12px;padding:10px 20px;margin-bottom:18px;}
+
+/* PHASE 1 */
+.flashcard-scene{perspective:1200px;width:100%;max-width:500px;height:230px;margin:0 auto 20px;cursor:pointer;animation:flipIn 0.3s ease;}
+.flashcard{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.55s ease;}
+.flashcard.flipped{transform:rotateY(180deg);}
+.flashcard-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 4px 18px rgba(0,0,0,0.1);padding:20px;}
+.card-front{background:var(--primary);color:#fff;}
+.card-back{background:#fff;border:2px solid var(--border);transform:rotateY(180deg);}
+.card-tag{font-size:0.8rem;font-weight:700;opacity:0.75;margin-bottom:6px;}
+.card-word{font-size:2.4rem;font-weight:900;margin-bottom:6px;}
+.card-hint{font-size:0.9rem;opacity:0.8;font-weight:400;direction:ltr;}
+.card-translation{font-size:2rem;font-weight:900;color:var(--primary);margin-bottom:6px;}
+.card-example{font-size:1rem;color:var(--text-muted);font-weight:600;text-align:center;line-height:1.5;}
+.tap-hint{font-size:0.72rem;color:rgba(255,255,255,0.7);margin-top:10px;}
+.tap-hint-back{font-size:0.72rem;color:var(--text-hint);margin-top:10px;}
+
+.flashcard-nav{display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:20px;}
+.nav-btn{background:#fff;border:2px solid var(--border);border-radius:12px;
+  padding:10px 22px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;
+  cursor:pointer;transition:all 0.18s;color:var(--text-main);}
+.nav-btn:hover{border-color:var(--primary);color:var(--primary);}
+.nav-counter{font-weight:700;color:var(--text-muted);font-size:0.9rem;min-width:60px;text-align:center;}
+
+.start-quiz-btn{background:var(--primary);color:#fff;padding:14px 40px;border-radius:12px;
+  border:none;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;
+  box-shadow:0 3px 10px rgba(26,35,126,0.3);cursor:pointer;display:block;margin:0 auto;
+  transition:all 0.18s;touch-action:manipulation;}
+.start-quiz-btn:hover{background:var(--primary-hover);transform:translateY(-2px);}
+
+/* PHASE 2 */
+.card{background:#fff;border:1px solid var(--border);border-radius:18px;
+  padding:28px 28px 24px;box-shadow:0 2px 8px rgba(0,0,0,0.06);margin-bottom:18px;}
+.subject-badge{background:var(--primary);color:#fff;font-weight:900;font-size:0.9rem;
+  padding:4px 18px;border-radius:999px;display:inline-block;margin-bottom:12px;}
+.question-text{font-size:1.6rem;font-weight:700;line-height:1.7;color:var(--text-main);}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--primary);margin:0 4px;text-align:center;color:var(--primary);}
+.answers-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+.answer-btn{padding:18px 14px;border-radius:14px;border:none;font-size:1.3rem;
+  font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.18s;
+  min-height:68px;text-align:center;color:#fff;touch-action:manipulation;}
+.answer-btn:nth-child(1){background:var(--ans-blue);}
+.answer-btn:nth-child(2){background:var(--ans-red);}
+.answer-btn:nth-child(3){background:var(--ans-yellow);}
+.answer-btn:nth-child(4){background:var(--ans-green);}
+.answer-btn:hover:not([disabled]){transform:translateY(-2px);filter:brightness(1.08);}
+.answer-btn.correct{background:#2e7d32!important;box-shadow:0 0 0 4px #a5d6a7;}
+.answer-btn.wrong{background:#c62828!important;animation:shake 0.4s ease;}
+.answer-btn[disabled]{cursor:not-allowed;opacity:0.75;}
+.answer-btn.correct[disabled]{opacity:1;}
+
+.feedback{min-height:32px;font-size:1.05rem;font-weight:700;padding:8px 16px;
+  border-radius:10px;text-align:center;transition:all 0.3s;margin-bottom:12px;}
+.feedback.correct{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.hidden{visibility:hidden;}
+
+.translation{display:none;direction:ltr;text-align:left;background:#fff;border:1px solid var(--border);
+  border-radius:12px;padding:10px 16px;margin-bottom:12px;font-size:0.98rem;color:var(--text-main);line-height:1.5;}
+.translation.show{display:block;}
+.translation .tr-label{font-size:0.72rem;font-weight:800;color:var(--text-hint);text-transform:uppercase;letter-spacing:0.05em;}
+.translation .tr-word{margin-top:4px;font-weight:700;color:var(--primary);}
+.translation .tr-word span{direction:rtl;unicode-bidi:isolate;}
+.score-en{direction:ltr;text-align:left;font-size:0.8rem;color:var(--text-muted);margin-top:3px;}
+.actions{display:flex;gap:12px;justify-content:center;}
+.btn-next{background:#2e7d32;color:#fff;padding:13px 32px;border-radius:12px;
+  border:none;font-size:1rem;font-weight:800;font-family:'Heebo',sans-serif;
+  box-shadow:0 3px 10px rgba(46,125,50,0.3);cursor:pointer;transition:all 0.18s;
+  touch-action:manipulation;display:none;align-items:center;}
+.btn-next:hover{background:#1b5e20;transform:translateY(-2px);}
+.btn-next.show{display:inline-flex;}
+
+.score-screen{display:none;max-width:860px;margin:0 auto;text-align:center;padding:40px 16px 80px;}
+.score-screen.visible{display:block;}
+.score-circle{width:150px;height:150px;border-radius:50%;background:var(--primary);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 20px;box-shadow:0 6px 24px rgba(26,35,126,0.3);}
+.score-pct{font-size:2.6rem;font-weight:900;line-height:1;}
+.score-label-sm{font-size:0.9rem;opacity:0.9;margin-top:4px;}
+.score-summary{font-size:1.2rem;font-weight:700;color:var(--text-muted);margin-bottom:18px;}
+.score-table{width:100%;border-radius:16px;border:1px solid var(--border);background:#fff;
+  border-collapse:collapse;margin:20px 0;overflow:hidden;}
+.score-table th{background:var(--primary-light);color:var(--primary);font-weight:800;
+  padding:10px 14px;text-align:right;font-size:0.9rem;}
+.score-table td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:0.95rem;text-align:right;}
+.mark-correct{color:var(--correct);font-weight:900;}
+.mark-wrong{color:var(--wrong);font-weight:900;}
+.btn-secondary{background:#fff;color:var(--primary);border:2px solid var(--primary);
+  padding:13px 28px;border-radius:12px;font-size:1rem;font-weight:800;
+  font-family:'Heebo',sans-serif;cursor:pointer;margin-top:12px;}
+.btn-secondary:hover{background:var(--primary-light);}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+@keyframes flipIn{from{opacity:0;transform:scale(0.85)}to{opacity:1;transform:scale(1)}}
+
+@media(max-width:640px){
+  .main{padding:16px 12px 60px;}
+  .flashcard-scene{height:210px;}
+  .card-word{font-size:2rem;}
+  .card-translation{font-size:1.6rem;}
+  .question-text{font-size:1.3rem;}
+  .answer-btn{font-size:1.1rem;min-height:60px;}
+}
+@media(max-width:480px){
+  .answers-grid{grid-template-columns:1fr;}
+  .prog-dots{display:none;}
+  .topbar-sub{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-logo">ז</div>
+  <div>
+    <div class="topbar-title">זְמַנִּים בְּיָחִיד וּבְרַבִּים</div>
+    <div class="topbar-sub">Time units • Singular and plural</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+
+  <!-- PHASE 1: LEARN (English allowed here) -->
+  <div id="phase1">
+    <div class="phase-title">📚 שָׁלָב 1 — לוֹמְדִים | Phase 1 — Learn</div>
+    <div class="instructions">
+      <span class="instr-icon">👆</span>
+      <div>
+        <div class="instr-he">לְחַץ עַל הַכַּרְטִיסִיָּה לִרְאוֹת אֶת הַלְּשׁוֹן רַבִּים</div>
+        <div class="instr-en">Tap the card to flip it and see the plural form. Learn all 7 words, then start the exercise.</div>
+      </div>
+    </div>
+    <div class="instructions">
+      <span class="instr-icon">✏️</span>
+      <div>
+        <div class="instr-he">תַּרְגִּיל: זְמַנִּים בְּיָחִיד וּבְרַבִּים</div>
+        <div class="instr-en">Exercise: Time units in singular and plural. Read each sentence and choose the correct word to complete it. In the exercise, everything is in Hebrew only. You will get 12 questions.</div>
+      </div>
+    </div>
+
+    <div class="flashcard-scene" onclick="flipCard()">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-face card-front">
+          <div class="card-tag">יָחִיד | Singular</div>
+          <div class="card-word" id="fcWord"></div>
+          <div class="card-hint" id="fcHint"></div>
+          <div class="tap-hint">Tap to flip ↻</div>
+        </div>
+        <div class="flashcard-face card-back">
+          <div class="card-tag" style="color:var(--text-muted)">רַבִּים | Plural</div>
+          <div class="card-translation" id="fcPlural"></div>
+          <div class="card-hint" id="fcPluralEn" style="color:var(--text-muted)"></div>
+          <div class="card-example" id="fcExample"></div>
+          <div class="tap-hint-back">Tap to flip back ↺</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard-nav">
+      <button class="nav-btn" onclick="prevCard()">→ Prev</button>
+      <div class="nav-counter" id="fcCounter">1 / 7</div>
+      <button class="nav-btn" onclick="nextCard()">Next ←</button>
+    </div>
+
+    <div style="text-align:center;margin-bottom:16px;">
+      <button class="start-quiz-btn" onclick="startQuiz()">▶ Start the exercise!</button>
+    </div>
+  </div>
+
+  <!-- PHASE 2: QUIZ (Hebrew only) -->
+  <div id="phase2" style="display:none;">
+    <div class="phase-title">🎮 תַּרְגּוּל</div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progressText"></span>
+        <span id="scoreText"></span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+      <div class="prog-dots" id="progDots"></div>
+    </div>
+
+    <div class="card" id="questionCard">
+      <div class="subject-badge" id="subjectBadge">הַשְׁלֵם אֶת הַמִּשְׁפָּט</div>
+      <div class="question-text" id="questionText"></div>
+      <div class="answers-grid" id="answersGrid"></div>
+    </div>
+
+    <div class="feedback hidden" id="feedback"></div>
+    <div class="translation" id="translation"></div>
+
+    <div class="actions">
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()">הַבָּא ←</button>
+    </div>
+  </div>
+</div>
+
+<div class="score-screen" id="scoreScreen">
+  <div class="score-circle">
+    <div class="score-pct" id="scorePct">0%</div>
+    <div class="score-label-sm">צִיּוּן</div>
+  </div>
+  <h2 id="scoreTitle" style="font-size:1.5rem;margin-bottom:8px;color:var(--text-main);"></h2>
+  <div class="score-summary" id="scoreSummary"></div>
+  <table class="score-table">
+    <thead><tr>
+      <th>הַמִּשְׁפָּט</th><th>הַתְּשׁוּבָה שֶׁלְּךָ</th><th>✓ / ✗</th>
+    </tr></thead>
+    <tbody id="scoreBody"></tbody>
+  </table>
+  <button class="btn-secondary" onclick="restartAll()">🔄 שַׂחֵק שׁוּב</button>
+</div>
+
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+// ── FLASHCARDS: 7 time units ──
+const flashcards = [
+  {word:'שְׁנִיָּה', hint:'second',  plural:'שְׁנִיּוֹת', pluralEn:'seconds', example:'שְׁנִיָּה אַחַת ← שָׁלוֹשׁ שְׁנִיּוֹת'},
+  {word:'דַּקָּה',   hint:'minute',  plural:'דַּקּוֹת',   pluralEn:'minutes', example:'דַּקָּה אַחַת ← אַרְבַּע דַּקּוֹת'},
+  {word:'שָׁעָה',    hint:'hour',    plural:'שָׁעוֹת',    pluralEn:'hours',   example:'שָׁעָה אַחַת ← חָמֵשׁ שָׁעוֹת'},
+  {word:'יוֹם',      hint:'day',     plural:'יָמִים',     pluralEn:'days',    example:'יוֹם אֶחָד ← שְׁלוֹשָׁה יָמִים'},
+  {word:'שָׁבוּעַ',  hint:'week',    plural:'שָׁבוּעוֹת', pluralEn:'weeks',   example:'שָׁבוּעַ אֶחָד ← אַרְבָּעָה שָׁבוּעוֹת'},
+  {word:'חֹדֶשׁ',    hint:'month',   plural:'חֳדָשִׁים',  pluralEn:'months',  example:'חֹדֶשׁ אֶחָד ← שִׁשָּׁה חֳדָשִׁים'},
+  {word:'שָׁנָה',    hint:'year',    plural:'שָׁנִים',    pluralEn:'years',   example:'שָׁנָה אַחַת ← עֶשֶׂר שָׁנִים'},
+];
+
+// ── QUIZ BANK: 20 questions (12 are drawn at random each game) ──
+// q = sentence, "____" marks the blank. answers[0] is ALWAYS the correct answer (answers are shuffled when shown).
+const questionBank = [
+  {q:'בְּבֵית הַסֵּפֶר יֵשׁ חֻפְשָׁה גְּדוֹלָה בְּסוֹף כָּל ____ .',
+   answers:['שָׁנָה','שָׁנִים','שְׁנִיּוֹת','שָׁעוֹת'],
+   en:'At school there is a big vacation at the end of every year.'},
+  {q:'יוֹם רִאשׁוֹן, יוֹם שֵׁנִי וְיוֹם שְׁלִישִׁי הֵם שְׁלוֹשָׁה ____ .',
+   answers:['יָמִים','יוֹם','שָׁבוּעוֹת','חֳדָשִׁים'],
+   en:'Sunday, Monday and Tuesday are three days.'},
+  {q:'אָמַרְתִּי שֶׁאָבוֹא בְּ־15:00 וּבָאתִי בְּ־18:00. אֲנִי מְאַחֵר שָׁלוֹשׁ ____ .',
+   answers:['שָׁעוֹת','שָׁעָה','דַּקּוֹת','יָמִים'],
+   en:'I said I would come at 15:00 and I came at 18:00. I am three hours late.'},
+  {q:'יֵשׁ שִׁבְעָה יָמִים בְּ־____ אֶחָד.',
+   answers:['שָׁבוּעַ','שָׁבוּעוֹת','חֹדֶשׁ','שָׁנָה'],
+   en:'There are seven days in one week.'},
+  {q:'בְּשָׁלוֹשׁ שָׁעוֹת יֵשׁ מֵאָה וּשְׁמוֹנִים ____ .',
+   answers:['דַּקּוֹת','דַּקָּה','שְׁנִיּוֹת','יָמִים'],
+   en:'In three hours there are one hundred and eighty minutes.'},
+  {q:'מִ־3:00 עַד 6:00 עָבְרוּ שָׁלוֹשׁ ____ .',
+   answers:['שָׁעוֹת','שָׁעָה','שְׁנִיּוֹת','שָׁבוּעוֹת'],
+   en:'From 3:00 to 6:00, three hours passed.'},
+  {q:'יֵשׁ אַרְבָּעָה ____ בְּחֹדֶשׁ אֶחָד.',
+   answers:['שָׁבוּעוֹת','שָׁבוּעַ','חֳדָשִׁים','שָׁנִים'],
+   en:'There are four weeks in one month.'},
+  {q:'בְּשָׁנָה אַחַת יֵשׁ שְׁנֵים עָשָׂר ____ .',
+   answers:['חֳדָשִׁים','חֹדֶשׁ','שָׁנִים','שָׁבוּעוֹת'],
+   en:'In one year there are twelve months.'},
+  {q:'אֲנִי יָשֵׁן בַּלַּיְלָה שְׁמוֹנֶה ____ .',
+   answers:['שָׁעוֹת','שָׁעָה','דַּקּוֹת','יָמִים'],
+   en:'I sleep eight hours at night.'},
+  {q:'אֲנִי סוֹפֵר עַד 60 וְעוֹבֶרֶת ____ אַחַת.',
+   answers:['דַּקָּה','דַּקּוֹת','שָׁעָה','שְׁנִיָּה'],
+   en:'I count to 60 and one minute passes.'},
+  {q:'יֵשׁ שִׁשִּׁים ____ בְּדַקָּה אַחַת.',
+   answers:['שְׁנִיּוֹת','שְׁנִיָּה','דַּקּוֹת','שָׁעוֹת'],
+   en:'There are sixty seconds in one minute.'},
+  {q:'יֵשׁ לִי יוֹם הוּלֶּדֶת פַּעַם בְּ־____ .',
+   answers:['שָׁנָה','שָׁנִים','חֹדֶשׁ','שָׁבוּעַ'],
+   en:'I have a birthday once a year.'},
+  // ── new questions ──
+  {q:'אֲנִי מְשַׁלֵּם שְׂכַר דִּירָה בְּכָל ____ .',
+   answers:['חֹדֶשׁ','חֳדָשִׁים','שָׁבוּעוֹת','שָׁנִים'],
+   en:'I pay rent every month.'},
+  {q:'חִכִּיתִי רַק ____ אַחַת, וְהָאוֹטוֹבּוּס בָּא.',
+   answers:['שְׁנִיָּה','שְׁנִיּוֹת','דַּקּוֹת','שָׁעוֹת'],
+   en:'I waited only one second, and the bus came.'},
+  {q:'יֵשׁ שִׁשִּׁים דַּקּוֹת בְּ־____ אַחַת.',
+   answers:['שָׁעָה','שָׁעוֹת','יוֹם','שָׁבוּעַ'],
+   en:'There are sixty minutes in one hour.'},
+  {q:'הַבֵּן שֶׁלִּי בֶּן עֶשֶׂר ____ .',
+   answers:['שָׁנִים','שָׁנָה','שָׁבוּעוֹת','יָמִים'],
+   en:'My son is ten years old.'},
+  {q:'הַשִּׁעוּר שֶׁלָּנוּ נִמְשָׁךְ אַרְבָּעִים וְחָמֵשׁ ____ .',
+   answers:['דַּקּוֹת','דַּקָּה','שָׁעוֹת','שְׁנִיּוֹת'],
+   en:'Our lesson lasted forty-five minutes.'},
+  {q:'אֲנִי סוֹפֵר: אַחַת, שְׁתַּיִם, שָׁלוֹשׁ. עָבְרוּ שָׁלוֹשׁ ____ .',
+   answers:['שְׁנִיּוֹת','שְׁנִיָּה','שָׁעוֹת','שָׁבוּעוֹת'],
+   en:'I count: one, two, three. Three seconds passed.'},
+  {q:'הַקַּיִץ הוּא שְׁלוֹשָׁה ____ : יוּנִי, יוּלִי וְאוֹגוּסְט.',
+   answers:['חֳדָשִׁים','חֹדֶשׁ','שָׁנִים','שָׁבוּעוֹת'],
+   en:'Summer is three months: June, July and August.'},
+  {q:'חַג הַפֶּסַח נִמְשָׁךְ שִׁבְעָה ____ .',
+   answers:['יָמִים','יוֹם','שָׁעוֹת','שְׁנִיּוֹת'],
+   en:'Passover lasts seven days.'},
+];
+
+const QUESTIONS_PER_GAME = 12;
+
+// English meaning of each answer word (shown after the student answers)
+const wordEn = {
+  'שְׁנִיָּה':'second','שְׁנִיּוֹת':'seconds','דַּקָּה':'minute','דַּקּוֹת':'minutes',
+  'שָׁעָה':'hour','שָׁעוֹת':'hours','יוֹם':'day','יָמִים':'days',
+  'שָׁבוּעַ':'week','שָׁבוּעוֹת':'weeks','חֹדֶשׁ':'month','חֳדָשִׁים':'months',
+  'שָׁנָה':'year','שָׁנִים':'years'
+};
+
+// ── helpers ──
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// ── FLASHCARD LOGIC ──
+let fcIdx = 0;
+function showCard(idx) {
+  const fc = flashcards[idx];
+  document.getElementById('flashcard').classList.remove('flipped');
+  document.getElementById('fcWord').textContent = fc.word;
+  document.getElementById('fcHint').textContent = fc.hint;
+  document.getElementById('fcPlural').textContent = fc.plural;
+  document.getElementById('fcPluralEn').textContent = fc.pluralEn;
+  document.getElementById('fcExample').textContent = fc.example;
+  document.getElementById('fcCounter').textContent = `${idx + 1} / ${flashcards.length}`;
+}
+function flipCard() { document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard() { fcIdx = (fcIdx + 1) % flashcards.length; showCard(fcIdx); }
+function prevCard() { fcIdx = (fcIdx - 1 + flashcards.length) % flashcards.length; showCard(fcIdx); }
+
+// ── QUIZ LOGIC ──
+let gameQuestions = [], currentQ = 0, score = 0, results = [], answered = false;
+
+function startQuiz() {
+  // new random selection + random order every time a game starts
+  gameQuestions = shuffle(questionBank).slice(0, QUESTIONS_PER_GAME);
+  currentQ = 0; score = 0; results = []; answered = false;
+  document.getElementById('phase1').style.display = 'none';
+  document.getElementById('phase2').style.display = 'block';
+  initProgress(gameQuestions.length);
+  renderQuestion();
+}
+
+function initProgress(total) {
+  const dots = document.getElementById('progDots');
+  dots.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'prog-dot' + (i === 0 ? ' active' : '');
+    d.textContent = i + 1;
+    d.id = 'dot' + i;
+    dots.appendChild(d);
+  }
+}
+
+function updateProgress() {
+  const total = gameQuestions.length;
+  document.getElementById('progressBar').style.width = (currentQ / total * 100) + '%';
+  document.getElementById('progressText').textContent = `שְׁאֵלָה ${currentQ + 1} מִתּוֹךְ ${total}`;
+  document.getElementById('scoreText').textContent = `נְקֻדּוֹת: ${score}`;
+  for (let i = 0; i < total; i++) {
+    const d = document.getElementById('dot' + i);
+    if (!d) continue;
+    if (i < currentQ) d.className = 'prog-dot ' + (results[i] && results[i].isCorrect ? 'done' : 'done-wrong');
+    else d.className = 'prog-dot' + (i === currentQ ? ' active' : '');
+  }
+}
+
+function renderQuestion() {
+  const q = gameQuestions[currentQ];
+  answered = false;
+  document.getElementById('questionText').innerHTML = esc(q.q).replace('____', '<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>');
+  document.getElementById('feedback').className = 'feedback hidden';
+  document.getElementById('translation').className = 'translation';
+  document.getElementById('btnNext').className = 'btn-next';
+
+  const grid = document.getElementById('answersGrid');
+  grid.innerHTML = '';
+  shuffle(q.answers.map((a, i) => ({text: a, isCorrect: i === 0}))).forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.textContent = item.text;
+    btn.onclick = () => selectAnswer(btn, item.isCorrect, q.answers[0]);
+    grid.appendChild(btn);
+  });
+  updateProgress();
+}
+
+function selectAnswer(btn, isCorrect, correctText) {
+  if (answered) return;
+  answered = true;
+  document.querySelectorAll('.answer-btn').forEach(b => b.disabled = true);
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.answer-btn').forEach(b => {
+      if (b.textContent === correctText) b.classList.add('correct');
+    });
+  }
+
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+  fb.textContent = isCorrect
+    ? '✅ מְצֻיָּן!'
+    : `❌ לֹא נָכוֹן. הַתְּשׁוּבָה הַנְּכוֹנָה: ${correctText}`;
+
+  const tr = document.getElementById('translation');
+  const cur = gameQuestions[currentQ];
+  const he = (x) => `<span>${esc(x)}</span>`;
+  let wordLines = `<div class="tr-word">${he(correctText)} = ${esc(wordEn[correctText] || '')}</div>`;
+  if (!isCorrect && wordEn[btn.textContent]) {
+    wordLines += `<div class="tr-word" style="color:var(--text-muted)">${he(btn.textContent)} = ${esc(wordEn[btn.textContent])}</div>`;
+  }
+  tr.innerHTML = `<div class="tr-label">English</div><div>${esc(cur.en)}</div>${wordLines}`;
+  tr.className = 'translation show';
+
+  results.push({
+    q: gameQuestions[currentQ].q,
+    en: gameQuestions[currentQ].en,
+    userAnswer: btn.textContent,
+    correct: correctText,
+    isCorrect
+  });
+  document.getElementById('scoreText').textContent = `נְקֻדּוֹת: ${score}`;
+
+  setTimeout(() => {
+    document.getElementById('btnNext').className = 'btn-next show';
+  }, 700);
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= gameQuestions.length) showScoreScreen();
+  else renderQuestion();
+}
+
+function showScoreScreen() {
+  document.getElementById('gameArea').style.display = 'none';
+  const ss = document.getElementById('scoreScreen');
+  ss.className = 'score-screen visible';
+  const total = gameQuestions.length;
+  const pct = Math.round(score / total * 100);
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreSummary').textContent = `עָנִיתָ נָכוֹן עַל ${score} מִתּוֹךְ ${total} שְׁאֵלוֹת`;
+  document.getElementById('scoreTitle').textContent =
+    pct >= 80 ? '🏆 כָּל הַכָּבוֹד!' :
+    pct >= 60 ? '👍 יָפֶה מְאוֹד!' :
+                '💪 נַסֵּה שׁוּב, אַתָּה יָכוֹל!';
+  const tbody = document.getElementById('scoreBody');
+  tbody.innerHTML = '';
+  results.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    const filled = esc(r.q).replace('____', `<b>${esc(r.correct)}</b>`);
+    const answerCell = r.isCorrect ? esc(r.userAnswer) : `<span style="text-decoration:line-through;color:var(--wrong)">${esc(r.userAnswer)}</span> → <b>${esc(r.correct)}</b>`;
+    tr.innerHTML = `<td>${i + 1}. ${filled}<div class="score-en">${esc(r.en)}</div></td><td>${answerCell}</td>
+      <td class="${r.isCorrect ? 'mark-correct' : 'mark-wrong'}">${r.isCorrect ? '✓' : '✗'}</td>`;
+    tbody.appendChild(tr);
+  });
+  if (pct >= 60) launchConfetti();
+}
+
+function launchConfetti() {
+  const colors = ['#1a237e','#5c6bc0','#1e88e5','#f9a825','#43a047','#e53935'];
+  const container = document.getElementById('confetti');
+  container.innerHTML = '';
+  for (let i = 0; i < 85; i++) {
+    const el = document.createElement('div');
+    const size = Math.random() * 10 + 6;
+    el.style.cssText = `position:absolute;width:${size}px;height:${size}px;
+      background:${colors[Math.floor(Math.random() * colors.length)]};
+      border-radius:${Math.random() > 0.5 ? '50%' : '2px'};
+      left:${Math.random() * 100}%;top:-20px;
+      animation:confetti-fall ${2 + Math.random() * 3}s ease-in ${Math.random() * 1.5}s forwards;`;
+    container.appendChild(el);
+  }
+  setTimeout(() => { container.innerHTML = ''; }, 6000);
+}
+
+function restartAll() {
+  document.getElementById('confetti').innerHTML = '';
+  document.getElementById('scoreScreen').className = 'score-screen';
+  document.getElementById('gameArea').style.display = 'block';
+  // go straight to a fresh game (new random 12 questions, new order)
+  startQuiz();
+  window.scrollTo(0, 0);
+}
+
+showCard(0);
+</script>
+</body>
+</html>

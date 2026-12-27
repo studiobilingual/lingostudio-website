@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<link href="/fonts/fonts.css" rel="stylesheet">
+<title>שיעור 6 — משחק 3: הבנת הנקרא</title>
+<style>
+:root{--bg-page:#f0f2f5;--bg-card:#ffffff;--primary:#1a237e;--primary-hover:#283593;--primary-light:#e8eaf6;--correct:#2e7d32;--correct-bg:#e8f5e9;--wrong:#c62828;--wrong-bg:#ffebee;--text-main:#1a1a2e;--text-muted:#6b7280;--border:#e2e8f0;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;color:var(--text-main);direction:rtl;}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
+.topbar-logo{width:38px;height:38px;border-radius:10px;background:var(--primary);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1rem;}
+.topbar-title{font-weight:900;font-size:1.1rem;color:var(--primary);}
+.topbar-sub{font-size:0.75rem;color:var(--text-muted);}
+.main{max-width:860px;margin:0 auto;padding:28px 16px 80px;}
+.instructions{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:14px 20px;margin-bottom:18px;display:flex;gap:12px;}
+.instr-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.instr-he{font-weight:700;color:#5d4037;font-size:1rem;}
+.instr-en{font-weight:400;color:#795548;font-size:0.82rem;margin-top:2px;}
+.score-bar{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:0.9rem;color:var(--text-muted);}
+.score-bar span{color:var(--primary);}
+.match-container{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.col-header{font-size:0.78rem;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:8px;padding:4px;}
+.match-col{display:flex;flex-direction:column;gap:10px;}
+.match-item{padding:15px 14px;border-radius:14px;border:2px solid var(--border);background:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.18s;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center;line-height:1.4;box-shadow:0 1px 4px rgba(0,0,0,0.04);}
+.match-item:hover{border-color:var(--primary);background:var(--primary-light);}
+.match-item.selected{border-color:var(--primary);background:var(--primary-light);box-shadow:0 0 0 3px rgba(26,35,126,0.2);}
+.match-item.matched{border-color:#43a047;background:var(--correct-bg);color:var(--correct);cursor:default;}
+.match-item.wrong-flash{border-color:#e53935;background:var(--wrong-bg);animation:shake 0.4s ease;}
+.feedback{min-height:32px;font-size:1rem;font-weight:700;padding:8px 16px;border-radius:10px;text-align:center;margin:12px 0;transition:all 0.3s;}
+.feedback.correct{background:var(--correct-bg);color:var(--correct);}
+.feedback.wrong{background:var(--wrong-bg);color:var(--wrong);}
+.feedback.hidden{visibility:hidden;}
+.score-screen{display:none;text-align:center;padding:40px 20px;}
+.score-screen.visible{display:block;}
+.score-circle{width:140px;height:140px;border-radius:50%;background:var(--primary);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 20px;}
+.score-pct{font-size:2.6rem;font-weight:900;line-height:1;}
+.score-label-sm{font-size:0.85rem;opacity:0.85;}
+.btn-secondary{background:#fff;color:var(--text-muted);border:1px solid var(--border);padding:13px 24px;border-radius:12px;font-size:1rem;font-weight:700;font-family:'Heebo',sans-serif;cursor:pointer;margin-top:16px;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes confetti-fall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+@media(max-width:640px){.match-item{font-size:0.88rem;padding:12px 10px;}}
+@media(max-width:480px){.match-container{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-logo">ע</div>
+  <div>
+    <div class="topbar-title">📖 שיעור 6 — משחק 3: הבנת הנקרא</div>
+    <div class="topbar-sub">Story Comprehension Match • "עֶרֶב טוֹב"</div>
+  </div>
+</div>
+
+<div class="main" id="gameArea">
+  <div class="instructions">
+    <span class="instr-icon">💡</span>
+    <div>
+      <div class="instr-he">לחץ על משפט עברי מהסיפור ואחר כך על התרגום המתאים.</div>
+      <div class="instr-en">Click a Hebrew sentence from the story, then click its English translation.</div>
+    </div>
+  </div>
+  <div class="score-bar">
+    <span>זוגות | Pairs: <span id="pairsFound">0</span> / <span id="totalPairs">8</span></span>
+    <span>שגיאות | Errors: <span id="errCount">0</span></span>
+  </div>
+  <div class="match-container">
+    <div><div class="col-header">🇮🇱 עברית | Hebrew</div><div class="match-col" id="heCol"></div></div>
+    <div><div class="col-header">🇬🇧 אנגלית | English</div><div class="match-col" id="enCol"></div></div>
+  </div>
+  <div class="feedback hidden" id="feedback"></div>
+</div>
+
+<div class="score-screen" id="scoreScreen">
+  <div class="score-circle"><div class="score-pct" id="scorePct">✓</div><div class="score-label-sm">הושלם | Done</div></div>
+  <h2 id="scoreTitle" style="font-size:1.4rem;margin-bottom:12px;color:var(--text-main);"></h2>
+  <p id="scoreSub" style="color:var(--text-muted);font-size:1rem;margin-bottom:20px;"></p>
+  <button class="btn-secondary" onclick="restart()">🔄 שַׂחֵק שׁוּב | Play Again</button>
+</div>
+<div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
+
+<script>
+const pairs = [
+  {he:'יִצְחָק קָם בְּשָׁעָה שֵׁשׁ בַּבֹּוקֶר.', en:'Yitzhak gets up at six in the morning.'},
+  {he:'חַנָּה נוֹתֶנֶת אֲרוּחַת בֹּוקֶר לַיֶּלֶד.', en:'Hanna gives breakfast to the child.'},
+  {he:'יִצְחָק עוֹבֵד שְׁמוֹנֶה שָׁעוֹת בְּיוֹם.', en:'Yitzhak works eight hours a day.'},
+  {he:'חַנָּה גּוֹמֶרֶת אֶת הָעֲבוֹדָה בְּשָׁעָה שְׁתַּיִם.', en:'Hanna finishes work at two o\'clock.'},
+  {he:'אַחֲרֵי הָעֲבוֹדָה הִיא הוֹלֶכֶת אֶל גַּן הַיְּלָדִים.', en:'After work she goes to the kindergarten.'},
+  {he:'בָּעֶרֶב יִצְחָק רוֹאֶה טֵלֵוִיזְיָה.', en:'In the evening Yitzhak watches television.'},
+  {he:'הֵן הוֹלְכוֹת לָאוּלְפָּן וְלוֹמְדוֹת עִבְרִית.', en:'They go to the Ulpan and study Hebrew.'},
+  {he:'הַמּוֹרֶה אוֹמֵר: אַתֶּן תַּלְמִידוֹת טוֹבוֹת.', en:'The teacher says: You are good students (f.).'},
+];
+
+let sel=null, matched=new Set(), errors=0;
+
+function build(){
+  sel=null; matched.clear(); errors=0;
+  document.getElementById('totalPairs').textContent=pairs.length;
+  document.getElementById('pairsFound').textContent=0;
+  document.getElementById('errCount').textContent=0;
+  const heCol=document.getElementById('heCol');
+  const enCol=document.getElementById('enCol');
+  heCol.innerHTML=''; enCol.innerHTML='';
+  const shuffledEn=[...pairs].sort(()=>Math.random()-0.5);
+  pairs.forEach((p,i)=>{
+    const el=document.createElement('div');el.className='match-item';
+    el.textContent=p.he;el.dataset.side='he';el.dataset.index=i;
+    el.onclick=()=>onClick(el,'he',i);heCol.appendChild(el);
+  });
+  shuffledEn.forEach(p=>{
+    const i=pairs.indexOf(p);
+    const el=document.createElement('div');el.className='match-item';
+    el.textContent=p.en;el.dataset.side='en';el.dataset.index=i;
+    el.onclick=()=>onClick(el,'en',i);enCol.appendChild(el);
+  });
+}
+
+function onClick(el,side,idx){
+  if(el.classList.contains('matched'))return;
+  if(!sel){sel={side,idx,el};el.classList.add('selected');return;}
+  if(sel.side===side){sel.el.classList.remove('selected');sel={side,idx,el};el.classList.add('selected');return;}
+  const ok=sel.idx===idx;
+  sel.el.classList.remove('selected');
+  if(ok){
+    el.classList.add('matched');sel.el.classList.add('matched');
+    matched.add(idx);
+    document.getElementById('pairsFound').textContent=matched.size;
+    showFb('✅ נָכוֹן! | Correct match!','correct');
+    if(matched.size===pairs.length)setTimeout(()=>showScore(),800);
+  } else {
+    errors++;
+    document.getElementById('errCount').textContent=errors;
+    el.classList.add('wrong-flash');sel.el.classList.add('wrong-flash');
+    showFb('❌ נַסֵּה שׁוּב | Try again!','wrong');
+    setTimeout(()=>{el.classList.remove('wrong-flash');sel?.el.classList.remove('wrong-flash');},500);
+  }
+  sel=null;
+}
+
+function showFb(msg,type){
+  const f=document.getElementById('feedback');f.className='feedback '+type;f.textContent=msg;
+  setTimeout(()=>{f.className='feedback hidden';},1600);
+}
+
+function showScore(){
+  document.getElementById('gameArea').style.display='none';
+  const ss=document.getElementById('scoreScreen');ss.className='score-screen visible';
+  const perfect=errors===0;
+  document.getElementById('scorePct').textContent=perfect?'💯':'✓';
+  document.getElementById('scoreTitle').textContent=perfect?'🏆 מושלם! Perfect!':'👍 כָּל הַכָּבוֹד! Well done!';
+  document.getElementById('scoreSub').textContent=`השלמת את כל הזוגות! | All pairs matched! שגיאות | Errors: ${errors}`;
+  confetti();
+}
+function confetti(){
+  const cols=['#1a237e','#5c6bc0','#1e88e5','#f9a825','#43a047','#e53935'];
+  const c=document.getElementById('confetti');c.innerHTML='';
+  for(let i=0;i<100;i++){const el=document.createElement('div');const s=Math.random()*10+6;el.style.cssText=`position:absolute;width:${s}px;height:${s}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.5?'50%':'2px'};left:${Math.random()*100}%;top:-20px;animation:confetti-fall ${2+Math.random()*3}s ease-in ${Math.random()*1.5}s forwards;`;c.appendChild(el);}
+  setTimeout(()=>{c.innerHTML='';},6000);
+}
+function restart(){document.getElementById('gameArea').style.display='block';document.getElementById('scoreScreen').className='score-screen';document.getElementById('confetti').innerHTML='';build();}
+
+build();
+</script>
+</body>
+</html>

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lingoStudio — שִׁעוּר 2: קְרָא, דַּבֵּר וּכְתוֹב</title>
+<link href="/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --navy:#1a1060;
+  --purple:#6C47C9;
+  --violet:#9B6FE8;
+  --pink:#E8529A;
+  --gold:#F5C842;
+  --teal:#1ABFA0;
+  --bg:#F5F3FF;
+  --card:#fff;
+  --ink:#1a1060;
+  --muted:#7B6FA8;
+  --ok:#22c55e;
+  --err:#ef4444;
+  --border:rgba(108,71,201,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── BG PATTERN ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(108,71,201,.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(232,82,154,.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(26,191,160,.05) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+
+.screen{display:none;min-height:100vh;position:relative;z-index:1}
+.screen.active{display:flex;flex-direction:column}
+
+/* ── BRAND ── */
+.brand{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 24px;
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.brand a{text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand-owl{font-size:24px;line-height:1}
+.brand-logo{font-size:18px;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+.brand-logo em{font-style:normal;color:var(--purple)}
+
+/* ══════════════ START SCREEN ══════════════ */
+#start-screen{align-items:center;justify-content:flex-start;padding-bottom:40px}
+.start-hero{
+  width:100%;
+  background:linear-gradient(135deg,var(--navy) 0%,var(--purple) 60%,var(--pink) 100%);
+  padding:48px 24px 60px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.start-hero::before{
+  content:'🇮🇱';font-size:180px;opacity:.06;
+  position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  pointer-events:none;line-height:1;
+}
+.start-hero-badge{
+  display:inline-block;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  color:#fff;font-size:11px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:5px 16px;border-radius:20px;margin-bottom:20px;
+}
+.start-he{font-size:clamp(26px,6vw,42px);font-weight:900;color:#fff;margin-bottom:6px;line-height:1.1}
+.start-en{font-size:14px;color:rgba(255,255,255,.7);font-style:italic;margin-bottom:0}
+
+.start-card{
+  background:var(--card);
+  border-radius:24px;
+  padding:36px 32px;
+  max-width:480px;width:calc(100% - 32px);
+  margin:-28px auto 0;
+  box-shadow:0 8px 40px rgba(108,71,201,.15);
+  border:1px solid var(--border);
+}
+.start-inst-block{
+  background:linear-gradient(135deg,rgba(108,71,201,.06),rgba(232,82,154,.05));
+  border:1px solid rgba(108,71,201,.12);
+  border-radius:14px;padding:18px 20px;margin-bottom:24px;
+}
+.inst-row{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
+.inst-row:last-child{margin-bottom:0}
+.inst-num{
+  width:28px;height:28px;border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;font-size:13px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  margin-top:1px;
+}
+.inst-text-he{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px;line-height:1.5}
+.inst-text-en{font-size:12px;color:var(--muted);font-style:italic;direction:ltr;text-align:left}
+
+.start-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.stat-tile{
+  background:var(--bg);border-radius:14px;
+  padding:14px 8px;text-align:center;
+  border:1px solid var(--border);
+}
+.stat-n{font-size:24px;font-weight:900;color:var(--purple)}
+.stat-lh{font-size:11px;font-weight:700;color:var(--ink);margin-top:2px}
+.stat-le{font-size:10px;color:var(--muted);font-style:italic}
+
+.btn-play{
+  width:100%;padding:17px;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;border:none;border-radius:50px;
+  font-family:'Nunito',sans-serif;
+  font-size:18px;font-weight:900;cursor:pointer;
+  transition:all .2s;
+  box-shadow:0 6px 24px rgba(108,71,201,.35);
+  letter-spacing:.3px;
+}
+.btn-play:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(108,71,201,.45)}
+.btn-play-en{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:3px}
+
+/* ══════════════ GAME SCREEN ══════════════ */
+#game-screen{background:var(--bg)}
+.topbar{
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:10px 16px;
+  display:flex;align-items:center;gap:10px;
+  position:sticky;top:0;z-index:50;
+}
+.tb-brand{font-size:13px;font-weight:900;color:var(--purple);white-space:nowrap}
+.tb-prog-wrap{flex:1}
+.tb-prog-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:3px}
+.tb-prog-track{height:6px;background:rgba(108,71,201,.12);border-radius:6px;overflow:hidden}
+.tb-prog-fill{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:6px;transition:width .5s ease}
+.tb-score{
+  background:linear-gradient(135deg,var(--gold),#f0a020);
+  color:var(--navy);font-size:12px;font-weight:900;
+  padding:4px 12px;border-radius:20px;white-space:nowrap;
+  min-width:56px;text-align:center;
+}
+
+.game-body{max-width:600px;margin:0 auto;padding:20px 16px 80px}
+
+/* sentence card */
+.s-card{
+  background:var(--card);
+  border-radius:22px;
+  padding:24px 20px;
+  box-shadow:0 4px 24px rgba(108,71,201,.1);
+  border:2px solid var(--border);
+  margin-bottom:14px;
+  transition:border-color .3s,box-shadow .3s;
+}
+.s-card.done-ok{border-color:var(--ok);box-shadow:0 4px 20px rgba(34,197,94,.2)}
+.s-card.done-err{border-color:var(--err);box-shadow:0 4px 20px rgba(239,68,68,.15)}
+
+.s-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.s-num{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--purple)}
+.s-num-en{font-size:10px;color:var(--muted);font-style:italic;direction:ltr}
+.s-context{
+  background:linear-gradient(135deg,rgba(108,71,201,.06),rgba(26,191,160,.05));
+  border:1px solid rgba(108,71,201,.1);
+  border-radius:10px;padding:10px 14px;
+  font-size:12px;color:var(--muted);
+  margin-bottom:14px;line-height:1.6;
+  direction:ltr;text-align:left;
+}
+.s-context strong{color:var(--ink);font-weight:700;direction:rtl;unicode-bidi:embed}
+
+/* drop zone */
+.drop-zone{
+  min-height:52px;
+  border:2px dashed rgba(108,71,201,.25);
+  border-radius:14px;
+  padding:8px 10px;
+  display:flex;flex-wrap:wrap;gap:6px;
+  align-items:center;
+  margin-bottom:12px;
+  transition:border-color .2s,background .2s;
+  direction:rtl;
+}
+.drop-zone.drag-over{border-color:var(--purple);background:rgba(108,71,201,.05)}
+.drop-zone.correct-zone{border-color:var(--ok);background:rgba(34,197,94,.05)}
+.drop-zone-label{font-size:11px;color:rgba(108,71,201,.4);font-style:italic;margin:auto;user-select:none}
+
+/* word bank */
+.word-bank{
+  display:flex;flex-wrap:wrap;gap:7px;
+  direction:rtl;min-height:40px;
+  padding:6px 0;
+}
+.word-bank-label{
+  font-size:10px;color:var(--muted);font-style:italic;
+  width:100%;text-align:center;margin-bottom:2px;direction:ltr;
+}
+
+/* tokens */
+.token{
+  display:inline-flex;align-items:center;
+  padding:8px 14px;border-radius:50px;
+  font-size:16px;font-weight:700;
+  cursor:grab;user-select:none;
+  transition:transform .15s,box-shadow .15s,opacity .15s;
+  border:2px solid transparent;
+  touch-action:none;
+  color:#fff;
+  position:relative;
+}
+.token:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.token:active{cursor:grabbing;transform:scale(.97)}
+.token.dragging{opacity:.4;transform:scale(.95)}
+.token.placed{cursor:grab}
+
+/* token colors — cycling */
+.tc0{background:linear-gradient(135deg,#6C47C9,#9B6FE8)}
+.tc1{background:linear-gradient(135deg,#E8529A,#F08CC0)}
+.tc2{background:linear-gradient(135deg,#1ABFA0,#3DD6C0)}
+.tc3{background:linear-gradient(135deg,#F5A623,#F5C842);color:var(--navy)}
+.tc4{background:linear-gradient(135deg,#4A5FD5,#7B8FF0)}
+.tc5{background:linear-gradient(135deg,#D85A30,#F09560)}
+
+/* feedback */
+.s-feedback{
+  border-radius:12px;padding:10px 14px;
+  font-size:13px;font-weight:700;
+  display:none;margin-top:4px;
+}
+.s-feedback.show{display:flex;align-items:flex-start;gap:8px;flex-direction:column}
+.fb-he{font-size:14px;font-weight:700;color:var(--ink)}
+.fb-en{font-size:12px;font-style:italic;color:var(--muted);direction:ltr}
+.fb-ok-bg{background:#f0fdf4;border:1.5px solid var(--ok)}
+.fb-err-bg{background:#fff5f5;border:1.5px solid var(--err)}
+
+.s-check-btn{
+  width:100%;margin-top:10px;padding:11px;
+  background:linear-gradient(135deg,var(--purple),var(--violet));
+  color:#fff;border:none;border-radius:12px;
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all .15s;
+  display:none;
+}
+.s-check-btn.show{display:block}
+.s-check-btn:hover{filter:brightness(1.1)}
+.s-check-btn.retry-mode{background:linear-gradient(135deg,#F5A623,#F5C842);color:var(--navy)}
+
+/* ══════════════ RESULT ══════════════ */
+#result-screen{align-items:center;justify-content:flex-start;padding-bottom:40px}
+.result-hero{
+  width:100%;
+  background:linear-gradient(135deg,var(--navy),var(--purple),var(--pink));
+  padding:48px 24px 60px;
+  text-align:center;
+}
+.result-icon{font-size:72px;margin-bottom:12px;display:block}
+.result-he{font-size:32px;font-weight:900;color:#fff;margin-bottom:4px}
+.result-en{font-size:14px;color:rgba(255,255,255,.7);font-style:italic}
+.result-card{
+  background:var(--card);
+  border-radius:24px;padding:32px 28px;
+  max-width:480px;width:calc(100% - 32px);
+  margin:-28px auto 0;
+  box-shadow:0 8px 40px rgba(108,71,201,.15);
+  border:1px solid var(--border);
+  text-align:center;
+}
+.result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px}
+.r-tile{background:var(--bg);border-radius:14px;padding:14px 8px;border:1px solid var(--border)}
+.r-n{font-size:26px;font-weight:900;color:var(--purple)}
+.r-lh{font-size:11px;font-weight:700;color:var(--ink);margin-top:2px}
+.r-le{font-size:10px;color:var(--muted);font-style:italic}
+.btn-again{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--purple),var(--pink));
+  color:#fff;border:none;border-radius:50px;
+  font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;
+  cursor:pointer;transition:all .2s;
+  box-shadow:0 6px 24px rgba(108,71,201,.3);
+}
+.btn-again:hover{transform:translateY(-2px)}
+.btn-again-en{display:block;font-size:12px;font-weight:400;opacity:.8;margin-top:3px}
+
+/* ghost */
+.drag-ghost{
+  position:fixed;pointer-events:none;z-index:9999;
+  opacity:.9;transform:rotate(-3deg) scale(1.08);
+  transition:none;
+}
+
+/* confetti */
+.cp{position:fixed;top:-14px;border-radius:2px;animation:cfall linear forwards;pointer-events:none;z-index:9998}
+@keyframes cfall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+@media(max-width:480px){
+  .start-card,.result-card{padding:24px 16px}
+  .token{font-size:14px;padding:7px 12px}
+  .game-body{padding:14px 10px 80px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ START ══ -->
+<div class="screen active" id="start-screen">
+  <div class="brand"><a href="https://lingostudio.ch" target="_blank"><span class="brand-owl">🦉</span><div class="brand-logo">lingo<em>Studio</em></div></a></div>
+  <div class="start-hero">
+    <div class="start-hero-badge">שִׁעוּר 2 · Lesson 2</div>
+    <div class="start-he">קְרָא, דַּבֵּר וּכְתוֹב</div>
+    <div class="start-en">Read, Speak and Write</div>
+  </div>
+  <div class="start-card">
+    <div class="start-inst-block">
+      <div class="inst-row">
+        <div class="inst-num">1</div>
+        <div>
+          <div class="inst-text-he">גְּרֹר אֶת הַמִּלִּים לַמָּקוֹם הַנָּכוֹן</div>
+          <div class="inst-text-en">Drag the words into the correct order</div>
+        </div>
+      </div>
+      <div class="inst-row">
+        <div class="inst-num">2</div>
+        <div>
+          <div class="inst-text-he">לְחַץ עַל "בְּדֹק" כְּדֵי לִרְאוֹת אִם צָדַקְתָּ</div>
+          <div class="inst-text-en">Press "Check" to see if your answer is correct</div>
+        </div>
+      </div>
+      <div class="inst-row">
+        <div class="inst-num">3</div>
+        <div>
+          <div class="inst-text-he">אִם טָעִיתָ — לְחַץ "נַסֶּה שׁוּב" וְנַסֵּה שׁוּב!</div>
+          <div class="inst-text-en">If you're wrong — press "Try again" and retry!</div>
+        </div>
+      </div>
+    </div>
+    <div class="start-stats">
+      <div class="stat-tile"><div class="stat-n">9</div><div class="stat-lh">מִשְׁפָּטִים</div><div class="stat-le">sentences</div></div>
+      <div class="stat-tile"><div class="stat-n">🧩</div><div class="stat-lh">גְּרִירָה</div><div class="stat-le">drag & drop</div></div>
+      <div class="stat-tile"><div class="stat-n">א2</div><div class="stat-lh">רָמָה</div><div class="stat-le">level A2</div></div>
+    </div>
+    <button class="btn-play" onclick="startGame()">
+      🎮 בּוֹא נְשַׂחֵק!
+      <span class="btn-play-en">Let's play!</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══ GAME ══ -->
+<div class="screen" id="game-screen">
+  <div class="topbar">
+    <div class="tb-brand">🦉 lingoStudio</div>
+    <div class="tb-prog-wrap">
+      <div class="tb-prog-label">
+        <span id="prog-he">מִשְׁפָּט 1 מִתּוֹךְ 9</span>
+        <span id="prog-en" style="direction:ltr">Sentence 1 of 9</span>
+      </div>
+      <div class="tb-prog-track"><div class="tb-prog-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+    <div class="tb-score" id="score-display">⭐ 0</div>
+  </div>
+  <div class="game-body" id="game-body"></div>
+</div>
+
+<!-- ══ RESULT ══ -->
+<div class="screen" id="result-screen">
+  <div class="brand"><a href="https://lingostudio.ch" target="_blank"><span class="brand-owl">🦉</span><div class="brand-logo">lingo<em>Studio</em></div></a></div>
+  <div class="result-hero">
+    <span class="result-icon" id="r-icon">🏆</span>
+    <div class="result-he" id="r-he">מֻשְׁלָם!</div>
+    <div class="result-en" id="r-en">Perfect!</div>
+  </div>
+  <div class="result-card">
+    <div class="result-stats">
+      <div class="r-tile"><div class="r-n" id="r-score">0</div><div class="r-lh">נְקֻדּוֹת</div><div class="r-le">points</div></div>
+      <div class="r-tile"><div class="r-n" id="r-ok">0</div><div class="r-lh">נָכוֹן</div><div class="r-le">correct</div></div>
+      <div class="r-tile"><div class="r-n" id="r-tries">0</div><div class="r-lh">נִסְיוֹנוֹת</div><div class="r-le">attempts</div></div>
+    </div>
+    <button class="btn-again" onclick="startGame()">
+      🔁 שְׂחַק שׁוּב
+      <span class="btn-again-en">Play again</span>
+    </button>
+  </div>
+</div>
+
+<div id="confetti-wrap" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9997"></div>
+
+<script>
+const SENTENCES = [
+  {
+    words: ["אֵיפֹה","אַתָּה","גָּר","?"],
+    answer: ["אֵיפֹה","אַתָּה","גָּר","?"],
+    translation: "Where do you live?",
+    context: "Ask someone where they live",
+    contextHe: "שׁוֹאֲלִים מִישֶׁהוּ אֵיפֹה הוּא גָּר"
+  },
+  {
+    words: ["אֲנִי","גָּר","בִּירוּשָׁלַיִם","!"],
+    answer: ["אֲנִי","גָּר","בִּירוּשָׁלַיִם","!"],
+    translation: "I live in Jerusalem!",
+    context: "Answer about where you live",
+    contextHe: "עוֹנִים אֵיפֹה אַתָּה גָּר"
+  },
+  {
+    words: ["בְּאֵיזֶה","שְׁכוּנָה","אַתָּה","גָּר","?"],
+    answer: ["בְּאֵיזֶה","שְׁכוּנָה","אַתָּה","גָּר","?"],
+    translation: "In which neighbourhood do you live?",
+    context: "Ask about the neighbourhood",
+    contextHe: "שׁוֹאֲלִים עַל הַשְּׁכוּנָה"
+  },
+  {
+    words: ["שְׁכוּנַת","רָמוֹת","!"],
+    answer: ["שְׁכוּנַת","רָמוֹת","!"],
+    translation: "The Ramot neighbourhood!",
+    context: "Answer — name the neighbourhood",
+    contextHe: "עוֹנִים — שֵׁם הַשְּׁכוּנָה"
+  },
+  {
+    words: ["מָה","מִסְפַּר","הַבַּיִת","?"],
+    answer: ["מָה","מִסְפַּר","הַבַּיִת","?"],
+    translation: "What is the house number?",
+    context: "Ask for the house number",
+    contextHe: "שׁוֹאֲלִים מַה מִסְפַּר הַבַּיִת"
+  },
+  {
+    words: ["בַּיִת","חָמֵשׁ","!"],
+    answer: ["בַּיִת","חָמֵשׁ","!"],
+    translation: "House number five!",
+    context: "Answer the house number",
+    contextHe: "עוֹנִים עַל מִסְפַּר הַבַּיִת"
+  },
+  {
+    words: ["סְלִיחָה","!","אֵיפֹה","הָאוֹטוֹבּוּס","עַכְשָׁו","?"],
+    answer: ["סְלִיחָה","!","אֵיפֹה","הָאוֹטוֹבּוּס","עַכְשָׁו","?"],
+    translation: "Excuse me! Where is the bus now?",
+    context: "Ask a stranger about the bus",
+    contextHe: "שׁוֹאֲלִים זָר עַל הָאוֹטוֹבּוּס"
+  },
+  {
+    words: ["הָאוֹטוֹבּוּס","עַכְשָׁו","בִּשְׁכוּנַת","רָמוֹת","!"],
+    answer: ["הָאוֹטוֹבּוּס","עַכְשָׁו","בִּשְׁכוּנַת","רָמוֹת","!"],
+    translation: "The bus is now in the Ramot neighbourhood!",
+    context: "Tell someone where the bus is",
+    contextHe: "אוֹמְרִים אֵיפֹה הָאוֹטוֹבּוּס"
+  },
+  {
+    words: ["אֲנִי","גָּר","בְּתֵל","אָבִיב","בִּרְחוֹב","בְּיָאלִיק","!"],
+    answer: ["אֲנִי","גָּר","בְּתֵל","אָבִיב","בִּרְחוֹב","בְּיָאלִיק","!"],
+    translation: "I live in Tel Aviv, on Bialik Street!",
+    context: "Give your full address",
+    contextHe: "אוֹמְרִים אֶת הַכְּתוֹבֶת הַמְּלֵאָה"
+  }
+];
+
+const COLORS = ['tc0','tc1','tc2','tc3','tc4','tc5'];
+let score=0, solvedCount=0, totalTries=0;
+let dragSrc=null, ghostEl=null;
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+function startGame(){
+  score=0;solvedCount=0;totalTries=0;
+  updateScore();
+  buildAllSentences();
+  show('game-screen');
+}
+
+function buildAllSentences(){
+  const body=document.getElementById('game-body');
+  body.innerHTML='';
+  SENTENCES.forEach((s,i)=>body.appendChild(buildCard(s,i)));
+  updateProgress();
+}
+
+function buildCard(s,idx){
+  const card=document.createElement('div');
+  card.className='s-card';
+  card.id='card-'+idx;
+  card.dataset.idx=idx;
+  card.dataset.solved='0';
+  card.dataset.tries='0';
+
+  const shuffled=shuffle(s.words);
+
+  card.innerHTML=`
+    <div class="s-header">
+      <span class="s-num">מִשְׁפָּט ${idx+1}</span>
+      <span class="s-num-en">Sentence ${idx+1}</span>
+    </div>
+    <div class="s-context">
+      <strong>${s.contextHe}</strong> — <span dir="ltr">${s.context}</span>
+    </div>
+    <div class="drop-zone" id="drop-${idx}" data-idx="${idx}">
+      <span class="drop-zone-label">← גְּרֹר לְכָאן · Drag here →</span>
+    </div>
+    <div class="word-bank" id="bank-${idx}" data-idx="${idx}">
+      <div class="word-bank-label">מִלּוֹן · Word bank</div>
+    </div>
+    <div class="s-feedback" id="fb-${idx}"></div>
+    <button class="s-check-btn" id="btn-${idx}" onclick="checkSentence(${idx})">
+      בְּדֹק ✓ &nbsp;·&nbsp; Check ✓
+    </button>
+  `;
+
+  const bank=card.querySelector(`#bank-${idx}`);
+  shuffled.forEach((w,wi)=>{
+    const t=makeToken(w,wi,idx,'bank');
+    bank.appendChild(t);
+  });
+
+  setupDropZone(card.querySelector(`#drop-${idx}`));
+  setupDropZone(card.querySelector(`#bank-${idx}`));
+
+  return card;
+}
+
+function makeToken(word,wi,sentIdx,loc){
+  const t=document.createElement('div');
+  t.className='token '+COLORS[wi%COLORS.length];
+  t.textContent=word;
+  t.dataset.word=word;
+  t.dataset.wi=wi;
+  t.dataset.sent=sentIdx;
+  t.dataset.loc=loc;
+  t.draggable=true;
+  t.addEventListener('dragstart',onDragStart);
+  t.addEventListener('dragend',onDragEnd);
+  t.addEventListener('touchstart',onTouchStart,{passive:false});
+  t.addEventListener('touchmove',onTouchMove,{passive:false});
+  t.addEventListener('touchend',onTouchEnd);
+  return t;
+}
+
+/* ── DRAG DESKTOP ── */
+function onDragStart(e){
+  dragSrc=this;
+  this.classList.add('dragging');
+  e.dataTransfer.effectAllowed='move';
+  e.dataTransfer.setData('text/plain',this.dataset.sent+'|'+this.dataset.word);
+}
+function onDragEnd(){this.classList.remove('dragging');document.querySelectorAll('.drop-zone,.word-bank').forEach(z=>z.classList.remove('drag-over'))}
+
+function setupDropZone(zone){
+  zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over')});
+  zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
+  zone.addEventListener('drop',e=>{
+    e.preventDefault();zone.classList.remove('drag-over');
+    if(dragSrc&&dragSrc!==zone){
+      zone.appendChild(dragSrc);
+      dragSrc.dataset.loc=zone.id.startsWith('drop')?'drop':'bank';
+      showCheckBtn(parseInt(dragSrc.dataset.sent));
+      removePlaceholder(zone);
+    }
+  });
+}
+
+function removePlaceholder(zone){
+  const ph=zone.querySelector('.drop-zone-label,.word-bank-label');
+  if(ph&&zone.querySelectorAll('.token').length>0){ph.style.display='none'}}
+
+/* ── TOUCH ── */
+let touchToken=null,touchOffX=0,touchOffY=0;
+function onTouchStart(e){
+  e.preventDefault();
+  touchToken=this;
+  const r=this.getBoundingClientRect();
+  const t=e.touches[0];
+  touchOffX=t.clientX-r.left;touchOffY=t.clientY-r.top;
+  ghostEl=this.cloneNode(true);
+  ghostEl.className=this.className+' drag-ghost';
+  ghostEl.style.width=r.width+'px';
+  document.body.appendChild(ghostEl);
+  moveGhost(t.clientX,t.clientY);
+  this.style.opacity='.3';
+}
+function onTouchMove(e){
+  e.preventDefault();
+  if(!touchToken)return;
+  const t=e.touches[0];
+  moveGhost(t.clientX,t.clientY);
+}
+function onTouchEnd(e){
+  if(!touchToken)return;
+  if(ghostEl){ghostEl.remove();ghostEl=null}
+  touchToken.style.opacity='1';
+  const t=e.changedTouches[0];
+  const el=document.elementFromPoint(t.clientX,t.clientY);
+  const zone=el?el.closest('.drop-zone,.word-bank'):null;
+  if(zone&&zone!==touchToken.parentElement){
+    zone.appendChild(touchToken);
+    touchToken.dataset.loc=zone.id.startsWith('drop')?'drop':'bank';
+    showCheckBtn(parseInt(touchToken.dataset.sent));
+    removePlaceholder(zone);
+  }
+  touchToken=null;
+}
+function moveGhost(x,y){if(ghostEl){ghostEl.style.left=(x-touchOffX)+'px';ghostEl.style.top=(y-touchOffY)+'px'}}
+
+function showCheckBtn(idx){
+  const drop=document.querySelector(`#drop-${idx}`);
+  const tokens=drop.querySelectorAll('.token');
+  const btn=document.getElementById('btn-'+idx);
+  if(tokens.length>0)btn.classList.add('show');
+}
+
+function checkSentence(idx){
+  const card=document.getElementById('card-'+idx);
+  if(card.dataset.solved==='1')return;
+  const s=SENTENCES[idx];
+  const drop=document.getElementById('drop-'+idx);
+  const placed=[...drop.querySelectorAll('.token')].map(t=>t.dataset.word);
+  const correct=JSON.stringify(placed)===JSON.stringify(s.answer);
+  const fb=document.getElementById('fb-'+idx);
+  const btn=document.getElementById('btn-'+idx);
+  const tries=parseInt(card.dataset.tries)+1;
+  card.dataset.tries=tries;totalTries++;
+
+  if(correct){
+    card.dataset.solved='1';
+    card.classList.add('done-ok');
+    fb.className='s-feedback show fb-ok-bg';
+    fb.innerHTML=`<div class="fb-he">✅ נָכוֹן מְאוֹד! מֻשְׁלָם!</div><div class="fb-en">Correct! Well done!</div><div class="fb-en" style="margin-top:4px;color:#374151;direction:ltr"><em>"${s.translation}"</em></div>`;
+    const pts=tries===1?3:tries===2?2:1;
+    score+=pts;solvedCount++;
+    updateScore();
+    drop.querySelectorAll('.token').forEach(t=>{t.draggable=false;t.style.cursor='default'});
+    btn.classList.remove('show');
+    updateProgress();
+    if(solvedCount===SENTENCES.length)setTimeout(showResult,700);
+  } else {
+    card.classList.add('done-err');
+    fb.className='s-feedback show fb-err-bg';
+    fb.innerHTML=`<div class="fb-he">❌ לֹא נָכוֹן — נַסֵּה שׁוּב!</div><div class="fb-en">Not correct — try again!</div>`;
+    btn.textContent='נַסֶּה שׁוּב 🔁 · Try again 🔁';
+    btn.classList.add('retry-mode');
+    setTimeout(()=>{card.classList.remove('done-err')},600);
+  }
+}
+
+function updateScore(){document.getElementById('score-display').textContent='⭐ '+score}
+
+function updateProgress(){
+  const pct=Math.round((solvedCount/SENTENCES.length)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-he').textContent='הֻשְׁלַם: '+solvedCount+' מִתּוֹךְ '+SENTENCES.length;
+  document.getElementById('prog-en').textContent='Done: '+solvedCount+' of '+SENTENCES.length;
+}
+
+function showResult(){
+  const pct=Math.round((score/(SENTENCES.length*3))*100);
+  document.getElementById('r-score').textContent=score;
+  document.getElementById('r-ok').textContent=solvedCount;
+  document.getElementById('r-tries').textContent=totalTries;
+  let icon,he,en;
+  if(pct>=90){icon='🏆';he='מֻשְׁלָם לְגַמְרֵי!';en='Absolutely perfect!'}
+  else if(pct>=70){icon='🎉';he='כָּל הַכָּבוֹד!';en="Great job! You're doing brilliantly."}
+  else if(pct>=50){icon='💪';he='יָפֶה מְאוֹד!';en='Good effort! Keep going!'}
+  else{icon='📚';he='נַסֵּה שׁוּב!';en='Review and try again — you can do it!'}
+  document.getElementById('r-icon').textContent=icon;
+  document.getElementById('r-he').textContent=he;
+  document.getElementById('r-en').textContent=en;
+  show('result-screen');
+  if(pct>=60)launchConfetti();
+}
+
+function launchConfetti(){
+  const colors=['#6C47C9','#E8529A','#1ABFA0','#F5C842','#4A5FD5','#F5A623'];
+  const wrap=document.getElementById('confetti-wrap');wrap.innerHTML='';
+  for(let i=0;i<100;i++){
+    const p=document.createElement('div');p.className='cp';
+    const s=(Math.random()*9+5)+'px';
+    p.style.cssText=`left:${Math.random()*100}%;width:${s};height:${s};background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*2.5+2}s;animation-delay:${Math.random()*1.2}s`;
+    wrap.appendChild(p);setTimeout(()=>p.remove(),5000);
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lingoStudio — שִׁעוּר 2: קְרָא וְדַבֵּר</title>
+<style>
+:root{
+  --g1:#4A5FD5;--g2:#7B4FA8;--g3:#C56B9E;
+  --acc:#E8A020;--acc2:#F5C842;
+  --bg:#F0F4F8;--card:#fff;
+  --ink:#1A1A2E;--muted:#6B7280;
+  --ok:#22c55e;--err:#ef4444;
+  --grad:linear-gradient(135deg,var(--g1),var(--g2),var(--g3));
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;min-height:100vh}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* ── BRAND BAR ── */
+.brand-bar{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);padding:10px 20px;display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:1px solid rgba(255,255,255,.2)}
+.brand-bar a{text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand-owl{font-size:22px}
+.brand-name{font-size:17px;font-weight:900;color:#fff;letter-spacing:-.3px}
+.brand-name span{opacity:.85;font-weight:400}
+
+/* ── START ── */
+#start-screen{align-items:center;justify-content:flex-start;background:var(--grad);text-align:center}
+.start-card{background:#fff;border-radius:28px;padding:40px 36px;max-width:420px;width:calc(100% - 40px);margin:24px auto 40px}
+.start-lesson{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--g2);margin-bottom:10px}
+.start-title-he{font-size:26px;font-weight:900;color:var(--ink);margin-bottom:4px}
+.start-title-en{font-size:13px;color:var(--muted);margin-bottom:6px;font-style:italic}
+.start-divider{height:1px;background:rgba(74,95,213,.1);margin:16px 0}
+.start-inst-he{font-size:15px;color:var(--ink);margin-bottom:4px;line-height:1.6;font-weight:600}
+.start-inst-en{font-size:13px;color:var(--muted);margin-bottom:20px;font-style:italic;direction:ltr;text-align:center}
+.start-stats{display:flex;gap:0;border:1.5px solid rgba(74,95,213,.15);border-radius:16px;overflow:hidden;margin-bottom:28px}
+.sstat{flex:1;padding:14px 8px;text-align:center;border-right:1px solid rgba(74,95,213,.1)}
+.sstat:last-child{border-right:none}
+.sstat-n{font-size:22px;font-weight:900;color:var(--g1)}
+.sstat-l-he{font-size:11px;color:var(--ink);margin-top:1px;font-weight:600}
+.sstat-l-en{font-size:10px;color:var(--muted);font-style:italic}
+.btn-start{width:100%;padding:15px;background:var(--grad);color:#fff;border:none;border-radius:50px;font-size:17px;font-weight:800;cursor:pointer;transition:all .2s;line-height:1.5}
+.btn-start:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-start-en{display:block;font-size:12px;font-weight:400;opacity:.85}
+
+/* ── QUIZ ── */
+#quiz-screen{background:var(--bg)}
+.topbar{background:#fff;border-bottom:1px solid rgba(74,95,213,.1);padding:10px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.topbar-brand{font-size:13px;font-weight:800;color:var(--g2);white-space:nowrap}
+.progress-track{flex:1;height:7px;background:#e2e8f0;border-radius:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--grad);border-radius:8px;transition:width .4s ease}
+.q-counter{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.hearts{display:flex;gap:2px;font-size:18px}
+.heart.lost{opacity:.2;filter:grayscale(1)}
+.quiz-body{max-width:560px;margin:0 auto;padding:20px 16px 80px}
+.q-card{background:#fff;border-radius:22px;padding:24px 20px;box-shadow:0 4px 24px rgba(74,95,213,.1);border:2px solid transparent;margin-bottom:14px;transition:border-color .25s}
+.q-card.correct{border-color:var(--ok);background:#f0fdf4}
+.q-card.wrong{border-color:var(--err);background:#fff5f5}
+.q-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.q-num-he{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--g2);text-transform:uppercase}
+.q-num-en{font-size:10px;color:var(--muted);font-style:italic;direction:ltr}
+.q-text{font-size:clamp(20px,5vw,26px);font-weight:900;color:var(--ink);line-height:1.4;margin-bottom:5px;text-align:center;direction:rtl}
+.q-text-en{font-size:13px;color:var(--muted);text-align:center;margin-bottom:18px;font-style:italic;direction:ltr}
+.options{display:flex;flex-direction:column;gap:9px}
+
+/* Option — Hebrew only, no translation visible by default */
+.opt{padding:13px 16px;border-radius:13px;border:2px solid rgba(74,95,213,.15);background:#fff;
+  font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;transition:all .15s;
+  text-align:right;direction:rtl;width:100%;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--g1);background:rgba(74,95,213,.04)}
+.opt:disabled{cursor:default}
+.opt.correct{border-color:var(--ok)!important;background:#f0fdf4!important;color:#166534}
+.opt.wrong{border-color:var(--err)!important;background:#fff5f5!important;color:#991b1b}
+/* Revealed correct answer after a mistake — shows translation too */
+.opt.reveal{border-color:var(--ok);background:#dcfce7;color:#166534}
+.opt-reveal-en{display:none;font-size:12px;font-weight:500;color:#166534;margin-top:4px;
+  font-style:italic;direction:ltr;text-align:left}
+.opt.reveal .opt-reveal-en{display:block}
+
+/* Feedback box */
+.feedback{border-radius:13px;padding:14px 16px;margin-bottom:12px;display:none}
+.feedback.show{display:block}
+.fb-ok{background:#f0fdf4;border:1.5px solid var(--ok)}
+.fb-err{background:#fff5f5;border:1.5px solid var(--err)}
+.fb-title{font-size:16px;font-weight:800;margin-bottom:4px}
+.fb-title-en{font-size:11px;color:#6b7280;font-style:italic;direction:ltr;margin-bottom:10px}
+/* Correct answer block inside feedback */
+.fb-correct-block{background:#fff;border-radius:9px;padding:10px 13px;margin-bottom:8px;border:1px solid rgba(34,197,94,.3)}
+.fb-correct-label{font-size:10px;font-weight:700;letter-spacing:1px;color:#16a34a;text-transform:uppercase;margin-bottom:3px;direction:ltr;text-align:left}
+.fb-correct-he{font-size:15px;font-weight:800;color:#166534;direction:rtl;margin-bottom:2px}
+.fb-correct-en{font-size:12px;color:#15803d;font-style:italic;direction:ltr}
+/* Explanation block */
+.fb-explain{background:#fff;border-radius:9px;padding:10px 13px;border:1px solid rgba(239,68,68,.25)}
+.fb-explain-label{font-size:10px;font-weight:700;letter-spacing:1px;color:#dc2626;text-transform:uppercase;margin-bottom:3px;direction:ltr;text-align:left}
+.fb-explain-he{font-size:13px;font-weight:700;color:#991b1b;direction:rtl;line-height:1.5;margin-bottom:2px}
+.fb-explain-en{font-size:11px;color:#b91c1c;font-style:italic;direction:ltr;line-height:1.5}
+
+.next-btn{width:100%;padding:13px;background:var(--grad);color:#fff;border:none;border-radius:13px;font-size:15px;font-weight:700;cursor:pointer;display:none;transition:all .15s;line-height:1.5}
+.next-btn.show{display:block}
+.next-btn:hover{filter:brightness(1.08)}
+.next-btn-en{display:block;font-size:11px;font-weight:400;opacity:.85}
+
+/* ── RESULT ── */
+#result-screen{align-items:center;justify-content:flex-start;background:var(--grad)}
+.result-card{background:#fff;border-radius:28px;padding:40px 36px;max-width:420px;width:calc(100% - 40px);margin:24px auto 40px;text-align:center}
+.result-icon{font-size:64px;margin-bottom:12px}
+.result-title-he{font-size:24px;font-weight:900;margin-bottom:2px;color:var(--ink)}
+.result-title-en{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:20px}
+.result-stats{display:flex;gap:8px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+.rstat{background:var(--bg);border:1.5px solid rgba(74,95,213,.1);border-radius:13px;padding:12px 18px;text-align:center;min-width:80px}
+.rstat-n{font-size:26px;font-weight:900;color:var(--g1)}
+.rstat-l-he{font-size:11px;color:var(--ink);margin-top:2px;font-weight:600}
+.rstat-l-en{font-size:10px;color:var(--muted);font-style:italic}
+.btn-retry{width:100%;padding:15px;background:var(--grad);color:#fff;border:none;border-radius:50px;font-size:16px;font-weight:800;cursor:pointer;transition:all .2s;line-height:1.5}
+.btn-retry:hover{filter:brightness(1.08)}
+.btn-retry-en{display:block;font-size:11px;font-weight:400;opacity:.85;margin-top:2px}
+.confetti-wrap{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
+.cp{position:fixed;top:-14px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@media(max-width:480px){
+  .start-card,.result-card{padding:28px 18px}
+  .quiz-body{padding:14px 10px 80px}
+  .q-text{font-size:19px}
+}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div class="screen active" id="start-screen">
+  <div class="brand-bar">
+    <a href="https://lingostudio.ch" target="_blank">
+      <span class="brand-owl">🦉</span>
+      <div class="brand-name">lingo<span>Studio</span></div>
+    </a>
+  </div>
+  <div class="start-card">
+    <div class="start-lesson">שִׁעוּר 2 · Lesson 2</div>
+    <div class="start-title-he">קְרָא וְדַבֵּר</div>
+    <div class="start-title-en">Read and Speak</div>
+    <div class="start-divider"></div>
+    <div class="start-inst-he">קְרָא אֶת הַשְּׁאֵלָה וּבְחַר אֶת הַתְּשׁוּבָה הַנְּכוֹנָה</div>
+    <div class="start-inst-en">Read the question and choose the correct answer</div>
+    <div class="start-stats">
+      <div class="sstat">
+        <div class="sstat-n">11</div>
+        <div class="sstat-l-he">שְׁאֵלוֹת</div>
+        <div class="sstat-l-en">questions</div>
+      </div>
+      <div class="sstat">
+        <div class="sstat-n">3</div>
+        <div class="sstat-l-he">לְבָבוֹת</div>
+        <div class="sstat-l-en">hearts / lives</div>
+      </div>
+      <div class="sstat">
+        <div class="sstat-n">א2</div>
+        <div class="sstat-l-he">רָמָה</div>
+        <div class="sstat-l-en">level A2</div>
+      </div>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">
+      ▶ הַתְחֵל מִשְׂחָק
+      <span class="btn-start-en">Start the game</span>
+    </button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="quiz-screen">
+  <div class="topbar">
+    <div class="topbar-brand">🦉 lingoStudio</div>
+    <div class="progress-track"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+    <div class="hearts" id="hearts">
+      <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
+    </div>
+    <div class="q-counter" id="q-counter">1 / 11</div>
+  </div>
+  <div class="quiz-body">
+    <div class="q-card" id="q-card">
+      <div class="q-label">
+        <span class="q-num-he" id="q-num-he">שְׁאֵלָה 1</span>
+        <span class="q-num-en" id="q-num-en">Question 1</span>
+      </div>
+      <div class="q-text" id="q-text"></div>
+      <div class="q-text-en" id="q-text-en"></div>
+      <div class="options" id="options"></div>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+      <span id="next-he">הַבָּא ←</span>
+      <span class="next-btn-en" id="next-en">Next question</span>
+    </button>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="result-screen">
+  <div class="brand-bar">
+    <a href="https://lingostudio.ch" target="_blank">
+      <span class="brand-owl">🦉</span>
+      <div class="brand-name">lingo<span>Studio</span></div>
+    </a>
+  </div>
+  <div class="result-card">
+    <div class="result-icon" id="result-icon">🎉</div>
+    <div class="result-title-he" id="result-title-he">כָּל הַכָּבוֹד!</div>
+    <div class="result-title-en" id="result-title-en">Well done!</div>
+    <div class="result-stats">
+      <div class="rstat">
+        <div class="rstat-n" id="r-correct">0</div>
+        <div class="rstat-l-he">נָכוֹן</div>
+        <div class="rstat-l-en">correct</div>
+      </div>
+      <div class="rstat">
+        <div class="rstat-n" id="r-wrong">0</div>
+        <div class="rstat-l-he">טְעוּיוֹת</div>
+        <div class="rstat-l-en">mistakes</div>
+      </div>
+      <div class="rstat">
+        <div class="rstat-n" id="r-pct">0%</div>
+        <div class="rstat-l-he">צִיּוּן</div>
+        <div class="rstat-l-en">score</div>
+      </div>
+    </div>
+    <button class="btn-retry" onclick="retryQuiz()">
+      🔁 שְׂחַק שׁוּב
+      <span class="btn-retry-en">Play again</span>
+    </button>
+  </div>
+</div>
+
+<div class="confetti-wrap" id="confetti"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────
+// Each question has:
+//   q / qe   — question in Hebrew / English
+//   opts     — answer choices: he (Hebrew only shown to student), en (English, hidden until feedback)
+//   ans      — index of correct answer
+//   explain  — object with:
+//       wrongPrefix (he/en): shown next to what the student chose (why it's wrong)
+//       grammar   (he/en): grammar/semantic explanation shown in feedback
+// ─────────────────────────────────────────────────────────────────────
+const QS=[
+  {
+    q:"אֵיפֹה הוּא עַכְשָׁיו?", qe:"Where is he right now?",
+    opts:[
+      {he:"הוּא בָּעִיר. הוּא עַכְשָׁיו לֹא פֹּה.", en:"He is in the city. He is not here right now."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה! הָרְחוֹב הָרִאשׁוֹן.", en:"Here! The first street."}
+    ],
+    ans:0,
+    explain:{
+      grammar:{
+        he:"הַשְּׁאֵלָה היא אֵיפֹה (where) + עַכְשָׁיו (now) → צָרִיךְ לְהָשִׁיב עַל מָקוֹם בְּהוֹוֶה.",
+        en:"The question asks 'where is he NOW' — you need a location answer in the present, not a house number or an identity answer."
+      }
+    }
+  },
+  {
+    q:"אֵיפֹה רְחוֹב הֵרְצְל?", qe:"Where is Herzl Street?",
+    opts:[
+      {he:"הוּא עַכְשָׁיו לֹא פֹּה.", en:"He is not here right now."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה! הָרְחוֹב הָרִאשׁוֹן.", en:"Here! The first street."}
+    ],
+    ans:4,
+    explain:{
+      grammar:{
+        he:"רְחוֹב הֵרְצְל הוּא הָרְחוֹב הָרִאשׁוֹן (the first street). תְּשׁוּבָה לִשְׁאֵלַת 'אֵיפֹה?' חַיֶּיבֶת לְהַצְבִּיעַ עַל מָקוֹם.",
+        en:"Herzl Street is 'the first street' (הָרְחוֹב הָרִאשׁוֹן). An answer to 'where?' (אֵיפֹה) must point to a location, not describe a person."
+      }
+    }
+  },
+  {
+    q:"אֵיפֹה רְחוֹב בְּיָאלִיק?", qe:"Where is Bialik Street?",
+    opts:[
+      {he:"הוּא עַכְשָׁיו לֹא פֹּה.", en:"He is not here right now."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"שָׁם! הָרְחוֹב הַשֵּׁנִי.", en:"There! The second street."}
+    ],
+    ans:4,
+    explain:{
+      grammar:{
+        he:"רְחוֹב בְּיָאלִיק הוּא הָרְחוֹב הַשֵּׁנִי (the second street). 'שָׁם' = there — מִשְׁמָשׁ לְמָקוֹם שֶׁאֵינוֹ כָּאן.",
+        en:"Bialik Street is 'the second street' (הָרְחוֹב הַשֵּׁנִי). 'שָׁם' = there — used for a place that is not right here."
+      }
+    }
+  },
+  {
+    q:"אֵיפֹה דָּוִד?", qe:"Where is David?",
+    opts:[
+      {he:"הוּא עַכְשָׁיו לֹא פֹּה.", en:"He is not here right now."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה! הָרְחוֹב הָרִאשׁוֹן.", en:"Here! The first street."}
+    ],
+    ans:0,
+    explain:{
+      grammar:{
+        he:"הַשְּׁאֵלָה 'אֵיפֹה דָּוִד?' מְצַפָּה לִתְשׁוּבַת מָקוֹם. דָּוִד עַכְשָׁיו לֹא פֹּה — הוּא בָּרְחוֹב / בָּעִיר.",
+        en:"'Where is David?' expects a location. David is not here right now — he is on the street / in the city. A house number or 'yes/no' doesn't answer 'where'."
+      }
+    }
+  },
+  {
+    q:"אֵיפֹה דָּוִד עַכְשָׁיו?", qe:"Where is David right now?",
+    opts:[
+      {he:"פֹּה! הָרְחוֹב הָרִאשׁוֹן.", en:"Here! The first street."},
+      {he:"בַּבַּיִת. בַּיִת מִסְפַּר שְׁתַּיִם.", en:"At home. House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."}
+    ],
+    ans:1,
+    explain:{
+      grammar:{
+        he:"דָּוִד גָּר בְּבַיִת מִסְפַּר שְׁתַּיִם. 'בַּבַּיִת' = at home. לֹא 'פֹּה' כִּי אֵין הַכַּוָּנָה לָרְחוֹב אֶלָּא לַבַּיִת עַצְמוֹ.",
+        en:"David lives at house number 2. 'בַּבַּיִת' = at home. The street option is wrong because the question asks about David specifically, and he is at his house."
+      }
+    }
+  },
+  {
+    q:"אֵיפֹה אוֹטוֹבּוּס מִסְפַּר שָׁלוֹשׁ?", qe:"Where is bus number three?",
+    opts:[
+      {he:"שָׁם, בָּרְחוֹב הַשֵּׁנִי.", en:"There, on the second street."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה!", en:"Here!"}
+    ],
+    ans:0,
+    explain:{
+      grammar:{
+        he:"אוֹטוֹבּוּס מִסְפַּר שָׁלוֹשׁ נִמְצָא שָׁם, בָּרְחוֹב הַשֵּׁנִי. 'שָׁם' מַצְבִּיעַ עַל מָקוֹם רָחוֹק מְעַט.",
+        en:"Bus number 3 is there on the second street. 'שָׁם' (there) points to a place that is not right next to you. A house number or 'yes/no' cannot answer 'where is the bus?'."
+      }
+    }
+  },
+  {
+    q:"מַה מִסְפַּר הַבַּיִת?", qe:"What is the house number?",
+    opts:[
+      {he:"שָׁם, בָּרְחוֹב הַשֵּׁנִי.", en:"There, on the second street."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה!", en:"Here!"}
+    ],
+    ans:1,
+    explain:{
+      grammar:{
+        he:"הַשְּׁאֵלָה 'מַה מִסְפַּר?' מְבַקֶּשֶׁת מִסְפָּר — שְׁתַּיִם (2). לֹא מָקוֹם וְלֹא כֵּן/לֹא.",
+        en:"'מַה מִסְפַּר?' asks for a NUMBER. The answer must be a number (שְׁתַּיִם = two). A location or yes/no response does not fit this question."
+      }
+    }
+  },
+  {
+    q:"אֵיפֹה רְחוֹב הֵרְצְל?", qe:"Where is Herzl Street?",
+    opts:[
+      {he:"שָׁם. הָרְחוֹב הָרִאשׁוֹן.", en:"There. The first street."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה!", en:"Here!"}
+    ],
+    ans:0,
+    explain:{
+      grammar:{
+        he:"רְחוֹב הֵרְצְל הוּא הָרְחוֹב הָרִאשׁוֹן. 'שָׁם' מַצְבִּיעַ שֶׁהָרְחוֹב לֹא כָּאן מֵמָּשׁ אֶלָּא קְצָת יוֹתֵר רָחוֹק.",
+        en:"Herzl Street is the first street. 'שָׁם' (there) is used because the street is at a distance from the speaker. 'פֹּה' alone without a description is too vague."
+      }
+    }
+  },
+  {
+    q:"אַתָּה עוֹלֶה חָדָשׁ?", qe:"Are you a new immigrant? (to a male)",
+    opts:[
+      {he:"שָׁם. הָרְחוֹב הָרִאשׁוֹן.", en:"There. The first street."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה!", en:"Here!"}
+    ],
+    ans:3,
+    explain:{
+      grammar:{
+        he:"הַשְּׁאֵלָה מוּפְנֵית לְגָבֶר (אַתָּה). לָכֵן הַתְּשׁוּבָה חַיֶּיבֶת לִהְיוֹת עוֹלֶה חָדָשׁ (זָכָר) — לֹא עוֹלָה חֲדָשָׁה (נְקֵבָה).",
+        en:"The question uses אַתָּה (masculine 'you'), so the answer must use the masculine form: עוֹלֶה חָדָשׁ. The feminine form עוֹלָה חֲדָשָׁה would only be correct when speaking to a woman (אַתְּ)."
+      }
+    }
+  },
+  {
+    q:"אַתְּ עוֹלָה חֲדָשָׁה?", qe:"Are you a new immigrant? (to a female)",
+    opts:[
+      {he:"שָׁם. הָרְחוֹב הָרִאשׁוֹן.", en:"There. The first street."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה!", en:"Here!"}
+    ],
+    ans:2,
+    explain:{
+      grammar:{
+        he:"הַשְּׁאֵלָה מוּפְנֵית לְאִשָּׁה (אַתְּ). לָכֵן הַתְּשׁוּבָה חַיֶּיבֶת לִהְיוֹת עוֹלָה חֲדָשָׁה (נְקֵבָה).",
+        en:"The question uses אַתְּ (feminine 'you'), so the answer must use the feminine form: עוֹלָה חֲדָשָׁה. The masculine form עוֹלֶה חָדָשׁ would only fit a question addressed to a man (אַתָּה)."
+      }
+    }
+  },
+  {
+    q:"אַתְּ עוֹלָה חֲדָשָׁה?", qe:"Are you a new immigrant? (to a female) — variation",
+    opts:[
+      {he:"שָׁם. הָרְחוֹב הָרִאשׁוֹן.", en:"There. The first street."},
+      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
+      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
+      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
+      {he:"פֹּה!", en:"Here!"}
+    ],
+    ans:2,
+    explain:{
+      grammar:{
+        he:"כְּמוֹ בַּשְּׁאֵלָה הַקּוֹדֶמֶת: אַתְּ (נְקֵבָה) → עוֹלָה חֲדָשָׁה. 'לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ' הוּא תְּשׁוּבַת גָּבֶר, לֹא מַתְאִים כָּאן.",
+        en:"Same as before: אַתְּ (feminine) → עוֹלָה חֲדָשָׁה. The negative masculine answer 'לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ' only works for a man; it does not match the feminine question."
+      }
+    }
+  }
+];
+
+let cur=0,hearts=3,correct=0,wrong=0,answered=false;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function startQuiz(){cur=0;hearts=3;correct=0;wrong=0;updateHearts();renderQ();show('quiz-screen');}
+function retryQuiz(){startQuiz();}
+
+function renderQ(){
+  const q=QS[cur], n=cur+1;
+  document.getElementById('q-num-he').textContent='שְׁאֵלָה '+n;
+  document.getElementById('q-num-en').textContent='Question '+n;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-text-en').textContent=q.qe;
+  document.getElementById('q-counter').textContent=n+' / '+QS.length;
+  document.getElementById('progress').style.width=((cur/QS.length)*100)+'%';
+  document.getElementById('q-card').className='q-card';
+
+  const opts=document.getElementById('options');
+  opts.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    // Show Hebrew only — no English translation visible
+    b.innerHTML=o.he;
+    b.onclick=()=>pick(i,b);
+    opts.appendChild(b);
+  });
+
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').innerHTML='';
+  document.getElementById('next-btn').className='next-btn';
+  answered=false;
+}
+
+function pick(i,btn){
+  if(answered) return;
+  answered=true;
+  const q=QS[cur];
+  document.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+  const fb=document.getElementById('feedback');
+
+  if(i===q.ans){
+    // ── CORRECT ──
+    btn.classList.add('correct');
+    document.getElementById('q-card').classList.add('correct');
+    fb.className='feedback fb-ok show';
+    fb.innerHTML=`
+      <div class="fb-title">✅ נָכוֹן מְאוֹד!</div>
+      <div class="fb-title-en">Correct! Well done.</div>`;
+    correct++;
+  } else {
+    // ── WRONG ──
+    btn.classList.add('wrong');
+
+    // Reveal correct answer with its English translation
+    const revealBtn=document.querySelectorAll('.opt')[q.ans];
+    revealBtn.classList.add('reveal');
+    // Inject the English translation into the revealed button
+    revealBtn.innerHTML=q.opts[q.ans].he+
+      '<span class="opt-reveal-en">'+q.opts[q.ans].en+'</span>';
+
+    document.getElementById('q-card').classList.add('wrong');
+    fb.className='feedback fb-err show';
+    fb.innerHTML=`
+      <div class="fb-title">❌ לֹא נָכוֹן</div>
+      <div class="fb-title-en">Not correct — here is why:</div>
+      <div class="fb-correct-block">
+        <div class="fb-correct-label">✔ הַתְּשׁוּבָה הַנְּכוֹנָה | Correct answer</div>
+        <div class="fb-correct-he">${q.opts[q.ans].he}</div>
+        <div class="fb-correct-en">${q.opts[q.ans].en}</div>
+      </div>
+      <div class="fb-explain">
+        <div class="fb-explain-label">💡 הֶסְבֵּר | Explanation</div>
+        <div class="fb-explain-he">${q.explain.grammar.he}</div>
+        <div class="fb-explain-en">${q.explain.grammar.en}</div>
+      </div>`;
+    hearts--;
+    updateHearts();
+    wrong++;
+  }
+
+  const isLast=cur>=QS.length-1;
+  document.getElementById('next-he').textContent=isLast?'סִיּוּם ✓':'הַבָּא ←';
+  document.getElementById('next-en').textContent=isLast?'Finish':'Next question';
+  document.getElementById('next-btn').className='next-btn show';
+  if(hearts===0&&!isLast) setTimeout(()=>endQuiz(),900);
+}
+
+function nextQuestion(){cur++;if(cur>=QS.length){endQuiz();return;}renderQ();}
+
+function updateHearts(){
+  document.querySelectorAll('.heart').forEach((h,i)=>{
+    h.className='heart'+(i>=hearts?' lost':'');
+  });
+}
+
+function endQuiz(){
+  const pct=Math.round((correct/QS.length)*100);
+  document.getElementById('r-correct').textContent=correct;
+  document.getElementById('r-wrong').textContent=wrong;
+  document.getElementById('r-pct').textContent=pct+'%';
+  let icon,he,en;
+  if(pct>=90){icon='🏆';he='מֻשְׁלָם!';en='Perfect! You have mastered this lesson.'}
+  else if(pct>=70){icon='🎉';he='כָּל הַכָּבוֹד!';en="Well done! A little more practice and you'll be perfect."}
+  else if(pct>=50){icon='💪';he='לֹא רַע!';en="Not bad! Keep practising — you're on the right track."}
+  else{icon='📚';he='נַסֶּה שׁוּב';en='Review the material and try again — you can do it!'}
+  document.getElementById('result-icon').textContent=icon;
+  document.getElementById('result-title-he').textContent=he;
+  document.getElementById('result-title-en').textContent=en;
+  show('result-screen');
+  if(pct>=70) launchConfetti();
+}
+
+function launchConfetti(){
+  const colors=['#4A5FD5','#7B4FA8','#C56B9E','#E8A020','#F5C842','#22c55e'];
+  const wrap=document.getElementById('confetti');wrap.innerHTML='';
+  for(let i=0;i<80;i++){
+    const p=document.createElement('div');p.className='cp';
+    const s=(Math.random()*8+6)+'px';
+    p.style.cssText=`left:${Math.random()*100}%;width:${s};height:${s};background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${Math.random()*2+2}s;animation-delay:${Math.random()*1}s`;
+    wrap.appendChild(p);setTimeout(()=>p.remove(),4000);
+  }
+}
+</script>
+</body>
+</html>

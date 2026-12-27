@@ -1026,7 +1026,7 @@ function renderQ(){
   const q=T.qs[T.idx];
   const opts=shuffle([...q.options]);
   const optsHtml=opts.map(o=>'<button class="opt-btn" data-val="'+o.replace(/"/g,'&quot;')+'">'+o+'</button>').join('');
-  area.innerHTML='<div class="ex-instruction"><div class="inst-row"><div class="inst-he">בחר את התשובה הנכונה</div></div><div class="inst-en">📝 Read carefully — <strong>Final test! 80%+ to earn your certificate.</strong></div></div><div class="q-card" id="t-qcard"><div class="q-en" style="font-size:16px;line-height:1.7;margin-bottom:16px">'+q.en+'</div><div class="opts-1col" id="t-opts">'+optsHtml+'</div></div><div class="feedback-banner" id="t-fb"></div><button class="continue-btn" id="t-cont">המשך · Continue →</button>';
+  area.innerHTML='<div class="ex-instruction"><div class="inst-row"><div class="inst-he">בחר את התשובה הנכונה</div></div><div class="inst-en">📝 Read carefully — <strong>Final test! You need 80%+ to pass.</strong></div></div><div class="q-card" id="t-qcard"><div class="q-en" style="font-size:16px;line-height:1.7;margin-bottom:16px">'+q.en+'</div><div class="opts-1col" id="t-opts">'+optsHtml+'</div></div><div class="feedback-banner" id="t-fb"></div><button class="continue-btn" id="t-cont">המשך · Continue →</button>';
   document.querySelectorAll('#t-opts .opt-btn').forEach(btn=>{ btn.addEventListener('click',()=>checkQ(btn,q)); });
   document.getElementById('t-cont').addEventListener('click',()=>nextQ());
 }
