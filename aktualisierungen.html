@@ -676,12 +676,9 @@ margin: 0 10px;
             'violet': '#8b5cf6'
         };
         
-        // If it's a hex color or rgb, return as-is
-        if (colorName.startsWith('#') || colorName.startsWith('rgb')) {
-            return colorName;
-        }
+        // Only a known name, a hex color or rgb() may reach the style attribute
         
-        return colorMap[colorName] || (/^(#[0-9a-f]{3,8}|[a-z]+)$/i.test(colorName) ? colorName : '');
+        return colorMap[colorName] || (/^(#[0-9a-f]{3,8}|[a-z]+|rgba?\([\d\s.,%]+\))$/.test(colorName) ? colorName : '');
     }
     
     // ============================================
