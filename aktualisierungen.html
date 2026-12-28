@@ -681,7 +681,7 @@ margin: 0 10px;
             return colorName;
         }
         
-        return colorMap[colorName] || colorName;
+        return colorMap[colorName] || (/^(#[0-9a-f]{3,8}|[a-z]+)$/i.test(colorName) ? colorName : '');
     }
     
     // ============================================
@@ -731,8 +731,8 @@ margin: 0 10px;
                 }
                 
                 return `
-                <a href="${escapeHtml(update.url)}" target="_blank" class="update-card" style="${cardStyle}">
-                    <div class="update-icon">${update.icon || '📰'}</div>
+                <a href="${escapeHtml(safeUrl(update.url))}" target="_blank" class="update-card" style="${cardStyle}">
+                    <div class="update-icon">${escapeHtml(update.icon || '📰')}</div>
                     <div class="update-content">
                         <div class="update-date">${escapeHtml(update.date)}</div>
                         <div class="update-title" style="${titleStyle}">${escapeHtml(update.title)}</div>
@@ -747,13 +747,6 @@ margin: 0 10px;
             loadingState.style.display = 'none';
             emptyState.style.display = 'block';
         }
-    }
-    
-    function escapeHtml(text) {
-        if (!text) return '';
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
     }
     
     // Load updates when page loads

@@ -12,6 +12,15 @@
 // === הגדרות ===
 const SHEET_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSSNzQO_iTRWc9Z1JZji_mTowczOTTH5geTdb__JEq_9BTeCHLvWq4MSQUq2alMjElUzw3F4wIDtdhj/pub?output=csv';
 
+// Text from the Google Sheet is never trusted as HTML; links may not run code.
+function cell(v) {
+    return String(v || '').trim().replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function link(v) {
+    const u = cell(v);
+    return /^(https?:|mailto:)/i.test(u) || !/^[^/?#]*:/.test(u) ? u : '';
+}
+
 // === קוד - אין צורך לערוך מתחת לשורה הזו ===
 
 async function loadSidebar() {
@@ -37,9 +46,9 @@ function parseCSV(csv) {
         if (values.length >= 4) {
             data.push({
                 level: parseInt(values[0]) || 1,
-                parent: values[1]?.trim() || '',
-                title: values[2]?.trim() || '',
-                href: values[3]?.trim() || ''
+                parent: cell(values[1]),
+                title: cell(values[2]),
+                href: link(values[3])
             });
         }
     }
