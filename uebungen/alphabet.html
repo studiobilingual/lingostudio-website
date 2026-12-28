@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<title>אוֹתִיּוֹת הָאָלֶ"פּ-בֵּית | Hebrew Alphabet</title>
+<title>אוֹתִיּוֹת הָאָלֶף־בֵּית | Hebrew Alphabet</title>
 <style>
 :root {
   --bg-page:#f0f2f5; --bg-card:#ffffff;
@@ -78,7 +78,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 .group-btn.selected{border-color:var(--primary);background:var(--primary-light);}
 .group-he{font-size:0.95rem;font-weight:800;color:var(--primary);}
 .group-en{font-size:0.75rem;color:var(--text-muted);font-weight:600;}
-.group-letters{font-size:1.1rem;font-family:'Arial',serif;color:#555;margin-top:2px;}
+.group-letters{font-size:0.95rem;font-family:'Arial',serif;color:#555;margin-top:2px;}
 
 .start-btn{display:block;width:100%;background:var(--primary);color:#fff;border:none;border-radius:16px;padding:18px;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.2s;margin-top:8px;}
 .start-btn:hover{background:var(--primary-hover);}
@@ -141,7 +141,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 .nav-btn:disabled{opacity:0.3;cursor:not-allowed;}
 
 /* SCORE SCREEN */
-.score-screen{display:none;height:100dvh;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--bg-page);text-align:center;}
+.score-screen{display:none;position:fixed;inset:0;z-index:200;overflow-y:auto;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:var(--bg-page);text-align:center;}
 .score-screen.show{display:flex;}
 .score-circle{width:130px;height:130px;border-radius:50%;background:#fff;border:6px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;color:var(--primary);margin-bottom:20px;box-shadow:0 4px 20px rgba(26,35,126,0.15);}
 .score-title{font-size:1.5rem;font-weight:900;color:var(--primary);margin-bottom:8px;}
@@ -174,7 +174,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
   <div class="topbar">
     <div class="topbar-logo">אב</div>
     <div>
-      <div class="topbar-title">אוֹתִיּוֹת הָאָלֶ"פּ-בֵּית</div>
+      <div class="topbar-title">אוֹתִיּוֹת הָאָלֶף־בֵּית</div>
       <div class="topbar-sub">Hebrew Alphabet Flashcards · lingoStudio</div>
     </div>
   </div>
@@ -183,25 +183,25 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
       <div class="instr-icon">💡</div>
       <div>
         <div class="instr-he">לְחַץ עַל כָּל אוֹת כְּדֵי לִרְאוֹת אֶת שְׁמָהּ בְּאַנְגְלִית. אַחַר כָּךְ בְּחַר קְבוּצָה וְהַתְחֵל לְשַׂחֵק!</div>
-        <div class="instr-en">Click any letter to flip it and see its English name. Then choose a group and start playing!</div>
+        <div class="instr-en" dir="ltr">Click any letter to flip it and see its English name. Then choose a group and start playing!</div>
       </div>
     </div>
-    <div class="section-title">לוּחַ הָאָלֶ"פּ-בֵּית <span>לְחַץ לְהָפֵיךְ · Click to flip</span></div>
+    <div class="section-title">לוּחַ הָאָלֶף־בֵּית <span>לְחַץ לַהֲפוֹךְ · Click to flip</span></div>
     <div class="alpha-grid" id="alphaGrid"></div>
     <div class="section-title">בְּחַר קְבוּצָה לְמִשְׂחָק <span>Choose a group</span></div>
-    <div class="group-label">בְּחַר קְבוּצַת אוֹתִיּוֹת לְתַרְגּוּל | Choose which letters to practice</div>
+    <div class="group-label">בְּחַר קְבוּצַת אוֹתִיּוֹת לְתִרְגּוּל | Choose which letters to practice</div>
     <div class="group-grid" id="groupGrid"></div>
-    <button class="start-btn" id="startBtn" onclick="startGame()">▶ הַתְחֵל לְשַׂחֵק! | Start Playing!</button>
+    <button class="start-btn" id="startBtn" onclick="startGame()">▶ הַתְחֵל לְשַׂחֵק! | <bdi>Start Playing!</bdi></button>
   </div>
 </div>
 
 <!-- SCREEN 2: GAME -->
 <div id="screen-game" class="screen">
   <div class="game-topbar">
-    <button class="back-to-menu" onclick="goMenu()">◁ חֲזוֹר | Back</button>
-    <div class="progress-text" id="progText">1 / 32</div>
+    <button class="back-to-menu" onclick="goMenu()">▷ חֲזוֹר | Back</button>
+    <div class="progress-text" id="progText" dir="ltr">1 / 32</div>
     <div class="score-text" id="scoreText">✓ 0</div>
-    <button class="shuffle-btn" onclick="shuffleAndRestart()">🔀 עָרְבֵּב</button>
+    <button class="shuffle-btn" onclick="shuffleAndRestart()">🔀 עַרְבֵּב</button>
   </div>
   <div class="game-main">
     <div class="prog-wrap">
@@ -218,25 +218,25 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
         <div class="card-face card-back">
           <div class="card-name-big" id="cardNameEn">ALEF</div>
           <div class="card-name-he" id="cardNameHe">אָלֶף</div>
-          <div class="card-sound" id="cardSound">Sound: silent / A</div>
+          <div class="card-sound" id="cardSound" dir="ltr">Sound: silent / A</div>
           <div class="card-is-final" id="cardFinalBadge" style="display:none">סוֹפִית · Final Form</div>
         </div>
       </div>
     </div>
-    <div class="flip-hint" id="flipHint">👆 לְחַץ לְהָפֵיךְ אֶת הַכַּרְטִיס | Click to flip the card</div>
+    <div class="flip-hint" id="flipHint">👆 לְחַץ לַהֲפוֹךְ אֶת הַכַּרְטִיס | Click to flip the card</div>
     <div class="action-row">
       <button class="act-btn act-wrong" id="btnWrong" onclick="markAnswer(false)" disabled>
         <span class="act-icon">✗</span>
-        <span class="act-label">לֹא יָדַעְתִּי | I missed it</span>
+        <span class="act-label">לֹא יָדַעְתִּי | <bdi>I missed it</bdi></span>
       </button>
       <button class="act-btn act-correct" id="btnCorrect" onclick="markAnswer(true)" disabled>
         <span class="act-icon">✓</span>
-        <span class="act-label">יָדַעְתִּי! | I knew it!</span>
+        <span class="act-label">יָדַעְתִּי! | <bdi>I knew it!</bdi></span>
       </button>
     </div>
     <div class="nav-row">
-      <button class="nav-btn" id="btnPrev" onclick="navigate(-1)" disabled>◁ הַקּוֹדֶם</button>
-      <button class="nav-btn" id="btnNext" onclick="navigate(1)" disabled>הַבָּא ▷</button>
+      <button class="nav-btn" id="btnPrev" onclick="navigate(-1)" disabled>▷ הַקּוֹדֶם</button>
+      <button class="nav-btn" id="btnNext" onclick="navigate(1)" disabled>הַבָּא ◁</button>
     </div>
   </div>
 </div>
@@ -244,7 +244,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 <!-- SCORE SCREEN -->
 <div class="score-screen" id="score-screen">
   <div class="score-circle" id="score-number">0%</div>
-  <div class="score-title" id="score-title">🏆 מְצֻיָּן!</div>
+  <div class="score-title" id="score-title">🏆 מְצוּיָּן!</div>
   <div class="score-sub" id="score-subtitle"></div>
   <div class="score-actions">
     <button class="score-btn primary" onclick="shuffleAndRestart()">🔀 שַׂחֵק שׁוּב עִם עִרְבּוּב | Shuffle & Play Again</button>
@@ -278,7 +278,7 @@ const ALL_LETTERS = [
 
   // ── GROUP 2: כ – ע ──
   { letter:'כּ', nameHe:'כַּף',          nameEn:'KAF',        sound:'K (as in king)',    dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:2 },
-  { letter:'כ',  nameHe:'כַּף (חַ"ף)',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:2 },
+  { letter:'כ',  nameHe:'כַף',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:2 },
   { letter:'ך',  nameHe:'כַּף סוֹפִית',  nameEn:'KHAF SOFIT', sound:'KH — end of word',  dageshTag:'',                isFinal:true,  group:2 },
   { letter:'ל',  nameHe:'לָמֶד',        nameEn:'LAMED',      sound:'L (as in land)',    dageshTag:'',                isFinal:false, group:2 },
   { letter:'מ',  nameHe:'מֵם',          nameEn:'MEM',        sound:'M (as in mother)',  dageshTag:'',                isFinal:false, group:2 },
@@ -290,20 +290,20 @@ const ALL_LETTERS = [
 
   // ── GROUP 3: פ – ת ──
   { letter:'פּ', nameHe:'פֵּא',          nameEn:'PE',         sound:'P (as in pen)',     dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:3 },
-  { letter:'פ',  nameHe:'פֵּא (פֵ)',      nameEn:'FE',         sound:'F (as in fox)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:3 },
+  { letter:'פ',  nameHe:'פֵא',      nameEn:'FE',         sound:'F (as in fox)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:3 },
   { letter:'ף',  nameHe:'פֵּא סוֹפִית',  nameEn:'FE SOFIT',   sound:'F — end of word',   dageshTag:'',                isFinal:true,  group:3 },
   { letter:'צ',  nameHe:'צָדִי',         nameEn:'TZADI',      sound:'TS (as in cats)',   dageshTag:'',                isFinal:false, group:3 },
   { letter:'ץ',  nameHe:'צָדִי סוֹפִית', nameEn:'TZADI SOFIT',sound:'TS — end of word',  dageshTag:'',                isFinal:true,  group:3 },
   { letter:'ק',  nameHe:'קוֹף',         nameEn:'QOF',        sound:'K (as in king)',    dageshTag:'',                isFinal:false, group:3 },
   { letter:'ר',  nameHe:'רֵישׁ',         nameEn:'RESH',       sound:'R (rolled)',        dageshTag:'',                isFinal:false, group:3 },
-  { letter:'שׁ', nameHe:'שִׁין',         nameEn:'SHIN',       sound:'SH (as in she)',    dageshTag:'נְקֻדָּה מִיָּמִין · dot right', isFinal:false, group:3 },
-  { letter:'שׂ', nameHe:'שִׂין (שִׂין)',  nameEn:'SIN',        sound:'S (as in sun)',     dageshTag:'נְקֻדָּה מִשְּׂמֹאל · dot left', isFinal:false, group:3 },
+  { letter:'שׁ', nameHe:'שִׁין',         nameEn:'SHIN',       sound:'SH (as in she)',    dageshTag:'נְקוּדָּה מִיָּמִין · dot right', isFinal:false, group:3 },
+  { letter:'שׂ', nameHe:'שִׂין',  nameEn:'SIN',        sound:'S (as in sun)',     dageshTag:'נְקוּדָּה מִשְּׂמֹאל · dot left', isFinal:false, group:3 },
   { letter:'תּ', nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:3 },
   { letter:'ת',  nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:3 },
 ];
 
 const GROUPS = [
-  { id:1, heLabel:'א עַד י',           enLabel:'Alef to Yod',  letters:'א ב ג ד ה ו', description:'11 letters' },
+  { id:1, heLabel:'א עַד י',           enLabel:'Alef to Yod',  letters:'א ב ג ד ה ו ז ח ט י', description:'11 letters' },
   { id:2, heLabel:'כ עַד ע',           enLabel:'Kaf to Ayin',  letters:'כ ל מ נ ס ע', description:'10 letters' },
   { id:3, heLabel:'פ עַד ת',           enLabel:'Pe to Tav',    letters:'פ צ ק ר ש ת', description:'11 letters' },
   { id:4, heLabel:'כָּל הָאוֹתִיּוֹת', enLabel:'All Letters',  letters:'א … ת',        description:'32 letters' },
@@ -316,6 +316,7 @@ let currentIdx = 0;
 let isFlipped = false;
 let results = [];
 let score = 0;
+let waitTimer = null; // ההמתנה הקצרה אחרי תשובה, לפני הכרטיס הבא
 
 /* ═══════ BUILD ALPHA GRID ═══════ */
 function buildAlphaGrid() {
@@ -357,7 +358,7 @@ function buildGroupGrid() {
       <div class="group-he">${g.heLabel}</div>
       <div class="group-en">${g.enLabel}</div>
       <div class="group-letters">${g.letters}</div>
-      <div style="font-size:0.65rem;color:var(--text-muted);margin-top:2px;">${g.description}</div>`;
+      <div dir="ltr" style="font-size:0.65rem;color:var(--text-muted);margin-top:2px;">${g.description}</div>`;
     btn.addEventListener('click', () => {
       document.querySelectorAll('.group-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
@@ -429,7 +430,13 @@ function buildProgDots() {
   });
 }
 
+function stopWaiting() {
+  clearTimeout(waitTimer);
+  waitTimer = null;
+}
+
 function renderCard() {
+  stopWaiting();
   const card = deck[currentIdx];
   const fc = document.getElementById('flashcard');
   fc.classList.remove('flipped');
@@ -469,6 +476,7 @@ function renderCard() {
 }
 
 function flipCard() {
+  if (waitTimer) return;
   const fc = document.getElementById('flashcard');
   isFlipped = !isFlipped;
   fc.classList.toggle('flipped', isFlipped);
@@ -484,6 +492,7 @@ function flipCard() {
 }
 
 function markAnswer(correct) {
+  if (waitTimer) return; // לחיצה כפולה לא נספרת
   // Adjust score if re-marking
   if (results[currentIdx] === null) {
     if (correct) score++;
@@ -499,11 +508,9 @@ function markAnswer(correct) {
   document.getElementById('scoreText').textContent = `✓ ${score}`;
   document.getElementById('btnNext').disabled = false;
 
-  if (currentIdx < deck.length - 1) {
-    setTimeout(() => navigate(1), 600);
-  } else {
-    setTimeout(checkFinished, 600);
-  }
+  document.getElementById('btnCorrect').disabled = true;
+  document.getElementById('btnWrong').disabled = true;
+  waitTimer = setTimeout(goToNextOpen, 600);
 }
 
 function navigate(dir) {
@@ -525,8 +532,13 @@ function jumpTo(idx) {
   }
 }
 
-function checkFinished() {
-  if (results.every(r => r !== null)) showScore();
+// הכרטיס הבא שעוד לא נענה, גם אם דילגו עליו. אין כזה? מסך הציון
+function goToNextOpen() {
+  stopWaiting();
+  let next = results.indexOf(null, currentIdx + 1);
+  if (next === -1) next = results.indexOf(null);
+  if (next === -1) showScore();
+  else jumpTo(next);
 }
 
 function showScore() {
@@ -534,12 +546,12 @@ function showScore() {
   const pct = Math.round(score / total * 100);
   document.getElementById('score-number').textContent = pct + '%';
   document.getElementById('score-title').textContent =
-    pct >= 90 ? '🏆 מְצֻיָּן! Excellent!' :
-    pct >= 70 ? '🎉 כָּל הַכָּבוֹד! Well done!' :
-    pct >= 50 ? '💪 טוֹב! Good job!' :
-                '📚 הֲמְשֵׁךְ לְהִתְאַמֵּן! Keep practicing!';
+    pct >= 90 ? '🏆 מְצוּיָּן! \u2066Excellent!\u2069' :
+    pct >= 70 ? '🎉 כָּל הַכָּבוֹד! \u2066Well done!\u2069' :
+    pct >= 50 ? '💪 טוֹב! \u2066Good job!\u2069' :
+                '📚 הַמְשֵׁךְ לְהִתְאַמֵּן! \u2066Keep practicing!\u2069';
   document.getElementById('score-subtitle').textContent =
-    `יָדַעְתָּ ${score} אוֹתִיּוֹת מִתּוֹךְ ${total} | You knew ${score} out of ${total} letters`;
+    `יָדַעְתָּ ${score} אוֹתִיּוֹת מִתּוֹךְ ${total} | \u2066You knew ${score} out of ${total} letters\u2069`;
   document.getElementById('score-screen').className = 'score-screen show';
   if (pct >= 60) launchConfetti();
 }
@@ -551,6 +563,7 @@ function showScreen(id) {
 }
 
 function goMenu() {
+  stopWaiting();
   document.getElementById('score-screen').className = 'score-screen';
   document.getElementById('confetti').innerHTML = '';
   showScreen('screen-menu');
