@@ -285,7 +285,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
    dageshTag: shown on FRONT card only — helps distinguish visually
    nameHe:    shown on BACK only
    isFinal:   true = sofit
-   clip:      recording of the letter name, /audio/letters/<clip>.mp3
+   clip:      recording of the letter name, /audio/letters/<clip>.mp3; '' = no recording yet, no Listen button
    ═══════════════════════════════════ */
 const ALL_LETTERS = [
   // ── GROUP 1: א – י ──
@@ -318,13 +318,13 @@ const ALL_LETTERS = [
   { letter:'פ',  nameHe:'פֵא',      nameEn:'FE',         sound:'F (as in fox)',     dageshTag:'no dagesh', isFinal:false, group:3, clip:'fe' },
   { letter:'ף',  nameHe:'פֵּא סוֹפִית',  nameEn:'FE SOFIT',   sound:'F — end of word',   dageshTag:'',                isFinal:true,  group:3, clip:'pe-s' },
   { letter:'צ',  nameHe:'צָדִי',         nameEn:'TZADI',      sound:'TS (as in cats)',   dageshTag:'',                isFinal:false, group:3, clip:'tzadi' },
-  { letter:'ץ',  nameHe:'צָדִי סוֹפִית', nameEn:'TZADI SOFIT',sound:'TS — end of word',  dageshTag:'',                isFinal:true,  group:3, clip:'tzadi-s' },
-  { letter:'ק',  nameHe:'קוֹף',         nameEn:'QOF',        sound:'K (as in king)',    dageshTag:'',                isFinal:false, group:3, clip:'kuf' },
-  { letter:'ר',  nameHe:'רֵישׁ',         nameEn:'RESH',       sound:'R (rolled)',        dageshTag:'',                isFinal:false, group:3, clip:'resh' },
+  { letter:'ץ',  nameHe:'צָדִי סוֹפִית', nameEn:'TZADI SOFIT',sound:'TS — end of word',  dageshTag:'',                isFinal:true,  group:3, clip:'' },
+  { letter:'ק',  nameHe:'קוֹף',         nameEn:'QOF',        sound:'K (as in king)',    dageshTag:'',                isFinal:false, group:3, clip:'' },
+  { letter:'ר',  nameHe:'רֵישׁ',         nameEn:'RESH',       sound:'R (rolled)',        dageshTag:'',                isFinal:false, group:3, clip:'' },
   { letter:'שׁ', nameHe:'שִׁין',         nameEn:'SHIN',       sound:'SH (as in she)',    dageshTag:'dot right', isFinal:false, group:3, clip:'shin' },
   { letter:'שׂ', nameHe:'שִׂין',  nameEn:'SIN',        sound:'S (as in sun)',     dageshTag:'dot left', isFinal:false, group:3, clip:'sin' },
-  { letter:'תּ', nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'with dagesh', isFinal:false, group:3, clip:'tav' },
-  { letter:'ת',  nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'no dagesh', isFinal:false, group:3, clip:'tav' },
+  { letter:'תּ', nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'with dagesh', isFinal:false, group:3, clip:'' },
+  { letter:'ת',  nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'no dagesh', isFinal:false, group:3, clip:'' },
 ];
 
 const GROUPS = [
@@ -375,9 +375,10 @@ let playerClip = '';
 
 // טוען את ההקלטה מראש. נכשלה הטעינה? כפתור ההשמעה לא מוצג והכרטיס עובד כרגיל
 function loadClip(l) {
-  if (playerClip === l.clip && !player.error) { player.pause(); return; }
+  player.pause();
+  showListen(!!l.clip);
+  if (!l.clip || (playerClip === l.clip && !player.error)) return;
   playerClip = l.clip;
-  showListen(true);
   player.src = `/audio/letters/${l.clip}.mp3`;
   player.load();
 }
@@ -385,6 +386,7 @@ function loadClip(l) {
 // נקרא ישירות מתוך הלחיצה: ב-iPhone קול מתחיל רק כך
 function playClip(l) {
   loadClip(l);
+  if (!l.clip) return;
   player.currentTime = 0;
   const p = player.play();
   if (p) p.catch(() => {}); // הדפדפן חסם או שהאות נסגרה: אפשר ללחוץ על Listen
