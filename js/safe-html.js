@@ -6,7 +6,8 @@ function escapeHtml(v) {
 // Links from a sheet: web, mail or a page on this site. Anything else (javascript:, data:) is dropped.
 function safeUrl(v) {
   const u = String(v == null ? '' : v).trim();
-  return /^(https?:|mailto:)/i.test(u) || !/^[^/?#]*:/.test(u) ? u : '';
+  // every & is escaped, so the browser cannot turn &colon; or &#58; back into a colon after this check
+  return /^(https?:|mailto:)/i.test(u) || !/^[^/?#]*:/.test(u) ? u.replace(/&/g, '&amp;') : '';
 }
 // The promo banner may use bold, italics, line breaks and plain links. Everything else is shown as text.
 function safeHtml(v) {

@@ -17,8 +17,9 @@ function cell(v) {
     return String(v || '').trim().replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function link(v) {
-    const u = cell(v);
-    return /^(https?:|mailto:)/i.test(u) || !/^[^/?#]*:/.test(u) ? u : '';
+    // every & is escaped first, so &colon; or &#58; cannot become a colon inside href
+    const u = String(v || '').trim();
+    return /^(https?:|mailto:)/i.test(u) || !/^[^/?#]*:/.test(u) ? cell(u.replace(/&/g, '&amp;')) : '';
 }
 
 // === קוד - אין צורך לערוך מתחת לשורה הזו ===
