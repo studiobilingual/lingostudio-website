@@ -489,12 +489,30 @@ function render() {
     d.addEventListener('click',()=>pick(i,a.ok,a.t,options));
     grid.appendChild(d);
   });
+  if(answered[idx]) showAnswered(options);
+}
+
+// שאלה שכבר נענתה: מציגים את התוצאה, בלי לענות שוב ובלי נקודות נוספות
+function showAnswered(options){
+  const r=results[idx];
+  document.querySelectorAll('.card').forEach((c,ci)=>{
+    c.classList.add('done');
+    if(options[ci].ok)               c.classList.add('correct');
+    else if(options[ci].t===r.chosen) c.classList.add('wrong');
+    else                             c.classList.add('faded');
+  });
 }
 
 function pick(i,ok,t,options) {
+  if(answered[idx]) return;
+  const at=idx;
+  answered[at]=true;
+  results[at]={sent:qs[at].sent, chosen:t, ok};
+  if(ok) pts+=10;
   document.querySelectorAll('.card').forEach(c=>c.classList.add('done'));
   document.querySelectorAll('.card')[i].classList.add('sel');
   setTimeout(()=>{
+    if(idx!==at) return;
     const correctT = options.find(a=>a.ok).t;
     document.querySelectorAll('.card').forEach((c,ci)=>{
       if(options[ci].ok) c.classList.add('correct');
@@ -503,7 +521,6 @@ function pick(i,ok,t,options) {
     });
     const fb = document.getElementById('fb');
     if(ok){
-      pts+=10;
       document.getElementById('pts').textContent=pts;
       showPop('+10');
       fb.textContent='✓  נָכוֹן! +10  Correct! 🎉';
@@ -512,9 +529,7 @@ function pick(i,ok,t,options) {
       fb.textContent='✗  לֹא נָכוֹן. הַתְּשׁוּבָה: '+correctT+'  |  Wrong.';
       fb.className='fb no';
     }
-    results[idx]={sent:qs[idx].sent, chosen:t, ok};
-    answered[idx]=true;
-    setTimeout(advance, 2000);
+    setTimeout(()=>{ if(idx===at) advance(); },2000);
   }, 300);
 }
 

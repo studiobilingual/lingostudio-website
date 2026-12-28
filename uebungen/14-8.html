@@ -328,9 +328,9 @@ const Q = [
   { vp:"עוֹשָׂה + הִיא",               sent:"___ אֲרוּחַת בֹּקֶר טוֹבָה.",                                ans:[{t:"עָשְׂתָה",ok:true},{t:"עָשִׂיתִי",ok:false},{t:"עָשִׂינוּ",ok:false},{t:"עָשִׂיתָ",ok:false}] },
   { vp:"עוֹשֶׂה + אַתָּה",              sent:"מָה ___ אֶתְמוֹל כָּל הַיּוֹם בַּבַּיִת?",                 ans:[{t:"עָשָׂה",ok:false},{t:"עָשְׂתָה",ok:false},{t:"עָשִׂיתָ",ok:true},{t:"עָשִׂינוּ",ok:false}] },
   { vp:"עוֹשִׂים + אֲנַחְנוּ",          sent:"___ הַרְבֵּה דְּבָרִים טוֹבִים הַשָּׁנָה.",                 ans:[{t:"עָשָׂה",ok:false},{t:"עָשִׂיתִי",ok:false},{t:"עָשִׂינוּ",ok:true},{t:"עָשִׂיתָ",ok:false}] },
-  { vp:"הָיָה + הוּא",                  sent:"הוּא ___ שָׂמֵחַ מְאוֹד כְּשֶׁבָּאתָ לָאָרֶץ.",             ans:[{t:"הָיָה",ok:true},{t:"הָיִיתִי",ok:false},{t:"הָיִינוּ",ok:false},{t:"הָיִיתָ",ok:false}] },
-  { vp:"הָיְתָה + הִיא",                sent:"___ עֲיֵפָה אַחֲרֵי הָעֲבוֹדָה.",                           ans:[{t:"הָיָה",ok:false},{t:"הָיְתָה",ok:true},{t:"הָיִיתִי",ok:false},{t:"הָיִינוּ",ok:false}] },
-  { vp:"הָיִינוּ + אֲנַחְנוּ",           sent:"___ בְּגֶרְמַנְיָה לִפְנֵי שֶׁבָּאנוּ לָאָרֶץ.",            ans:[{t:"הָיָה",ok:false},{t:"הָיִיתִי",ok:false},{t:"הָיִינוּ",ok:true},{t:"הָיִיתָ",ok:false}] },
+  { vp:"לִהְיוֹת + הוּא",                  sent:"הוּא ___ שָׂמֵחַ מְאוֹד כְּשֶׁבָּאתָ לָאָרֶץ.",             ans:[{t:"הָיָה",ok:true},{t:"הָיִיתִי",ok:false},{t:"הָיִינוּ",ok:false},{t:"הָיִיתָ",ok:false}] },
+  { vp:"לִהְיוֹת + הִיא",                sent:"___ עֲיֵפָה אַחֲרֵי הָעֲבוֹדָה.",                           ans:[{t:"הָיָה",ok:false},{t:"הָיְתָה",ok:true},{t:"הָיִיתִי",ok:false},{t:"הָיִינוּ",ok:false}] },
+  { vp:"לִהְיוֹת + אֲנַחְנוּ",           sent:"___ בְּגֶרְמַנְיָה לִפְנֵי שֶׁבָּאנוּ לָאָרֶץ.",            ans:[{t:"הָיָה",ok:false},{t:"הָיִיתִי",ok:false},{t:"הָיִינוּ",ok:true},{t:"הָיִיתָ",ok:false}] },
   { vp:"קוֹנֶה + אֲנִי",               sent:"___ לֶחֶם וְיַיִן בַּחֲנוּת הַמַּכֹּלֶת.",                  ans:[{t:"קָנָה",ok:false},{t:"קָנִיתִי",ok:true},{t:"קָנִיתָ",ok:false},{t:"קָנִינוּ",ok:false}] },
   { vp:"קוֹנִים + אַתֶּם",              sent:"___ מָה בְּדִיּוּק בַּשּׁוּק?",                              ans:[{t:"קָנָה",ok:false},{t:"קָנִיתִי",ok:false},{t:"קְנִיתֶם",ok:true},{t:"קָנִינוּ",ok:false}] },
   { vp:"רוֹצֶה + אֲנִי",               sent:"___ לָשֶׁבֶת לְיַד הַחַלּוֹן וְלֹא לְיַד הַדֶּלֶת.",        ans:[{t:"רָצָה",ok:false},{t:"רָצִיתִי",ok:true},{t:"רָצִיתָ",ok:false},{t:"רָצִינוּ",ok:false}] },
@@ -393,12 +393,30 @@ function render(){
     d.addEventListener('click',()=>pick(i,a.ok,a.t));
     grid.appendChild(d);
   });
+  if(answered[idx]) showAnswered(qs[idx].ans);
+}
+
+// שאלה שכבר נענתה: מציגים את התוצאה, בלי לענות שוב ובלי נקודות נוספות
+function showAnswered(options){
+  const r=results[idx];
+  document.querySelectorAll('.card').forEach((c,ci)=>{
+    c.classList.add('done');
+    if(options[ci].ok)               c.classList.add('correct');
+    else if(options[ci].t===r.chosen) c.classList.add('wrong');
+    else                             c.classList.add('faded');
+  });
 }
 
 function pick(i,ok,t){
+  if(answered[idx]) return;
+  const at=idx;
+  answered[at]=true;
+  results[at]={q:qs[at].vp, chosen:t, ok};
+  if(ok) pts+=10;
   document.querySelectorAll('.card').forEach(c=>c.classList.add('done'));
   document.querySelectorAll('.card')[i].classList.add('sel');
   setTimeout(()=>{
+    if(idx!==at) return;
     const correctT=qs[idx].ans.find(a=>a.ok).t;
     document.querySelectorAll('.card').forEach((c,ci)=>{
       if(qs[idx].ans[ci].ok) c.classList.add('correct');
@@ -407,7 +425,6 @@ function pick(i,ok,t){
     });
     const fb=document.getElementById('fb');
     if(ok){
-      pts+=10;
       document.getElementById('pts').textContent=pts;
       showPtsPop('+10');
       fb.textContent='✓  נָכוֹן! +10 נְקֻדּוֹת 🎉  Correct!';
@@ -416,9 +433,7 @@ function pick(i,ok,t){
       fb.textContent='✗  לֹא נָכוֹן.  הַתְּשׁוּבָה: '+correctT+'  |  Wrong.';
       fb.className='fb no';
     }
-    results[idx]={q:qs[idx].vp, chosen:t, ok};
-    answered[idx]=true;
-    setTimeout(advance,2000);
+    setTimeout(()=>{ if(idx===at) advance(); },2000);
   },300);
 }
 
