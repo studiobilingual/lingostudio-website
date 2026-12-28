@@ -946,6 +946,7 @@ margin: 0 10px;
 }
 
 </style>
+<script src="/js/safe-html.js"></script>
 </head>
 <body>
     <!-- PROMO BANNER -->
@@ -1412,18 +1413,18 @@ margin: 0 10px;
             <article class="review-card">
                 <div class="review-header">
                     <div class="reviewer">
-                        <div class="reviewer-avatar">${getInitials(review.name)}</div>
+                        <div class="reviewer-avatar">${escapeHtml(getInitials(String(review.name || '')))}</div>
                         <div class="reviewer-info">
-                            <h4>${review.name} <span class="review-verified"><span class="check">✓</span> Verifiziert</span></h4>
+                            <h4>${escapeHtml(review.name)} <span class="review-verified"><span class="check">✓</span> Verifiziert</span></h4>
                             <div class="reviewer-meta">
-                                <span class="course-tag">${review.course}</span>
+                                <span class="course-tag">${escapeHtml(review.course)}</span>
                             </div>
                         </div>
                     </div>
                     <div class="review-date">${formatDate(review.date)}</div>
                 </div>
                 <div class="review-stars">${generateStars(review.rating)}</div>
-                <p class="review-text">${review.text}</p>
+                <p class="review-text">${escapeHtml(review.text)}</p>
             </article>
         `).join('');
     }
@@ -1610,7 +1611,7 @@ margin: 0 10px;
                 const banner = document.getElementById("promoBanner");
                 const text = document.getElementById("promoText");
                 if (banner && text) {
-                    text.innerHTML = data.promo;
+                    text.innerHTML = safeHtml(data.promo);
                     banner.style.display = "block";
                 }
             }

@@ -475,6 +475,7 @@ margin: 0 10px;
 }
 
 </style>
+<script src="/js/safe-html.js"></script>
 </head>
 <body>
     <!-- PROMO BANNER -->
@@ -619,7 +620,7 @@ margin: 0 10px;
             const data = await response.json();
             if (data.promo && data.promo.trim() !== "") {
                 document.getElementById("promoBanner").style.display = "block";
-                document.getElementById("promoText").innerHTML = data.promo;
+                document.getElementById("promoText").innerHTML = safeHtml(data.promo);
             }
         } catch (error) { console.log("No promo"); }
     }

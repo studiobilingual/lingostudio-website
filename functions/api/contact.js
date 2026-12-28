@@ -5,6 +5,8 @@
 //
 // Optional setting in Cloudflare Pages > Settings > Variables and Secrets:
 //   TURNSTILE_SECRET  = Turnstile secret key. When set, every submission must pass Turnstile.
+//   CONTACT_SCRIPT_URL = address of the Apps Script that receives messages (secret). Overrides SCRIPT_URL below,
+//                        which is visible in the public repo and must be archived once this is set.
 
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNWzMM8f-zPbqpGEPbMSJeSK6twDswz4Fqta3KLmDwx_dKSBa6UgPw_ZfeCGiDp9moxw/exec';
 
@@ -132,7 +134,7 @@ export async function onRequestPost(context) {
   }
 
   try {
-    const r = await fetch(SCRIPT_URL, {
+    const r = await fetch(env.CONTACT_SCRIPT_URL || SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),

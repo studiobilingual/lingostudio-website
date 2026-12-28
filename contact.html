@@ -413,6 +413,7 @@ margin: 0 10px;
         }
     }
 </style>
+<script src="/js/safe-html.js"></script>
 </head>
 <body>
 
@@ -641,7 +642,7 @@ margin: 0 10px;
                 if (data.promo && data.promo.trim() !== "") {
                     const banner = document.getElementById("promoBanner");
                     const text = document.getElementById("promoText");
-                    if (banner && text) { text.innerHTML = data.promo; banner.style.display = "block"; }
+                    if (banner && text) { text.innerHTML = safeHtml(data.promo); banner.style.display = "block"; }
                 }
             } catch (error) { console.log("No promo"); }
         }

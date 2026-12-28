@@ -13,6 +13,16 @@
     const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSSNzQO_iTRWc9Z1JZji_mTowczOTTH5geTdb__JEq_9BTeCHLvWq4MSQUq2alMjElUzw3F4wIDtdhj/pub?gid=0&single=true&output=csv";
     const ARCHIVE_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSSNzQO_iTRWc9Z1JZji_mTowczOTTH5geTdb__JEq_9BTeCHLvWq4MSQUq2alMjElUzw3F4wIDtdhj/pub?gid=969307776&output=csv";
 
+    // Text from the Google Sheet is never trusted as HTML; links may not run code.
+    function cell(v) {
+        return String(v || '').trim().replace(/&(?![a-z]+;|#\d+;)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function link(v) {
+        // every & is escaped first, so &colon; or &#58; cannot become a colon inside href
+        const u = String(v || '').trim();
+        return /^(https?:|mailto:)/i.test(u) || !/^[^/?#]*:/.test(u) ? cell(u.replace(/&/g, '&amp;')) : '';
+    }
+
     // הוסף CSS
     const css = `
         .sidebar-layout { display: flex; min-height: 100vh; }
@@ -135,9 +145,9 @@
             if (values.length >= 4) {
                 data.push({
                     level: parseInt(values[0]) || 1,
-                    parent: values[1] ? values[1].trim() : "",
-                    title: values[2] ? values[2].trim() : "",
-                    href: values[3] ? values[3].trim() : "",
+                    parent: cell(values[1]),
+                    title: cell(values[2]),
+                    href: link(values[3]),
                 });
             }
         }
@@ -173,9 +183,9 @@
         for (let i = 1; i < lines.length; i++) {
             const values = parseCSVLine(lines[i]);
             if (values.length >= 5) {
-                const title = values[2] ? values[2].trim() : "";
-                const href = values[3] ? values[3].trim() : "";
-                const year = values[4] ? values[4].trim() : "";
+                const title = cell(values[2]);
+                const href = link(values[3]);
+                const year = cell(values[4]);
                 
                 if (year && title && href) {
                     if (!archive[year]) {

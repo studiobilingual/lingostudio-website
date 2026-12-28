@@ -437,6 +437,7 @@ margin: 0 10px;
 }
 
 </style>
+<script src="/js/safe-html.js"></script>
 </head>
 <body>
 
@@ -675,12 +676,9 @@ margin: 0 10px;
             'violet': '#8b5cf6'
         };
         
-        // If it's a hex color or rgb, return as-is
-        if (colorName.startsWith('#') || colorName.startsWith('rgb')) {
-            return colorName;
-        }
+        // Only a known name, a hex color or rgb() may reach the style attribute
         
-        return colorMap[colorName] || colorName;
+        return colorMap[colorName] || (/^(#[0-9a-f]{3,8}|[a-z]+|rgba?\([\d\s.,%]+\))$/.test(colorName) ? colorName : '');
     }
     
     // ============================================
@@ -730,8 +728,8 @@ margin: 0 10px;
                 }
                 
                 return `
-                <a href="${escapeHtml(update.url)}" target="_blank" class="update-card" style="${cardStyle}">
-                    <div class="update-icon">${update.icon || '📰'}</div>
+                <a href="${escapeHtml(safeUrl(update.url))}" target="_blank" class="update-card" style="${cardStyle}">
+                    <div class="update-icon">${escapeHtml(update.icon || '📰')}</div>
                     <div class="update-content">
                         <div class="update-date">${escapeHtml(update.date)}</div>
                         <div class="update-title" style="${titleStyle}">${escapeHtml(update.title)}</div>
@@ -746,13 +744,6 @@ margin: 0 10px;
             loadingState.style.display = 'none';
             emptyState.style.display = 'block';
         }
-    }
-    
-    function escapeHtml(text) {
-        if (!text) return '';
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
     }
     
     // Load updates when page loads
@@ -772,7 +763,7 @@ margin: 0 10px;
                 const banner = document.getElementById("promoBanner");
                 const text = document.getElementById("promoText");
                 if (banner && text) {
-                    text.innerHTML = data.promo;
+                    text.innerHTML = safeHtml(data.promo);
                     banner.style.display = "block";
                 }
             }
