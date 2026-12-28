@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta name="robots" content="noindex">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<title>אוֹתִיּוֹת הָאָלֶף־בֵּית | Hebrew Alphabet</title>
+<title>Hebrew Alphabet | lingoStudio</title>
 <style>
 :root {
   --bg-page:#f0f2f5; --bg-card:#ffffff;
@@ -16,7 +16,7 @@
   --border:#e2e8f0; --border-med:#cbd5e1;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
-body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;overflow:hidden;color:var(--text-main);direction:rtl;}
+body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;overflow:hidden;color:var(--text-main);direction:ltr;}
 .screen{height:100dvh;overflow-y:auto;display:none;}
 .screen.active{display:block;}
 
@@ -32,8 +32,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 /* INSTRUCTIONS */
 .instr-box{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:12px 18px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;}
 .instr-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
-.instr-he{font-weight:700;color:#5d4037;font-size:0.95rem;}
-.instr-en{font-weight:400;color:#795548;font-size:0.78rem;margin-top:3px;}
+.instr-en{font-weight:700;color:#5d4037;font-size:0.95rem;}
 
 /* SECTION TITLE */
 .section-title{font-weight:900;font-size:1.1rem;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
@@ -76,8 +75,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 .group-btn{background:#fff;border:2px solid var(--border);border-radius:16px;padding:16px 12px;cursor:pointer;transition:all 0.2s;text-align:center;font-family:'Heebo',sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;}
 .group-btn:hover{border-color:var(--primary);background:var(--primary-light);}
 .group-btn.selected{border-color:var(--primary);background:var(--primary-light);}
-.group-he{font-size:0.95rem;font-weight:800;color:var(--primary);}
-.group-en{font-size:0.75rem;color:var(--text-muted);font-weight:600;}
+.group-name{font-size:0.95rem;font-weight:800;color:var(--primary);}
 .group-letters{font-size:0.95rem;font-family:'Arial',serif;color:#555;margin-top:2px;}
 
 .start-btn{display:block;width:100%;background:var(--primary);color:#fff;border:none;border-radius:16px;padding:18px;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.2s;margin-top:8px;}
@@ -174,34 +172,33 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
   <div class="topbar">
     <div class="topbar-logo">אב</div>
     <div>
-      <div class="topbar-title">אוֹתִיּוֹת הָאָלֶף־בֵּית</div>
-      <div class="topbar-sub">Hebrew Alphabet Flashcards · lingoStudio</div>
+      <div class="topbar-title">Hebrew Alphabet</div>
+      <div class="topbar-sub">Flashcards · lingoStudio</div>
     </div>
   </div>
   <div class="main">
     <div class="instr-box">
       <div class="instr-icon">💡</div>
       <div>
-        <div class="instr-he">לְחַץ עַל כָּל אוֹת כְּדֵי לִרְאוֹת אֶת שְׁמָהּ בְּאַנְגְלִית. אַחַר כָּךְ בְּחַר קְבוּצָה וְהַתְחֵל לְשַׂחֵק!</div>
-        <div class="instr-en" dir="ltr">Click any letter to flip it and see its English name. Then choose a group and start playing!</div>
+        <div class="instr-en">Tap any letter to flip it and see its English name. Then choose a group and start playing!</div>
       </div>
     </div>
-    <div class="section-title">לוּחַ הָאָלֶף־בֵּית <span>לְחַץ לַהֲפוֹךְ · Click to flip</span></div>
-    <div class="alpha-grid" id="alphaGrid"></div>
-    <div class="section-title">בְּחַר קְבוּצָה לְמִשְׂחָק <span>Choose a group</span></div>
-    <div class="group-label">בְּחַר קְבוּצַת אוֹתִיּוֹת לְתִרְגּוּל | Choose which letters to practice</div>
+    <div class="section-title">Alphabet chart <span>Tap to flip</span></div>
+    <div class="alpha-grid" id="alphaGrid" dir="rtl"></div>
+    <div class="section-title">Choose a group</div>
+    <div class="group-label">Choose which letters to practice</div>
     <div class="group-grid" id="groupGrid"></div>
-    <button class="start-btn" id="startBtn" onclick="startGame()">▶ הַתְחֵל לְשַׂחֵק! | <bdi>Start Playing!</bdi></button>
+    <button class="start-btn" id="startBtn" onclick="startGame()">▶ Start Playing!</button>
   </div>
 </div>
 
 <!-- SCREEN 2: GAME -->
 <div id="screen-game" class="screen">
   <div class="game-topbar">
-    <button class="back-to-menu" onclick="goMenu()">▷ חֲזוֹר | Back</button>
-    <div class="progress-text" id="progText" dir="ltr">1 / 32</div>
+    <button class="back-to-menu" onclick="goMenu()">◁ Menu</button>
+    <div class="progress-text" id="progText">1 / 32</div>
     <div class="score-text" id="scoreText">✓ 0</div>
-    <button class="shuffle-btn" onclick="shuffleAndRestart()">🔀 עַרְבֵּב</button>
+    <button class="shuffle-btn" onclick="shuffleAndRestart()">🔀 Shuffle</button>
   </div>
   <div class="game-main">
     <div class="prog-wrap">
@@ -211,32 +208,32 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
     <div class="flashcard-wrap" onclick="flipCard()">
       <div class="flashcard" id="flashcard">
         <div class="card-face card-front">
-          <div class="card-letter" id="cardLetter">א</div>
+          <div class="card-letter" id="cardLetter" lang="he">א</div>
           <div class="card-dagesh-tag" id="cardDageshTag"></div>
           <div class="card-final-tag" id="cardFinalTag"></div>
         </div>
         <div class="card-face card-back">
           <div class="card-name-big" id="cardNameEn">ALEF</div>
-          <div class="card-name-he" id="cardNameHe">אָלֶף</div>
-          <div class="card-sound" id="cardSound" dir="ltr">Sound: silent / A</div>
-          <div class="card-is-final" id="cardFinalBadge" style="display:none">סוֹפִית · Final Form</div>
+          <div class="card-name-he" id="cardNameHe" lang="he" dir="rtl">אָלֶף</div>
+          <div class="card-sound" id="cardSound">Sound: silent / A</div>
+          <div class="card-is-final" id="cardFinalBadge" style="display:none">Final form</div>
         </div>
       </div>
     </div>
-    <div class="flip-hint" id="flipHint">👆 לְחַץ לַהֲפוֹךְ אֶת הַכַּרְטִיס | Click to flip the card</div>
+    <div class="flip-hint" id="flipHint">👆 Tap to flip the card</div>
     <div class="action-row">
       <button class="act-btn act-wrong" id="btnWrong" onclick="markAnswer(false)" disabled>
         <span class="act-icon">✗</span>
-        <span class="act-label">לֹא יָדַעְתִּי | <bdi>I missed it</bdi></span>
+        <span class="act-label">I missed it</span>
       </button>
       <button class="act-btn act-correct" id="btnCorrect" onclick="markAnswer(true)" disabled>
         <span class="act-icon">✓</span>
-        <span class="act-label">יָדַעְתִּי! | <bdi>I knew it!</bdi></span>
+        <span class="act-label">I knew it!</span>
       </button>
     </div>
     <div class="nav-row">
-      <button class="nav-btn" id="btnPrev" onclick="navigate(-1)" disabled>▷ הַקּוֹדֶם</button>
-      <button class="nav-btn" id="btnNext" onclick="navigate(1)" disabled>הַבָּא ◁</button>
+      <button class="nav-btn" id="btnPrev" onclick="navigate(-1)" disabled>◁ Back</button>
+      <button class="nav-btn" id="btnNext" onclick="navigate(1)" disabled>Next ▷</button>
     </div>
   </div>
 </div>
@@ -244,12 +241,12 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 <!-- SCORE SCREEN -->
 <div class="score-screen" id="score-screen">
   <div class="score-circle" id="score-number">0%</div>
-  <div class="score-title" id="score-title">🏆 מְצוּיָּן!</div>
+  <div class="score-title" id="score-title">🏆 Excellent!</div>
   <div class="score-sub" id="score-subtitle"></div>
   <div class="score-actions">
-    <button class="score-btn primary" onclick="shuffleAndRestart()">🔀 שַׂחֵק שׁוּב עִם עִרְבּוּב | Shuffle & Play Again</button>
-    <button class="score-btn secondary" onclick="restartSame()">↺ מֵהַהַתְחָלָה | Restart Same Order</button>
-    <button class="score-btn secondary" onclick="goMenu()">🏠 תַּפְרִיט | Menu</button>
+    <button class="score-btn primary" onclick="shuffleAndRestart()">🔀 Shuffle &amp; Play Again</button>
+    <button class="score-btn secondary" onclick="restartSame()">↺ Restart Same Order</button>
+    <button class="score-btn secondary" onclick="goMenu()">🏠 Menu</button>
   </div>
 </div>
 
@@ -265,8 +262,8 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 const ALL_LETTERS = [
   // ── GROUP 1: א – י ──
   { letter:'א',  nameHe:'אָלֶף',        nameEn:'ALEF',       sound:'Silent / A',        dageshTag:'',                isFinal:false, group:1 },
-  { letter:'בּ', nameHe:'בֵּית',         nameEn:'BET',        sound:'B (as in boy)',     dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:1 },
-  { letter:'ב',  nameHe:'בֵּית (וֵית)',  nameEn:'VET',        sound:'V (as in very)',    dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:1 },
+  { letter:'בּ', nameHe:'בֵּית',         nameEn:'BET',        sound:'B (as in boy)',     dageshTag:'with dagesh', isFinal:false, group:1 },
+  { letter:'ב',  nameHe:'וֵית',  nameEn:'VET',        sound:'V (as in very)',    dageshTag:'no dagesh', isFinal:false, group:1 },
   { letter:'ג',  nameHe:'גִּימֶל',       nameEn:'GIMEL',      sound:'G (as in go)',      dageshTag:'',                isFinal:false, group:1 },
   { letter:'ד',  nameHe:'דָּלֶת',        nameEn:'DALET',      sound:'D (as in door)',    dageshTag:'',                isFinal:false, group:1 },
   { letter:'ה',  nameHe:'הֵא',          nameEn:'HE',         sound:'H (as in house)',   dageshTag:'',                isFinal:false, group:1 },
@@ -277,8 +274,8 @@ const ALL_LETTERS = [
   { letter:'י',  nameHe:'יוֹד',         nameEn:'YOD',        sound:'Y (as in yes)',     dageshTag:'',                isFinal:false, group:1 },
 
   // ── GROUP 2: כ – ע ──
-  { letter:'כּ', nameHe:'כַּף',          nameEn:'KAF',        sound:'K (as in king)',    dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:2 },
-  { letter:'כ',  nameHe:'כַף',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:2 },
+  { letter:'כּ', nameHe:'כַּף',          nameEn:'KAF',        sound:'K (as in king)',    dageshTag:'with dagesh', isFinal:false, group:2 },
+  { letter:'כ',  nameHe:'כַף',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'no dagesh', isFinal:false, group:2 },
   { letter:'ך',  nameHe:'כַּף סוֹפִית',  nameEn:'KHAF SOFIT', sound:'KH — end of word',  dageshTag:'',                isFinal:true,  group:2 },
   { letter:'ל',  nameHe:'לָמֶד',        nameEn:'LAMED',      sound:'L (as in land)',    dageshTag:'',                isFinal:false, group:2 },
   { letter:'מ',  nameHe:'מֵם',          nameEn:'MEM',        sound:'M (as in mother)',  dageshTag:'',                isFinal:false, group:2 },
@@ -289,24 +286,24 @@ const ALL_LETTERS = [
   { letter:'ע',  nameHe:'עַיִן',         nameEn:'AYIN',       sound:'Silent / guttural', dageshTag:'',                isFinal:false, group:2 },
 
   // ── GROUP 3: פ – ת ──
-  { letter:'פּ', nameHe:'פֵּא',          nameEn:'PE',         sound:'P (as in pen)',     dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:3 },
-  { letter:'פ',  nameHe:'פֵא',      nameEn:'FE',         sound:'F (as in fox)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:3 },
+  { letter:'פּ', nameHe:'פֵּא',          nameEn:'PE',         sound:'P (as in pen)',     dageshTag:'with dagesh', isFinal:false, group:3 },
+  { letter:'פ',  nameHe:'פֵא',      nameEn:'FE',         sound:'F (as in fox)',     dageshTag:'no dagesh', isFinal:false, group:3 },
   { letter:'ף',  nameHe:'פֵּא סוֹפִית',  nameEn:'FE SOFIT',   sound:'F — end of word',   dageshTag:'',                isFinal:true,  group:3 },
   { letter:'צ',  nameHe:'צָדִי',         nameEn:'TZADI',      sound:'TS (as in cats)',   dageshTag:'',                isFinal:false, group:3 },
   { letter:'ץ',  nameHe:'צָדִי סוֹפִית', nameEn:'TZADI SOFIT',sound:'TS — end of word',  dageshTag:'',                isFinal:true,  group:3 },
   { letter:'ק',  nameHe:'קוֹף',         nameEn:'QOF',        sound:'K (as in king)',    dageshTag:'',                isFinal:false, group:3 },
   { letter:'ר',  nameHe:'רֵישׁ',         nameEn:'RESH',       sound:'R (rolled)',        dageshTag:'',                isFinal:false, group:3 },
-  { letter:'שׁ', nameHe:'שִׁין',         nameEn:'SHIN',       sound:'SH (as in she)',    dageshTag:'נְקוּדָּה מִיָּמִין · dot right', isFinal:false, group:3 },
-  { letter:'שׂ', nameHe:'שִׂין',  nameEn:'SIN',        sound:'S (as in sun)',     dageshTag:'נְקוּדָּה מִשְּׂמֹאל · dot left', isFinal:false, group:3 },
-  { letter:'תּ', nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:3 },
-  { letter:'ת',  nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:3 },
+  { letter:'שׁ', nameHe:'שִׁין',         nameEn:'SHIN',       sound:'SH (as in she)',    dageshTag:'dot right', isFinal:false, group:3 },
+  { letter:'שׂ', nameHe:'שִׂין',  nameEn:'SIN',        sound:'S (as in sun)',     dageshTag:'dot left', isFinal:false, group:3 },
+  { letter:'תּ', nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'with dagesh', isFinal:false, group:3 },
+  { letter:'ת',  nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'no dagesh', isFinal:false, group:3 },
 ];
 
 const GROUPS = [
-  { id:1, heLabel:'א עַד י',           enLabel:'Alef to Yod',  letters:'א ב ג ד ה ו ז ח ט י', description:'11 letters' },
-  { id:2, heLabel:'כ עַד ע',           enLabel:'Kaf to Ayin',  letters:'כ ל מ נ ס ע', description:'10 letters' },
-  { id:3, heLabel:'פ עַד ת',           enLabel:'Pe to Tav',    letters:'פ צ ק ר ש ת', description:'11 letters' },
-  { id:4, heLabel:'כָּל הָאוֹתִיּוֹת', enLabel:'All Letters',  letters:'א … ת',        description:'32 letters' },
+  { id:1, enLabel:'Alef to Yod',  letters:'א ב ג ד ה ו ז ח ט י', description:'11 letters' },
+  { id:2, enLabel:'Kaf to Ayin',  letters:'כ ל מ נ ס ע', description:'10 letters' },
+  { id:3, enLabel:'Pe to Tav',    letters:'פ צ ק ר ש ת', description:'11 letters' },
+  { id:4, enLabel:'All Letters',  letters:'א … ת',        description:'32 letters' },
 ];
 
 /* STATE */
@@ -327,14 +324,14 @@ function buildAlphaGrid() {
     div.className = 'alpha-card' + (l.isFinal ? ' final-form' : '');
     // FRONT: letter + tiny dagesh tag only (NO name shown)
     const dageshHtml = l.dageshTag
-      ? `<div class="alpha-dagesh-tag">${l.dageshTag.split('·')[1] ? l.dageshTag.split('·')[1].trim() : l.dageshTag}</div>`
+      ? `<div class="alpha-dagesh-tag">${l.dageshTag}</div>`
       : '';
-    const finalHtml = l.isFinal ? '<div class="final-badge">סוֹפִית</div>' : '';
+    const finalHtml = l.isFinal ? '<div class="final-badge">Final</div>' : '';
     div.innerHTML = `
       <div class="alpha-card-inner">
         <div class="alpha-front">
           ${finalHtml}
-          <div class="alpha-letter">${l.letter}</div>
+          <div class="alpha-letter" lang="he">${l.letter}</div>
           ${dageshHtml}
         </div>
         <div class="alpha-back">
@@ -355,10 +352,9 @@ function buildGroupGrid() {
     const btn = document.createElement('button');
     btn.className = 'group-btn';
     btn.innerHTML = `
-      <div class="group-he">${g.heLabel}</div>
-      <div class="group-en">${g.enLabel}</div>
-      <div class="group-letters">${g.letters}</div>
-      <div dir="ltr" style="font-size:0.65rem;color:var(--text-muted);margin-top:2px;">${g.description}</div>`;
+      <div class="group-name">${g.enLabel}</div>
+      <div class="group-letters" lang="he" dir="rtl">${g.letters}</div>
+      <div style="font-size:0.65rem;color:var(--text-muted);margin-top:2px;">${g.description}</div>`;
     btn.addEventListener('click', () => {
       document.querySelectorAll('.group-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
@@ -445,7 +441,7 @@ function renderCard() {
   // FRONT
   document.getElementById('cardLetter').textContent = card.letter;
   document.getElementById('cardDageshTag').textContent = card.dageshTag || '';
-  document.getElementById('cardFinalTag').textContent = card.isFinal ? '⬆ אוֹת סוֹפִית · Final form' : '';
+  document.getElementById('cardFinalTag').textContent = card.isFinal ? '⬆ Final form' : '';
 
   // BACK
   document.getElementById('cardNameEn').textContent = card.nameEn;
@@ -546,12 +542,12 @@ function showScore() {
   const pct = Math.round(score / total * 100);
   document.getElementById('score-number').textContent = pct + '%';
   document.getElementById('score-title').textContent =
-    pct >= 90 ? '🏆 מְצוּיָּן! \u2066Excellent!\u2069' :
-    pct >= 70 ? '🎉 כָּל הַכָּבוֹד! \u2066Well done!\u2069' :
-    pct >= 50 ? '💪 טוֹב! \u2066Good job!\u2069' :
-                '📚 הַמְשֵׁךְ לְהִתְאַמֵּן! \u2066Keep practicing!\u2069';
+    pct >= 90 ? '🏆 Excellent!' :
+    pct >= 70 ? '🎉 Well done!' :
+    pct >= 50 ? '💪 Good job!' :
+                '📚 Keep practicing!';
   document.getElementById('score-subtitle').textContent =
-    `יָדַעְתָּ ${score} אוֹתִיּוֹת מִתּוֹךְ ${total} | \u2066You knew ${score} out of ${total} letters\u2069`;
+    `You knew ${score} out of ${total} letters`;
   document.getElementById('score-screen').className = 'score-screen show';
   if (pct >= 60) launchConfetti();
 }
