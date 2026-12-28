@@ -31,54 +31,59 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 
 /* INSTRUCTIONS */
 .instr-box{background:#fff8e1;border:1px solid #ffe082;border-radius:14px;padding:12px 18px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;}
-.instr-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
-.instr-en{font-weight:700;color:#5d4037;font-size:0.95rem;}
+.instr-icon{font-size:26px;flex-shrink:0;margin-top:2px;}
+.instr-en{font-weight:700;color:#5d4037;font-size:1.25rem;line-height:1.4;}
 
 /* SECTION TITLE */
-.section-title{font-weight:900;font-size:1.1rem;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-.section-title span{font-size:0.72rem;font-weight:600;color:var(--text-muted);background:var(--primary-light);padding:3px 10px;border-radius:20px;}
+.section-title{font-weight:900;font-size:1.4rem;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.section-title span{font-size:1rem;font-weight:600;color:var(--text-muted);background:var(--primary-light);padding:3px 10px;border-radius:20px;}
 
 /* ALPHABET GRID */
 .alpha-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px;margin-bottom:24px;}
 .alpha-card{
   background:#fff;border:2px solid var(--border);border-radius:14px;
-  cursor:pointer;transition:all 0.25s;text-align:center;
+  cursor:pointer;transition:border-color 0.25s,transform 0.25s,box-shadow 0.25s;text-align:center;
   height:90px;
   display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2px;padding:6px 4px;
   position:relative;user-select:none;
-  perspective:600px;
 }
 .alpha-card:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 4px 12px rgba(26,35,126,0.12);}
 .alpha-card.final-form{border-color:#f9a825;background:#fffde7;}
-.alpha-card-inner{width:100%;height:100%;transition:transform 0.45s;transform-style:preserve-3d;position:relative;}
-.alpha-card.flipped .alpha-card-inner{transform:rotateY(180deg);}
-.alpha-front,.alpha-back{
-  position:absolute;top:0;left:0;right:0;bottom:0;
-  backface-visibility:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  padding:6px 4px;
-}
-.alpha-back{transform:rotateY(180deg);}
+.alpha-card:focus-visible{outline:3px solid var(--primary);outline-offset:2px;}
+.alpha-card.is-open{visibility:hidden;}
 
 /* FRONT: letter only (no name visible!) */
 .alpha-letter{font-family:'Arial','Helvetica',sans-serif;font-size:2.1rem;font-weight:700;color:var(--primary);line-height:1;}
-.alpha-dagesh-tag{font-size:0.5rem;font-weight:800;color:var(--text-muted);letter-spacing:0.2px;margin-top:1px;}
-.final-badge{position:absolute;top:3px;right:3px;font-size:0.45rem;font-weight:900;background:#f9a825;color:#fff;padding:1px 4px;border-radius:10px;}
+.alpha-dagesh-tag{font-size:0.62rem;line-height:1.1;font-weight:800;color:var(--text-muted);letter-spacing:0.2px;margin-top:1px;}
+.final-badge{position:absolute;top:3px;right:3px;font-size:0.58rem;font-weight:900;background:#f9a825;color:#fff;padding:1px 4px;border-radius:10px;}
 
-/* BACK: name in English */
-.alpha-name-en{font-size:0.72rem;font-weight:900;color:var(--primary);line-height:1.2;text-align:center;}
-.alpha-sound-small{font-size:0.55rem;color:var(--text-muted);font-weight:600;}
+/* ZOOM: the tapped letter grows to the middle of the screen and turns over */
+.zoom{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;cursor:pointer;}
+.zoom.show{display:flex;}
+.zoom-backdrop{position:absolute;inset:0;background:rgba(26,26,46,0.55);opacity:0;transition:opacity 0.45s;}
+.zoom.open .zoom-backdrop{opacity:1;}
+.zoom-card{position:relative;width:min(80vw,320px);height:min(104vw,416px,86dvh);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform 0.6s cubic-bezier(0.3,0.1,0.2,1);outline:none;}
+.zoom-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;border:3px solid var(--border);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;}
+.zoom-back{transform:rotateY(180deg);background:var(--primary-light);border-color:var(--primary);}
+.zoom-card.final-form .zoom-front{border-color:#f9a825;background:#fffde7;}
+.zoom-letter{font-family:'Arial','Helvetica',sans-serif;font-size:9rem;font-weight:700;color:var(--primary);line-height:1;}
+.zoom-tag{font-size:1.3rem;font-weight:700;color:var(--text-muted);}
+.zoom-name{font-size:2.8rem;font-weight:900;color:var(--primary);line-height:1.1;}
+.zoom-sound{font-size:1.4rem;font-weight:700;color:var(--text-main);}
+.zoom-hint{font-size:1.05rem;font-weight:600;color:var(--text-muted);}
+@media(prefers-reduced-motion:reduce){.zoom-card,.zoom-backdrop{transition:none;}}
 
 /* GROUP BUTTONS */
-.group-label{font-size:0.78rem;font-weight:700;color:var(--text-muted);margin-bottom:10px;letter-spacing:0.5px;text-align:center;}
+.group-label{font-size:1.1rem;font-weight:700;color:var(--text-muted);margin-bottom:10px;letter-spacing:0.5px;text-align:center;}
 .group-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;}
 .group-btn{background:#fff;border:2px solid var(--border);border-radius:16px;padding:16px 12px;cursor:pointer;transition:all 0.2s;text-align:center;font-family:'Heebo',sans-serif;display:flex;flex-direction:column;align-items:center;gap:6px;}
 .group-btn:hover{border-color:var(--primary);background:var(--primary-light);}
 .group-btn.selected{border-color:var(--primary);background:var(--primary-light);}
-.group-name{font-size:0.95rem;font-weight:800;color:var(--primary);}
+.group-name{font-size:1.1rem;font-weight:800;color:var(--primary);}
 .group-letters{font-size:0.95rem;font-family:'Arial',serif;color:#555;margin-top:2px;}
 
-.start-btn{display:block;width:100%;background:var(--primary);color:#fff;border:none;border-radius:16px;padding:18px;font-size:1.1rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.2s;margin-top:8px;}
+.start-btn{display:block;width:100%;background:var(--primary);color:#fff;border:none;border-radius:16px;padding:18px;font-size:1.3rem;font-weight:800;font-family:'Heebo',sans-serif;cursor:pointer;transition:all 0.2s;margin-top:8px;}
 .start-btn:hover{background:var(--primary-hover);}
 .start-btn:disabled{opacity:0.4;cursor:not-allowed;}
 
@@ -86,9 +91,9 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 .game-topbar{background:#fff;border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,0.06);}
 .progress-text{font-size:0.88rem;font-weight:700;color:var(--primary);}
 .score-text{font-size:0.88rem;font-weight:700;color:var(--correct);}
-.shuffle-btn{background:var(--primary-light);border:none;border-radius:10px;padding:7px 14px;font-size:0.78rem;font-weight:700;color:var(--primary);cursor:pointer;font-family:'Heebo',sans-serif;transition:all 0.2s;}
+.shuffle-btn{background:var(--primary-light);border:none;border-radius:10px;padding:7px 14px;font-size:1rem;font-weight:700;color:var(--primary);cursor:pointer;font-family:'Heebo',sans-serif;transition:all 0.2s;}
 .shuffle-btn:hover{background:#c5cae9;}
-.back-to-menu{background:transparent;border:none;font-size:0.78rem;font-weight:600;color:var(--text-muted);cursor:pointer;font-family:'Heebo',sans-serif;padding:6px 10px;}
+.back-to-menu{background:transparent;border:none;font-size:1rem;font-weight:600;color:var(--text-muted);cursor:pointer;font-family:'Heebo',sans-serif;padding:6px 10px;}
 .back-to-menu:hover{color:var(--primary);}
 
 /* GAME MAIN */
@@ -113,19 +118,19 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 
 .card-letter{font-family:'Arial','Helvetica',sans-serif;font-size:clamp(4rem,16vw,7rem);font-weight:700;color:var(--primary);line-height:1;margin-bottom:6px;}
 /* Small tag under letter on FRONT showing dagesh distinction only */
-.card-dagesh-tag{font-size:0.78rem;color:var(--text-muted);font-weight:700;margin-bottom:4px;}
-.card-final-tag{font-size:0.72rem;color:#f9a825;font-weight:800;}
+.card-dagesh-tag{font-size:1rem;color:var(--text-muted);font-weight:700;margin-bottom:4px;}
+.card-final-tag{font-size:1rem;color:#f9a825;font-weight:800;}
 .card-name-big{font-size:clamp(1.8rem,7vw,2.8rem);font-weight:900;color:var(--primary);letter-spacing:1px;margin-bottom:8px;}
 .card-name-he{font-size:1rem;font-weight:700;color:#555;margin-bottom:6px;}
-.card-sound{font-size:0.85rem;color:var(--text-muted);background:#fff;padding:4px 14px;border-radius:20px;border:1px solid var(--border);font-weight:600;}
+.card-sound{font-size:1.05rem;color:var(--text-muted);background:#fff;padding:4px 14px;border-radius:20px;border:1px solid var(--border);font-weight:600;}
 .card-is-final{font-size:0.7rem;font-weight:900;background:#f9a825;color:#fff;padding:3px 12px;border-radius:20px;margin-top:6px;}
-.flip-hint{font-size:0.75rem;color:var(--text-muted);text-align:center;font-weight:600;}
+.flip-hint{font-size:1.1rem;color:var(--text-muted);text-align:center;font-weight:600;}
 
 /* ACTION BUTTONS */
 .action-row{display:flex;gap:14px;width:100%;justify-content:center;}
 .act-btn{flex:1;max-width:160px;padding:14px 10px;border-radius:14px;border:none;font-family:'Heebo',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all 0.18s;display:flex;flex-direction:column;align-items:center;gap:4px;}
 .act-btn .act-icon{font-size:1.5rem;}
-.act-btn .act-label{font-size:0.75rem;}
+.act-btn .act-label{font-size:1.05rem;}
 .act-correct{background:var(--correct-bg);color:var(--correct);border:2px solid var(--correct);}
 .act-correct:hover{background:var(--correct);color:#fff;}
 .act-wrong{background:var(--wrong-bg);color:var(--wrong);border:2px solid var(--wrong);}
@@ -134,7 +139,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 
 /* NAV */
 .nav-row{display:flex;gap:10px;width:100%;}
-.nav-btn{flex:1;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px;font-family:'Heebo',sans-serif;font-size:0.9rem;font-weight:700;cursor:pointer;transition:all 0.18s;color:var(--primary);}
+.nav-btn{flex:1;background:#fff;border:2px solid var(--border);border-radius:14px;padding:12px;font-family:'Heebo',sans-serif;font-size:1.05rem;font-weight:700;cursor:pointer;transition:all 0.18s;color:var(--primary);}
 .nav-btn:hover{border-color:var(--primary);background:var(--primary-light);}
 .nav-btn:disabled{opacity:0.3;cursor:not-allowed;}
 
@@ -143,7 +148,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 .score-screen.show{display:flex;}
 .score-circle{width:130px;height:130px;border-radius:50%;background:#fff;border:6px solid var(--primary);display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:900;color:var(--primary);margin-bottom:20px;box-shadow:0 4px 20px rgba(26,35,126,0.15);}
 .score-title{font-size:1.5rem;font-weight:900;color:var(--primary);margin-bottom:8px;}
-.score-sub{font-size:0.9rem;color:var(--text-muted);margin-bottom:24px;}
+.score-sub{font-size:1.1rem;color:var(--text-muted);margin-bottom:24px;}
 .score-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
 .score-btn{padding:14px 26px;border-radius:14px;border:none;font-family:'Heebo',sans-serif;font-size:0.95rem;font-weight:800;cursor:pointer;transition:all 0.2s;}
 .score-btn.primary{background:var(--primary);color:#fff;}
@@ -161,7 +166,6 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
   .alpha-grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;}
   .alpha-letter{font-size:1.5rem;}
   .act-btn{padding:12px 8px;}
-  .act-btn .act-label{font-size:0.65rem;}
 }
 </style>
 </head>
@@ -180,10 +184,10 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
     <div class="instr-box">
       <div class="instr-icon">💡</div>
       <div>
-        <div class="instr-en">Tap any letter to flip it and see its English name. Then choose a group and start playing!</div>
+        <div class="instr-en">Tap a letter to see its name and sound. Tap again to put it back. Then choose a group and start playing!</div>
       </div>
     </div>
-    <div class="section-title">Alphabet chart <span>Tap to flip</span></div>
+    <div class="section-title">Alphabet chart <span>Tap a letter</span></div>
     <div class="alpha-grid" id="alphaGrid" dir="rtl"></div>
     <div class="section-title">Choose a group</div>
     <div class="group-label">Choose which letters to practice</div>
@@ -247,6 +251,22 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
     <button class="score-btn primary" onclick="shuffleAndRestart()">🔀 Shuffle &amp; Play Again</button>
     <button class="score-btn secondary" onclick="restartSame()">↺ Restart Same Order</button>
     <button class="score-btn secondary" onclick="goMenu()">🏠 Menu</button>
+  </div>
+</div>
+
+<!-- ZOOMED LETTER -->
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Letter">
+  <div class="zoom-backdrop"></div>
+  <div class="zoom-card" id="zoomCard" tabindex="-1">
+    <div class="zoom-face zoom-front">
+      <div class="zoom-letter" id="zoomLetter" lang="he"></div>
+      <div class="zoom-tag" id="zoomTag"></div>
+    </div>
+    <div class="zoom-face zoom-back">
+      <div class="zoom-name" id="zoomName"></div>
+      <div class="zoom-sound" id="zoomSound"></div>
+      <div class="zoom-hint">Tap to put it back</div>
+    </div>
   </div>
 </div>
 
@@ -328,21 +348,77 @@ function buildAlphaGrid() {
       : '';
     const finalHtml = l.isFinal ? '<div class="final-badge">Final</div>' : '';
     div.innerHTML = `
-      <div class="alpha-card-inner">
-        <div class="alpha-front">
-          ${finalHtml}
-          <div class="alpha-letter" lang="he">${l.letter}</div>
-          ${dageshHtml}
-        </div>
-        <div class="alpha-back">
-          <div class="alpha-name-en">${l.nameEn}</div>
-          <div class="alpha-sound-small">${l.sound}</div>
-        </div>
-      </div>`;
-    div.addEventListener('click', () => div.classList.toggle('flipped'));
+      ${finalHtml}
+      <div class="alpha-letter" lang="he">${l.letter}</div>
+      ${dageshHtml}`;
+    div.tabIndex = 0;
+    div.setAttribute('role', 'button');
+    div.addEventListener('click', () => openZoom(l, div));
+    div.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); openZoom(l, div); }
+    });
     grid.appendChild(div);
   });
 }
+
+/* ═══════ ZOOMED LETTER ═══════ */
+let zoomSource = null; // הכרטיס בלוח שפתוח עכשיו בגדול
+let zoomTimer = null;
+let zoomOpenedAt = 0;
+
+// המיקום והגודל של הכרטיס בלוח, ביחס לכרטיס הגדול שבמרכז
+function zoomFromSource() {
+  const a = zoomSource.getBoundingClientRect();
+  const card = document.getElementById('zoomCard');
+  const dx = a.left + a.width / 2 - window.innerWidth / 2;
+  const dy = a.top + a.height / 2 - window.innerHeight / 2;
+  return `perspective(1200px) translate(${dx}px,${dy}px) scale(${a.width / card.offsetWidth},${a.height / card.offsetHeight}) rotateY(0deg)`;
+}
+
+function openZoom(l, source) {
+  if (zoomSource) return;
+  zoomSource = source;
+  zoomOpenedAt = Date.now();
+  const zoom = document.getElementById('zoom');
+  const card = document.getElementById('zoomCard');
+  card.classList.toggle('final-form', l.isFinal);
+  document.getElementById('zoomLetter').textContent = l.letter;
+  document.getElementById('zoomTag').textContent = l.isFinal ? 'Final form' : l.dageshTag;
+  document.getElementById('zoomName').textContent = l.nameEn;
+  document.getElementById('zoomSound').textContent = 'Sound: ' + l.sound;
+  zoom.classList.add('show');
+  card.style.transition = 'none';
+  card.style.transform = zoomFromSource();
+  card.offsetWidth; // הדפדפן קובע את נקודת ההתחלה לפני התנועה
+  card.style.transition = '';
+  source.classList.add('is-open');
+  zoom.classList.add('open');
+  card.style.transform = 'perspective(1200px) translate(0px,0px) scale(1,1) rotateY(180deg)';
+  card.focus({ preventScroll: true });
+}
+
+function closeZoom() {
+  if (!zoomSource || zoomTimer) return;
+  document.getElementById('zoom').classList.remove('open');
+  document.getElementById('zoomCard').style.transform = zoomFromSource();
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  zoomTimer = setTimeout(() => {
+    zoomTimer = null;
+    document.getElementById('zoom').classList.remove('show');
+    zoomSource.classList.remove('is-open');
+    zoomSource.focus({ preventScroll: true });
+    zoomSource = null;
+  }, still ? 0 : 600);
+}
+
+document.getElementById('zoom').addEventListener('click', () => {
+  if (Date.now() - zoomOpenedAt > 350) closeZoom(); // לחיצה כפולה לא סוגרת מיד
+});
+document.addEventListener('keydown', e => {
+  if (!zoomSource) return;
+  if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeZoom(); }
+  if (e.key === 'Tab') e.preventDefault(); // המקלדת נשארת באות הפתוחה
+});
 
 /* ═══════ BUILD GROUP GRID ═══════ */
 function buildGroupGrid() {
@@ -354,7 +430,7 @@ function buildGroupGrid() {
     btn.innerHTML = `
       <div class="group-name">${g.enLabel}</div>
       <div class="group-letters" lang="he" dir="rtl">${g.letters}</div>
-      <div style="font-size:0.65rem;color:var(--text-muted);margin-top:2px;">${g.description}</div>`;
+      <div style="font-size:0.9rem;color:var(--text-muted);margin-top:2px;">${g.description}</div>`;
     btn.addEventListener('click', () => {
       document.querySelectorAll('.group-btn').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
