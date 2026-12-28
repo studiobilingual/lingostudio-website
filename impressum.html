@@ -225,6 +225,7 @@ margin: 0 10px;
 }
 
 </style>
+<script src="/js/safe-html.js"></script>
 </head>
 <body>
     <!-- PROMO BANNER -->
@@ -519,7 +520,7 @@ margin: 0 10px;
                 const banner = document.getElementById("promoBanner");
                 const text = document.getElementById("promoText");
                 if (banner && text) {
-                    text.innerHTML = data.promo;
+                    text.innerHTML = safeHtml(data.promo);
                     banner.style.display = "block";
                 }
             }
