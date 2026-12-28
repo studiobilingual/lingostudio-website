@@ -569,12 +569,12 @@ DragDropTouch_1.DragDropTouch = DragDropTouch;
 <body>
     <div class="game-container">
         <div class="header">
-            <h1>📝 תרגיל מילות יחס עם סיומות</h1>
-            <p style="color: #666; font-size: 1.1em; margin-top: 10px;">גרור את הצורה הנכונה של מילת היחס למקום המתאים</p>
+            <h1>📝 תַּרְגִּיל מִילּוֹת יַחַס עִם סִיּוֹמוֹת</h1>
+            <p style="color: #666; font-size: 1.1em; margin-top: 10px;">גְּרוֹר אֶת הַצּוּרָה הַנְּכוֹנָה שֶׁל מִילַּת הַיַּחַס לַמָּקוֹם הַמַּתְאִים</p>
             <p style="color: #888; font-size: 0.95em; margin-top: 4px;" dir="ltr">Drag the correct form of the preposition into the matching slot</p>
         </div>
         <div class="instructions">
-            <div><strong>הוראות:</strong> בכל שאלה תמצא אפשרויות של אותה מילת יחס בצורות שונות. גרור את הצורה הנכונה למקום הריק במשפט.</div>
+            <div><strong>הוֹרָאוֹת:</strong> בְּכָל שְׁאֵלָה תִּמְצָא אֶפְשָׁרוּיּוֹת שֶׁל אוֹתָהּ מִילַּת יַחַס בְּצוּרוֹת שׁוֹנוֹת. גְּרוֹר אֶת הַצּוּרָה הַנְּכוֹנָה לַמָּקוֹם הָרֵיק בַּמִּשְׁפָּט.</div>
             <div dir="ltr" style="margin-top: 8px; font-size: 0.95em; color: #555;"><strong>Instructions:</strong> In each question you will find different conjugated forms of the same preposition. Drag the correct form into the blank slot in the sentence.</div>
         </div>
         <!-- Game Screen -->
@@ -584,26 +584,26 @@ DragDropTouch_1.DragDropTouch = DragDropTouch;
                     <div class="progress-bar" id="progressBar">0 / 11</div>
                 </div>
                 <div class="score-display">
-                    <span id="scoreDisplay">טרם נבדק</span>
+                    <span id="scoreDisplay">טֶרֶם נִבְדַּק</span>
                 </div>
             </div>
             <div class="questions-container" id="questionsContainer"></div>
             <div class="control-buttons">
-                <button class="btn btn-primary" id="checkBtn">בדוק תשובות ✓</button>
-                <button class="btn btn-secondary" id="resetBtn">התחל מחדש 🔄</button>
+                <button class="btn btn-primary" id="checkBtn">בְּדוֹק תְּשׁוּבוֹת ✓</button>
+                <button class="btn btn-secondary" id="resetBtn">הַתְחֵל מֵחָדָשׁ 🔄</button>
             </div>
         </div>
         <!-- Final Screen -->
         <div id="finalScreen" class="final-screen hidden">
-            <h2>🎉 כל הכבוד! סיימת את התרגיל!</h2>
+            <h2>🎉 כָּל הַכָּבוֹד! סִיַּמְתָּ אֶת הַתַּרְגִּיל!</h2>
             <div class="final-score" id="finalScore"></div>
             <div class="stars" id="stars"></div>
             <div id="mistakesSection" class="hidden">
-                <h3 style="color: #ffc107; margin: 20px 0;">📝 בואו נשפר יחד - התשובות השגויות:</h3>
+                <h3 style="color: #ffc107; margin: 20px 0;">📝 בּוֹאוּ נְשַׁפֵּר יַחַד - הַתְּשׁוּבוֹת הַשְּׁגוּיוֹת:</h3>
                 <div class="mistakes-review" id="mistakesList"></div>
             </div>
             <div class="control-buttons">
-                <button class="btn btn-primary" id="newGameBtn">תרגיל חדש 🔄</button>
+                <button class="btn btn-primary" id="newGameBtn">תַּרְגִּיל חָדָשׁ 🔄</button>
             </div>
         </div>
     </div>
@@ -916,13 +916,13 @@ DragDropTouch_1.DragDropTouch = DragDropTouch;
                         } else {
                             allCorrect = false;
                             dropZone.classList.add('incorrect');
-                            const displayAnswer = userAnswer || '(ריק)';
+                            const displayAnswer = userAnswer || '(רֵיק)';
                             dropZone.innerHTML = `<span class="status-icon">✗</span><span class="dropped-answer">${displayAnswer}</span>`;
                             
                             mistakes.push({
                                 sentence: question.text,
                                 correct: correctAnswer,
-                                wrong: userAnswer || '(לא מולא)'
+                                wrong: userAnswer || '(לֹא מוּלָּא)'
                             });
                         }
                     });
@@ -945,13 +945,13 @@ DragDropTouch_1.DragDropTouch = DragDropTouch;
                     } else {
                         questionDiv.classList.add('incorrect');
                         dropZone.classList.add('incorrect');
-                        const displayAnswer = userAnswer || '(ריק)';
+                        const displayAnswer = userAnswer || '(רֵיק)';
                         dropZone.innerHTML = `<span class="status-icon">✗</span><span class="dropped-answer">${displayAnswer}</span>`;
                         
                         mistakes.push({
                             sentence: question.text,
                             correct: question.answer,
-                            wrong: userAnswer || '(לא מולא)'
+                            wrong: userAnswer || '(לֹא מוּלָּא)'
                         });
                     }
                 }
@@ -994,8 +994,8 @@ DragDropTouch_1.DragDropTouch = DragDropTouch;
                     <div class="mistake-item">
                         <div class="mistake-sentence">${mistake.sentence.replace(/_______/g, '______')}</div>
                         <div style="margin-top: 10px;">
-                            <span class="wrong-answer">התשובה שלך: ${mistake.wrong}</span> → 
-                            <span class="correct-answer">התשובה הנכונה: ${mistake.correct}</span>
+                            <span class="wrong-answer">הַתְּשׁוּבָה שֶׁלְּךָ: ${mistake.wrong}</span> → 
+                            <span class="correct-answer">הַתְּשׁוּבָה הַנְּכוֹנָה: ${mistake.correct}</span>
                         </div>
                     </div>
                 `).join('');

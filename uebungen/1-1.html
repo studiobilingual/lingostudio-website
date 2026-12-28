@@ -184,7 +184,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
   <div class="progress-wrap">
     <div class="progress-label">
       <span id="progressText">שְׁאֵלָה 1 מִתּוֹךְ 14 | Question 1 of 14</span>
-      <span id="scoreText">⭐ ניקוד: 0</span>
+      <span id="scoreText">⭐ נִיקּוּד: 0</span>
     </div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
     <div class="prog-dots" id="progDots"></div>
@@ -209,7 +209,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <div class="score-screen" id="scoreScreen">
   <div class="score-circle">
     <div class="score-pct" id="scorePct">0%</div>
-    <div class="score-label-sm">ציון | Score</div>
+    <div class="score-label-sm">צִיּוּן | Score</div>
   </div>
   <div class="score-title" id="scoreTitle"></div>
   <table class="score-table">
@@ -245,7 +245,7 @@ const allQuestions = [
   { badge:'🇮🇱 הִיא', question:'מָה פֵּרוּשׁ הַמִּלָּה "הִיא"?', en:'What does "הִיא" mean?', answers:['He','She','They','I'], correct:1 },
 
   // Context questions  
-  { badge:'💬 דִּיאָלוֹג', question:'יוֹסֵף מְדַבֵּר עַל עַצְמוֹ: "_____ מִתֵּימָן."', en:'Yosef talks about himself: "_____ is from Yemen."', answers:['אַתָּה','הִיא','אֲנִי','הֵם'], correct:2 },
+  { badge:'💬 דִּיאָלוֹג', question:'יוֹסֵף מְדַבֵּר עַל עַצְמוֹ: "_____ מִתֵּימָן."', en:'Yosef talks about himself: "_____ am from Yemen."', answers:['אַתָּה','הִיא','אֲנִי','הֵם'], correct:2 },
   { badge:'💬 דִּיאָלוֹג', question:'אַתָּה מְדַבֵּר עַל שָׂרָה: "_____ מֵאִירָן."', en:'You talk about Sarah: "_____ is from Iran."', answers:['הוּא','הִיא','אַתְּ','אֲנִי'], correct:1 },
   { badge:'💬 דִּיאָלוֹג', question:'אַתָּה מְדַבֵּר עַל יוֹסֵף: "_____ מִתֵּימָן."', en:'You talk about Yosef: "_____ is from Yemen."', answers:['אֲנִי','הִיא','הוּא','אֲנַחְנוּ'], correct:2 },
 ];
@@ -270,7 +270,7 @@ function updateProgress(){
   const pct=currentQ/questions.length*100;
   document.getElementById('progressBar').style.width=pct+'%';
   document.getElementById('progressText').textContent=`שְׁאֵלָה ${currentQ+1} מִתּוֹךְ ${questions.length} | Question ${currentQ+1} of ${questions.length}`;
-  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  document.getElementById('scoreText').textContent=`⭐ נִיקּוּד: ${score}`;
   questions.forEach((_,i)=>{
     const d=document.getElementById('dot'+i); if(!d) return;
     d.className='prog-dot'+(i<currentQ?' done':i===currentQ?' active':'');
@@ -323,7 +323,7 @@ function selectAnswer(btn, isCorrect, correctText){
   }
   const q=questions[currentQ];
   results.push({ question:q.question, correct:q.answers[q.correct], isCorrect });
-  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  document.getElementById('scoreText').textContent=`⭐ נִיקּוּד: ${score}`;
   setTimeout(()=>{ document.getElementById('btnNext').style.display='inline-flex'; }, 900);
 }
 

@@ -199,7 +199,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
   <div class="progress-wrap">
     <div class="progress-label">
       <span id="progressText">שְׁאֵלָה 1 מִתּוֹךְ 12 | Question 1 of 12</span>
-      <span id="scoreText">⭐ ניקוד: 0</span>
+      <span id="scoreText">⭐ נִיקּוּד: 0</span>
     </div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
     <div class="prog-dots" id="progDots"></div>
@@ -230,7 +230,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <div class="score-screen" id="scoreScreen">
   <div class="score-circle">
     <div class="score-pct" id="scorePct">0%</div>
-    <div class="score-label-sm">ציון | Score</div>
+    <div class="score-label-sm">צִיּוּן | Score</div>
   </div>
   <div class="score-title" id="scoreTitle"></div>
   <table class="score-table">
@@ -291,7 +291,7 @@ function updateProgress(){
   const pct = currentQ/questions.length*100;
   document.getElementById('progressBar').style.width = pct+'%';
   document.getElementById('progressText').textContent = `שְׁאֵלָה ${currentQ+1} מִתּוֹךְ ${questions.length} | Question ${currentQ+1} of ${questions.length}`;
-  document.getElementById('scoreText').textContent = `⭐ ניקוד: ${score}`;
+  document.getElementById('scoreText').textContent = `⭐ נִיקּוּד: ${score}`;
   questions.forEach((_,i)=>{
     const d=document.getElementById('dot'+i);
     if(!d) return;
@@ -471,7 +471,7 @@ function checkAnswer(){
   showFeedback(ok, q.answer);
   results.push({ sentence:q.parts.join('___'), userAnswer:userAns, correct:q.answer, isCorrect:ok });
   document.getElementById('btnCheck').disabled=true;
-  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  document.getElementById('scoreText').textContent=`⭐ נִיקּוּד: ${score}`;
   setTimeout(()=>{ document.getElementById('btnNext').style.display='inline-flex'; }, 900);
 }
 

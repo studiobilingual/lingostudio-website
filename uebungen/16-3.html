@@ -117,7 +117,7 @@ body { direction: rtl; font-family: 'David','Times New Roman',serif; font-size: 
       <div class="lang-text">
         בְּשָׁלָבִים א׳–ד׳: לְחַץ עַל <b>גּוּף + שֵׁם פּוֹעַל</b> (כְּגוֹן: <b>הֵם + לָלֶכֶת</b>) וְאַחַר כָּךְ עַל <b>צוּרַת הֶעָבָר</b> הַמַּתְאִימָה (<b>הָלְכוּ</b>). זוּג נָכוֹן נֶעֱלָם ✅.<br>
         יֵשׁ לְךָ <b>3 לְבָבוֹת</b> בִּלְבַד — כָּל טָעוּת גּוֹרַעַת לֵב ❤️❤️❤️<br>
-        בְּשָׁלָב ה׳: <b>בֹּוחַן רַב-בְּרֵרָה</b> — בְּחַר אֶת צוּרַת הֶעָבָר הַנְּכוֹנָה מִתּוֹךְ 4 אֶפְשָׁרוּיוֹת.
+        בְּשָׁלָב ה׳: <b>בֹּוחַן רַב-בְּרֵרָה</b> — בְּחַר אֶת צוּרַת הֶעָבָר הַנְּכוֹנָה מִתּוֹךְ 4 אֶפְשָׁרוּיּוֹת.
       </div>
     </div>
     <hr class="divider-line">
@@ -159,7 +159,7 @@ body { direction: rtl; font-family: 'David','Times New Roman',serif; font-size: 
   <div class="progress-wrap"><div class="progress-fill" id="examProgressFill"></div></div>
   <div class="progress-label" id="examProgressLabel"></div>
   <div class="exam-header-note">
-    <div class="he">בְּחַר אֶת צוּרַת הֶעָבָר הַנְּכוֹנָה מִתּוֹךְ 4 אֶפְשָׁרוּיוֹת</div>
+    <div class="he">בְּחַר אֶת צוּרַת הֶעָבָר הַנְּכוֹנָה מִתּוֹךְ 4 אֶפְשָׁרוּיּוֹת</div>
     <div class="en">Choose the correct past tense form from 4 options</div>
   </div>
   <div class="exam-score-bar">
@@ -175,7 +175,7 @@ body { direction: rtl; font-family: 'David','Times New Roman',serif; font-size: 
     <div class="ov-emoji">🎉</div>
     <h2 style="color:#1e8449">כָּל הַכָּבוֹד!</h2>
     <p id="winMsg"></p>
-    <button class="ov-btn primary"   id="nextBtn"  onclick="nextStage()">שָׁלָב הַבָּא ←</button>
+    <button class="ov-btn primary"   id="nextBtn"  onclick="nextStage()">הַשָּׁלָב הַבָּא ←</button>
     <button class="ov-btn gold"      id="examBtn"  onclick="goExam()" style="display:none">בֹּוחַן סוֹפִי 🎓</button>
     <button class="ov-btn secondary" onclick="replayStage()">שַׂחֵק שׁוּב 🔄</button>
     <button class="ov-btn secondary" onclick="goHome()">תַּפְרִיט 🏠</button>
@@ -208,7 +208,7 @@ body { direction: rtl; font-family: 'David','Times New Roman',serif; font-size: 
         </div>
         <div style="text-align:center;">
           <div style="font-family:'Secular One',sans-serif;font-size:2em;color:#2980b9;" id="scorePctBig"></div>
-          <div style="font-size:0.75em;color:#7a8fa6;">ציון / Score</div>
+          <div style="font-size:0.75em;color:#7a8fa6;">צִיּוּן / Score</div>
         </div>
       </div>
       <!-- stars -->
@@ -328,14 +328,14 @@ function buildHome() {
     btn.innerHTML=`<div class="s-num">${s.label}</div>
       <div class="s-desc">${s.pairs.map(p=>p.right).join(' · ')}</div>
       <div class="s-desc en">${s.labelEn} – Match the pairs</div>
-      ${done?'<div class="stage-complete-badge">✅ הושלם / Completed</div>':''}`;
+      ${done?'<div class="stage-complete-badge">✅ הוּשְׁלַם / Completed</div>':''}`;
     btn.onclick=()=>startStage(i); grid.appendChild(btn);
   });
   const eb=document.createElement('div'); eb.className='stage-btn exam-btn';
   eb.innerHTML=`<div class="s-num">שָׁלָב ה׳ – בֹּוחַן סוֹפִי 🎓</div>
     <div class="s-desc">כָּל 20 הַזּוּגוֹת – רַב-בְּרֵרָה</div>
     <div class="s-desc en">Stage 5 – Final Exam · All 20 pairs · Multiple Choice</div>
-    ${completed.has('exam')?'<div class="stage-complete-badge">✅ הושלם / Completed</div>':''}`;
+    ${completed.has('exam')?'<div class="stage-complete-badge">✅ הוּשְׁלַם / Completed</div>':''}`;
   eb.onclick=goExam; grid.appendChild(eb);
 }
 function goHome(){ closeOverlays(); show('homeScreen'); buildHome(); }
@@ -474,7 +474,7 @@ function showExamEnd(){
   const encourage = pct===1
     ? 'עָבַדְתָּ מְצֻיָּן! הִשַּׂגְתָּ תּוֹצָאָה מוּשְׁלֶמֶת! 🎊 You got a perfect score!'
     : pct>=0.9
-    ? 'עֲבוֹדָה נִפְלָאָה! כְּמַעַט מוּשְׁלָם! 👏 Amazing work – almost perfect!'
+    ? 'עֲבוֹדָה נִפְלָאָה! כִּמְעַט מוּשְׁלָם! 👏 Amazing work – almost perfect!'
     : pct>=0.7
     ? 'כָּל הַכָּבוֹד! אַתָּה מַכִּיר אֶת הַחוֹמֶר הֵיטֵב! 😊 Great job – you know this material well!'
     : pct>=0.5

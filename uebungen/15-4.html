@@ -315,7 +315,7 @@
 <body>
     <div class="game-container">
         <div class="header">
-            <h1>🎯 משחק מילות יחס</h1>
+            <h1>🎯 מִשְׂחַק מִילּוֹת יַחַס</h1>
         </div>
 
         <!-- Game Screen -->
@@ -325,7 +325,7 @@
             </div>
 
             <div class="score-display">
-                ניקוד: <span id="scoreDisplay">0</span> / <span id="totalQuestions">13</span>
+                נִיקּוּד: <span id="scoreDisplay">0</span> / <span id="totalQuestions">13</span>
             </div>
 
             <div class="question-card">
@@ -337,23 +337,23 @@
             <div id="feedback" class="feedback hidden"></div>
 
             <div class="control-buttons">
-                <button class="btn btn-primary hidden" id="nextBtn">השאלה הבאה ←</button>
+                <button class="btn btn-primary hidden" id="nextBtn">הַשְּׁאֵלָה הַבָּאָה ←</button>
             </div>
         </div>
 
         <!-- Final Screen -->
         <div id="finalScreen" class="final-screen hidden">
-            <h2>🎉 כל הכבוד! סיימת את המשחק!</h2>
+            <h2>🎉 כָּל הַכָּבוֹד! סִיַּמְתָּ אֶת הַמִּשְׂחָק!</h2>
             <div class="final-score" id="finalScore"></div>
             <div class="stars" id="stars"></div>
 
             <div id="mistakesSection" class="hidden">
-                <h3 style="color: #ffc107; margin: 20px 0;">📝 בואו נשפר יחד - הטעויות שלך:</h3>
+                <h3 style="color: #ffc107; margin: 20px 0;">📝 בּוֹאוּ נְשַׁפֵּר יַחַד - הַטָּעוּיּוֹת שֶׁלְּךָ:</h3>
                 <div class="mistakes-review" id="mistakesList"></div>
             </div>
 
             <div class="control-buttons">
-                <button class="btn btn-primary" id="newGameBtn">משחק חדש 🔄</button>
+                <button class="btn btn-primary" id="newGameBtn">מִשְׂחָק חָדָשׁ 🔄</button>
             </div>
         </div>
     </div>
@@ -363,13 +363,13 @@
         
         const questions = [
             { text: 'הַסֵּפֶר נִמְצָא .......... הַשֻּׁלְחָן.', answers: ['עַל', 'עַל יַד'], selectedAnswers: [] },
-            { text: 'הַצִּפּוֹר עָפָה .......... הַהַר.', answers: ['אֶל', 'עַד'], selectedAnswers: [] },
-            { text: 'הַיְּלָדִים מִתְחַבְּאִים .......... לַשֻּׁלְחָן.', answers: ['מִתַּחַת'], selectedAnswers: [] },
+            { text: 'הַצִּפּוֹר עָפָה .......... הָהָר.', answers: ['אֶל', 'עַד'], selectedAnswers: [] },
+            { text: 'הַיְלָדִים מִתְחַבְּאִים .......... לַשֻּׁלְחָן.', answers: ['מִתַּחַת'], selectedAnswers: [] },
             { text: 'הִיא יָצְאָה מֵהַבַּיִת .......... שָׁעָה שֶׁבַע.', answers: ['בְּ', 'אַחֲרֵי'], selectedAnswers: [] },
             { text: 'אֲנִי מְחַכֶּה פֹּה .......... שֶׁתָּבוֹא.', answers: ['עַד'], selectedAnswers: [] },
             { text: 'אֲנַחְנוּ הוֹלְכִים לְטַיֵּל .......... הָעֲבוֹדָה.', answers: ['אַחֲרֵי'], selectedAnswers: [] },
             { text: 'הוּא גָּר .......... הַהוֹרִים שֶׁלּוֹ.', answers: ['אֵצֶל', 'עַל יַד'], selectedAnswers: [] },
-            { text: 'יֵשׁ רְחוֹב .......... שְׁנֵי הַבִּנְיָינִים.', answers: ['בֵּין'], selectedAnswers: [] },
+            { text: 'יֵשׁ רְחוֹב .......... שְׁנֵי הַבִּנְיָינִים.', answers: ['בֵּין', 'עַל יַד'], selectedAnswers: [] },
             { text: 'אֲנִי נוֹסֵעַ .......... תֵּל אָבִיב מָחָר.', answers: ['אֶל', 'עַד'], selectedAnswers: [] },
             { text: 'הוּא יָצָא מֵהַבַּיִת .......... 7 בַּבּוֹקֶר.', answers: ['בְּ', 'אַחֲרֵי'], selectedAnswers: [] },
             { text: 'הוּא עוֹמֵד .......... הַדֶּלֶת וּמְחַכֶּה.', answers: ['עַל יַד'], selectedAnswers: [] },
@@ -420,7 +420,7 @@
             // Show multi-answer notice if applicable
             const multiAnswerNotice = document.getElementById('multiAnswerNotice');
             if (question.answers.length > 1) {
-                multiAnswerNotice.textContent = `💡 שים לב: יש ${question.answers.length} תשובות נכונות למשפט הזה!`;
+                multiAnswerNotice.textContent = `💡 שִׂים לֵב: יֵשׁ ${question.answers.length} תְּשׁוּבוֹת נְכוֹנוֹת לַמִּשְׁפָּט הַזֶּה!`;
                 multiAnswerNotice.classList.remove('hidden');
             } else {
                 multiAnswerNotice.classList.add('hidden');
@@ -481,7 +481,7 @@
                     ).length;
                     
                     const feedback = document.getElementById('feedback');
-                    feedback.innerHTML = `✓ נכון! יש עוד ${remaining} ${remaining === 1 ? 'תשובה נכונה' : 'תשובות נכונות'}. המשך לחפש!`;
+                    feedback.innerHTML = `✓ נָכוֹן! יֵשׁ עוֹד ${remaining} ${remaining === 1 ? 'תְּשׁוּבָה נְכוֹנָה' : 'תְּשׁוּבוֹת נְכוֹנוֹת'}. הַמְשֵׁךְ לְחַפֵּשׂ!`;
                     feedback.className = 'feedback correct';
                     feedback.classList.remove('hidden');
                 }
@@ -502,18 +502,18 @@
             
             if (isCorrect) {
                 if (hasMultipleAnswers) {
-                    feedback.innerHTML = `✓ מְעוֹלֶה! מצאת את כל התשובות הנכונות: <strong>${question.answers.join(', ')}</strong>`;
+                    feedback.innerHTML = `✓ מְעוּלֶּה! מָצָאתָ אֶת כָּל הַתְּשׁוּבוֹת הַנְּכוֹנוֹת: <strong>${question.answers.join(', ')}</strong>`;
                 } else {
-                    feedback.textContent = '✓ מְעוֹלֶה! תשובה נכונה!';
+                    feedback.textContent = '✓ מְעוּלֶּה! תְּשׁוּבָה נְכוֹנָה!';
                 }
                 feedback.className = 'feedback correct';
                 score++;
             } else {
                 const correctAnswersText = question.answers.length > 1 
-                    ? `התשובות הנכונות הן: <strong>${question.answers.join(', ')}</strong>`
-                    : `התשובה הנכונה היא: <strong>${question.answers[0]}</strong>`;
+                    ? `הַתְּשׁוּבוֹת הַנְּכוֹנוֹת הֵן: <strong>${question.answers.join(', ')}</strong>`
+                    : `הַתְּשׁוּבָה הַנְּכוֹנָה הִיא: <strong>${question.answers[0]}</strong>`;
                     
-                feedback.innerHTML = `✗ לא נכון. ${correctAnswersText}`;
+                feedback.innerHTML = `✗ לֹא נָכוֹן. ${correctAnswersText}`;
                 feedback.className = 'feedback incorrect';
                 
                 // Save mistake
@@ -584,8 +584,8 @@
                     <div class="mistake-item">
                         <div class="mistake-sentence">${mistake.sentence}</div>
                         <div class="mistake-answer">
-                            <span class="wrong-answer">התשובה שלך: ${mistake.wrong}</span> → 
-                            <span class="correct-answer">התשובה הנכונה: ${mistake.correct}</span>
+                            <span class="wrong-answer">הַתְּשׁוּבָה שֶׁלְּךָ: ${mistake.wrong}</span> → 
+                            <span class="correct-answer">הַתְּשׁוּבָה הַנְּכוֹנָה: ${mistake.correct}</span>
                         </div>
                     </div>
                 `).join('');

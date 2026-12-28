@@ -342,7 +342,7 @@ body::before{
       <div class="inst-row">
         <div class="inst-num">3</div>
         <div>
-          <div class="inst-text-he">אִם טָעִיתָ — לְחַץ "נַסֶּה שׁוּב" וְנַסֵּה שׁוּב!</div>
+          <div class="inst-text-he">אִם טָעִיתָ — לְחַץ "נַסֵּה שׁוּב" וְנַסֵּה שׁוּב!</div>
           <div class="inst-text-en">If you're wrong — press "Try again" and retry!</div>
         </div>
       </div>
@@ -390,7 +390,7 @@ body::before{
       <div class="r-tile"><div class="r-n" id="r-tries">0</div><div class="r-lh">נִסְיוֹנוֹת</div><div class="r-le">attempts</div></div>
     </div>
     <button class="btn-again" onclick="startGame()">
-      🔁 שְׂחַק שׁוּב
+      🔁 שַׂחֵק שׁוּב
       <span class="btn-again-en">Play again</span>
     </button>
   </div>
@@ -445,6 +445,7 @@ const SENTENCES = [
   {
     words: ["סְלִיחָה","!","אֵיפֹה","הָאוֹטוֹבּוּס","עַכְשָׁו","?"],
     answer: ["סְלִיחָה","!","אֵיפֹה","הָאוֹטוֹבּוּס","עַכְשָׁו","?"],
+    alt: [["סְלִיחָה","!","אֵיפֹה","עַכְשָׁו","הָאוֹטוֹבּוּס","?"]],
     translation: "Excuse me! Where is the bus now?",
     context: "Ask a stranger about the bus",
     contextHe: "שׁוֹאֲלִים זָר עַל הָאוֹטוֹבּוּס"
@@ -452,6 +453,7 @@ const SENTENCES = [
   {
     words: ["הָאוֹטוֹבּוּס","עַכְשָׁו","בִּשְׁכוּנַת","רָמוֹת","!"],
     answer: ["הָאוֹטוֹבּוּס","עַכְשָׁו","בִּשְׁכוּנַת","רָמוֹת","!"],
+    alt: [["עַכְשָׁו","הָאוֹטוֹבּוּס","בִּשְׁכוּנַת","רָמוֹת","!"], ["הָאוֹטוֹבּוּס","בִּשְׁכוּנַת","רָמוֹת","עַכְשָׁו","!"]],
     translation: "The bus is now in the Ramot neighbourhood!",
     context: "Tell someone where the bus is",
     contextHe: "אוֹמְרִים אֵיפֹה הָאוֹטוֹבּוּס"
@@ -459,6 +461,7 @@ const SENTENCES = [
   {
     words: ["אֲנִי","גָּר","בְּתֵל","אָבִיב","בִּרְחוֹב","בְּיָאלִיק","!"],
     answer: ["אֲנִי","גָּר","בְּתֵל","אָבִיב","בִּרְחוֹב","בְּיָאלִיק","!"],
+    alt: [["אֲנִי","גָּר","בִּרְחוֹב","בְּיָאלִיק","בְּתֵל","אָבִיב","!"]],
     translation: "I live in Tel Aviv, on Bialik Street!",
     context: "Give your full address",
     contextHe: "אוֹמְרִים אֶת הַכְּתוֹבֶת הַמְּלֵאָה"
@@ -624,7 +627,7 @@ function checkSentence(idx){
   const s=SENTENCES[idx];
   const drop=document.getElementById('drop-'+idx);
   const placed=[...drop.querySelectorAll('.token')].map(t=>t.dataset.word);
-  const correct=JSON.stringify(placed)===JSON.stringify(s.answer);
+  const correct=[s.answer,...(s.alt||[])].some(a=>JSON.stringify(placed)===JSON.stringify(a));
   const fb=document.getElementById('fb-'+idx);
   const btn=document.getElementById('btn-'+idx);
   const tries=parseInt(card.dataset.tries)+1;
@@ -646,7 +649,7 @@ function checkSentence(idx){
     card.classList.add('done-err');
     fb.className='s-feedback show fb-err-bg';
     fb.innerHTML=`<div class="fb-he">❌ לֹא נָכוֹן — נַסֵּה שׁוּב!</div><div class="fb-en">Not correct — try again!</div>`;
-    btn.textContent='נַסֶּה שׁוּב 🔁 · Try again 🔁';
+    btn.textContent='נַסֵּה שׁוּב 🔁 · Try again 🔁';
     btn.classList.add('retry-mode');
     setTimeout(()=>{card.classList.remove('done-err')},600);
   }

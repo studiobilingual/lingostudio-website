@@ -101,7 +101,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 </div>
 
 <div class="score-screen" id="score-screen">
-  <div class="score-circle"><div class="score-pct" id="score-number">0%</div><div class="score-lbl">ציון | Score</div></div>
+  <div class="score-circle"><div class="score-pct" id="score-number">0%</div><div class="score-lbl">צִיּוּן | Score</div></div>
   <div style="font-size:1.6rem;font-weight:900;margin-bottom:20px;" id="score-title"></div>
   <div style="font-size:1.1rem;color:var(--text-muted);" id="score-subtitle"></div>
   <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;">
@@ -311,8 +311,8 @@ function renderQuestion(){
   document.getElementById('q-text').textContent=q.question;
   document.getElementById('q-en').textContent=q.questionEn;
 
-  // error_detection: fixed opts order; others: shuffle
-  const options=q.opts ? q.opts : shuffle([q.correct,...q.distractors]);
+  // תמיד מערבבים: אחרת התשובה הנכונה תמיד ראשונה
+  const options=shuffle(q.opts ? q.opts : [q.correct,...q.distractors]);
 
   document.getElementById('answers-container').innerHTML=options.map(opt=>{
     // escape single quotes for onclick

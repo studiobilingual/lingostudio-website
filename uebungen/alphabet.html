@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <link href="/fonts/fonts.css" rel="stylesheet">
-<title>אוֹתִיּוֹת הָאָלֶ"פּ-בֵּית | Hebrew Alphabet</title>
+<title>אוֹתִיּוֹת הָאָלֶף־בֵּית | Hebrew Alphabet</title>
 <style>
 :root {
   --bg-page:#f0f2f5; --bg-card:#ffffff;
@@ -174,7 +174,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
   <div class="topbar">
     <div class="topbar-logo">אב</div>
     <div>
-      <div class="topbar-title">אוֹתִיּוֹת הָאָלֶ"פּ-בֵּית</div>
+      <div class="topbar-title">אוֹתִיּוֹת הָאָלֶף־בֵּית</div>
       <div class="topbar-sub">Hebrew Alphabet Flashcards · lingoStudio</div>
     </div>
   </div>
@@ -186,7 +186,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
         <div class="instr-en">Click any letter to flip it and see its English name. Then choose a group and start playing!</div>
       </div>
     </div>
-    <div class="section-title">לוּחַ הָאָלֶ"פּ-בֵּית <span>לְחַץ לְהָפֵיךְ · Click to flip</span></div>
+    <div class="section-title">לוּחַ הָאָלֶף־בֵּית <span>לְחַץ לַהֲפוֹךְ · Click to flip</span></div>
     <div class="alpha-grid" id="alphaGrid"></div>
     <div class="section-title">בְּחַר קְבוּצָה לְמִשְׂחָק <span>Choose a group</span></div>
     <div class="group-label">בְּחַר קְבוּצַת אוֹתִיּוֹת לְתַרְגּוּל | Choose which letters to practice</div>
@@ -201,7 +201,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
     <button class="back-to-menu" onclick="goMenu()">◁ חֲזוֹר | Back</button>
     <div class="progress-text" id="progText">1 / 32</div>
     <div class="score-text" id="scoreText">✓ 0</div>
-    <button class="shuffle-btn" onclick="shuffleAndRestart()">🔀 עָרְבֵּב</button>
+    <button class="shuffle-btn" onclick="shuffleAndRestart()">🔀 עַרְבֵּב</button>
   </div>
   <div class="game-main">
     <div class="prog-wrap">
@@ -223,7 +223,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
         </div>
       </div>
     </div>
-    <div class="flip-hint" id="flipHint">👆 לְחַץ לְהָפֵיךְ אֶת הַכַּרְטִיס | Click to flip the card</div>
+    <div class="flip-hint" id="flipHint">👆 לְחַץ לַהֲפוֹךְ אֶת הַכַּרְטִיס | Click to flip the card</div>
     <div class="action-row">
       <button class="act-btn act-wrong" id="btnWrong" onclick="markAnswer(false)" disabled>
         <span class="act-icon">✗</span>
@@ -278,7 +278,7 @@ const ALL_LETTERS = [
 
   // ── GROUP 2: כ – ע ──
   { letter:'כּ', nameHe:'כַּף',          nameEn:'KAF',        sound:'K (as in king)',    dageshTag:'עִם דָּגֵשׁ · with dagesh', isFinal:false, group:2 },
-  { letter:'כ',  nameHe:'כַּף (חַ"ף)',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:2 },
+  { letter:'כ',  nameHe:'כַף',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'בְּלִי דָּגֵשׁ · no dagesh', isFinal:false, group:2 },
   { letter:'ך',  nameHe:'כַּף סוֹפִית',  nameEn:'KHAF SOFIT', sound:'KH — end of word',  dageshTag:'',                isFinal:true,  group:2 },
   { letter:'ל',  nameHe:'לָמֶד',        nameEn:'LAMED',      sound:'L (as in land)',    dageshTag:'',                isFinal:false, group:2 },
   { letter:'מ',  nameHe:'מֵם',          nameEn:'MEM',        sound:'M (as in mother)',  dageshTag:'',                isFinal:false, group:2 },
@@ -537,7 +537,7 @@ function showScore() {
     pct >= 90 ? '🏆 מְצֻיָּן! Excellent!' :
     pct >= 70 ? '🎉 כָּל הַכָּבוֹד! Well done!' :
     pct >= 50 ? '💪 טוֹב! Good job!' :
-                '📚 הֲמְשֵׁךְ לְהִתְאַמֵּן! Keep practicing!';
+                '📚 הַמְשֵׁךְ לְהִתְאַמֵּן! Keep practicing!';
   document.getElementById('score-subtitle').textContent =
     `יָדַעְתָּ ${score} אוֹתִיּוֹת מִתּוֹךְ ${total} | You knew ${score} out of ${total} letters`;
   document.getElementById('score-screen').className = 'score-screen show';

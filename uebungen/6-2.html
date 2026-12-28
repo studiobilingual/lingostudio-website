@@ -73,7 +73,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <div class="topbar">
   <div class="topbar-logo">ע</div>
   <div>
-    <div class="topbar-title">🕐 שיעור 6 — משחק 2: מה השעה?</div>
+    <div class="topbar-title">🕐 שִׁיעוּר 6 — מִשְׂחָק 2: מָה הַשָּׁעָה?</div>
     <div class="topbar-sub">What time is it? • סְלִיחָה, מַה הַשָּׁעָה?</div>
   </div>
 </div>
@@ -82,17 +82,17 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
   <div class="instructions">
     <span class="instr-icon">💡</span>
     <div>
-      <div class="instr-he">ראה את השעון ובחר את הביטוי העברי הנכון.</div>
+      <div class="instr-he">רְאֵה אֶת הַשָּׁעוֹן וּבְחַר אֶת הַבִּיטּוּי הָעִבְרִי הַנָּכוֹן.</div>
       <div class="instr-en">Look at the clock and choose the correct Hebrew time expression.</div>
     </div>
   </div>
   <div class="progress-wrap">
-    <div class="progress-label"><span id="progressText">שאלה 1 מתוך 12</span><span id="scoreText">ניקוד: 0</span></div>
+    <div class="progress-label"><span id="progressText">שְׁאֵלָה 1 מִתּוֹךְ 12</span><span id="scoreText">נִיקּוּד: 0</span></div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
     <div class="prog-dots" id="progDots"></div>
   </div>
   <div class="card">
-    <div class="subject-badge" id="subjectBadge">שעון | Clock</div>
+    <div class="subject-badge" id="subjectBadge">שָׁעוֹן | Clock</div>
     <div class="question-label">סְלִיחָה, מַה הַשָּׁעָה? | What time is it?</div>
     <div class="clock-wrap"><svg id="clockSvg" class="clock-svg" width="160" height="160" viewBox="0 0 160 160"></svg></div>
     <div class="answers-grid" id="answersGrid"></div>
@@ -104,9 +104,9 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 </div>
 
 <div class="score-screen" id="scoreScreen">
-  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-label-sm">ציון | Score</div></div>
+  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-label-sm">צִיּוּן | Score</div></div>
   <h2 id="scoreTitle" style="font-size:1.4rem;margin-bottom:20px;color:var(--text-main);"></h2>
-  <table class="score-table"><thead><tr><th>שעה | Time</th><th>תשובתך | Your Answer</th><th>✓/✗</th></tr></thead><tbody id="scoreBody"></tbody></table>
+  <table class="score-table"><thead><tr><th>שָׁעָה | Time</th><th>תְּשׁוּבָתְךָ | Your Answer</th><th>✓/✗</th></tr></thead><tbody id="scoreBody"></tbody></table>
   <button class="btn-secondary" onclick="restart()">🔄 שַׂחֵק שׁוּב | Play Again</button>
 </div>
 <div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
@@ -118,8 +118,8 @@ const times = [
   {h:6,m:30, correct:'הַשָּׁעָה שֵׁשׁ וָחֵצִי', wrong:['הַשָּׁעָה שֵׁשׁ','הַשָּׁעָה שֵׁשׁ וָרֶבַע','הַשָּׁעָה שֶׁבַע']},
   {h:7,m:0, correct:'הַשָּׁעָה שֶׁבַע', wrong:['הַשָּׁעָה שֵׁשׁ','הַשָּׁעָה שְׁמוֹנֶה','הַשָּׁעָה שֶׁבַע וָחֵצִי']},
   {h:8,m:0, correct:'הַשָּׁעָה שְׁמוֹנֶה', wrong:['הַשָּׁעָה שֶׁבַע','הַשָּׁעָה תֵּשַׁע','הַשָּׁעָה שְׁמוֹנֶה וָחֵצִי']},
-  {h:8,m:15, correct:'הַשָּׁעָה שְׁמוֹנֶה וָרֶבַע', wrong:['הַשָּׁעָה שְׁמוֹנֶה','הַשָּׁעָה שְׁמוֹנֶה וָחֵצִי','רֶבַע לְתֵּשַׁע']},
-  {h:8,m:45, correct:'רֶבַע לְתֵּשַׁע', wrong:['הַשָּׁעָה שְׁמוֹנֶה וָחֵצִי','הַשָּׁעָה תֵּשַׁע','הַשָּׁעָה שְׁמוֹנֶה וָרֶבַע']},
+  {h:8,m:15, correct:'הַשָּׁעָה שְׁמוֹנֶה וָרֶבַע', wrong:['הַשָּׁעָה שְׁמוֹנֶה','הַשָּׁעָה שְׁמוֹנֶה וָחֵצִי','רֶבַע לְתֵשַׁע']},
+  {h:8,m:45, correct:'רֶבַע לְתֵשַׁע', wrong:['הַשָּׁעָה שְׁמוֹנֶה וָחֵצִי','הַשָּׁעָה תֵּשַׁע','הַשָּׁעָה שְׁמוֹנֶה וָרֶבַע']},
   {h:2,m:0, correct:'הַשָּׁעָה שְׁתַּיִם', wrong:['הַשָּׁעָה שָׁלוֹשׁ','הַשָּׁעָה אַחַת','הַשָּׁעָה שְׁתַּיִם וָחֵצִי']},
   {h:3,m:0, correct:'הַשָּׁעָה שָׁלוֹשׁ', wrong:['הַשָּׁעָה אַרְבַּע','הַשָּׁעָה שְׁתַּיִם','הַשָּׁעָה שָׁלוֹשׁ וָחֵצִי']},
   {h:4,m:0, correct:'הַשָּׁעָה אַרְבַּע', wrong:['הַשָּׁעָה חָמֵשׁ','הַשָּׁעָה שָׁלוֹשׁ','הַשָּׁעָה אַרְבַּע וָחֵצִי']},
@@ -174,15 +174,15 @@ function initDots(){
 }
 function upProg(){
   document.getElementById('progressBar').style.width=(cur/qs.length*100)+'%';
-  document.getElementById('progressText').textContent=`שאלה ${cur+1} מתוך ${qs.length} | Question ${cur+1} of ${qs.length}`;
-  document.getElementById('scoreText').textContent=`ניקוד: ${score}`;
+  document.getElementById('progressText').textContent=`שְׁאֵלָה ${cur+1} מִתּוֹךְ ${qs.length} | Question ${cur+1} of ${qs.length}`;
+  document.getElementById('scoreText').textContent=`נִיקּוּד: ${score}`;
   qs.forEach((_,i)=>{const el=document.getElementById('d'+i);if(el)el.className='prog-dot'+(i<cur?' done':i===cur?' active':'');});
 }
 function render(){
   answered=false;hideFb();
   document.getElementById('btnNext').style.display='none';
   const q=qs[cur];
-  document.getElementById('subjectBadge').textContent=`שעון ${cur+1} | Clock ${cur+1}`;
+  document.getElementById('subjectBadge').textContent=`שָׁעוֹן ${cur+1} | Clock ${cur+1}`;
   drawClock(q.h, q.m);
   const g=document.getElementById('answersGrid');g.innerHTML='';
   q.opts.forEach((o,i)=>{
@@ -203,7 +203,7 @@ function onAns(btn,idx,q){
   setTimeout(()=>{document.getElementById('btnNext').style.display='inline-flex';},700);
 }
 function nextQ(){cur++;if(cur>=qs.length)showScore();else render();}
-function showFb(ok,c){const f=document.getElementById('feedback');f.className='feedback '+(ok?'correct':'wrong');f.textContent=ok?'✅ מְצֻיָּן! Correct!':'❌ לֹא נָכוֹן | התשובה הנכונה: '+c;}
+function showFb(ok,c){const f=document.getElementById('feedback');f.className='feedback '+(ok?'correct':'wrong');f.textContent=ok?'✅ מְצֻיָּן! Correct!':'❌ לֹא נָכוֹן | הַתְּשׁוּבָה הַנְּכוֹנָה: '+c;}
 function hideFb(){const f=document.getElementById('feedback');f.className='feedback hidden';f.textContent='';}
 function showScore(){
   document.getElementById('gameArea').style.display='none';
