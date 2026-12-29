@@ -200,7 +200,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
   <div class="progress-wrap">
     <div class="progress-label">
       <span id="progressText">שְׁאֵלָה 1 מִתּוֹךְ 12 | Question 1 of 12</span>
-      <span id="scoreText">⭐ ניקוד: 0</span>
+      <span id="scoreText">⭐ נִיקּוּד: 0</span>
     </div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
     <div class="prog-dots" id="progDots"></div>
@@ -232,7 +232,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <div class="score-screen" id="scoreScreen">
   <div class="score-circle">
     <div class="score-pct" id="scorePct">0%</div>
-    <div class="score-label-sm">ציון | Score</div>
+    <div class="score-label-sm">צִיּוּן | Score</div>
   </div>
   <div class="score-title" id="scoreTitle"></div>
   <table class="score-table">
@@ -264,25 +264,25 @@ const Q = [
     label:'✏️ הַשְׁלֵם | Complete',
     hint:'The speaker is male (אֲנִי = I, m) — which verb form is correct?',
     parts:['אֲנִי ',' בִּירוּשָׁלַיִם.'], answer:'גָּר',
-    words:['גָּר','גָּרָה','גָּרִים','יָשַׁב'], dzHint:'פועל (זכר)' },
+    words:['גָּר','גָּרָה','גָּרִים','יָשַׁב'], dzHint:'פּוֹעַל (זָכָר)' },
 
   { t:1, badge:'👩 גָּר / גָּרָה',
     label:'✏️ הַשְׁלֵם | Complete',
     hint:'הִיא means "she" — which form of the verb fits a female subject?',
     parts:['הִיא ',' בְּחֵיפָה.'], answer:'גָּרָה',
-    words:['גָּרָה','גָּר','גָּרִים','בָּאָה'], dzHint:'פועל (נקבה)' },
+    words:['גָּרָה','גָּר','גָּרִים','בָּאָה'], dzHint:'פּוֹעַל (נְקֵבָה)' },
 
   { t:1, badge:'🧑 גָּר / גָּרָה',
     label:'✏️ הַשְׁלֵם | Complete',
     hint:'הוּא means "he" — which verb form is used for a male subject?',
-    parts:['הוּא ',' בִּבְּאֵר שֶׁבַע.'], answer:'גָּר',
-    words:['גָּר','גָּרָה','גָּרִים','הָלַךְ'], dzHint:'פועל (זכר)' },
+    parts:['הוּא ',' בִּבְאֵר שֶׁבַע.'], answer:'גָּר',
+    words:['גָּר','גָּרָה','גָּרִים','הָלַךְ'], dzHint:'פּוֹעַל (זָכָר)' },
 
   { t:1, badge:'👩 גָּר / גָּרָה',
     label:'✏️ הַשְׁלֵם | Complete',
     hint:'אַתְּ is the feminine form of "you" — which verb form agrees with it?',
     parts:['אַתְּ ',' בְּתֵל אָבִיב?'], answer:'גָּרָה',
-    words:['גָּרָה','גָּר','גָּרִים','יוֹשֶׁבֶת'], dzHint:'פועל (נקבה)' },
+    words:['גָּרָה','גָּר','גָּרִים','יוֹשֶׁבֶת'], dzHint:'פּוֹעַל (נְקֵבָה)' },
 
   // ══ TOPIC 2: מִסְפְּרֵי בָּתִּים ══
   { t:2, badge:'🔢 מִסְפְּרֵי בָּתִּים',
@@ -305,8 +305,8 @@ const Q = [
 
   { t:2, badge:'🔢 מִסְפְּרֵי בָּתִּים',
     label:'🔢 מִסְפָּר | Number',
-    hint:'The first street is number 1 — which Hebrew word means 1?',
-    parts:['הָרְחוֹב הָרִאשׁוֹן — מִסְפַּר ',' בַּבַּיִת.'], answer:'אַחַת',
+    hint:'The first house is number 1 — which Hebrew word means 1?',
+    parts:['הַבַּיִת הָרִאשׁוֹן בָּרְחוֹב — מִסְפַּר ','.'], answer:'אַחַת',
     words:['אַחַת','שְׁתַּיִם','שָׁלוֹשׁ','חָמֵשׁ'], dzHint:'מִסְפַּר' },
 
   // ══ TOPIC 3: פֹּה / שָׁם ══
@@ -319,7 +319,7 @@ const Q = [
   { t:3, badge:'📍 פֹּה / שָׁם',
     label:'📍 מָקוֹם | Place',
     hint:"Tzvi Shapira lives in Be'er Sheva — over there, not here. Which word means \"there\"?",
-    parts:['צְבִי שַׁפִּירָא גָּר ',' בִּבְּאֵר שֶׁבַע.'], answer:'שָׁם',
+    parts:['צְבִי שַׁפִּירָא גָּר ',' בִּבְאֵר שֶׁבַע.'], answer:'שָׁם',
     words:['שָׁם','פֹּה','גַּם','עַכְשָׁיו'], dzHint:'כָּאן / שָׁם' },
 
   { t:3, badge:'📍 פֹּה / שָׁם',
@@ -353,7 +353,7 @@ function updateProgress(){
   const pct=cur/Q.length*100;
   document.getElementById('progressBar').style.width=pct+'%';
   document.getElementById('progressText').textContent=`שְׁאֵלָה ${cur+1} מִתּוֹךְ ${Q.length} | Question ${cur+1} of ${Q.length}`;
-  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  document.getElementById('scoreText').textContent=`⭐ נִיקּוּד: ${score}`;
   Q.forEach((_,i)=>{
     const d=document.getElementById('dot'+i); if(!d) return;
     d.className='prog-dot'+(i<cur?' done':i===cur?' active':'');
@@ -521,7 +521,7 @@ function checkAnswer(){
   showFB(ok,q.answer);
   results.push({sentence:q.parts.join('___'),userAnswer:ua,correct:q.answer,isCorrect:ok});
   document.getElementById('btnCheck').disabled=true;
-  document.getElementById('scoreText').textContent=`⭐ ניקוד: ${score}`;
+  document.getElementById('scoreText').textContent=`⭐ נִיקּוּד: ${score}`;
   setTimeout(()=>{ document.getElementById('btnNext').style.display='inline-flex'; },900);
 }
 function showFB(ok,correct){

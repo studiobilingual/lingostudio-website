@@ -217,7 +217,7 @@ body {
       <div class="lang-label">🇮🇱 הוֹרָאוֹת</div>
       <div class="lang-text">
         בְּשָׁלָבִים א׳–ד׳: לְחַץ עַל פֹּעַל בְּהוֹוֶה (כְּגוֹן <b>לוֹמֵד</b>) וְאַחַר כָּךְ עַל שֵׁם הַפּוֹעַל שֶׁלּוֹ (<b>לִלְמוֹד</b>). זוּג נָכוֹן נֶעֱלָם ✅. יֵשׁ לְךָ <b>3 לְבָבוֹת</b> בִּלְבַד — כָּל טָעוּת גּוֹרַעַת לֵב. <span class="hearts-demo">❤️❤️❤️</span><br>
-        בְּשָׁלָב ה׳: <b>בּוֹחן רַב-בְּרֵרָה</b> — בְּחַר אֶת שֵׁם הַפּוֹעַל הַנָּכוֹן מִתּוֹךְ 4 אֶפְשָׁרוּיוֹת.
+        בְּשָׁלָב ה׳: <b>בּוֹחַן רַב-בְּרֵרָה</b> — בְּחַר אֶת שֵׁם הַפּוֹעַל הַנָּכוֹן מִתּוֹךְ 4 אֶפְשָׁרוּיּוֹת.
       </div>
     </div>
     <hr class="divider-line">
@@ -253,14 +253,14 @@ body {
 <div class="screen" id="examScreen">
   <div class="game-header">
     <button class="back-btn" onclick="goHome()">← תַּפְרִיט / Menu</button>
-    <div class="game-title">שָׁלָב ה׳ – בּוֹחֵן | Stage 5 – Final Exam</div>
+    <div class="game-title">שָׁלָב ה׳ – בּוֹחַן | Stage 5 – Final Exam</div>
     <div style="width:80px"></div>
   </div>
   <div class="progress-wrap"><div class="progress-fill" id="examProgressFill"></div></div>
   <div class="progress-label" id="examProgressLabel"></div>
 
   <div class="exam-header-note">
-    <div class="he">בְּחַר אֶת שֵׁם הַפּוֹעַל הַנָּכוֹן מִתּוֹךְ 4 אֶפְשָׁרוּיוֹת</div>
+    <div class="he">בְּחַר אֶת שֵׁם הַפּוֹעַל הַנָּכוֹן מִתּוֹךְ 4 אֶפְשָׁרוּיּוֹת</div>
     <div class="en">Choose the correct infinitive form from 4 options</div>
   </div>
 
@@ -278,8 +278,8 @@ body {
     <div class="ov-emoji">🎉</div>
     <h2 style="color:#1e8449">כָּל הַכָּבוֹד!</h2>
     <p id="winMsg"></p>
-    <button class="ov-btn primary"   id="nextBtn"   onclick="nextStage()">שָׁלָב הַבָּא ←</button>
-    <button class="ov-btn gold"      id="examBtn"   onclick="goExam()" style="display:none">בּוֹחֵן סוֹפִי 🎓</button>
+    <button class="ov-btn primary"   id="nextBtn"   onclick="nextStage()">הַשָּׁלָב הַבָּא ←</button>
+    <button class="ov-btn gold"      id="examBtn"   onclick="goExam()" style="display:none">בּוֹחַן סוֹפִי 🎓</button>
     <button class="ov-btn secondary" onclick="replayStage()">שַׂחֵק שׁוּב 🔄</button>
     <button class="ov-btn secondary" onclick="goHome()">תַּפְרִיט 🏠</button>
   </div>
@@ -403,7 +403,7 @@ function buildHome() {
       <div class="s-num">${s.label}</div>
       <div class="s-desc">${s.pairs.map(p => p.present).join(' · ')}</div>
       <div class="s-desc en">${s.labelEn} – Match the pairs</div>
-      ${done ? '<div class="stage-complete-badge">✅ הושלם / Completed</div>' : ''}
+      ${done ? '<div class="stage-complete-badge">✅ הוּשְׁלַם / Completed</div>' : ''}
     `;
     btn.onclick = () => startStage(i);
     grid.appendChild(btn);
@@ -413,10 +413,10 @@ function buildHome() {
   const examBtn = document.createElement('div');
   examBtn.className = 'stage-btn exam-btn';
   examBtn.innerHTML = `
-    <div class="s-num">שָׁלָב ה׳ – בּוֹחן סוֹפִי 🎓</div>
+    <div class="s-num">שָׁלָב ה׳ – בּוֹחַן סוֹפִי 🎓</div>
     <div class="s-desc">כָּל 20 הַזּוּגוֹת – רַב-בְּרֵרָה</div>
     <div class="s-desc en">Stage 5 – Final Exam · All 20 pairs · Multiple Choice</div>
-    ${completed.has('exam') ? '<div class="stage-complete-badge">✅ הושלם / Completed</div>' : ''}
+    ${completed.has('exam') ? '<div class="stage-complete-badge">✅ הוּשְׁלַם / Completed</div>' : ''}
   `;
   examBtn.onclick = () => goExam();
   grid.appendChild(examBtn);
@@ -618,7 +618,7 @@ function examChoose(idx, chosen, btn) {
   if (chosen === q.correct) {
     btn.classList.remove('reveal'); btn.classList.add('correct');
     card.classList.add('answered-correct');
-    fb.textContent = '✅ נכוֹן! / Correct!';
+    fb.textContent = '✅ נָכוֹן! / Correct!';
     fb.className = 'feedback ok';
     examCorrect++;
     document.getElementById('examCorrect').textContent = examCorrect;

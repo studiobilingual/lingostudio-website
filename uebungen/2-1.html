@@ -175,7 +175,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
     <div class="hearts" id="hearts">
       <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
     </div>
-    <div class="q-counter" id="q-counter">1 / 11</div>
+    <div class="q-counter" id="q-counter">1 / 9</div>
   </div>
   <div class="quiz-body">
     <div class="q-card" id="q-card">
@@ -215,7 +215,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       </div>
       <div class="rstat">
         <div class="rstat-n" id="r-wrong">0</div>
-        <div class="rstat-l-he">טְעוּיוֹת</div>
+        <div class="rstat-l-he">טָעוּיּוֹת</div>
         <div class="rstat-l-en">mistakes</div>
       </div>
       <div class="rstat">
@@ -225,7 +225,7 @@ body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSys
       </div>
     </div>
     <button class="btn-retry" onclick="retryQuiz()">
-      🔁 שְׂחַק שׁוּב
+      🔁 שַׂחֵק שׁוּב
       <span class="btn-retry-en">Play again</span>
     </button>
   </div>
@@ -251,12 +251,12 @@ const QS=[
       {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
       {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
       {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
-      {he:"פֹּה! הָרְחוֹב הָרִאשׁוֹן.", en:"Here! The first street."}
+      {he:"הוּא עוֹלֶה חָדָשׁ.", en:"He is a new immigrant."}
     ],
     ans:0,
     explain:{
       grammar:{
-        he:"הַשְּׁאֵלָה היא אֵיפֹה (where) + עַכְשָׁיו (now) → צָרִיךְ לְהָשִׁיב עַל מָקוֹם בְּהוֹוֶה.",
+        he:"הַשְּׁאֵלָה הִיא אֵיפֹה (where) + עַכְשָׁיו (now) → צָרִיךְ לְהָשִׁיב עַל מָקוֹם בְּהוֹוֶה.",
         en:"The question asks 'where is he NOW' — you need a location answer in the present, not a house number or an identity answer."
       }
     }
@@ -290,7 +290,7 @@ const QS=[
     ans:4,
     explain:{
       grammar:{
-        he:"רְחוֹב בְּיָאלִיק הוּא הָרְחוֹב הַשֵּׁנִי (the second street). 'שָׁם' = there — מִשְׁמָשׁ לְמָקוֹם שֶׁאֵינוֹ כָּאן.",
+        he:"רְחוֹב בְּיָאלִיק הוּא הָרְחוֹב הַשֵּׁנִי (the second street). 'שָׁם' = there — מְשַׁמֵּשׁ לְמָקוֹם שֶׁאֵינוֹ כָּאן.",
         en:"Bialik Street is 'the second street' (הָרְחוֹב הַשֵּׁנִי). 'שָׁם' = there — used for a place that is not right here."
       }
     }
@@ -302,7 +302,7 @@ const QS=[
       {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
       {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
       {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
-      {he:"פֹּה! הָרְחוֹב הָרִאשׁוֹן.", en:"Here! The first street."}
+      {he:"הוּא עוֹלֶה חָדָשׁ.", en:"He is a new immigrant."}
     ],
     ans:0,
     explain:{
@@ -315,7 +315,7 @@ const QS=[
   {
     q:"אֵיפֹה דָּוִד עַכְשָׁיו?", qe:"Where is David right now?",
     opts:[
-      {he:"פֹּה! הָרְחוֹב הָרִאשׁוֹן.", en:"Here! The first street."},
+      {he:"הוּא עוֹלֶה חָדָשׁ.", en:"He is a new immigrant."},
       {he:"בַּבַּיִת. בַּיִת מִסְפַּר שְׁתַּיִם.", en:"At home. House number two."},
       {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
       {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."}
@@ -323,8 +323,8 @@ const QS=[
     ans:1,
     explain:{
       grammar:{
-        he:"דָּוִד גָּר בְּבַיִת מִסְפַּר שְׁתַּיִם. 'בַּבַּיִת' = at home. לֹא 'פֹּה' כִּי אֵין הַכַּוָּנָה לָרְחוֹב אֶלָּא לַבַּיִת עַצְמוֹ.",
-        en:"David lives at house number 2. 'בַּבַּיִת' = at home. The street option is wrong because the question asks about David specifically, and he is at his house."
+        he:"דָּוִד גָּר בְּבַיִת מִסְפַּר שְׁתַּיִם. 'בַּבַּיִת' = at home. הַשְּׁאֵלָה 'אֵיפֹה?' מְבַקֶּשֶׁת מָקוֹם.",
+        en:"David lives at house number 2. 'בַּבַּיִת' = at home. The question 'where?' asks for a place. 'He is a new immigrant' says who he is, not where he is."
       }
     }
   },
@@ -335,7 +335,7 @@ const QS=[
       {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
       {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
       {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
-      {he:"פֹּה!", en:"Here!"}
+      {he:"הוּא עוֹלֶה חָדָשׁ.", en:"He is a new immigrant."}
     ],
     ans:0,
     explain:{
@@ -359,23 +359,6 @@ const QS=[
       grammar:{
         he:"הַשְּׁאֵלָה 'מַה מִסְפַּר?' מְבַקֶּשֶׁת מִסְפָּר — שְׁתַּיִם (2). לֹא מָקוֹם וְלֹא כֵּן/לֹא.",
         en:"'מַה מִסְפַּר?' asks for a NUMBER. The answer must be a number (שְׁתַּיִם = two). A location or yes/no response does not fit this question."
-      }
-    }
-  },
-  {
-    q:"אֵיפֹה רְחוֹב הֵרְצְל?", qe:"Where is Herzl Street?",
-    opts:[
-      {he:"שָׁם. הָרְחוֹב הָרִאשׁוֹן.", en:"There. The first street."},
-      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
-      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
-      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
-      {he:"פֹּה!", en:"Here!"}
-    ],
-    ans:0,
-    explain:{
-      grammar:{
-        he:"רְחוֹב הֵרְצְל הוּא הָרְחוֹב הָרִאשׁוֹן. 'שָׁם' מַצְבִּיעַ שֶׁהָרְחוֹב לֹא כָּאן מֵמָּשׁ אֶלָּא קְצָת יוֹתֵר רָחוֹק.",
-        en:"Herzl Street is the first street. 'שָׁם' (there) is used because the street is at a distance from the speaker. 'פֹּה' alone without a description is too vague."
       }
     }
   },
@@ -410,23 +393,6 @@ const QS=[
       grammar:{
         he:"הַשְּׁאֵלָה מוּפְנֵית לְאִשָּׁה (אַתְּ). לָכֵן הַתְּשׁוּבָה חַיֶּיבֶת לִהְיוֹת עוֹלָה חֲדָשָׁה (נְקֵבָה).",
         en:"The question uses אַתְּ (feminine 'you'), so the answer must use the feminine form: עוֹלָה חֲדָשָׁה. The masculine form עוֹלֶה חָדָשׁ would only fit a question addressed to a man (אַתָּה)."
-      }
-    }
-  },
-  {
-    q:"אַתְּ עוֹלָה חֲדָשָׁה?", qe:"Are you a new immigrant? (to a female) — variation",
-    opts:[
-      {he:"שָׁם. הָרְחוֹב הָרִאשׁוֹן.", en:"There. The first street."},
-      {he:"בַּיִת מִסְפַּר שְׁתַּיִם.", en:"House number two."},
-      {he:"כֵּן. אֲנִי עוֹלָה חֲדָשָׁה.", en:"Yes. I am a new immigrant (f)."},
-      {he:"לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ.", en:"No. I am not a new immigrant (m)."},
-      {he:"פֹּה!", en:"Here!"}
-    ],
-    ans:2,
-    explain:{
-      grammar:{
-        he:"כְּמוֹ בַּשְּׁאֵלָה הַקּוֹדֶמֶת: אַתְּ (נְקֵבָה) → עוֹלָה חֲדָשָׁה. 'לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ' הוּא תְּשׁוּבַת גָּבֶר, לֹא מַתְאִים כָּאן.",
-        en:"Same as before: אַתְּ (feminine) → עוֹלָה חֲדָשָׁה. The negative masculine answer 'לֹא. אֲנִי לֹא עוֹלֶה חָדָשׁ' only works for a man; it does not match the feminine question."
       }
     }
   }
@@ -539,7 +505,7 @@ function endQuiz(){
   if(pct>=90){icon='🏆';he='מֻשְׁלָם!';en='Perfect! You have mastered this lesson.'}
   else if(pct>=70){icon='🎉';he='כָּל הַכָּבוֹד!';en="Well done! A little more practice and you'll be perfect."}
   else if(pct>=50){icon='💪';he='לֹא רַע!';en="Not bad! Keep practising — you're on the right track."}
-  else{icon='📚';he='נַסֶּה שׁוּב';en='Review the material and try again — you can do it!'}
+  else{icon='📚';he='נַסֵּה שׁוּב';en='Review the material and try again — you can do it!'}
   document.getElementById('result-icon').textContent=icon;
   document.getElementById('result-title-he').textContent=he;
   document.getElementById('result-title-en').textContent=en;

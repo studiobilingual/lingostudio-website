@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>משחק פעלים - מי רוצה להיות מליונר</title>
+    <title>משחק פעלים - מי רוצה להיות מיליונר</title>
     <style>
         * {
             box-sizing: border-box;
@@ -210,9 +210,9 @@
 <body>
     <div class="game-container">
         <div class="header">
-            <h1>🏆 מי רוצה להיות מליונר - פעלים 🏆</h1>
+            <h1>🏆 מִי רוֹצֶה לִהְיוֹת מִילְיוֹנֵר - פְּעָלִים 🏆</h1>
             
-            <div class="score">ניקוד: <span id="score">0</span> / <span id="total">25</span></div>
+            <div class="score">נִיקּוּד: <span id="score">0</span> / <span id="total">25</span></div>
         </div>
 
         <div id="game-screen">
@@ -221,16 +221,16 @@
                 <div class="answers" id="answers"></div>
             </div>
             <div id="result-message" class="result-message hidden"></div>
-            <button id="next-btn" class="next-btn hidden">השאלה הבאה ⬅️</button>
+            <button id="next-btn" class="next-btn hidden">הַשְּׁאֵלָה הַבָּאָה ⬅️</button>
         </div>
 
         <div id="final-screen" class="final-screen hidden">
-            <h2>🎉 סיימת את המשחק! 🎉</h2>
+            <h2>🎉 סִיַּמְתָּ אֶת הַמִּשְׂחָק! 🎉</h2>
             <div class="final-score"><span id="final-score">0</span> / 25</div>
             <p style="font-size: 1.3em; margin: 20px 0;">
                 <span id="final-message"></span>
             </p>
-            <button class="restart-btn" onclick="restartGame()">שחק שוב 🔄</button>
+            <button class="restart-btn" onclick="restartGame()">שַׂחֵק שׁוּב 🔄</button>
         </div>
     </div>
 
@@ -444,15 +444,15 @@
         let answered = false;
 
         const questionTypes = [
-            { type: 'present-he', label: 'הווה - הוא', key: 'present', person: 'he' },
-            { type: 'present-she', label: 'הווה - היא', key: 'present', person: 'she' },
-            { type: 'present-theyM', label: 'הווה - הם', key: 'present', person: 'theyM' },
-            { type: 'present-theyF', label: 'הווה - הן', key: 'present', person: 'theyF' },
-            { type: 'past-he', label: 'עבר - הוא', key: 'past', person: 'he' },
-            { type: 'past-she', label: 'עבר - היא', key: 'past', person: 'she' },
-            { type: 'past-theyM', label: 'עבר - הם', key: 'past', person: 'theyM' },
-            { type: 'past-theyF', label: 'עבר - הן', key: 'past', person: 'theyF' },
-            { type: 'meaning', label: 'משמעות', key: 'meaning', person: null }
+            { type: 'present-he', label: 'הוֹוֶה - הוּא', key: 'present', person: 'he' },
+            { type: 'present-she', label: 'הוֹוֶה - הִיא', key: 'present', person: 'she' },
+            { type: 'present-theyM', label: 'הוֹוֶה - הֵם', key: 'present', person: 'theyM' },
+            { type: 'present-theyF', label: 'הוֹוֶה - הֵן', key: 'present', person: 'theyF' },
+            { type: 'past-he', label: 'עָבָר - הוּא', key: 'past', person: 'he' },
+            { type: 'past-she', label: 'עָבָר - הִיא', key: 'past', person: 'she' },
+            { type: 'past-theyM', label: 'עָבָר - הֵם', key: 'past', person: 'theyM' },
+            { type: 'past-theyF', label: 'עָבָר - הֵן', key: 'past', person: 'theyF' },
+            { type: 'meaning', label: 'מַשְׁמָעוּת', key: 'meaning', person: null }
         ];
 
         function shuffle(array) {
@@ -496,7 +496,7 @@
                 return {
                     verb: verb,
                     questionType: qType,
-                    question: `מה המשמעות של "${verb.infinitive}"?`,
+                    question: `מָה הַמַּשְׁמָעוּת שֶׁל "${verb.infinitive}"?`,
                     answers: allAnswers,
                     correct: correctAnswer
                 };
@@ -619,17 +619,17 @@
             const percentage = (score / 25) * 100;
             
             if (percentage === 100) {
-                message = 'מושלם! אתה אלוף פעלים! 🏆';
+                message = 'מוּשְׁלָם! אַתָּה אַלּוּף פְּעָלִים! 🏆';
             } else if (percentage >= 90) {
-                message = 'מעולה! ביצוע יוצא דופן! 🌟';
+                message = 'מְעוּלֶּה! בִּיצּוּעַ יוֹצֵא דּוֹפֶן! 🌟';
             } else if (percentage >= 80) {
-                message = 'מצוין מאוד! ממשיך כך! 💪';
+                message = 'מְצוּיָּן מְאוֹד! הַמְשֵׁךְ כָּךְ! 💪';
             } else if (percentage >= 70) {
-                message = 'טוב מאוד! יש לך בסיס חזק! 👍';
+                message = 'טוֹב מְאוֹד! יֵשׁ לְךָ בָּסִיס חָזָק! 👍';
             } else if (percentage >= 60) {
-                message = 'לא רע! המשך להתאמן! 📚';
+                message = 'לֹא רַע! הַמְשֵׁךְ לְהִתְאַמֵּן! 📚';
             } else {
-                message = 'כל הכבוד על המאמץ! תתרגל עוד! 💪';
+                message = 'כָּל הַכָּבוֹד עַל הַמַּאֲמָץ! תְּתַרְגֵּל עוֹד! 💪';
             }
             
             document.getElementById('final-message').textContent = message;

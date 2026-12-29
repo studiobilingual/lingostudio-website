@@ -49,7 +49,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <div class="topbar">
   <div class="topbar-logo">ע</div>
   <div>
-    <div class="topbar-title">📖 שיעור 6 — משחק 3: הבנת הנקרא</div>
+    <div class="topbar-title">📖 שִׁיעוּר 6 — מִשְׂחָק 3: הֲבָנַת הַנִּקְרָא</div>
     <div class="topbar-sub">Story Comprehension Match • "עֶרֶב טוֹב"</div>
   </div>
 </div>
@@ -58,23 +58,23 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
   <div class="instructions">
     <span class="instr-icon">💡</span>
     <div>
-      <div class="instr-he">לחץ על משפט עברי מהסיפור ואחר כך על התרגום המתאים.</div>
+      <div class="instr-he">לְחַץ עַל מִשְׁפָּט עִבְרִי מֵהַסִּיפּוּר וְאַחַר כָּךְ עַל הַתַּרְגּוּם הַמַּתְאִים.</div>
       <div class="instr-en">Click a Hebrew sentence from the story, then click its English translation.</div>
     </div>
   </div>
   <div class="score-bar">
-    <span>זוגות | Pairs: <span id="pairsFound">0</span> / <span id="totalPairs">8</span></span>
-    <span>שגיאות | Errors: <span id="errCount">0</span></span>
+    <span>זוּגוֹת | Pairs: <span id="pairsFound">0</span> / <span id="totalPairs">8</span></span>
+    <span>שְׁגִיאוֹת | Errors: <span id="errCount">0</span></span>
   </div>
   <div class="match-container">
-    <div><div class="col-header">🇮🇱 עברית | Hebrew</div><div class="match-col" id="heCol"></div></div>
-    <div><div class="col-header">🇬🇧 אנגלית | English</div><div class="match-col" id="enCol"></div></div>
+    <div><div class="col-header">🇮🇱 עִבְרִית | Hebrew</div><div class="match-col" id="heCol"></div></div>
+    <div><div class="col-header">🇬🇧 אַנְגְּלִית | English</div><div class="match-col" id="enCol"></div></div>
   </div>
   <div class="feedback hidden" id="feedback"></div>
 </div>
 
 <div class="score-screen" id="scoreScreen">
-  <div class="score-circle"><div class="score-pct" id="scorePct">✓</div><div class="score-label-sm">הושלם | Done</div></div>
+  <div class="score-circle"><div class="score-pct" id="scorePct">✓</div><div class="score-label-sm">הוּשְׁלַם | Done</div></div>
   <h2 id="scoreTitle" style="font-size:1.4rem;margin-bottom:12px;color:var(--text-main);"></h2>
   <p id="scoreSub" style="color:var(--text-muted);font-size:1rem;margin-bottom:20px;"></p>
   <button class="btn-secondary" onclick="restart()">🔄 שַׂחֵק שׁוּב | Play Again</button>
@@ -87,7 +87,7 @@ const pairs = [
   {he:'חַנָּה נוֹתֶנֶת אֲרוּחַת בֹּוקֶר לַיֶּלֶד.', en:'Hanna gives breakfast to the child.'},
   {he:'יִצְחָק עוֹבֵד שְׁמוֹנֶה שָׁעוֹת בְּיוֹם.', en:'Yitzhak works eight hours a day.'},
   {he:'חַנָּה גּוֹמֶרֶת אֶת הָעֲבוֹדָה בְּשָׁעָה שְׁתַּיִם.', en:'Hanna finishes work at two o\'clock.'},
-  {he:'אַחֲרֵי הָעֲבוֹדָה הִיא הוֹלֶכֶת אֶל גַּן הַיְּלָדִים.', en:'After work she goes to the kindergarten.'},
+  {he:'אַחֲרֵי הָעֲבוֹדָה הִיא הוֹלֶכֶת אֶל גַּן הַיְלָדִים.', en:'After work she goes to the kindergarten.'},
   {he:'בָּעֶרֶב יִצְחָק רוֹאֶה טֵלֵוִיזְיָה.', en:'In the evening Yitzhak watches television.'},
   {he:'הֵן הוֹלְכוֹת לָאוּלְפָּן וְלוֹמְדוֹת עִבְרִית.', en:'They go to the Ulpan and study Hebrew.'},
   {he:'הַמּוֹרֶה אוֹמֵר: אַתֶּן תַּלְמִידוֹת טוֹבוֹת.', en:'The teacher says: You are good students (f.).'},
@@ -149,8 +149,8 @@ function showScore(){
   const ss=document.getElementById('scoreScreen');ss.className='score-screen visible';
   const perfect=errors===0;
   document.getElementById('scorePct').textContent=perfect?'💯':'✓';
-  document.getElementById('scoreTitle').textContent=perfect?'🏆 מושלם! Perfect!':'👍 כָּל הַכָּבוֹד! Well done!';
-  document.getElementById('scoreSub').textContent=`השלמת את כל הזוגות! | All pairs matched! שגיאות | Errors: ${errors}`;
+  document.getElementById('scoreTitle').textContent=perfect?'🏆 מוּשְׁלָם! Perfect!':'👍 כָּל הַכָּבוֹד! Well done!';
+  document.getElementById('scoreSub').textContent=`הִשְׁלַמְתָּ אֶת כָּל הַזּוּגוֹת! | All pairs matched! שְׁגִיאוֹת | Errors: ${errors}`;
   confetti();
 }
 function confetti(){

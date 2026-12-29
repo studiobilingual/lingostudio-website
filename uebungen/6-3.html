@@ -72,7 +72,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <div class="topbar">
   <div class="topbar-logo">ע</div>
   <div>
-    <div class="topbar-title">🔗 שיעור 6 — משחק 4: מִלִּים חֲשׁוּבוֹת</div>
+    <div class="topbar-title">🔗 שִׁיעוּר 6 — מִשְׂחָק 4: מִלִּים חֲשׁוּבוֹת</div>
     <div class="topbar-sub">Prepositions • בָּא / אֶל / אַחֲרֵי / עִם / לְאָן</div>
   </div>
 </div>
@@ -81,17 +81,17 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
   <div class="instructions">
     <span class="instr-icon">💡</span>
     <div>
-      <div class="instr-he">לחץ על מילה מהמחסן ואחר כך על החסר במשפט.</div>
+      <div class="instr-he">לְחַץ עַל מִילָּה מֵהַמַּחְסָן וְאַחַר כָּךְ עַל הֶחָסֵר בַּמִּשְׁפָּט.</div>
       <div class="instr-en">Tap a word from the bank, then tap the blank in the sentence.</div>
     </div>
   </div>
   <div class="progress-wrap">
-    <div class="progress-label"><span id="progressText">שאלה 1 מתוך 12</span><span id="scoreText">ניקוד: 0</span></div>
+    <div class="progress-label"><span id="progressText">שְׁאֵלָה 1 מִתּוֹךְ 12</span><span id="scoreText">נִיקּוּד: 0</span></div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
     <div class="prog-dots" id="progDots"></div>
   </div>
   <div class="card" id="qCard">
-    <div class="subject-badge" id="badge">משפט | Sentence</div>
+    <div class="subject-badge" id="badge">מִשְׁפָּט | Sentence</div>
     <div class="sentence-wrap" id="sentWrap"></div>
     <div class="en-hint" id="enHint"></div>
   </div>
@@ -108,9 +108,9 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 </div>
 
 <div class="score-screen" id="scoreScreen">
-  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-label-sm">ציון | Score</div></div>
+  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-label-sm">צִיּוּן | Score</div></div>
   <h2 id="scoreTitle" style="font-size:1.4rem;margin-bottom:20px;color:var(--text-main);"></h2>
-  <table class="score-table"><thead><tr><th>משפט | Sentence</th><th>תשובה | Answer</th><th>✓/✗</th></tr></thead><tbody id="scoreBody"></tbody></table>
+  <table class="score-table"><thead><tr><th>מִשְׁפָּט | Sentence</th><th>תְּשׁוּבָה | Answer</th><th>✓/✗</th></tr></thead><tbody id="scoreBody"></tbody></table>
   <button class="btn-secondary" onclick="restart()" style="margin-top:14px;">🔄 שַׂחֵק שׁוּב | Play Again</button>
 </div>
 <div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
@@ -118,12 +118,12 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <script>
 // parts: sentence split, blank marked as '' ; blank=answer; bank=choices; en=English hint
 const data=[
-  {parts:['בָּרוּךְ הַ','','. מֵאֵיפֹה','אַתָּה','?'],blank:'בָּא',en:'Welcome. Where are you coming from?', bank:['בָּא','הוֹלֵךְ','גָּר','עוֹבֵד']},
+  {parts:['בָּרוּךְ הַ','','. מֵאֵיפֹה','אַתָּה','?'],blank:'בָּא',en:'Welcome. Where are you from?', bank:['בָּא','הוֹלֵךְ','גָּר','עוֹבֵד']},
   {parts:['הוּא הוֹלֵךְ','','הָעֲבוֹדָה.'],blank:'אֶל',en:'He goes to work.',bank:['אֶל','מִן','עִם','אַחֲרֵי']},
   {parts:['','הָעֲבוֹדָה הוּא הוֹלֵךְ הַבַּיְתָה.'],blank:'אַחֲרֵי',en:'After work he goes home.',bank:['אַחֲרֵי','עִם','אֶל','לְאָן']},
   {parts:['הוּא בָּא','','חָבֵר.'],blank:'עִם',en:'He comes with a friend.',bank:['עִם','אֶל','אַחֲרֵי','מִן']},
   {parts:['','אַתָּה הוֹלֵךְ הָעֶרֶב?'],blank:'לְאָן',en:'Where are you going this evening?',bank:['לְאָן','אֵיפֹה','מָתַי','מָה']},
-  {parts:['הִיא הוֹלֶכֶת','','גַּן הַיְּלָדִים.'],blank:'אֶל',en:'She goes to the kindergarten.',bank:['אֶל','עִם','מִן','אַחֲרֵי']},
+  {parts:['הִיא הוֹלֶכֶת','','גַּן הַיְלָדִים.'],blank:'אֶל',en:'She goes to the kindergarten.',bank:['אֶל','עִם','מִן','אַחֲרֵי']},
   {parts:['','שַׁבָּת בָּא יוֹם רִאשׁוֹן.'],blank:'אַחֲרֵי',en:'After Shabbat comes Sunday.',bank:['אַחֲרֵי','לִפְנֵי','עִם','אֶל']},
   {parts:['הִיא בָּאָה הַבַּיְתָה','','הַיֶּלֶד.'],blank:'עִם',en:'She comes home with the child.',bank:['עִם','אֶל','אַחֲרֵי','בְּלִי']},
   {parts:['הוּא בָּא','','בֵּית הַמָּלוֹן.'],blank:'מִן',en:'He comes from the hotel.',bank:['מִן','אֶל','עִם','אַחֲרֵי']},
@@ -140,8 +140,8 @@ function initDots(){
 }
 function upProg(){
   document.getElementById('progressBar').style.width=(cur/data.length*100)+'%';
-  document.getElementById('progressText').textContent=`שאלה ${cur+1} מתוך ${data.length} | Question ${cur+1} of ${data.length}`;
-  document.getElementById('scoreText').textContent=`ניקוד: ${score}`;
+  document.getElementById('progressText').textContent=`שְׁאֵלָה ${cur+1} מִתּוֹךְ ${data.length} | Question ${cur+1} of ${data.length}`;
+  document.getElementById('scoreText').textContent=`נִיקּוּד: ${score}`;
   data.forEach((_,i)=>{const el=document.getElementById('pd'+i);if(el)el.className='prog-dot'+(i<cur?' done':i===cur?' active':'');});
 }
 function render(){
@@ -149,7 +149,7 @@ function render(){
   document.getElementById('btnNext').style.display='none';
   document.getElementById('btnCheck').disabled=true;
   const q=data[cur];
-  document.getElementById('badge').textContent=`משפט ${cur+1} | Sentence ${cur+1}`;
+  document.getElementById('badge').textContent=`מִשְׁפָּט ${cur+1} | Sentence ${cur+1}`;
   document.getElementById('enHint').textContent=q.en;
   const wrap=document.getElementById('sentWrap');wrap.innerHTML='';
   // Blank position is marked by an empty-string entry in parts (see comment at top of <script>).
@@ -207,7 +207,7 @@ function check(){
   setTimeout(()=>{document.getElementById('btnNext').style.display='inline-flex';},900);
 }
 function nextQ(){cur++;if(cur>=data.length)showScore();else render();}
-function showFb(ok,c){const f=document.getElementById('feedback');f.className='feedback '+(ok?'correct':'wrong');f.textContent=ok?'✅ מְצֻיָּן! Correct!':'❌ לֹא נָכוֹן | התשובה הנכונה: '+c;}
+function showFb(ok,c){const f=document.getElementById('feedback');f.className='feedback '+(ok?'correct':'wrong');f.textContent=ok?'✅ מְצֻיָּן! Correct!':'❌ לֹא נָכוֹן | הַתְּשׁוּבָה הַנְּכוֹנָה: '+c;}
 function hideFb(){const f=document.getElementById('feedback');f.className='feedback hidden';f.textContent='';}
 function showScore(){
   document.getElementById('gameArea').style.display='none';

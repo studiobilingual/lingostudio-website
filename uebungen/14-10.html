@@ -460,12 +460,12 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
   <div class="screen-sub">Vergangenheitstest · 20 Fragen · 15 Verben</div>
 
   <div class="info-box">
-    <strong>📋 כיתה — לפני שמתחילים:</strong><br>
-    החליטו יחד: מהו ציון העובר? הזינו את ה-% שהחלטתם עליו. כולם יעשו את אותן שאלות — רק בסדר שונה.
+    <strong>📋 כִּיתָּה — לִפְנֵי שֶׁמַּתְחִילִים:</strong><br>
+    הַחְלִיטוּ יַחַד: מַהוּ הַצִּיּוּן הָעוֹבֵר? הַזִּינוּ אֶת ה-% שֶׁהֶחְלַטְתֶּם עָלָיו. כּוּלָּם יַעֲשׂוּ אֶת אוֹתָן שְׁאֵלוֹת — רַק בְּסֵדֶר שׁוֹנֶה.
   </div>
 
   <div class="threshold-card">
-    <label>🎯 ציון עובר של הכיתה / Bestehensgrenze</label>
+    <label>🎯 צִיּוּן עוֹבֵר שֶׁל הַכִּיתָּה / Bestehensgrenze</label>
     <div class="threshold-num" id="thr-num">70<sup>%</sup></div>
     <input type="range" id="thr-slider" min="50" max="100" value="70" step="5"
            oninput="setThreshold(this.value)">
@@ -511,7 +511,7 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
 
   <div class="progress-wrap">
     <div class="progress-meta">
-      <span id="q-counter">שאלה 1 מתוך 20</span>
+      <span id="q-counter">שְׁאֵלָה 1 מִתּוֹךְ 20</span>
       <span id="q-score-live">0 ✓</span>
     </div>
     <div class="progress-track">
@@ -536,7 +536,7 @@ input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
 
   <div class="brand">
     <div class="brand-dot"></div>
-    <div class="brand-name">תוצאות המבחן</div>
+    <div class="brand-name">תּוֹצְאוֹת הַמִּבְחָן</div>
     <div class="brand-dot"></div>
   </div>
 
@@ -617,7 +617,7 @@ const POOL = [
 
   { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
     main:"רָצִית", hint:"שֵׁם הַפֹּעַל: לִרְצוֹת",
-    correct:"Du wolltest (אַתְּ – נקבה)", dist:["Du wolltest (אַתָּה – זכר)","Ich wollte (אֲנִי)","Sie wollte (הִיא)"] },
+    correct:"Du wolltest (אַתְּ – נְקֵבָה)", dist:["Du wolltest (אַתָּה – זָכָר)","Ich wollte (אֲנִי)","Sie wollte (הִיא)"] },
 
   { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
     main:"יָצָאנוּ", hint:"שֵׁם הַפֹּעַל: לָצֵאת",
@@ -625,7 +625,7 @@ const POOL = [
 
   { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
     main:"עָבַדְתָּ", hint:"שֵׁם הַפֹּעַל: לַעֲבֹוד",
-    correct:"Du arbeitetest (אַתָּה – זכר)", dist:["Du arbeitetest (אַתְּ – נקבה)","Er arbeitete (הוּא)","Ich arbeitete (אֲנִי)"] },
+    correct:"Du arbeitetest (אַתָּה – זָכָר)", dist:["Du arbeitetest (אַתְּ – נְקֵבָה)","Er arbeitete (הוּא)","Ich arbeitete (אֲנִי)"] },
 
   { badge:"❓ מַה פֵּרוּשׁ?", prompt:"Was bedeutet diese Form?", mainClass:"",
     main:"יָדַעְתֶּם", hint:"שֵׁם הַפֹּעַל: לָדַעַת",
@@ -666,7 +666,7 @@ const POOL = [
 
   // ── TYPE C: Infinitive + pronoun → correct conjugated form ──
   { badge:"🔗 חַבֵּר צוּרָה!", prompt:"לִלְמֹוד + אַתְּ — welche Form?", mainClass:"",
-    main:"לִלְמֹוד + אַתְּ = ?", hint:"זָכְרִי: צוּרַת נְקֵבָה",
+    main:"לִלְמֹוד + אַתְּ = ?", hint:"זִכְרִי: צוּרַת נְקֵבָה",
     correct:"לָמַדְתְּ", dist:["לָמַדְתָּ","לָמַדְנוּ","לָמְדָה"] },
 
   { badge:"🔗 חַבֵּר צוּרָה!", prompt:"לִקְנוֹת + אֲנַחְנוּ — welche Form?", mainClass:"",
@@ -762,7 +762,7 @@ function renderQ() {
   // progress
   const pct = Math.round((curIdx / total) * 100);
   document.getElementById('prog-fill').style.width = pct + '%';
-  document.getElementById('q-counter').textContent = `שאלה ${curIdx + 1} מתוך ${total}`;
+  document.getElementById('q-counter').textContent = `שְׁאֵלָה ${curIdx + 1} מִתּוֹךְ ${total}`;
   document.getElementById('q-score-live').textContent = `${score} ✓`;
 
   // question
@@ -810,7 +810,7 @@ function pick(idx) {
 
   // feedback
   const fb = document.getElementById('feedback');
-  fb.textContent = ok ? '✅ נָכוֹן! Richtig!' : `❌ לֹא נָכוֹן. הנכון: ${correct}`;
+  fb.textContent = ok ? '✅ נָכוֹן! Richtig!' : `❌ לֹא נָכוֹן. הַנָּכוֹן: ${correct}`;
   fb.className   = 'feedback show ' + (ok ? 'ok' : 'err');
 
   // advance

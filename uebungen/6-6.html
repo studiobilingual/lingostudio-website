@@ -72,8 +72,8 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <div class="topbar">
   <div class="topbar-logo">ע</div>
   <div>
-    <div class="topbar-title">⚡ שיעור 6 — משחק 6: תרגיל סיכום</div>
-    <div class="topbar-sub">Final Challenge — Subject-Verb Agreement • מה התשובה הנכונה?</div>
+    <div class="topbar-title">⚡ שִׁיעוּר 6 — מִשְׂחָק 6: תַּרְגִּיל סִיכּוּם</div>
+    <div class="topbar-sub">Final Challenge — Subject-Verb Agreement • מָה הַתְּשׁוּבָה הַנְּכוֹנָה?</div>
   </div>
 </div>
 
@@ -81,18 +81,18 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
   <div class="instructions">
     <span class="instr-icon">💡</span>
     <div>
-      <div class="instr-he">בחר את הנושא הנכון. שים לב: האם מדברים <strong>אל</strong> אנשים (אתה/אתם/אתן) או <strong>על</strong> אנשים (הוא/הם/הן)?</div>
+      <div class="instr-he">בְּחַר אֶת הַנּוֹשֵׂא הַנָּכוֹן. שִׂים לֵב: הַאִם מְדַבְּרִים <strong>אֶל</strong> אֲנָשִׁים (אַתָּה/אַתֶּם/אַתֶּן) אוֹ <strong>עַל</strong> אֲנָשִׁים (הוּא/הֵם/הֵן)?</div>
       <div class="instr-en">Choose the correct subject. Key: are we speaking TO people (2nd person) or ABOUT people (3rd person)?</div>
     </div>
   </div>
   <div class="progress-wrap">
-    <div class="progress-label"><span id="progressText">שאלה 1 מתוך 14</span><span id="scoreText">ניקוד: 0</span></div>
+    <div class="progress-label"><span id="progressText">שְׁאֵלָה 1 מִתּוֹךְ 14</span><span id="scoreText">נִיקּוּד: 0</span></div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
     <div class="prog-dots" id="progDots"></div>
   </div>
   <div class="card">
-    <div class="subject-badge" id="badge">בחר | Choose</div>
-    <div class="q-subject-label" id="qLabel">המשפט | The sentence:</div>
+    <div class="subject-badge" id="badge">בְּחַר | Choose</div>
+    <div class="q-subject-label" id="qLabel">הַמִּשְׁפָּט | The sentence:</div>
     <div class="q-subject" id="qSubject"></div>
     <div class="sentence-text" id="sentText"></div>
     <div class="sentence-en" id="sentEn"></div>
@@ -105,9 +105,9 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 </div>
 
 <div class="score-screen" id="scoreScreen">
-  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-label-sm">ציון | Score</div></div>
+  <div class="score-circle"><div class="score-pct" id="scorePct">0%</div><div class="score-label-sm">צִיּוּן | Score</div></div>
   <h2 id="scoreTitle" style="font-size:1.4rem;margin-bottom:20px;color:var(--text-main);"></h2>
-  <table class="score-table"><thead><tr><th>משפט | Sentence</th><th>תשובתך | Your Answer</th><th>✓/✗</th></tr></thead><tbody id="scoreBody"></tbody></table>
+  <table class="score-table"><thead><tr><th>מִשְׁפָּט | Sentence</th><th>תְּשׁוּבָתְךָ | Your Answer</th><th>✓/✗</th></tr></thead><tbody id="scoreBody"></tbody></table>
   <button class="btn-secondary" onclick="restart()">🔄 שַׂחֵק שׁוּב | Play Again</button>
 </div>
 <div id="confetti" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden;"></div>
@@ -115,7 +115,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);min-height:100vh;c
 <script>
 /*
   FIXES APPLIED (inspector report):
-  ש1  — subject ו-correct תוקנו: subject="קוֹרְאִים סֵפֶר", sent="מִי ___ ?", correct="הַיְּלָדִים"
+  ש1  — subject ו-correct תוקנו: subject="קוֹרְאִים סֵפֶר", sent="מִי ___ ?", correct="הַיְלָדִים"
   ש4  — subject הוסתר; sent מכיל את הפער, correct=הַמַּזְכִּירָה
   ש5  — subject הוסתר; sent מכיל את הפער, correct=תָּמָר, דִּינָה וְשָׂרָה
   ש6  — "אַתֶּן" הוסר מתוך המשפט כך שהתשובה לא מופיעה בשאלה
@@ -129,29 +129,29 @@ const raw = [
 
   // ש1 — FIXED: was subject=הַיֶּלֶד + correct=קוֹרְאִים (מוטעה). Now: sentence is the cue, choose the matching subject.
   {
-    label: 'מי קוֹרֵא?',
-    hint: 'הנושא | The subject',
+    label: 'מִי קוֹרֵא?',
+    hint: 'הַנּוֹשֵׂא | The subject',
     sent: '___ קוֹרֵא סֵפֶר.',
     en: 'Who reads (m. sg.) a book?',
     correct: 'הַיֶּלֶד',
-    wrong: ['הַיְּלָדִים', 'הַיַּלְדָּה', 'הַיְּלָדוֹת']
+    wrong: ['הַיְלָדִים', 'הַיַּלְדָּה', 'הַיְלָדוֹת']
     // correct: זכר יחיד → קוֹרֵא ✓
   },
 
   // ש2 — OK (unchanged)
   {
-    label: 'מי קוֹרְאִים?',
-    hint: 'הנושא | The subject',
+    label: 'מִי קוֹרְאִים?',
+    hint: 'הַנּוֹשֵׂא | The subject',
     sent: '___ קוֹרְאִים סֵפֶר.',
     en: 'Who reads (m. pl.) a book?',
-    correct: 'הַיְּלָדִים',
-    wrong: ['הַיֶּלֶד', 'הַיַּלְדָּה', 'הַיְּלָדוֹת']
+    correct: 'הַיְלָדִים',
+    wrong: ['הַיֶּלֶד', 'הַיַּלְדָּה', 'הַיְלָדוֹת']
   },
 
   // ש3 — OK (unchanged)
   {
-    label: 'מי בָּאִים?',
-    hint: 'הנושא | The subject',
+    label: 'מִי בָּאִים?',
+    hint: 'הַנּוֹשֵׂא | The subject',
     sent: 'מֵאֵיפֹה ___ בָּאִים?',
     en: 'Where do they (m. pl.) come from?',
     correct: 'הֵם',
@@ -160,8 +160,8 @@ const raw = [
 
   // ש4 — FIXED: subject was same as correct. Now subject is hidden; students choose who does the work.
   {
-    label: 'מי עוֹשָׂה?',
-    hint: 'הנושא | The subject',
+    label: 'מִי עוֹשָׂה?',
+    hint: 'הַנּוֹשֵׂא | The subject',
     sent: '___ עוֹשָׂה אֶת הָעֲבוֹדָה.',
     en: 'Who does the work? (f. sg.)',
     correct: 'הַמַּזְכִּירָה',
@@ -170,8 +170,8 @@ const raw = [
 
   // ש5 — FIXED: subject was same as correct. Now students choose who studies.
   {
-    label: 'מי לוֹמְדוֹת?',
-    hint: 'הנושא | The subject',
+    label: 'מִי לוֹמְדוֹת?',
+    hint: 'הַנּוֹשֵׂא | The subject',
     sent: '___ לוֹמְדוֹת עִם הֶחָבֵר הַזֶּה.',
     en: 'Who (f. pl.) studies with this friend?',
     correct: 'תָּמָר, דִּינָה וְשָׂרָה',
@@ -181,8 +181,8 @@ const raw = [
   // ש6 — הֵן/אַתֶּן שתיהן נכונות בהווה → פתרון: הוסף כתובת ישירה לפי הקשר
   // "את ורות, לְאָן אַתֶּן הוֹלְכוֹת?" — ההקשר מחייב גוף שני (אני מדבר אליהן)
   {
-    label: 'גוף שני נקבה רבים',
-    hint: 'מדבר אליהן | Speaking TO them',
+    label: 'גּוּף שֵׁנִי נְקֵבָה רַבִּים',
+    hint: 'מְדַבֵּר אֲלֵיהֶן | Speaking TO them',
     sent: 'שָׂרָה, תָּמָר — לְאָן ___ הוֹלְכוֹת?',
     en: 'Sara, Tamar — where are ___ going? (I am asking them directly → 2nd person f. pl.)',
     correct: 'אַתֶּן',
@@ -193,8 +193,8 @@ const raw = [
 
   // ש7 — FIXED: subject was same as correct. Now students choose who works at home.
   {
-    label: 'מי עוֹבֶדֶת?',
-    hint: 'הנושא | The subject',
+    label: 'מִי עוֹבֶדֶת?',
+    hint: 'הַנּוֹשֵׂא | The subject',
     sent: '___ עוֹבֶדֶת בַּבַּיִת.',
     en: 'Who (f. sg.) works at home?',
     correct: 'הַמּוֹרָה',
@@ -204,8 +204,8 @@ const raw = [
   // ש8 — הֵם/אַתֶּם שניהם נכונים דקדוקית → פתרון: הוסף שם פרטי שמגדיר גוף שלישי, ואז אַתֶּם שגוי
   // ← חלופה: שנה את המשפט להקשר של שאלה ישירה (גוף שני), כך הֵם שגוי
   {
-    label: 'גוף שני זכר רבים',
-    hint: 'מדבר אליהם | Speaking TO them',
+    label: 'גּוּף שֵׁנִי זָכָר רַבִּים',
+    hint: 'מְדַבֵּר אֲלֵיהֶם | Speaking TO them',
     sent: 'דָּן וּמֹשֶׁה, ___ הוֹלְכִים אֶל בֵּית הַמָּלוֹן?',
     en: 'Dan and Moshe, are ___ going to the hotel? (Asking them directly → 2nd person m. pl.)',
     correct: 'אַתֶּם',
@@ -216,8 +216,8 @@ const raw = [
 
   // ש9 — FIXED: subject was "דִּינָה" (contradicted the answer "דָּן"). Corrected subject to match verb.
   {
-    label: 'מי לוֹמֵד?',
-    hint: 'הנושא | The subject',
+    label: 'מִי לוֹמֵד?',
+    hint: 'הַנּוֹשֵׂא | The subject',
     sent: 'אַחֲרֵי הַשִּׁיעוּר ___ לוֹמֵד בַּבַּיִת.',
     en: 'After the lesson, who (m. sg.) studies at home?',
     correct: 'דָּן',
@@ -226,8 +226,8 @@ const raw = [
 
   // ש10 — OK (unchanged)
   {
-    label: 'מי הוֹלֶכֶת?',
-    hint: 'הנושא | The subject',
+    label: 'מִי הוֹלֶכֶת?',
+    hint: 'הַנּוֹשֵׂא | The subject',
     sent: 'אַחֲרֵי הָעֲבוֹדָה ___ הוֹלֶכֶת הַבַּיְתָה.',
     en: 'After work, who (f. sg.) goes home?',
     correct: 'הִיא',
@@ -237,8 +237,8 @@ const raw = [
   // ש11 — הֵם/אַתֶּם שניהם נכונים דקדוקית בהווה → פתרון: הוסף שם פרטי בהקשר (גוף שלישי)
   // "דָּן וּמֹשֶׁה" = מדברים עליהם, לא אליהם → חייב הֵם
   {
-    label: 'גוף שלישי זכר רבים',
-    hint: 'מדבר עליהם | Speaking ABOUT them',
+    label: 'גּוּף שְׁלִישִׁי זָכָר רַבִּים',
+    hint: 'מְדַבֵּר עֲלֵיהֶם | Speaking ABOUT them',
     sent: 'דָּן וּמֹשֶׁה — מָה ___ עוֹשִׂים בָּעֶרֶב?',
     en: 'Dan and Moshe — what do ___ do in the evening? (Talking ABOUT them → 3rd person m. pl.)',
     correct: 'הֵם',
@@ -249,18 +249,18 @@ const raw = [
 
   // ש12 — OK (unchanged)
   {
-    label: 'ספירה — זכר',
-    hint: 'המספר קובע | Number determines form',
+    label: 'סְפִירָה — זָכָר',
+    hint: 'הַמִּסְפָּר קוֹבֵעַ | Number determines form',
     sent: 'שְׁלוֹשָׁה ___ לוֹמְדִים.',
-    en: 'Three ___ (m.) students are learning.',
+    en: 'Three ___ (m.) are learning.',
     correct: 'חֲבֵרִים',
     wrong: ['חֲבֵרוֹת', 'חָבֵר', 'חֲבֵרָה']
   },
 
   // ש13 — OK (unchanged)
   {
-    label: 'ספירה — נקבה',
-    hint: 'המספר קובע | Number determines form',
+    label: 'סְפִירָה — נְקֵבָה',
+    hint: 'הַמִּסְפָּר קוֹבֵעַ | Number determines form',
     sent: 'אַרְבַּע ___ קוֹרְאוֹת.',
     en: 'Four ___ (f.) are reading.',
     correct: 'תַּלְמִידוֹת',
@@ -269,8 +269,8 @@ const raw = [
 
   // ש14 — OK (unchanged)
   {
-    label: 'שעות ביום',
-    hint: 'כמה? | How many?',
+    label: 'שָׁעוֹת בַּיּוֹם',
+    hint: 'כַּמָּה? | How many?',
     sent: 'חַנָּה עוֹבֶדֶת ___ בְּיוֹם.',
     en: 'Hanna works ___ a day.',
     correct: 'שֵׁשׁ שָׁעוֹת',
@@ -302,8 +302,8 @@ function initDots() {
 
 function upProg() {
   document.getElementById('progressBar').style.width = (cur / qs.length * 100) + '%';
-  document.getElementById('progressText').textContent = `שאלה ${cur + 1} מתוך ${qs.length} | Question ${cur + 1} of ${qs.length}`;
-  document.getElementById('scoreText').textContent = `ניקוד: ${score}`;
+  document.getElementById('progressText').textContent = `שְׁאֵלָה ${cur + 1} מִתּוֹךְ ${qs.length} | Question ${cur + 1} of ${qs.length}`;
+  document.getElementById('scoreText').textContent = `נִיקּוּד: ${score}`;
   qs.forEach((_, i) => {
     const el = document.getElementById('qd' + i);
     if (el) el.className = 'prog-dot' + (i < cur ? ' done' : i === cur ? ' active' : '');
@@ -315,7 +315,7 @@ function render() {
   hideFb();
   document.getElementById('btnNext').style.display = 'none';
   const q = qs[cur];
-  document.getElementById('badge').textContent = `שאלה ${cur + 1} | Question ${cur + 1}`;
+  document.getElementById('badge').textContent = `שְׁאֵלָה ${cur + 1} | Question ${cur + 1}`;
   document.getElementById('qLabel').textContent = q.hint;
   document.getElementById('qSubject').textContent = q.label;
   document.getElementById('sentText').textContent = q.sent;
@@ -354,7 +354,7 @@ function nextQ() {
 function showFb(ok, c) {
   const f = document.getElementById('feedback');
   f.className = 'feedback ' + (ok ? 'correct' : 'wrong');
-  f.textContent = ok ? '✅ מְצֻיָּן! Correct!' : '❌ לֹא נָכוֹן | התשובה הנכונה: ' + c;
+  f.textContent = ok ? '✅ מְצֻיָּן! Correct!' : '❌ לֹא נָכוֹן | הַתְּשׁוּבָה הַנְּכוֹנָה: ' + c;
 }
 
 function hideFb() {
