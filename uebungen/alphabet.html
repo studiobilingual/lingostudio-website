@@ -71,6 +71,11 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 .zoom-tag{font-size:1.3rem;font-weight:700;color:var(--text-muted);}
 .zoom-name{font-size:2.8rem;font-weight:900;color:var(--primary);line-height:1.1;}
 .zoom-sound{font-size:1.4rem;font-weight:700;color:var(--text-main);}
+.listen-btn{background:#fff;color:var(--primary);border:2px solid var(--primary);border-radius:14px;padding:12px 22px;font-family:'Heebo',sans-serif;font-size:1.15rem;font-weight:800;cursor:pointer;}
+.listen-btn:hover{background:var(--primary);color:#fff;}
+.listen-btn:focus-visible{outline:3px solid var(--primary);outline-offset:2px;}
+.listen-btn[hidden]{display:none;}
+.card-back .listen-btn{margin-top:12px;}
 .zoom-hint{font-size:1.05rem;font-weight:600;color:var(--text-muted);}
 @media(prefers-reduced-motion:reduce){.zoom-card,.zoom-backdrop{transition:none;}}
 
@@ -114,7 +119,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
 .flashcard{width:100%;border-radius:22px;transition:transform 0.55s cubic-bezier(0.4,0,0.2,1);transform-style:preserve-3d;position:relative;box-shadow:0 8px 32px rgba(26,35,126,0.13);}
 .flashcard.flipped{transform:rotateY(180deg);}
 .card-face{backface-visibility:hidden;border-radius:22px;width:100%;background:#fff;border:2px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 20px;min-height:240px;text-align:center;}
-.card-face.card-back{position:absolute;top:0;left:0;right:0;transform:rotateY(180deg);background:var(--primary-light);border-color:var(--primary);}
+.card-face.card-back{position:absolute;padding:14px 20px;top:0;left:0;right:0;transform:rotateY(180deg);background:var(--primary-light);border-color:var(--primary);}
 
 .card-letter{font-family:'Arial','Helvetica',sans-serif;font-size:clamp(4rem,16vw,7rem);font-weight:700;color:var(--primary);line-height:1;margin-bottom:6px;}
 /* Small tag under letter on FRONT showing dagesh distinction only */
@@ -184,7 +189,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
     <div class="instr-box">
       <div class="instr-icon">💡</div>
       <div>
-        <div class="instr-en">Tap a letter to see its name and sound. Tap again to put it back. Then choose a group and start playing!</div>
+        <div class="instr-en">Tap a letter to hear its name and see its sound. Tap again to put it back. Then choose a group and start playing!</div>
       </div>
     </div>
     <div class="section-title">Alphabet chart <span>Tap a letter</span></div>
@@ -221,6 +226,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
           <div class="card-name-he" id="cardNameHe" lang="he" dir="rtl">אָלֶף</div>
           <div class="card-sound" id="cardSound">Sound: silent / A</div>
           <div class="card-is-final" id="cardFinalBadge" style="display:none">Final form</div>
+          <button class="listen-btn" id="cardListen" type="button" tabindex="-1">🔊 Listen</button>
         </div>
       </div>
     </div>
@@ -265,6 +271,7 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
     <div class="zoom-face zoom-back">
       <div class="zoom-name" id="zoomName"></div>
       <div class="zoom-sound" id="zoomSound"></div>
+      <button class="listen-btn" id="zoomListen" type="button">🔊 Listen</button>
       <div class="zoom-hint">Tap to put it back</div>
     </div>
   </div>
@@ -278,45 +285,46 @@ body{font-family:'Heebo',sans-serif;background:var(--bg-page);height:100dvh;over
    dageshTag: shown on FRONT card only — helps distinguish visually
    nameHe:    shown on BACK only
    isFinal:   true = sofit
+   clip:      recording of the letter name, /audio/letters/<clip>.mp3; '' = no recording yet, no Listen button
    ═══════════════════════════════════ */
 const ALL_LETTERS = [
   // ── GROUP 1: א – י ──
-  { letter:'א',  nameHe:'אָלֶף',        nameEn:'ALEF',       sound:'Silent / A',        dageshTag:'',                isFinal:false, group:1 },
-  { letter:'בּ', nameHe:'בֵּית',         nameEn:'BET',        sound:'B (as in boy)',     dageshTag:'with dagesh', isFinal:false, group:1 },
-  { letter:'ב',  nameHe:'וֵית',  nameEn:'VET',        sound:'V (as in very)',    dageshTag:'no dagesh', isFinal:false, group:1 },
-  { letter:'ג',  nameHe:'גִּימֶל',       nameEn:'GIMEL',      sound:'G (as in go)',      dageshTag:'',                isFinal:false, group:1 },
-  { letter:'ד',  nameHe:'דָּלֶת',        nameEn:'DALET',      sound:'D (as in door)',    dageshTag:'',                isFinal:false, group:1 },
-  { letter:'ה',  nameHe:'הֵא',          nameEn:'HE',         sound:'H (as in house)',   dageshTag:'',                isFinal:false, group:1 },
-  { letter:'ו',  nameHe:'וָו',          nameEn:'VAV',        sound:'V / O / U',         dageshTag:'',                isFinal:false, group:1 },
-  { letter:'ז',  nameHe:'זַיִן',         nameEn:'ZAYIN',      sound:'Z (as in zoo)',     dageshTag:'',                isFinal:false, group:1 },
-  { letter:'ח',  nameHe:'חֵית',         nameEn:'HET',        sound:'KH (guttural H)',   dageshTag:'',                isFinal:false, group:1 },
-  { letter:'ט',  nameHe:'טֵית',         nameEn:'TET',        sound:'T (as in top)',     dageshTag:'',                isFinal:false, group:1 },
-  { letter:'י',  nameHe:'יוֹד',         nameEn:'YOD',        sound:'Y (as in yes)',     dageshTag:'',                isFinal:false, group:1 },
+  { letter:'א',  nameHe:'אָלֶף',        nameEn:'ALEF',       sound:'Silent / A',        dageshTag:'',                isFinal:false, group:1, clip:'alef' },
+  { letter:'בּ', nameHe:'בֵּית',         nameEn:'BET',        sound:'B (as in boy)',     dageshTag:'with dagesh', isFinal:false, group:1, clip:'bet' },
+  { letter:'ב',  nameHe:'וֵית',  nameEn:'VET',        sound:'V (as in very)',    dageshTag:'no dagesh', isFinal:false, group:1, clip:'vet' },
+  { letter:'ג',  nameHe:'גִּימֶל',       nameEn:'GIMEL',      sound:'G (as in go)',      dageshTag:'',                isFinal:false, group:1, clip:'gimel' },
+  { letter:'ד',  nameHe:'דָּלֶת',        nameEn:'DALET',      sound:'D (as in door)',    dageshTag:'',                isFinal:false, group:1, clip:'dalet' },
+  { letter:'ה',  nameHe:'הֵא',          nameEn:'HE',         sound:'H (as in house)',   dageshTag:'',                isFinal:false, group:1, clip:'he' },
+  { letter:'ו',  nameHe:'וָו',          nameEn:'VAV',        sound:'V / O / U',         dageshTag:'',                isFinal:false, group:1, clip:'vav' },
+  { letter:'ז',  nameHe:'זַיִן',         nameEn:'ZAYIN',      sound:'Z (as in zoo)',     dageshTag:'',                isFinal:false, group:1, clip:'zayin' },
+  { letter:'ח',  nameHe:'חֵית',         nameEn:'HET',        sound:'KH (guttural H)',   dageshTag:'',                isFinal:false, group:1, clip:'het' },
+  { letter:'ט',  nameHe:'טֵית',         nameEn:'TET',        sound:'T (as in top)',     dageshTag:'',                isFinal:false, group:1, clip:'tet' },
+  { letter:'י',  nameHe:'יוֹד',         nameEn:'YOD',        sound:'Y (as in yes)',     dageshTag:'',                isFinal:false, group:1, clip:'yod' },
 
   // ── GROUP 2: כ – ע ──
-  { letter:'כּ', nameHe:'כַּף',          nameEn:'KAF',        sound:'K (as in king)',    dageshTag:'with dagesh', isFinal:false, group:2 },
-  { letter:'כ',  nameHe:'כַף',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'no dagesh', isFinal:false, group:2 },
-  { letter:'ך',  nameHe:'כַּף סוֹפִית',  nameEn:'KHAF SOFIT', sound:'KH — end of word',  dageshTag:'',                isFinal:true,  group:2 },
-  { letter:'ל',  nameHe:'לָמֶד',        nameEn:'LAMED',      sound:'L (as in land)',    dageshTag:'',                isFinal:false, group:2 },
-  { letter:'מ',  nameHe:'מֵם',          nameEn:'MEM',        sound:'M (as in mother)',  dageshTag:'',                isFinal:false, group:2 },
-  { letter:'ם',  nameHe:'מֵם סוֹפִית',   nameEn:'MEM SOFIT',  sound:'M — end of word',   dageshTag:'',                isFinal:true,  group:2 },
-  { letter:'נ',  nameHe:'נוּן',         nameEn:'NUN',        sound:'N (as in now)',     dageshTag:'',                isFinal:false, group:2 },
-  { letter:'ן',  nameHe:'נוּן סוֹפִית',  nameEn:'NUN SOFIT',  sound:'N — end of word',   dageshTag:'',                isFinal:true,  group:2 },
-  { letter:'ס',  nameHe:'סָמֶךְ',        nameEn:'SAMEKH',     sound:'S (as in sun)',     dageshTag:'',                isFinal:false, group:2 },
-  { letter:'ע',  nameHe:'עַיִן',         nameEn:'AYIN',       sound:'Silent / guttural', dageshTag:'',                isFinal:false, group:2 },
+  { letter:'כּ', nameHe:'כַּף',          nameEn:'KAF',        sound:'K (as in king)',    dageshTag:'with dagesh', isFinal:false, group:2, clip:'kaf' },
+  { letter:'כ',  nameHe:'כַף',   nameEn:'KHAF',       sound:'KH (guttural)',     dageshTag:'no dagesh', isFinal:false, group:2, clip:'khaf' },
+  { letter:'ך',  nameHe:'כַּף סוֹפִית',  nameEn:'KHAF SOFIT', sound:'KH — end of word',  dageshTag:'',                isFinal:true,  group:2, clip:'kaf-s' },
+  { letter:'ל',  nameHe:'לָמֶד',        nameEn:'LAMED',      sound:'L (as in land)',    dageshTag:'',                isFinal:false, group:2, clip:'lamed' },
+  { letter:'מ',  nameHe:'מֵם',          nameEn:'MEM',        sound:'M (as in mother)',  dageshTag:'',                isFinal:false, group:2, clip:'mem' },
+  { letter:'ם',  nameHe:'מֵם סוֹפִית',   nameEn:'MEM SOFIT',  sound:'M — end of word',   dageshTag:'',                isFinal:true,  group:2, clip:'mem-s' },
+  { letter:'נ',  nameHe:'נוּן',         nameEn:'NUN',        sound:'N (as in now)',     dageshTag:'',                isFinal:false, group:2, clip:'nun' },
+  { letter:'ן',  nameHe:'נוּן סוֹפִית',  nameEn:'NUN SOFIT',  sound:'N — end of word',   dageshTag:'',                isFinal:true,  group:2, clip:'nun-s' },
+  { letter:'ס',  nameHe:'סָמֶךְ',        nameEn:'SAMEKH',     sound:'S (as in sun)',     dageshTag:'',                isFinal:false, group:2, clip:'samekh' },
+  { letter:'ע',  nameHe:'עַיִן',         nameEn:'AYIN',       sound:'Silent / guttural', dageshTag:'',                isFinal:false, group:2, clip:'ayin' },
 
   // ── GROUP 3: פ – ת ──
-  { letter:'פּ', nameHe:'פֵּא',          nameEn:'PE',         sound:'P (as in pen)',     dageshTag:'with dagesh', isFinal:false, group:3 },
-  { letter:'פ',  nameHe:'פֵא',      nameEn:'FE',         sound:'F (as in fox)',     dageshTag:'no dagesh', isFinal:false, group:3 },
-  { letter:'ף',  nameHe:'פֵּא סוֹפִית',  nameEn:'FE SOFIT',   sound:'F — end of word',   dageshTag:'',                isFinal:true,  group:3 },
-  { letter:'צ',  nameHe:'צָדִי',         nameEn:'TZADI',      sound:'TS (as in cats)',   dageshTag:'',                isFinal:false, group:3 },
-  { letter:'ץ',  nameHe:'צָדִי סוֹפִית', nameEn:'TZADI SOFIT',sound:'TS — end of word',  dageshTag:'',                isFinal:true,  group:3 },
-  { letter:'ק',  nameHe:'קוֹף',         nameEn:'QOF',        sound:'K (as in king)',    dageshTag:'',                isFinal:false, group:3 },
-  { letter:'ר',  nameHe:'רֵישׁ',         nameEn:'RESH',       sound:'R (rolled)',        dageshTag:'',                isFinal:false, group:3 },
-  { letter:'שׁ', nameHe:'שִׁין',         nameEn:'SHIN',       sound:'SH (as in she)',    dageshTag:'dot right', isFinal:false, group:3 },
-  { letter:'שׂ', nameHe:'שִׂין',  nameEn:'SIN',        sound:'S (as in sun)',     dageshTag:'dot left', isFinal:false, group:3 },
-  { letter:'תּ', nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'with dagesh', isFinal:false, group:3 },
-  { letter:'ת',  nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'no dagesh', isFinal:false, group:3 },
+  { letter:'פּ', nameHe:'פֵּא',          nameEn:'PE',         sound:'P (as in pen)',     dageshTag:'with dagesh', isFinal:false, group:3, clip:'pe' },
+  { letter:'פ',  nameHe:'פֵא',      nameEn:'FE',         sound:'F (as in fox)',     dageshTag:'no dagesh', isFinal:false, group:3, clip:'fe' },
+  { letter:'ף',  nameHe:'פֵּא סוֹפִית',  nameEn:'FE SOFIT',   sound:'F — end of word',   dageshTag:'',                isFinal:true,  group:3, clip:'pe-s' },
+  { letter:'צ',  nameHe:'צָדִי',         nameEn:'TZADI',      sound:'TS (as in cats)',   dageshTag:'',                isFinal:false, group:3, clip:'tzadi' },
+  { letter:'ץ',  nameHe:'צָדִי סוֹפִית', nameEn:'TZADI SOFIT',sound:'TS — end of word',  dageshTag:'',                isFinal:true,  group:3, clip:'' },
+  { letter:'ק',  nameHe:'קוּף',         nameEn:'KUF',        sound:'K (as in king)',    dageshTag:'',                isFinal:false, group:3, clip:'' },
+  { letter:'ר',  nameHe:'רֵישׁ',         nameEn:'RESH',       sound:'R (rolled)',        dageshTag:'',                isFinal:false, group:3, clip:'' },
+  { letter:'שׁ', nameHe:'שִׁין',         nameEn:'SHIN',       sound:'SH (as in she)',    dageshTag:'dot right', isFinal:false, group:3, clip:'shin' },
+  { letter:'שׂ', nameHe:'שִׂין',  nameEn:'SIN',        sound:'S (as in sun)',     dageshTag:'dot left', isFinal:false, group:3, clip:'sin' },
+  { letter:'תּ', nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'with dagesh', isFinal:false, group:3, clip:'' },
+  { letter:'ת',  nameHe:'תָּו',          nameEn:'TAV',        sound:'T (as in top)',     dageshTag:'no dagesh', isFinal:false, group:3, clip:'' },
 ];
 
 const GROUPS = [
@@ -361,7 +369,37 @@ function buildAlphaGrid() {
   });
 }
 
+/* ═══════ LETTER NAMES: SOUND ═══════ */
+const player = new Audio();
+let playerClip = '';
+
+// טוען את ההקלטה מראש. נכשלה הטעינה? כפתור ההשמעה לא מוצג והכרטיס עובד כרגיל
+function loadClip(l) {
+  player.pause();
+  showListen(!!l.clip);
+  if (!l.clip || (playerClip === l.clip && !player.error)) return;
+  playerClip = l.clip;
+  player.src = `/audio/letters/${l.clip}.mp3`;
+  player.load();
+}
+
+// נקרא ישירות מתוך הלחיצה: ב-iPhone קול מתחיל רק כך
+function playClip(l) {
+  loadClip(l);
+  if (!l.clip) return;
+  player.currentTime = 0;
+  const p = player.play();
+  if (p) p.catch(() => {}); // הדפדפן חסם או שהאות נסגרה: אפשר ללחוץ על Listen
+}
+
+function showListen(on) {
+  document.getElementById('zoomListen').hidden = !on;
+  document.getElementById('cardListen').hidden = !on;
+}
+player.addEventListener('error', () => showListen(false));
+
 /* ═══════ ZOOMED LETTER ═══════ */
+let zoomLetterData = null;
 let zoomSource = null; // הכרטיס בלוח שפתוח עכשיו בגדול
 let zoomTimer = null;
 let zoomOpenedAt = 0;
@@ -379,6 +417,8 @@ function openZoom(l, source) {
   if (zoomSource) return;
   zoomSource = source;
   zoomOpenedAt = Date.now();
+  zoomLetterData = l;
+  playClip(l);
   const zoom = document.getElementById('zoom');
   const card = document.getElementById('zoomCard');
   card.classList.toggle('final-form', l.isFinal);
@@ -399,6 +439,7 @@ function openZoom(l, source) {
 
 function closeZoom() {
   if (!zoomSource || zoomTimer) return;
+  player.pause();
   document.getElementById('zoom').classList.remove('open');
   document.getElementById('zoomCard').style.transform = zoomFromSource();
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -414,10 +455,23 @@ function closeZoom() {
 document.getElementById('zoom').addEventListener('click', () => {
   if (Date.now() - zoomOpenedAt > 350) closeZoom(); // לחיצה כפולה לא סוגרת מיד
 });
+document.getElementById('zoomListen').addEventListener('click', e => {
+  e.stopPropagation(); // השמעה חוזרת לא סוגרת את האות
+  if (!zoomTimer) playClip(zoomLetterData);
+});
+document.getElementById('cardListen').addEventListener('click', e => {
+  e.stopPropagation(); // השמעה חוזרת לא הופכת את הכרטיס
+  if (isFlipped) playClip(deck[currentIdx]);
+});
 document.addEventListener('keydown', e => {
   if (!zoomSource) return;
+  const listen = document.getElementById('zoomListen');
+  if (e.target === listen && (e.key === 'Enter' || e.key === ' ')) return;
   if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); closeZoom(); }
-  if (e.key === 'Tab') e.preventDefault(); // המקלדת נשארת באות הפתוחה
+  if (e.key === 'Tab') { // המקלדת נשארת באות הפתוחה
+    e.preventDefault();
+    (document.activeElement === listen || listen.hidden ? document.getElementById('zoomCard') : listen).focus();
+  }
 });
 
 /* ═══════ BUILD GROUP GRID ═══════ */
@@ -513,6 +567,8 @@ function renderCard() {
   const fc = document.getElementById('flashcard');
   fc.classList.remove('flipped');
   isFlipped = false;
+  loadClip(card);
+  document.getElementById('cardListen').tabIndex = -1;
 
   // FRONT
   document.getElementById('cardLetter').textContent = card.letter;
@@ -552,7 +608,9 @@ function flipCard() {
   const fc = document.getElementById('flashcard');
   isFlipped = !isFlipped;
   fc.classList.toggle('flipped', isFlipped);
+  document.getElementById('cardListen').tabIndex = isFlipped ? 0 : -1;
   if (isFlipped) {
+    playClip(deck[currentIdx]); // רק אחרי ההיפוך, כדי לא לגלות את התשובה
     document.getElementById('btnCorrect').disabled = false;
     document.getElementById('btnWrong').disabled = false;
     document.getElementById('flipHint').style.opacity = '0.3';
@@ -635,6 +693,7 @@ function showScreen(id) {
 }
 
 function goMenu() {
+  player.pause();
   stopWaiting();
   document.getElementById('score-screen').className = 'score-screen';
   document.getElementById('confetti').innerHTML = '';
